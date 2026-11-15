@@ -1,0 +1,52 @@
+:root {
+
+	--cp-nfm-form-font-family: 'Montserrat', var(--cpa-font-body), system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+	--cp-nfm-label-font-size: var(--cpa-field-label-font-size, 11px);
+	--cp-nfm-label-font-weight: var(--cpa-field-label-font-weight, 600);
+	--cp-nfm-input-font-size: 14px;
+	--cp-nfm-input-font-weight: 400;
+}
+
+body.cp-admin-portal:not(.cp-admin-portal--mobile-surface) .cp-pu-native-form {
+	font-family: var(--cp-nfm-form-font-family);
+}
+
+body.cp-admin-portal:not(.cp-admin-portal--mobile-surface) .cp-pu-native-form .cp-ep-field__label {
+	font-family: var(--cp-nfm-form-font-family);
+	font-size: var(--cp-nfm-label-font-size);
+	font-weight: var(--cp-nfm-label-font-weight);
+	letter-spacing: var(--cpa-field-label-letter-spacing, 0.01em);
+	text-transform: none;
+	color: var(--cpa-field-label-color, #64748b);
+	margin-bottom: var(--cpa-field-label-margin-bottom, 5px);
+}
+
+body.cp-admin-portal:not(.cp-admin-portal--mobile-surface) .cp-pu-native-form .cp-ep-input,
+body.cp-admin-portal:not(.cp-admin-portal--mobile-surface) .cp-pu-native-form .cp-ep-textarea,
+body.cp-admin-portal:not(.cp-admin-portal--mobile-surface) .cp-pu-native-form select.cp-ep-input {
+	font-family: var(--cp-nfm-form-font-family);
+	font-weight: var(--cp-nfm-input-font-weight);
+	font-size: var(--cp-nfm-input-font-size);
+	background: #fff;
+	border: 1px solid var(--cpa-input-border, #e2e8f0);
+	border-radius: var(--cpa-input-radius, 8px);
+	box-shadow: none;
+}
+
+body.cp-admin-portal:not(.cp-admin-portal--mobile-surface) .cp-pu-native-form select.cp-ep-input {
+	border-radius: var(--cpa-select-radius, 8px);
+}
+
+body.cp-admin-portal:not(.cp-admin-portal--mobile-surface) .cp-pu-native-form .cp-ep-input:hover,
+body.cp-admin-portal:not(.cp-admin-portal--mobile-surface) .cp-pu-native-form .cp-ep-textarea:hover,
+body.cp-admin-portal:not(.cp-admin-portal--mobile-surface) .cp-pu-native-form select.cp-ep-input:hover {
+	border-color: var(--cpa-input-border-hover, #cbd5e1);
+}
+
+body.cp-admin-portal:not(.cp-admin-portal--mobile-surface) .cp-pu-native-form .cp-ep-input:focus,
+body.cp-admin-portal:not(.cp-admin-portal--mobile-surface) .cp-pu-native-form .cp-ep-textarea:focus,
+body.cp-admin-portal:not(.cp-admin-portal--mobile-surface) .cp-pu-native-form select.cp-ep-input:focus {
+	outline: none;
+	border-color: var(--cpa-input-focus-border, #94a3b8);
+	box-shadow: var(--cpa-input-focus-ring, 0 0 0 3px rgba(15, 23, 42, 0.06));
+}

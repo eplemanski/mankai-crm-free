@@ -1,0 +1,200 @@
+.crm-empty,
+.crm-empty.crm-empty--ap-list {
+	background: var(--ds-empty-bg);
+	border: 1px solid var(--ds-empty-border);
+	border-radius: var(--ds-empty-radius);
+	box-shadow: var(--ds-empty-shadow);
+	padding: var(--ds-empty-padding-y) var(--ds-empty-padding-x);
+	text-align: center;
+	max-width: 100%;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+}
+
+.crm-empty__illust,
+.cp-illust {
+	display: block;
+	object-fit: contain;
+	object-position: center bottom;
+	pointer-events: none;
+	user-select: none;
+	background: transparent;
+}
+
+.cp-illust--empty,
+.crm-empty__illust {
+	width: 200px;
+	height: 200px;
+	margin: 0 auto;
+}
+
+.cp-illust--search {
+	width: 180px;
+	height: 180px;
+	margin: 0 auto;
+}
+
+.cp-illust--status {
+	width: 160px;
+	height: 160px;
+	margin: 0 auto 8px;
+}
+
+.cp-illust--overlay {
+	width: 200px;
+	height: 200px;
+	margin: 0 auto;
+}
+
+.cp-illust--crest {
+	width: 136px;
+	height: auto;
+	max-height: 136px;
+}
+
+.cp-illust--hero {
+	width: clamp(140px, 13vw, 200px);
+	height: auto;
+	aspect-ratio: 1 / 1;
+}
+
+.ds-empty .crm-empty__illust,
+.ds-empty .cp-illust--empty,
+.ds-empty--tight .crm-empty__illust {
+	width: 112px;
+	height: 112px;
+}
+
+.cp-illust-nest {
+	display: flex;
+	justify-content: center;
+	margin: 0 0 8px;
+}
+
+.crm-empty__icon-dash {
+	font-size: var(--ds-empty-icon-size);
+	width: var(--ds-empty-icon-size);
+	height: var(--ds-empty-icon-size);
+	color: var(--ds-empty-icon-color);
+	line-height: 1;
+	margin: 0 auto 4px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.crm-empty__title {
+	font-family: Montserrat, var(--cpa-font-body), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	font-size: var(--ds-empty-title-size);
+	font-weight: var(--ds-empty-title-weight);
+	color: var(--ds-text, #0f172a);
+	margin: 0;
+	max-width: var(--ds-empty-content-max);
+}
+
+.crm-empty__text {
+	font-family: Montserrat, var(--cpa-font-body), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	font-size: var(--ds-empty-text-size);
+	font-weight: 400;
+	color: var(--ds-text-muted, #64748b);
+	line-height: 1.5;
+	margin: 0;
+	max-width: var(--ds-empty-content-max);
+}
+
+.crm-empty__cta {
+	margin-top: 8px;
+}
+
+.crm-empty__text a {
+	color: var(--ds-text, #0f172a);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.ds-empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 32px 16px;
+	color: var(--ds-text-muted);
+	font-size: 13px;
+	font-weight: 500;
+	text-align: center;
+}
+
+.ds-empty__title {
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--ds-text-body);
+	margin: 0 0 4px;
+}
+
+.ds-empty--tight {
+	padding: 16px 12px;
+	gap: 6px;
+	font-size: 12.5px;
+}
+
+.ds-empty--tight .ds-empty__title,
+.ds-empty--tight .crm-empty__title {
+	font-size: 13px;
+	margin: 0 0 2px;
+}
+
+body.cp-admin-portal .crm-empty,
+body.cp-admin-portal .cp-admin-card[style*="text-align:center"] {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	padding: 48px 24px;
+}
+
+body.cp-admin-portal .crm-empty[hidden] {
+	display: none;
+}
+
+body.cp-admin-portal .crm-empty p,
+body.cp-admin-portal .panel-empty,
+body.cp-admin-portal .cp-admin-card[style*="text-align:center"] p {
+	text-align: center;
+	max-width: 100%;
+}
+
+body.cp-admin-portal .crm-empty__title {
+	font-size: 16px;
+	font-weight: 700;
+	color: var(--cpa-text, #0a0a0a);
+	margin: 0 0 6px;
+}
+
+body.cp-admin-portal .crm-empty__text {
+	font-size: var(--crm-text-base);
+	color: var(--cpa-text-muted, #525252);
+	margin: 0 0 16px;
+}
+
+body.cp-admin-portal .panel-empty {
+	color: #a3a3a3;
+	font-size: var(--crm-text-base);
+	text-align: center;
+	padding: 48px 24px;
+}
+
+body.cp-admin-portal .crm-empty--fb-hub .crm-empty__icon-dash {
+	font-size: 40px;
+	width: 40px;
+	height: 40px;
+	color: var(--cpa-text-muted, #d4d4d4);
+	margin: 0 auto 12px;
+}
+
+body.cp-admin-portal .crm-empty--fb-hub .crm-empty__cta {
+	margin-top: 4px;
+}

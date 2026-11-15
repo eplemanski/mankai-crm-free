@@ -1,0 +1,367 @@
+body.cp-admin-portal .cp-ap-context-command-bar .cp-files-search {
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	width: 34px;
+	height: 34px;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	border: 1px solid #e3e4e6;
+	border-radius: 999px;
+	background: #ededec;
+	box-sizing: border-box;
+	transition: width 180ms ease;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar .cp-files-search.is-open,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-files-search:focus-within {
+	width: 270px;
+	border-color: #64748b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	body.cp-admin-portal .cp-ap-context-command-bar .cp-files-search {
+		transition: none;
+	}
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar .cp-files-search__go,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-files-search__clear {
+	display: grid;
+	flex: 0 0 auto;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: #0a0a0a;
+	box-shadow: none;
+	cursor: pointer;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar .cp-files-search__go > svg {
+	width: 16px;
+	height: 16px;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar .cp-files-search__clear {
+	width: 24px;
+	height: 24px;
+	margin-right: 5px;
+	background: #e3e4e6;
+	color: #334155;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar .cp-files-search__clear[hidden] {
+	display: none;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar .cp-files-search__clear > svg {
+	width: 12px;
+	height: 12px;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar .cp-files-search .cp-files-search__input,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-files-search .cp-files-search__input:focus {
+	flex: 1 1 auto;
+	width: 0;
+	min-width: 0;
+	height: 30px;
+	min-height: 0;
+	margin: 0;
+	padding: 0 6px 0 2px;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	color: #0f172a;
+	font-size: 12.5px;
+	line-height: 30px;
+	box-shadow: none;
+	outline: none;
+	appearance: none;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar .cp-files-search .cp-files-search__input::placeholder {
+	color: #64748b;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar .cp-files-search .cp-files-search__input::-webkit-search-cancel-button {
+	display: none;
+}
+
+body.cp-admin-portal .cp-files-views {
+	display: inline-flex;
+	flex: 0 0 auto;
+	gap: 2px;
+	padding: 3px;
+	border-radius: 999px;
+	background: #ededec;
+}
+
+body.cp-admin-portal .cp-files-view {
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 999px;
+	color: #475569;
+}
+
+body.cp-admin-portal .cp-files-view:focus {
+	box-shadow: none;
+	outline: none;
+}
+
+body.cp-admin-portal .cp-files-view:hover,
+body.cp-admin-portal .cp-files-view:focus-visible {
+	color: #0f172a;
+}
+
+body.cp-admin-portal .cp-files-view.is-on,
+body.cp-admin-portal .cp-files-view.is-on:hover {
+	background: #0f172a;
+	color: #fff;
+}
+
+body.cp-admin-portal .cp-files-view .cp-files-icon {
+	width: 15px;
+	height: 15px;
+}
+
+body.cp-admin-portal .cp-files-all-page .cp-records-table__th--kind {
+	width: 140px;
+}
+
+body.cp-admin-portal .cp-files-all-page .cp-records-table__th--in {
+	width: 22%;
+}
+
+body.cp-admin-portal .cp-files-all-page .cp-records-table__th--client {
+	width: 18%;
+}
+
+body.cp-admin-portal .cp-files-all-page .cp-records-table__th--added {
+	width: 170px;
+}
+
+body.cp-admin-portal .cp-files-all-page .cp-records-table__th--size {
+	width: 120px;
+}
+
+body.cp-admin-portal .cp-records-table .cp-records-table__td--in {
+	max-width: 0;
+}
+
+body.cp-admin-portal .cp-records-table .cp-records-table__th .cp-col-filter {
+	margin-left: -8px;
+}
+
+body.cp-admin-portal .cp-records-table .cp-records-table__row > td.cp-files-empty {
+	height: auto;
+	padding: 56px 28px;
+	border-bottom: 0;
+	color: #64748b;
+	font-size: 14px;
+	text-align: center;
+}
+
+body.cp-admin-portal .cp-files-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+	gap: 22px 18px;
+	margin: 0;
+	padding: 8px var(--cp-files-gutter) 0;
+	list-style: none;
+}
+
+body.cp-admin-portal .cp-files-grid__item {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+	margin: 0;
+}
+
+body.cp-admin-portal .cp-files-grid .cp-files-thumb--large {
+	width: 100%;
+	height: auto;
+	margin-bottom: 2px;
+	border: 1px solid var(--cp-files-line);
+	border-radius: 12px;
+	aspect-ratio: 4 / 3;
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal .cp-files-grid .cp-files-thumb--large > .cp-files-icon {
+	width: 30px;
+	height: 30px;
+}
+
+body.cp-admin-portal .cp-files-grid .cp-files-thumb--large > .cp-files-thumb__ext {
+	font-size: 15px;
+}
+
+body.cp-admin-portal .cp-files-grid__name {
+	overflow: hidden;
+	color: #0f172a;
+	font-size: 13.5px;
+	font-weight: 600;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+body.cp-admin-portal .cp-files-grid__sub {
+	display: flex;
+	justify-content: space-between;
+	gap: 10px;
+	color: #64748b;
+	font-size: 12px;
+	white-space: nowrap;
+}
+
+body.cp-admin-portal .cp-files-grid__sub > span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+body.cp-admin-portal .cp-files-grid__sub > b {
+	flex: 0 0 auto;
+	color: #0f172a;
+	font-weight: 600;
+}
+
+body.cp-admin-portal .cp-files-grid__note {
+	position: absolute;
+	top: 8px;
+	left: 8px;
+}
+
+body.cp-admin-portal .cp-records-table .cp-records-table__th--tick {
+	width: 34px;
+	padding-right: 0;
+}
+
+body.cp-admin-portal .cp-records-table .cp-records-table__row > td.cp-records-table__td--tick {
+	position: relative;
+	z-index: 2;
+	width: 34px;
+	padding-right: 0;
+}
+
+body.cp-admin-portal .cp-files-tick,
+body.cp-admin-portal .cp-files-tick-all {
+	display: block;
+	margin: 0;
+	cursor: pointer;
+}
+
+body.cp-admin-portal .cp-records-table .cp-records-table__row.is-ticked > td,
+body.cp-admin-portal .cp-records-table .cp-records-table__row.is-ticked:hover > td {
+	background: #eaf1ff;
+}
+
+body.cp-admin-portal .cp-files-tray {
+	position: sticky;
+	bottom: 18px;
+	z-index: 30;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 22px var(--cp-files-gutter) 0;
+	padding: 11px 12px 11px 22px;
+	border-radius: 16px;
+	background: #0f172a;
+	color: #fff;
+}
+
+body.cp-admin-portal .cp-files-tray[hidden] {
+	display: none;
+}
+
+body.cp-admin-portal .cp-files-tray__say {
+	flex: 1 1 auto;
+	min-width: 0;
+	font-size: 13.5px;
+	font-weight: 600;
+}
+
+body.cp-admin-portal .cp-files-tray__button {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	gap: 8px;
+	height: 34px;
+	margin: 0;
+	padding: 0 16px;
+	border: 0;
+	border-radius: 999px;
+	background: #fff;
+	color: #0f172a;
+	font-size: 12.5px;
+	font-weight: 600;
+	line-height: 1;
+	cursor: pointer;
+}
+
+body.cp-admin-portal .cp-files-tray__button--delete {
+	background: #dc2626;
+	color: #fff;
+}
+
+body.cp-admin-portal .cp-files-tray__button--delete:hover {
+	background: #b91c1c;
+}
+
+body.cp-admin-portal .cp-files-tray__button:disabled {
+	background: #475569;
+	color: #fff;
+	cursor: default;
+}
+
+body.cp-admin-portal .cp-files-tray .cp-files-tray__button .cp-files-icon {
+	width: 15px;
+	height: 15px;
+}
+
+body.cp-admin-portal .cp-files-clean-page--held .cp-records-table__th--go {
+	width: 150px;
+}
+
+body.cp-admin-portal .cp-files-clean-page--held .cp-files-section__total {
+	padding-right: calc(164px - var(--cp-files-gutter));
+}
+
+@container files-sub (max-width: 1100px) {
+
+	body.cp-admin-portal .cp-files-clean-page--held .cp-records-table__th--go {
+		width: 136px;
+	}
+
+	body.cp-admin-portal .cp-files-clean-page--held .cp-files-section__total {
+		padding-right: calc(150px - var(--cp-files-gutter));
+	}
+}
+
+body.cp-admin-portal .cp-files-section--held .cp-records-table__td--go {
+	text-align: right;
+	white-space: nowrap;
+}
+
+body.cp-admin-portal .cp-files-section--held .cp-records-table__td--go svg {
+	display: inline-block;
+	margin-left: 4px;
+	vertical-align: middle;
+}
+
+body.cp-admin-portal .cp-files-go {
+	color: #1d4ed8;
+	font-size: 12.5px;
+	font-weight: 600;
+	vertical-align: middle;
+}

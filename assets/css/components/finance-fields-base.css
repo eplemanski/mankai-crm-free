@@ -1,0 +1,37 @@
+body.cp-admin-portal .cp-ep-field--upload .cp-entity-upload-dropzone:focus-within {
+	border-color: var(--cpa-text, #0a0a0a);
+	box-shadow: 0 0 0 1px color-mix(in srgb, var(--cpa-text, #0a0a0a) 18%, transparent);
+}
+
+.cp-finance-uap {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	width: 100%;
+	min-width: 0;
+}
+
+.cp-finance-uap__field--client .crm-field__label,
+.cp-finance-uap__field--account .crm-field__label {
+	font-size: var(--crm-text-base);
+	font-weight: 600;
+	margin-bottom: 4px;
+	display: block;
+}
+
+.cp-finance-uap__req {
+	color: #b91c1c;
+}
+
+.cp-finance-uap__field--client .crm-field__hint-inline {
+	font-size: var(--crm-text-sm);
+	font-weight: 500;
+	color: var(--cpa-text-muted, #6b7280);
+}
+
+.cp-finance-uap__client-hint {
+	margin: 0 0 6px;
+	font-size: var(--crm-text-sm);
+	color: var(--cpa-text-muted, #525252);
+	line-height: 1.35;
+}

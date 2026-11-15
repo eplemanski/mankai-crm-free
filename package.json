@@ -1,0 +1,13 @@
+{
+	"name": "mankai-crm-app-source",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Readable source of the browser-drawn staff screens of Mankai CRM, with the build that makes assets/js/dist/app.",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"build": "node assets/build/bundle-app.mjs"
+	},
+	"devDependencies": {
+		"esbuild": "0.28.2"
+	}
+}

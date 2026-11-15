@@ -1,0 +1,553 @@
+.cp-portal .cp-quote-view-page {
+	--cpq-ink: #0a0a0a;
+	--cpq-text: #334155;
+	--cpq-muted: #475569;
+	--cpq-line: #e5e7eb;
+	--cpq-panel: #eef4ff;
+	--cpq-panel-line: #d4e1fb;
+	--cpq-action: #1d4ed8;
+	--cpq-action-hover: #1e40af;
+	font-family: var(--cp-font-body, inherit);
+	font-size: 15px;
+	line-height: 1.5;
+	color: var(--cpq-text);
+}
+
+.cp-portal .cp-quote-view-page__lead {
+	max-width: 760px;
+	margin: 48px auto;
+	padding: 0 24px;
+}
+
+.cp-portal .cp-quote-view-page .crm-link-action.cp-nav-back {
+	display: inline-flex;
+	align-items: center;
+	box-sizing: border-box;
+	min-height: 44px;
+	margin-bottom: 12px;
+}
+
+.cp-portal:has(.cp-app-header--exit) .cp-quote-view-page-back {
+	display: none;
+}
+
+.cp-portal .cp-quote-view-page .cp-qv-act {
+	--cpq-pad-x: 28px;
+	--cpq-pad-b: 32px;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 30px var(--cpq-pad-x) var(--cpq-pad-b);
+	color: var(--cpq-ink);
+	background: var(--cpq-panel);
+}
+
+.cp-portal .cp-quote-view-page .cpq-side__head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	align-items: center;
+}
+
+.cp-portal .cp-quote-view-page .cpq-side__when {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--cpq-muted);
+}
+
+.cp-portal .cp-quote-view-page .cpq-side__when--soon {
+	color: #b45309;
+}
+
+.cp-portal .cp-quote-view-page .cpq-status {
+	display: inline-flex;
+	gap: 7px;
+	align-items: center;
+	height: 28px;
+	padding: 0 12px;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1;
+	white-space: nowrap;
+	color: #fff;
+	background: #475569;
+	border-radius: 999px;
+}
+
+.cp-portal .cp-quote-view-page .cpq-status::before {
+	width: 6px;
+	height: 6px;
+	content: "";
+	background: currentcolor;
+	border-radius: 50%;
+}
+
+.cp-portal .cp-quote-view-page .cpq-status--open {
+	background: var(--cpq-action);
+}
+
+.cp-portal .cp-quote-view-page .cpq-status--accepted {
+	background: #047857;
+}
+
+.cp-portal .cp-quote-view-page .cpq-status--expired,
+.cp-portal .cp-quote-view-page .cpq-status--declined {
+	background: #b91c1c;
+}
+
+.cp-portal .cp-quote-view-page .cpq-status--changes {
+	color: #0a0a0a;
+	background: #fbbf24;
+}
+
+.cp-portal .cp-quote-view-page .cpq-totals {
+	margin-top: 26px;
+}
+
+.cp-portal .cp-quote-view-page .cpq-side__kicker {
+	margin: 0 0 8px;
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--cpq-muted);
+}
+
+.cp-portal .cp-quote-view-page .cpq-side__amount {
+	margin: 0;
+	font-size: 34px;
+	font-weight: 800;
+	line-height: 1;
+	letter-spacing: -0.035em;
+	color: var(--cpq-ink);
+	font-variant-numeric: tabular-nums;
+}
+
+.cp-portal .cp-quote-view-page .cpq-options {
+	margin-top: 26px;
+}
+
+.cp-portal .cp-quote-view-page .cpq-options__title {
+	margin: 0;
+	padding: 0;
+	font-family: var(--cp-font-body, inherit);
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 1.35;
+	letter-spacing: 0;
+	color: var(--cpq-ink);
+}
+
+.cp-portal .cp-quote-view-page .cpq-options__lead {
+	margin: 2px 0 12px;
+	font-size: 13px;
+	color: var(--cpq-muted);
+}
+
+.cp-portal .cp-quote-view-page .cpq-options__list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cp-portal .cp-quote-view-page .cpq-option {
+	margin: 0;
+}
+
+.cp-portal .cp-quote-view-page .cpq-option__label {
+	position: relative;
+	display: flex;
+	gap: 12px;
+	align-items: flex-start;
+	margin: 0;
+	padding: 12px 14px;
+	font-size: inherit;
+	font-weight: 400;
+	line-height: inherit;
+	color: var(--cpq-text);
+	background: #fff;
+	border: 1px solid var(--cpq-panel-line);
+	border-radius: 14px;
+	cursor: pointer;
+}
+
+.cp-portal .cp-quote-view-page .cpq-option__label:has(.cpq-option__check:checked) {
+	border-color: var(--cpq-action);
+	box-shadow: inset 0 0 0 1px var(--cpq-action);
+}
+
+.cp-portal .cp-quote-view-page .cpq-option__label:has(.cpq-option__check:disabled) {
+	cursor: default;
+}
+
+.cp-portal .cp-quote-view-page .cpq-option__label:has(.cpq-option__check:focus-visible) {
+	outline: 3px solid var(--cpq-action);
+	outline-offset: 2px;
+}
+
+.cp-portal .cp-quote-view-page .cpq-option__check {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	opacity: 0;
+}
+
+.cp-portal .cp-quote-view-page .cpq-option__box {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 22px;
+	height: 22px;
+	margin-top: 1px;
+	color: transparent;
+	background: #fff;
+	border: 2px solid #94a3b8;
+	border-radius: 6px;
+}
+
+.cp-portal .cp-quote-view-page .cpq-option__check:checked + .cpq-option__box {
+	color: #fff;
+	background: var(--cpq-action);
+	border-color: var(--cpq-action);
+}
+
+.cp-portal .cp-quote-view-page .cpq-option__check:disabled:not(:checked) + .cpq-option__box {
+	background: #f1f5f9;
+	border-color: #cbd5e1;
+}
+
+.cp-portal .cp-quote-view-page .cpq-option__text {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.cp-portal .cp-quote-view-page .cpq-option__name {
+	display: block;
+	overflow-wrap: anywhere;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.4;
+	color: var(--cpq-ink);
+}
+
+.cp-portal .cp-quote-view-page .cpq-option__note {
+	display: block;
+	margin-top: 2px;
+	overflow-wrap: anywhere;
+	font-size: 12px;
+	line-height: 1.5;
+	color: var(--cpq-muted);
+}
+
+.cp-portal .cp-quote-view-page .cpq-option__price {
+	flex: 0 0 auto;
+	font-size: 14px;
+	font-weight: 700;
+	white-space: nowrap;
+	color: var(--cpq-ink);
+	font-variant-numeric: tabular-nums;
+}
+
+.cp-portal .cp-quote-view-page .cpq-options__status {
+	margin: 8px 0 0;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--cpq-muted);
+}
+
+.cp-portal .cp-quote-view-page .cpq-options__status:empty {
+	margin: 0;
+}
+
+.cp-portal .cp-quote-view-page .cp-qv-act__copy {
+	margin-top: 26px;
+	padding-top: 22px;
+	border-top: 1px solid var(--cpq-panel-line);
+}
+
+.cp-portal .cp-quote-view-page .cp-qv-act__title {
+	margin: 0;
+	padding: 0;
+	font-family: var(--cp-font-body, inherit);
+	font-size: 18px;
+	font-weight: 700;
+	line-height: 1.3;
+	letter-spacing: -0.01em;
+	color: var(--cpq-ink);
+}
+
+.cp-portal .cp-quote-view-page .cp-qv-act__sub {
+	margin: 6px 0 0;
+	font-size: 14px;
+	line-height: 1.55;
+	color: var(--cpq-text);
+}
+
+.cp-portal .cp-quote-view-page .cp-qv-act__dock {
+	margin-top: auto;
+	padding-top: 28px;
+}
+
+.cp-portal .cp-quote-view-page .cp-qv-act__row {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	align-items: stretch;
+}
+
+.cp-portal .cp-quote-view-page .cpq-actions-wrap.is-hidden {
+	display: none;
+}
+
+.cp-portal .cp-quote-view-page .cp-qv-act__btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 44px;
+	padding: 0 20px;
+	font-family: var(--cp-font-button, inherit);
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.2;
+	color: var(--cpq-ink);
+	text-align: center;
+	text-decoration: none;
+	background: #fff;
+	border: 1px solid #cbd5e1;
+	border-radius: 999px;
+	cursor: pointer;
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.cp-portal .cp-quote-view-page .cp-qv-act__btn:hover {
+	color: var(--cpq-ink);
+	text-decoration: none;
+	border-color: #94a3b8;
+}
+
+.cp-portal .cp-quote-view-page .cp-qv-act__btn:focus-visible {
+	outline: 3px solid var(--cpq-action);
+	outline-offset: 2px;
+}
+
+.cp-portal .cp-quote-view-page .cp-qv-act__btn:disabled {
+	cursor: default;
+	opacity: 0.6;
+}
+
+.cp-portal .cp-quote-view-page .cp-qv-act__btn--approve {
+	font-weight: 700;
+	color: #fff;
+	background: var(--cpq-action);
+	border-color: var(--cpq-action);
+}
+
+.cp-portal .cp-quote-view-page .cp-qv-act__btn--approve:hover {
+	color: #fff;
+	background: var(--cpq-action-hover);
+	border-color: var(--cpq-action-hover);
+}
+
+.cp-portal .cp-quote-view-page .cp-qv-act__btn--quiet,
+.cp-portal .cp-quote-view-page .cp-qv-act__btn--quiet:hover {
+	color: #b91c1c;
+}
+
+.cp-portal .cp-quote-view-page .cp-qv-act__btn--text,
+.cp-portal .cp-quote-view-page .cp-qv-act__btn--text:hover {
+	color: #b91c1c;
+	background: transparent;
+	border-color: transparent;
+}
+
+.cp-portal .cp-quote-view-page .cp-qv-act__btn--text:hover {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.cp-portal .cp-quote-view-page .cp-qv-act__btn--danger {
+	font-weight: 700;
+	color: #fff;
+	background: #b91c1c;
+	border-color: #b91c1c;
+}
+
+.cp-portal .cp-quote-view-page .cp-qv-act__btn--danger:hover {
+	color: #fff;
+	background: #991b1b;
+	border-color: #991b1b;
+}
+
+.cp-portal .cp-quote-view-page .cpq-panel {
+	display: none;
+	margin: 0 calc(-1 * var(--cpq-pad-x)) calc(-1 * var(--cpq-pad-b));
+	padding: 24px var(--cpq-pad-x) var(--cpq-pad-b);
+	color: var(--cpq-ink);
+	background: #fff;
+	border-top: 1px solid var(--cpq-panel-line);
+}
+
+.cp-portal .cp-quote-view-page .cpq-panel.is-visible {
+	display: block;
+}
+
+.cp-portal .cp-quote-view-page .cpq-panel .cp-qv-act__row {
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+.cp-portal .cp-quote-view-page .cpq-panel .cp-qv-act__btn {
+	flex: 1 1 auto;
+	width: auto;
+	min-height: 42px;
+	font-size: 14px;
+}
+
+.cp-portal .cp-quote-view-page .cpq-panel .cp-qv-act__btn--text {
+	flex: 0 0 auto;
+	padding: 0 14px;
+}
+
+.cp-portal .cp-quote-view-page .cp-quote-view-confirm__title,
+.cp-portal .cp-quote-view-page .cp-qv-act__panel-title {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 700;
+	color: var(--cpq-ink);
+}
+
+.cp-portal .cp-quote-view-page .cp-quote-view-confirm__title:focus {
+	outline: none;
+}
+
+.cp-portal .cp-quote-view-page .cp-quote-view-confirm__text,
+.cp-portal .cp-quote-view-page .cp-quote-view-changes__lead,
+.cp-portal .cp-quote-view-page .cp-quote-view-decline__lead {
+	margin: 6px 0 14px;
+	font-size: 14px;
+	line-height: 1.55;
+	color: var(--cpq-text);
+}
+
+.cp-portal .cp-quote-view-page .cp-quote-view-textarea {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	min-height: 96px;
+	padding: 12px 14px;
+	font: inherit;
+	font-size: 16px;
+	line-height: 1.5;
+	color: var(--cpq-ink);
+	background: #fff;
+	border: 1px solid #cbd5e1;
+	border-radius: 14px;
+	resize: vertical;
+}
+
+.cp-portal .cp-quote-view-page .cp-quote-view-textarea:focus {
+	border-color: #475569;
+	outline: none;
+	box-shadow: none;
+}
+
+.cp-portal .cp-quote-view-page .cp-quote-view-confirm__actions,
+.cp-portal .cp-quote-view-page .cp-quote-view-changes__actions,
+.cp-portal .cp-quote-view-page .cp-quote-view-decline__actions {
+	margin-top: 14px;
+}
+
+.cp-portal .cp-quote-view-page .cp-qv-act__msg {
+	margin-bottom: 14px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.cp-portal .cp-quote-view-page .cp-qv-act__msg:empty {
+	margin: 0;
+}
+
+.cp-portal .cp-quote-view-page .cp-qv-act__msg.cp-quote-view-msg--success,
+.cp-portal .cp-quote-view-page .cp-qv-act__msg.cp-quote-view-msg--danger {
+	padding: 12px 14px;
+	background: #fff;
+	border-radius: 14px;
+}
+
+.cp-portal .cp-quote-view-page .cp-qv-act__msg.cp-quote-view-msg--success {
+	color: #047857;
+}
+
+.cp-portal .cp-quote-view-page .cp-qv-act__msg.cp-quote-view-msg--danger {
+	color: #b91c1c;
+}
+
+.cp-portal .cp-quote-view-page .cp-qv-act__preview {
+	margin: 16px 0 0;
+	padding: 12px 14px;
+	font-size: 13px;
+	line-height: 1.5;
+	color: var(--cpq-text);
+	background: #fff;
+	border-radius: 14px;
+}
+
+.cp-portal .cp-quote-view-page .cpq-foot {
+	margin: 0;
+	font-size: 13px;
+	color: #525252;
+}
+
+.cp-portal .cp-quote-view-page .cpq-foot a {
+	font-weight: 600;
+	color: var(--cpq-ink);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+@media (max-width: 1024px) {
+
+	.cp-portal .cp-sheet-page.cp-quote-view-page {
+		padding-right: 0;
+		padding-left: 0;
+	}
+}
+
+@media (max-width: 899px) {
+
+	.cp-portal .cp-quote-view-page .cp-qv-act {
+		--cpq-pad-x: 20px;
+		--cpq-pad-b: calc(32px + env(safe-area-inset-bottom, 0px));
+		padding-top: 28px;
+	}
+}
+
+@media (min-width: 861px) and (max-width: 899px) {
+
+	.cp-portal .cp-sheet-page.cp-quote-view-page {
+		margin: -16px -12px;
+	}
+}
+
+@media (max-width: 860px) {
+
+	.cp-portal .cp-sheet-page.cp-quote-view-page {
+		margin: 0 -16px -24px;
+	}
+}
+
+.cp-portal.cp-portal--pwa-surface[data-route-key="quote_view"] .cp-quote-view-page-back {
+	display: none;
+}

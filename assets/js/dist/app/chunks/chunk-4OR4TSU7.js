@@ -1,0 +1,1 @@
+import{a as o}from"./chunk-PI36MQE2.js";import{a as i}from"./chunk-7J3Y75VO.js";import{a as t}from"./chunk-3IFI4THV.js";function f(r,c,l=""){let e=r.kind==="search"&&r.search?[o(r.key,r.search,l)]:[];return i(r,t({title:r.label,active:r.active,clearUrl:r.clear_url,sections:r.sections,tail:e,words:c}))}export{f as a};

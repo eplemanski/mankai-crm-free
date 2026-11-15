@@ -1,0 +1,18 @@
+body.cp-admin-portal .cp-admin-doc-view .crm-page-head.cp-ap-list-page-head {
+	margin: 0 0 var(--cpa-page-head-margin-bottom, 28px);
+	padding: 0 0 var(--cpa-page-head-inner-pad-bottom, 4px);
+	border-bottom: none;
+}
+
+body.cp-admin-portal .cp-admin-doc-view .crm-page-head__title {
+	margin: 0 0 var(--cpa-page-head-title-sub-gap, 6px);
+	font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+	font-weight: 700;
+	line-height: 1.25;
+	color: var(--cpa-text, #0a0a0a);
+	letter-spacing: -0.02em;
+}
+
+body.cp-admin-portal .cp-admin-doc-view--not-found .crm-page-head__title {
+	margin-bottom: 0;
+}

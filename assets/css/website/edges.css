@@ -1,0 +1,139 @@
+.mk-cta__curve {
+	color: var(--mk-edge-to);
+}
+
+.mk-cta__curve path {
+	fill: currentColor;
+}
+
+:is(body, .mk-scope).mk-edges--straight .mk-cta__curve,
+:is(body, .mk-scope).mk-edges--hairline-rule .mk-cta__curve,
+:is(body, .mk-scope).mk-edges--inset-panel .mk-cta__curve,
+:is(body, .mk-scope).mk-edges--notch-step .mk-cta__curve {
+	display: none;
+}
+
+.mk-band .mk-band::before,
+.mk-band .mk-band::after {
+	content: none !important;
+}
+
+.mk-main__content > .mk-band,
+.entry-content > .mk-band,
+.wp-block-post-content > .mk-band,
+.mk-mc08-edges > .mk-band,
+.mk-scope > .mk-band {
+	--mk-edge-top: var(--mk-edge-to);
+}
+
+:is(body, .mk-scope).mk-edges--hairline-rule .mk-main__content > .mk-band + .mk-band::before,
+:is(body, .mk-scope).mk-edges--hairline-rule .entry-content > .mk-band + .mk-band::before,
+:is(body, .mk-scope).mk-edges--hairline-rule .wp-block-post-content > .mk-band + .mk-band::before,
+:is(body, .mk-scope).mk-edges--hairline-rule .mk-mc08-edges > .mk-band + .mk-band::before,
+.mk-scope.mk-edges--hairline-rule > .mk-band + .mk-band::before,
+:is(body, .mk-scope).mk-edges--hairline-rule .mk-cta--closer::before {
+	content: "";
+	display: block;
+	height: 0;
+	margin-inline: var(--mk-content-gutter);
+	border-top: 1px solid color-mix(in srgb, var(--mk-edge-from) 45%, var(--mk-edge-to));
+	background: transparent;
+	pointer-events: none;
+}
+
+:is(body, .mk-scope).mk-edges--hairline-rule .mk-cta--closer::before {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 3;
+}
+
+:is(body, .mk-scope).mk-edges--inset-panel .mk-main__content > .mk-band,
+:is(body, .mk-scope).mk-edges--inset-panel .entry-content > .mk-band,
+:is(body, .mk-scope).mk-edges--inset-panel .wp-block-post-content > .mk-band,
+:is(body, .mk-scope).mk-edges--inset-panel .mk-mc08-edges > .mk-band,
+.mk-scope.mk-edges--inset-panel > .mk-band {
+	--mk-edge-panel: var(--mk-surface-card);
+	background-color: var(--mk-edge-from);
+	background-image: linear-gradient(var(--mk-edge-panel), var(--mk-edge-panel));
+	background-repeat: no-repeat;
+	background-origin: content-box;
+	padding-block: var(--mk-space-lg);
+	padding-inline: var(--mk-content-gutter);
+	color: var(--mk-on-card);
+}
+
+:is(body, .mk-scope).mk-edges--inset-panel .mk-main__content > .mk-band :is(h1, h2, h3, h4, h5, h6),
+:is(body, .mk-scope).mk-edges--inset-panel .entry-content > .mk-band :is(h1, h2, h3, h4, h5, h6),
+:is(body, .mk-scope).mk-edges--inset-panel .wp-block-post-content > .mk-band :is(h1, h2, h3, h4, h5, h6),
+:is(body, .mk-scope).mk-edges--inset-panel .mk-mc08-edges > .mk-band :is(h1, h2, h3, h4, h5, h6),
+.mk-scope.mk-edges--inset-panel > .mk-band :is(h1, h2, h3, h4, h5, h6) {
+	color: var(--mk-on-card);
+}
+
+:is(body, .mk-scope).mk-edges--inset-panel .mk-main__content > .mk-band--bleed,
+:is(body, .mk-scope).mk-edges--inset-panel .entry-content > .mk-band--bleed,
+:is(body, .mk-scope).mk-edges--inset-panel .wp-block-post-content > .mk-band--bleed,
+:is(body, .mk-scope).mk-edges--inset-panel .mk-cta-band,
+:is(body, .mk-scope).mk-edges--inset-panel .mk-main__content > .mk-band:has(.mk-cta--closer),
+.mk-scope.mk-edges--inset-panel > .mk-band--bleed,
+.mk-scope.mk-edges--inset-panel > .mk-band:has(.mk-cta--closer) {
+	--mk-edge-panel: transparent;
+	background-image: none;
+	padding-block: 0;
+	padding-inline: 0;
+}
+
+:is(body, .mk-scope).mk-edges--notch-step .mk-main__content > .mk-band + .mk-band,
+:is(body, .mk-scope).mk-edges--notch-step .entry-content > .mk-band + .mk-band,
+:is(body, .mk-scope).mk-edges--notch-step .wp-block-post-content > .mk-band + .mk-band,
+:is(body, .mk-scope).mk-edges--notch-step .mk-mc08-edges > .mk-band + .mk-band,
+.mk-scope.mk-edges--notch-step > .mk-band + .mk-band,
+:is(body, .mk-scope).mk-edges--notch-step .mk-cta--closer {
+	position: relative;
+	overflow: visible;
+	padding-top: calc(var(--mk-band-y, 3.5rem) + 1.75rem);
+}
+
+:is(body, .mk-scope).mk-edges--notch-step .mk-main__content > .mk-band + .mk-band::before,
+:is(body, .mk-scope).mk-edges--notch-step .entry-content > .mk-band + .mk-band::before,
+:is(body, .mk-scope).mk-edges--notch-step .wp-block-post-content > .mk-band + .mk-band::before,
+:is(body, .mk-scope).mk-edges--notch-step .mk-mc08-edges > .mk-band + .mk-band::before,
+.mk-scope.mk-edges--notch-step > .mk-band + .mk-band::before,
+:is(body, .mk-scope).mk-edges--notch-step .mk-cta--closer::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 1.75rem;
+	background: var(--mk-edge-to);
+	clip-path: polygon(0 0, 25% 0, 25% 100%, 0 100%);
+	pointer-events: none;
+	z-index: 2;
+}
+
+@media (max-width: 700px) {
+
+	:is(body, .mk-scope).mk-edges--notch-step .mk-main__content > .mk-band + .mk-band::before,
+	:is(body, .mk-scope).mk-edges--notch-step .entry-content > .mk-band + .mk-band::before,
+	:is(body, .mk-scope).mk-edges--notch-step .wp-block-post-content > .mk-band + .mk-band::before,
+	:is(body, .mk-scope).mk-edges--notch-step .mk-mc08-edges > .mk-band + .mk-band::before,
+	.mk-scope.mk-edges--notch-step > .mk-band + .mk-band::before,
+	:is(body, .mk-scope).mk-edges--notch-step .mk-cta--closer::before {
+		clip-path: polygon(37.5% 0, 62.5% 0, 62.5% 100%, 37.5% 100%);
+	}
+}
+
+.mk-main__content > .mk-band.mk-edge--hairline-rule::before,
+.entry-content > .mk-band.mk-edge--hairline-rule::before,
+.wp-block-post-content > .mk-band.mk-edge--hairline-rule::before,
+.mk-scope > .mk-band.mk-edge--hairline-rule::before {
+	content: "";
+	display: block;
+	height: 0;
+	margin-inline: var(--mk-content-gutter);
+	border-top: 1px solid var(--mk-border-hairline);
+	pointer-events: none;
+}

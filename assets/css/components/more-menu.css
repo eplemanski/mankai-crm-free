@@ -1,0 +1,150 @@
+.cp-more-menu {
+	position: relative;
+	display: inline-flex;
+}
+
+.cp-more-menu__toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	list-style: none;
+	cursor: pointer;
+	user-select: none;
+}
+
+.cp-more-menu__toggle::-webkit-details-marker {
+	display: none;
+}
+
+.cp-more-menu__chevron {
+	transition: transform 150ms ease;
+}
+
+.cp-more-menu[open] .cp-more-menu__chevron {
+	transform: rotate(180deg);
+}
+
+.cp-more-menu__single {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	text-decoration: none;
+}
+
+.cp-more-menu__panel {
+	position: absolute;
+	top: calc(100% + 6px);
+	right: 0;
+	z-index: 100000;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	box-sizing: border-box;
+	min-width: 200px;
+	padding: 6px;
+	border: 1px solid #e5e7eb;
+	border-radius: 12px;
+	background: #fff;
+	box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+	animation: cp-more-menu-in 140ms ease-out;
+}
+
+@media (max-width: 900px) {
+
+	.cp-more-menu__panel {
+		right: auto;
+		left: 0;
+		max-width: calc(100vw - 32px);
+	}
+}
+
+@keyframes cp-more-menu-in {
+
+	from {
+		opacity: 0;
+		transform: translateY(-4px);
+	}
+}
+
+.cp-more-menu__item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 9px 12px;
+	border-radius: 8px;
+	color: #111827;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.3;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.cp-more-menu__item .cp-bar-icon {
+	width: 18px;
+	height: 18px;
+	color: #4b5563;
+}
+
+.cp-more-menu--up .cp-more-menu__panel {
+	top: auto;
+	bottom: calc(100% + 6px);
+}
+
+.cp-more-menu--end .cp-more-menu__panel {
+	right: 0;
+	left: auto;
+}
+
+.cp-more-menu--start .cp-more-menu__panel {
+	right: auto;
+	left: 0;
+}
+
+button.cp-more-menu__item {
+	width: 100%;
+	margin: 0;
+	border: 0;
+	background: transparent;
+	font-family: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.cp-more-menu__sep {
+	height: 1px;
+	margin: 4px 6px;
+	background: #eef0f3;
+}
+
+.cp-more-menu__item:hover,
+.cp-more-menu__item:focus {
+	border-radius: 8px;
+	background: #f3f4f6;
+	color: #111827;
+	box-shadow: none;
+	outline: none;
+}
+
+.cp-more-menu__item:focus-visible {
+	outline: 2px solid #2563eb;
+	outline-offset: 1px;
+}
+
+.cp-more-menu__item--danger,
+.cp-more-menu__item--danger:hover,
+.cp-more-menu__item--danger:focus,
+.cp-more-menu__item--danger .cp-bar-icon {
+	color: #b91c1c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.cp-more-menu__panel {
+		animation: none;
+	}
+
+	.cp-more-menu__chevron {
+		transition: none;
+	}
+}

@@ -1,0 +1,754 @@
+body.cp-admin-portal.cp-admin-portal--workflows {
+	--cpa-bg: #ffffff;
+	--cp-sv-page-bg: #ffffff;
+	--cp-sv-text-1: #0a0a0a;
+	--cp-sv-text-2: #3f3f46;
+	--cp-sv-text-3: #5c6673;
+	--cp-sv-surface-card: #ffffff;
+	--cp-sv-surface-inset: #ffffff;
+	--cp-sv-border-strong: rgba(15, 23, 42, 0.08);
+	--cp-sv-divider: rgba(15, 23, 42, 0.06);
+	--cp-wf-gutter: var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px));
+	--cpa-content-max-width: none;
+	background: #ffffff;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-admin-portal-content {
+	background: #ffffff !important;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	--cpa-portal-pad-x: 0px;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-admin-portal-header {
+	padding-left: var(--cp-wf-gutter, clamp(14px, 1.75vw, 28px));
+	padding-right: var(--cp-wf-gutter, clamp(14px, 1.75vw, 28px));
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-admin-portal-content .cp-admin-wrap.cp-workflows-list-page,
+body.cp-admin-portal.cp-admin-portal--workflows .cp-admin-portal-content .cp-admin-wrap.cp-wf-wrap,
+body.cp-admin-portal.cp-admin-portal--workflows .cp-admin-portal-content > .cp-admin-wrap {
+	background: #ffffff !important;
+	max-width: none !important;
+	width: 100% !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-admin-portal-content > .cp-ap-context-command-bar.cp-ap-context-command-bar--shell-dark + .cp-admin-wrap {
+	margin-top: 0 !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-admin-portal-content > .cp-ap-context-command-bar,
+body.cp-admin-portal.cp-admin-portal--workflows .cp-admin-portal-content > .cp-ap-context-command-bar.cp-ap-context-command-bar--workflows-hub {
+	--cp-ap-cmd-pad-x: var(--cp-wf-gutter);
+	padding-left: var(--cp-wf-gutter) !important;
+	padding-right: var(--cp-wf-gutter) !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-ap-context-command-bar--workflows-hub .cp-hub-shell-row--title {
+	padding-left: var(--cp-wf-gutter);
+	padding-right: var(--cp-wf-gutter);
+	box-sizing: border-box;
+}
+
+body.cp-portal-layout--builder.cp-admin-portal--workflows .cp-admin-portal-content {
+	--cpa-portal-pad-extra-top: 0;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="workflow-builder"] .cp-wfb-shell-readonly-hint .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	opacity: 0.85;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-ap-context-command-bar--workflows-hub .cp-projects-shell-title-rail__lead.cp-wf-hub-search-lead,
+body.cp-admin-portal.cp-admin-portal--workflows .cp-ap-context-command-bar--workflows-hub .cp-wf-hub-search-lead {
+	display: flex !important;
+	align-items: center;
+	justify-content: flex-start;
+	justify-self: start;
+	min-width: 0;
+	max-width: 300px;
+	width: 100%;
+	visibility: visible;
+	opacity: 1;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-ap-context-command-bar--workflows-hub .cp-wf-hub-search {
+	flex: 1 1 auto;
+	width: 100%;
+	max-width: 300px;
+	min-width: 160px;
+	margin: 0;
+	display: flex !important;
+	align-items: center;
+	gap: 0;
+	height: 30px;
+	padding: 0 4px 0 2px;
+	border: 1px solid var(--cpa-input-border, #e2e8f0) !important;
+	border-radius: 9999px;
+	background: #fff !important;
+	box-shadow: none !important;
+	box-sizing: border-box;
+	overflow: hidden;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-ap-context-command-bar--workflows-hub .cp-wf-hub-search:focus-within {
+	border-color: var(--cpa-input-focus-border, #94a3b8) !important;
+	background: #fff !important;
+	box-shadow: var(--cpa-input-focus-ring, 0 0 0 3px rgba(15, 23, 42, 0.06)) !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-ap-context-command-bar--workflows-hub .cp-wf-hub-search .cp-wf-search-icon {
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 26px;
+	height: 26px;
+	margin: 0;
+	padding: 0;
+	border: none !important;
+	border-radius: 8px;
+	background: transparent !important;
+	box-shadow: none !important;
+	color: #64748b;
+	cursor: pointer;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-ap-context-command-bar--workflows-hub .cp-wf-hub-search .cp-wf-search-icon .dashicons {
+	font-size: 14px;
+	width: 14px;
+	height: 14px;
+	line-height: 1;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-ap-context-command-bar--workflows-hub .cp-wf-hub-search .cp-wf-search-input,
+body.cp-admin-portal.cp-admin-portal--workflows .cp-ap-context-command-bar--workflows-hub .cp-wf-hub-search .cp-admin-filter-search__input {
+	flex: 1 1 auto;
+	min-width: 0;
+	height: 28px;
+	padding: 0 8px 0 0 !important;
+	margin: 0;
+	border: none !important;
+	border-radius: 0;
+	background: transparent !important;
+	box-shadow: none !important;
+	outline: none !important;
+	font: inherit;
+	font-size: 12px;
+	color: #0f172a !important;
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-ap-context-command-bar--workflows-hub .cp-wf-hub-search .cp-wf-search-input::placeholder,
+body.cp-admin-portal.cp-admin-portal--workflows .cp-ap-context-command-bar--workflows-hub .cp-wf-hub-search .cp-admin-filter-search__input::placeholder {
+	color: #94a3b8;
+}
+
+@media (max-width: 900px) {
+
+	body.cp-admin-portal.cp-admin-portal--workflows .cp-ap-context-command-bar--workflows-hub .cp-wf-hub-search-lead {
+		max-width: 220px;
+	}
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-ap-context-command-bar--workflows-hub .cp-wf-new-workflow.cp-ap-context-command-bar__item--primary {
+	height: 34px !important;
+	min-height: 34px !important;
+	max-height: 34px !important;
+	padding: 0 12px !important;
+	gap: 6px !important;
+	font-size: 12px !important;
+	background: #2563eb !important;
+	border: 1px solid #1d4ed8 !important;
+	color: #fff !important;
+	-webkit-text-fill-color: #fff !important;
+	box-shadow: var(--cpa-btn-primary-shadow, none) !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-ap-context-command-bar--workflows-hub .cp-wf-new-workflow.cp-ap-context-command-bar__item--primary:hover {
+	background: #1d4ed8 !important;
+	border-color: #1d4ed8 !important;
+	color: #fff !important;
+	-webkit-text-fill-color: #fff !important;
+}
+
+.cp-admin-wrap.cp-workflows-list-page,
+.cp-admin-wrap.cp-wf-wrap {
+	--cp-wf-divider: rgba(15, 23, 42, 0.06);
+	--cp-wf-text-1: var(--ds-text, #0f172a);
+	--cp-wf-text-2: var(--ds-text-muted, #64748b);
+	--cp-wf-text-3: var(--ds-text-dim, #94a3b8);
+	--cp-wf-row-hover: #f8fafc;
+	--cp-wf-gutter: var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px));
+	--cp-wf-cell-pad-x: 16px;
+	--cp-wf-row-pad-y: 16px;
+	--ts-shadow-card: none;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-admin-portal-content .cp-admin-wrap.cp-workflows-list-page--fullbleed,
+body.wp-admin .wrap.cp-workflows-list-page--fullbleed {
+	max-width: none !important;
+	width: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page--fullbleed > .cp-ap-list-page-head,
+body.wp-admin .wrap.cp-workflows-list-page--fullbleed > .cp-ap-list-page-head {
+	margin: 0 !important;
+	padding: 0 !important;
+	min-height: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-wf-header--portal-shell {
+	margin-bottom: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-wf-header--portal-shell .cp-ap-list-title-line {
+	margin-bottom: 0;
+	min-height: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page--fullbleed > .cp-wf-records-surface,
+body.wp-admin .wrap.cp-workflows-list-page--fullbleed > .cp-wf-records-surface {
+	margin-top: 0 !important;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	width: 100%;
+	border: none !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	overflow: visible !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page #cp-wf-list-table,
+body.wp-admin .wrap.cp-workflows-list-page #cp-wf-list-table,
+body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-card-table,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-card-table {
+	border: none !important;
+	border-radius: 0 !important;
+	outline: none !important;
+	box-shadow: none !important;
+	background: transparent !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page #cp-wf-list-table thead th,
+body.wp-admin .wrap.cp-workflows-list-page #cp-wf-list-table thead th {
+	border-top: none !important;
+	border-left: none !important;
+	border-right: none !important;
+	box-shadow: none !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page #cp-wf-list-table tbody td,
+body.wp-admin .wrap.cp-workflows-list-page #cp-wf-list-table tbody td {
+	border-left: none !important;
+	border-right: none !important;
+	border-top: none !important;
+	box-shadow: none !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page #cp-wf-list-table tbody tr:last-child > td,
+body.wp-admin .wrap.cp-workflows-list-page #cp-wf-list-table tbody tr:last-child > td,
+body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-card-table tbody tr:last-child > td,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-card-table tbody tr:last-child > td {
+	border-bottom: none !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-records-surface .crm-table-wrap,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-records-surface .crm-table-wrap,
+body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-records-surface .cp-ap-card-list-wrap,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-records-surface .cp-ap-card-list-wrap {
+	border: none !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	overflow: visible !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+@media (min-width: 769px) {
+
+	body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-card-table,
+	body.wp-admin .wrap.cp-workflows-list-page .cp-wf-card-table,
+	body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page #cp-wf-list-table,
+	body.wp-admin .wrap.cp-workflows-list-page #cp-wf-list-table {
+		border-collapse: separate;
+		border-spacing: 0;
+		width: 100%;
+		min-width: 1100px;
+		background: transparent;
+		table-layout: auto;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-card-table thead th,
+	body.wp-admin .wrap.cp-workflows-list-page .cp-wf-card-table thead th,
+	body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page #cp-wf-list-table thead th,
+	body.wp-admin .wrap.cp-workflows-list-page #cp-wf-list-table thead th {
+		padding: 10px var(--cp-wf-cell-pad-x) 12px;
+		font-size: 11px;
+		font-weight: 700;
+		color: var(--cp-wf-text-1, #0f172a);
+		background: transparent !important;
+		border-top: none !important;
+		border-bottom: 1px solid var(--cp-wf-divider) !important;
+		vertical-align: bottom;
+		white-space: nowrap;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-card-table thead th .dashicons,
+	body.wp-admin .wrap.cp-workflows-list-page .cp-wf-card-table thead th .dashicons {
+		display: none !important;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-card-table tbody td,
+	body.wp-admin .wrap.cp-workflows-list-page .cp-wf-card-table tbody td,
+	body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page #cp-wf-list-table tbody td,
+	body.wp-admin .wrap.cp-workflows-list-page #cp-wf-list-table tbody td {
+		padding: var(--cp-wf-row-pad-y, 16px) var(--cp-wf-cell-pad-x);
+		vertical-align: middle;
+		border-bottom: 1px solid var(--cp-wf-divider) !important;
+		background: transparent;
+		color: var(--cp-wf-text-1);
+		font-size: 13.5px;
+		line-height: 1.4;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-card-table thead th:first-child,
+	body.wp-admin .wrap.cp-workflows-list-page .cp-wf-card-table thead th:first-child,
+	body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page #cp-wf-list-table thead th:first-child,
+	body.wp-admin .wrap.cp-workflows-list-page #cp-wf-list-table thead th:first-child,
+	body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-card-table tbody td:first-child,
+	body.wp-admin .wrap.cp-workflows-list-page .cp-wf-card-table tbody td:first-child,
+	body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page #cp-wf-list-table tbody td:first-child,
+	body.wp-admin .wrap.cp-workflows-list-page #cp-wf-list-table tbody td:first-child {
+		padding-left: var(--cp-wf-gutter);
+	}
+
+	body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-card-table thead th:last-child,
+	body.wp-admin .wrap.cp-workflows-list-page .cp-wf-card-table thead th:last-child,
+	body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page #cp-wf-list-table thead th:last-child,
+	body.wp-admin .wrap.cp-workflows-list-page #cp-wf-list-table thead th:last-child,
+	body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-card-table tbody td:last-child,
+	body.wp-admin .wrap.cp-workflows-list-page .cp-wf-card-table tbody td:last-child,
+	body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page #cp-wf-list-table tbody td:last-child,
+	body.wp-admin .wrap.cp-workflows-list-page #cp-wf-list-table tbody td:last-child {
+		padding-right: var(--cp-wf-gutter);
+	}
+
+	body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-card-table tbody tr:last-child td,
+	body.wp-admin .wrap.cp-workflows-list-page .cp-wf-card-table tbody tr:last-child td,
+	body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page #cp-wf-list-table tbody tr:last-child td,
+	body.wp-admin .wrap.cp-workflows-list-page #cp-wf-list-table tbody tr:last-child td,
+	body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page #cp-wf-list-table tbody tr:last-child > td,
+	body.wp-admin .wrap.cp-workflows-list-page #cp-wf-list-table tbody tr:last-child > td {
+		border-bottom: none !important;
+		border-bottom-width: 0 !important;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-card-table tbody tr:hover td,
+	body.wp-admin .wrap.cp-workflows-list-page .cp-wf-card-table tbody tr:hover td,
+	body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page #cp-wf-list-table tbody tr:hover td,
+	body.wp-admin .wrap.cp-workflows-list-page #cp-wf-list-table tbody tr:hover td {
+		background: var(--cp-wf-row-hover) !important;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-actions-cell,
+	body.wp-admin .wrap.cp-workflows-list-page .cp-wf-actions-cell {
+		white-space: nowrap;
+		min-width: 280px;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-type,
+	body.wp-admin .wrap.cp-workflows-list-page .cp-wf-type,
+	body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-trigger,
+	body.wp-admin .wrap.cp-workflows-list-page .cp-wf-trigger,
+	body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-steps,
+	body.wp-admin .wrap.cp-workflows-list-page .cp-wf-steps,
+	body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-last,
+	body.wp-admin .wrap.cp-workflows-list-page .cp-wf-last {
+		color: var(--cp-wf-text-2);
+	}
+
+	body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-runs,
+	body.wp-admin .wrap.cp-workflows-list-page .cp-wf-runs {
+		font-variant-numeric: tabular-nums;
+	}
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-name,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-name {
+	font-weight: 600;
+	color: var(--cp-wf-text-1, #0f172a);
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-desc,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-desc {
+	margin-top: 2px;
+	font-size: 12.5px;
+	line-height: 1.4;
+	color: var(--cp-wf-text-3, #94a3b8);
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-th,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-th {
+	position: relative;
+	vertical-align: middle !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-wf-records-surface > .cp-wf-records-empty,
+body.cp-admin-portal.cp-admin-portal--workflows .cp-wf-records-surface > .cp-wf-empty.cp-wf-records-empty,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-records-surface > .cp-wf-records-empty {
+	margin: 0 !important;
+	padding: 56px var(--cp-wf-gutter, clamp(14px, 1.75vw, 28px)) !important;
+	border: none !important;
+	border-top: 1px solid var(--cp-wf-divider, rgba(15, 23, 42, 0.06)) !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	text-align: center;
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-wf-records-surface > .cp-wf-builder-note {
+	margin: 0;
+	padding: 16px var(--cp-wf-gutter, clamp(14px, 1.75vw, 28px));
+	color: #334155;
+	font-size: 13px;
+	text-align: center;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-wf-custom-view__steps {
+	display: inline-block;
+	margin: 0 0 16px;
+	padding-left: 1.4em;
+	text-align: left;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-wf-custom-view .cp-wf-actions-btns {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 8px;
+	margin: 8px 0 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-wf-paused-notice__list {
+	margin: 8px 0;
+	padding: 0;
+	list-style: none;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-wf-paused-notice__list li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 6px;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-wf-paused-notice__name {
+	font-weight: 600;
+	color: #0f172a;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-wf-paused-notice__trigger {
+	color: #334155;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-wf-paused-notice__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows a.cp-wf-paused-notice__pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 4px 14px;
+	border-radius: 999px;
+	background: #e2e8f0;
+	color: #0f172a;
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows a.cp-wf-paused-notice__pill--primary {
+	background: #16a34a;
+	color: #fff;
+}
+
+body.wp-admin .wrap.cp-workflows-list-page .cp-ap-list-head-actions {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+	padding: 0 0 12px;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-status--on,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-status--on {
+	color: #15803d;
+	font-weight: 600;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-status--off,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-status--off {
+	color: var(--cp-wf-text-3, #94a3b8);
+	font-weight: 600;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-issues--err,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-issues--err {
+	color: #dc2626;
+	font-weight: 600;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-issues--ok,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-issues--ok {
+	color: var(--cp-wf-text-3, #94a3b8);
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-actions-btns,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-actions-btns {
+	display: inline-flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-actions-btns .crm-btn--primary,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-actions-btns .crm-btn--primary,
+body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-actions-btns a.crm-btn.crm-btn--primary,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-actions-btns a.crm-btn.crm-btn--primary,
+body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-actions-btns a.crm-btn.crm-btn--primary:visited,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-actions-btns a.crm-btn.crm-btn--primary:visited {
+	background: var(--ds-btn-primary-bg, #1d4ed8) !important;
+	border: 1px solid transparent !important;
+	color: #fff !important;
+	-webkit-text-fill-color: #fff !important;
+	box-shadow: var(--ds-btn-primary-shadow, none) !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-actions-btns .crm-btn--primary:hover,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-actions-btns .crm-btn--primary:hover,
+body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-actions-btns a.crm-btn.crm-btn--primary:hover,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-actions-btns a.crm-btn.crm-btn--primary:hover,
+body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-actions-btns .crm-btn--primary:focus-visible,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-actions-btns .crm-btn--primary:focus-visible {
+	background: var(--ds-btn-primary-bg-hover, #1e40af) !important;
+	border-color: transparent !important;
+	color: #fff !important;
+	-webkit-text-fill-color: #fff !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-actions-btns .crm-btn--secondary,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-actions-btns .crm-btn--secondary,
+body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-actions-btns a.crm-btn.crm-btn--secondary,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-actions-btns a.crm-btn.crm-btn--secondary,
+body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-actions-btns button.crm-btn.crm-btn--secondary,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-actions-btns button.crm-btn.crm-btn--secondary,
+body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-actions-btns a.crm-btn.crm-btn--secondary:visited,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-actions-btns a.crm-btn.crm-btn--secondary:visited {
+	background: #ffffff !important;
+	border: 1px solid #94a3b8 !important;
+	color: #0f172a !important;
+	-webkit-text-fill-color: #0f172a !important;
+	box-shadow: none !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-actions-btns .crm-btn--secondary:hover,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-actions-btns .crm-btn--secondary:hover,
+body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-actions-btns a.crm-btn.crm-btn--secondary:hover,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-actions-btns a.crm-btn.crm-btn--secondary:hover,
+body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-actions-btns button.crm-btn.crm-btn--secondary:hover,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-actions-btns button.crm-btn.crm-btn--secondary:hover,
+body.cp-admin-portal.cp-admin-portal--workflows .cp-workflows-list-page .cp-wf-actions-btns .crm-btn--secondary:focus-visible,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-actions-btns .crm-btn--secondary:focus-visible {
+	background: #f8fafc !important;
+	border-color: #64748b !important;
+	color: #0f172a !important;
+	-webkit-text-fill-color: #0f172a !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-wf-hist-overlay,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-hist-overlay {
+	display: none;
+	position: fixed;
+	inset: 0;
+	z-index: 10000;
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-wf-hist-overlay.is-open,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-hist-overlay.is-open {
+	display: flex;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-wf-hist-modal,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-hist-modal {
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-wf-hist-modal__body,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-hist-modal__body {
+	-webkit-overflow-scrolling: touch;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-wf-hist-modal__subtitle,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-hist-modal__subtitle {
+	margin: 0 0 12px;
+	color: #64748b;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1.4;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-wf-hist-list,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-hist-list {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-wf-hist-card,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-hist-card {
+	margin: 0;
+	padding: 12px 14px;
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
+	background: #ffffff;
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-wf-hist-card__top,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-hist-card__top {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 10px;
+	margin-bottom: 6px;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-wf-hist-card__when,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-hist-card__when {
+	color: #64748b;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1.35;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-wf-hist-card__outcome,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-hist-card__outcome {
+	flex-shrink: 0;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-wf-hist-card__outcome--ok,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-hist-card__outcome--ok {
+	color: #15803d;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-wf-hist-card__outcome--err,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-hist-card__outcome--err {
+	color: #b91c1c;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-wf-hist-card__record,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-hist-card__record {
+	display: block;
+	color: #0f172a;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.35;
+	text-decoration: none;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows a.cp-wf-hist-card__record:hover,
+body.wp-admin .wrap.cp-workflows-list-page a.cp-wf-hist-card__record:hover {
+	color: #1d4ed8;
+	text-decoration: underline;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-wf-hist-card__details,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-hist-card__details {
+	margin: 8px 0 0;
+	color: #475569;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1.45;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-wf-hist-empty,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-hist-empty,
+body.cp-admin-portal.cp-admin-portal--workflows .cp-wf-hist-loading,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-hist-loading {
+	margin: 8px 0;
+	color: #64748b;
+	font-size: 13px;
+	line-height: 1.45;
+	text-align: center;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-wf-hist-empty__title,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-hist-empty__title {
+	margin: 0 0 4px;
+	color: #0f172a;
+	font-size: 14px;
+	font-weight: 700;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-wf-hist-empty__text,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-hist-empty__text {
+	margin: 0;
+	color: #64748b;
+	font-size: 13px;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-wf-hist-csv,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-hist-csv,
+body.cp-admin-portal.cp-admin-portal--workflows a.cp-wf-hist-csv.crm-btn--primary,
+body.wp-admin .wrap.cp-workflows-list-page a.cp-wf-hist-csv.crm-btn--primary,
+body.cp-admin-portal.cp-admin-portal--workflows a.cp-wf-hist-csv.crm-btn--primary:visited,
+body.wp-admin .wrap.cp-workflows-list-page a.cp-wf-hist-csv.crm-btn--primary:visited {
+	background: var(--ds-btn-primary-bg, #1d4ed8) !important;
+	border: 1px solid transparent !important;
+	color: #fff !important;
+	-webkit-text-fill-color: #fff !important;
+	box-shadow: var(--ds-btn-primary-shadow, none) !important;
+	text-decoration: none !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-wf-hist-csv:hover,
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-hist-csv:hover,
+body.cp-admin-portal.cp-admin-portal--workflows a.cp-wf-hist-csv.crm-btn--primary:hover,
+body.wp-admin .wrap.cp-workflows-list-page a.cp-wf-hist-csv.crm-btn--primary:hover {
+	background: var(--ds-btn-primary-bg-hover, #1e40af) !important;
+	color: #fff !important;
+	-webkit-text-fill-color: #fff !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--workflows .cp-wf-hist-csv[hidden],
+body.wp-admin .wrap.cp-workflows-list-page .cp-wf-hist-csv[hidden] {
+	display: none !important;
+}

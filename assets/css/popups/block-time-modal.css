@@ -1,0 +1,269 @@
+body.cp-admin-portal #cp-cal-block-modal.cp-cal-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 120560;
+	display: none;
+	box-sizing: border-box;
+	font-family: 'Montserrat', var(--cpa-font-body), system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+body.cp-admin-portal #cp-cal-block-modal.cp-cal-modal[style*="flex"],
+body.cp-admin-portal #cp-cal-block-modal.cp-cal-modal.is-open {
+	display: flex !important;
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-modal__overlay {
+	position: absolute;
+	inset: 0;
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-modal__content {
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-modal__header {
+	min-width: 0;
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-modal__body {
+	-webkit-overflow-scrolling: touch;
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-block-form {
+	display: flex;
+	flex-direction: column;
+	gap: 0;
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-form-row {
+	margin: 0 0 14px !important;
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-form-row:last-child {
+	margin-bottom: 0 !important;
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-block-field__label,
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-form-field > label,
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-form-row > label:not(.cp-cal-block-allday) {
+	display: block;
+	margin: 0 0 var(--cpa-field-label-margin-bottom, 5px);
+	font-size: var(--cpa-field-label-font-size, 11px);
+	font-weight: var(--cpa-field-label-font-weight, 600);
+	line-height: 1.35;
+	color: #0f172a !important;
+	text-transform: none;
+	letter-spacing: var(--cpa-field-label-letter-spacing, 0.01em);
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-block-field__optional {
+	font-weight: 500;
+	color: #475569 !important;
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-form-row input[type="text"],
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-date-shell input[type="date"],
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-time-shell input[type="time"] {
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+	box-sizing: border-box !important;
+	min-height: 42px !important;
+	padding: 10px 12px !important;
+	border: 1px solid var(--cpa-input-border, #e2e8f0) !important;
+	border-radius: var(--cpa-input-radius, 8px) !important;
+	background: #fff !important;
+	font-size: 14px !important;
+	font-family: inherit !important;
+	color: var(--cpa-text, #0a0a0a) !important;
+	box-shadow: none !important;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-form-row textarea {
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+	box-sizing: border-box !important;
+	min-height: 88px;
+	height: auto;
+	max-height: none;
+	padding: 10px 12px !important;
+	border: 1px solid var(--cpa-input-border, #e2e8f0) !important;
+	border-radius: var(--cpa-input-radius, 8px) !important;
+	background: #fff !important;
+	font-size: 14px !important;
+	font-family: inherit !important;
+	color: var(--cpa-text, #0a0a0a) !important;
+	box-shadow: none !important;
+	resize: vertical;
+	line-height: 1.45;
+	overflow: auto;
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-form-row input::placeholder,
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-form-row textarea::placeholder {
+	color: #64748b !important;
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-form-row input:hover,
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-form-row textarea:hover {
+	border-color: var(--cpa-input-border-hover, #cbd5e1) !important;
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-form-row input:focus,
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-form-row textarea:focus {
+	outline: none !important;
+	border-color: var(--cpa-input-focus-border, #94a3b8) !important;
+	box-shadow: var(--cpa-input-focus-ring, 0 0 0 3px rgba(15, 23, 42, 0.06)) !important;
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-date-shell,
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-time-shell {
+	display: block;
+	width: 100%;
+	min-width: 0;
+	border: 1px solid var(--cpa-input-border, #e2e8f0);
+	border-radius: var(--cpa-input-radius, 8px);
+	background: #fff;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-date-shell:hover,
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-time-shell:hover {
+	border-color: var(--cpa-input-border-hover, #cbd5e1);
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-date-shell:focus-within,
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-time-shell:focus-within {
+	border-color: var(--cpa-input-focus-border, #94a3b8);
+	box-shadow: var(--cpa-input-focus-ring, 0 0 0 3px rgba(15, 23, 42, 0.06));
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-date-shell input[type="date"],
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-time-shell input[type="time"] {
+	border: none !important;
+	box-shadow: none !important;
+	background: transparent !important;
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-form-row--block-dates,
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-form-row--block-times {
+	display: grid !important;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+	gap: 12px !important;
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-form-row--block-times.cp-cal-block-times--hidden {
+	display: none !important;
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-block-allday-row {
+	margin: 2px 0 14px !important;
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-block-allday {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	cursor: pointer;
+	user-select: none;
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-block-allday input {
+	position: absolute;
+	opacity: 0;
+	width: 1px;
+	height: 1px;
+	pointer-events: none;
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-block-allday__track {
+	position: relative;
+	flex-shrink: 0;
+	width: 40px;
+	height: 24px;
+	border-radius: 999px;
+	background: #cbd5e1;
+	transition: background 0.15s ease;
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-block-allday__track::after {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.18);
+	transition: transform 0.15s ease;
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-block-allday input:checked + .cp-cal-block-allday__track {
+	background: #2563eb;
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-block-allday input:checked + .cp-cal-block-allday__track::after {
+	transform: translateX(16px);
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-block-allday input:focus-visible + .cp-cal-block-allday__track {
+	box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-block-allday__text {
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--cpa-text, #0a0a0a);
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-block-footer .crm-btn {
+	min-height: 40px;
+	padding: 0 16px;
+	border-radius: 999px;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-block-footer .crm-btn--primary {
+	background: #2563eb;
+	border-color: #2563eb;
+	box-shadow: 0 1px 2px rgba(37, 99, 235, 0.24);
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-block-footer .crm-btn--primary:hover {
+	background: #1d4ed8;
+	border-color: #1d4ed8;
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-block-footer .crm-link-action {
+	min-height: 40px;
+	padding: 0 12px;
+	border-radius: 999px;
+	font-size: 13px;
+	font-weight: 600;
+	color: #0f172a;
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-block-footer .crm-link-action:hover {
+	color: var(--cpa-text, #0a0a0a);
+	background: rgba(15, 23, 42, 0.04);
+}
+
+@media (max-width: 520px) {
+
+	body.cp-admin-portal #cp-cal-block-modal .cp-cal-form-row--block-dates,
+	body.cp-admin-portal #cp-cal-block-modal .cp-cal-form-row--block-times {
+		grid-template-columns: 1fr !important;
+	}
+
+	body.cp-admin-portal #cp-cal-block-modal .cp-cal-modal__content {
+		align-self: flex-end;
+		max-width: 100%;
+		border-radius: 16px 16px 0 0;
+		max-height: min(92vh, 720px);
+	}
+}

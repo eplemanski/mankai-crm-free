@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Stripe">
+	<title>Stripe</title>
+	<!--
+		Hand-authored Stripe app mark: the white "S" on the brand's rounded
+		indigo tile. Brand colour: #635bff.
+	-->
+	<rect width="48" height="48" rx="11" fill="#635bff"/>
+	<path fill="#ffffff" d="M22.6 19.6c0-1.42 1.18-1.97 3.09-1.97 2.75 0 6.22.83 8.97 2.31v-8.3c-3-1.19-5.96-1.66-8.97-1.66-7.33 0-12.2 3.83-12.2 10.22 0 9.97 13.7 8.36 13.7 12.66 0 1.68-1.46 2.23-3.48 2.23-3 0-6.85-1.24-9.89-2.9v8.41c3.37 1.45 6.77 2.06 9.89 2.06 7.51 0 12.68-3.72 12.68-10.19-.05-10.77-13.79-8.83-13.79-12.87z"/>
+</svg>

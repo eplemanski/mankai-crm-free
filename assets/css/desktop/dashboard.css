@@ -1,0 +1,104 @@
+body.cp-admin-portal.cp-admin-portal--dashboard .cp-admin-portal-content {
+	background: #ffffff !important;
+	padding: 0 !important;
+	overflow-x: hidden !important;
+	overflow-y: auto !important;
+	display: block;
+	min-height: 0;
+	height: auto !important;
+	max-height: none !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--dashboard .cp-admin-portal-shell--no-page-chrome,
+body.cp-admin-portal.cp-admin-portal--conversations .cp-admin-portal-shell--no-page-chrome {
+	--cpa-header-height: 0px !important;
+	--cpa-chrome-height: 0px !important;
+	--cp-ap-cmd-bar-height: 0px !important;
+	height: 100vh;
+	height: 100dvh;
+	max-height: 100vh;
+	max-height: 100dvh;
+	overflow: hidden;
+}
+
+body.cp-admin-portal.cp-admin-portal--dashboard .cp-admin-portal-shell--no-page-chrome {
+	height: auto;
+	min-height: 100vh;
+	min-height: 100dvh;
+	max-height: none;
+	overflow: visible;
+}
+
+body.cp-admin-portal.cp-admin-portal--dashboard .cp-admin-portal-shell--no-page-chrome .cp-admin-portal-body,
+body.cp-admin-portal.cp-admin-portal--conversations .cp-admin-portal-shell--no-page-chrome .cp-admin-portal-body {
+	margin-top: 0 !important;
+	flex: 1 1 auto;
+	min-height: 0 !important;
+	height: auto;
+	align-self: stretch;
+}
+
+body.cp-admin-portal.cp-admin-portal--dashboard .cp-admin-portal-shell--no-page-chrome .cp-admin-portal-content,
+body.cp-admin-portal.cp-admin-portal--conversations .cp-admin-portal-shell--no-page-chrome .cp-admin-portal-content {
+	flex: 1 1 auto;
+	min-height: 0;
+	height: auto;
+	align-self: stretch;
+}
+
+body.cp-admin-portal.cp-admin-portal--dashboard .cp-admin-portal-shell--no-page-chrome .cp-admin-portal-content > .cp-ap-context-command-bar,
+body.cp-admin-portal.cp-admin-portal--dashboard .cp-admin-portal-shell--no-page-chrome .cp-admin-portal-content > .cp-ap-context-command-bar__flow-spacer,
+body.cp-admin-portal.cp-admin-portal--conversations .cp-admin-portal-shell--no-page-chrome .cp-admin-portal-content > .cp-ap-context-command-bar,
+body.cp-admin-portal.cp-admin-portal--conversations .cp-admin-portal-shell--no-page-chrome .cp-admin-portal-content > .cp-ap-context-command-bar__flow-spacer {
+	display: none !important;
+	height: 0 !important;
+	min-height: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: none !important;
+}
+
+@media (min-width: 1024px) {
+
+	body.cp-admin-portal.cp-admin-portal--dashboard .cp-admin-portal-shell--no-page-chrome.cp-admin-portal-shell--unified-chrome > .cp-admin-portal-header,
+	body.cp-admin-portal.cp-admin-portal--conversations .cp-admin-portal-shell--no-page-chrome.cp-admin-portal-shell--unified-chrome > .cp-admin-portal-header {
+		display: none !important;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--dashboard .cp-admin-portal-shell--no-page-chrome .cp-admin-portal-content::before,
+	body.cp-admin-portal.cp-admin-portal--conversations .cp-admin-portal-shell--no-page-chrome .cp-admin-portal-content::before {
+		content: none !important;
+		display: none !important;
+		height: 0 !important;
+	}
+}
+
+body.cp-admin-portal.cp-admin-portal--dashboard .cp-admin-portal-content > .cp-admin-wrap,
+body.cp-admin-portal.cp-admin-portal--conversations .cp-admin-portal-content > .cp-admin-wrap {
+	flex: 1 1 auto;
+	min-height: 0;
+	max-width: none !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	width: 100% !important;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+body.cp-admin-portal.cp-admin-portal--dashboard .cp-admin-portal-content > .cp-admin-wrap {
+	display: block;
+	overflow: visible;
+	height: auto;
+}
+
+@media (max-width: 720px) {
+
+	body.cp-admin-portal.cp-admin-portal--dashboard .cp-admin-portal-content {
+		overflow: auto !important;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--dashboard .cp-admin-portal-content > .cp-admin-wrap {
+		overflow: visible;
+	}
+}

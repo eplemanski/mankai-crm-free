@@ -1,0 +1,140 @@
+body.cp-admin-portal.cp-admin-portal--quotes {
+	--cp-sv-page-bg: var(--ds-surface-page, #f5f6f8);
+	--cp-sv-text-1: #0a0a0a;
+	--cp-sv-text-2: #3f3f46;
+	--cp-sv-text-3: #5c6673;
+	--cp-sv-surface-card: #fff;
+	--cp-sv-surface-inset: #fff;
+	--cp-sv-border-strong: rgba(15, 23, 42, 0.08);
+	--cp-sv-divider: rgba(15, 23, 42, 0.06);
+}
+
+.cp-ws-row--quote .cp-ws-row__amount {
+	flex-shrink: 0;
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 1.35;
+	color: var(--cpa-text, #0f172a);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.cp-ws-row--quote .cp-ws-row__datecol--year {
+	gap: 0;
+	line-height: 1;
+}
+
+.cp-ws-row--quote .cp-ws-row__year {
+	margin-top: 1px;
+	font-size: 10px;
+	font-weight: 600;
+	color: #5f6774;
+	letter-spacing: 0.03em;
+}
+
+.cp-ws-row--quote .cp-ws-row__datecol--nodate .cp-ws-row__dom {
+	font-weight: 500;
+	color: #5f6774;
+}
+
+.cp-ws-row--quote .cp-ws-row__time--danger {
+	font-weight: 600;
+	color: #b91c1c;
+}
+
+.cp-ws-row--quote .cp-ws-row__time--warn {
+	font-weight: 600;
+	color: #b45309;
+}
+
+.cp-ws-row--quote .cp-ws-row__time--ok {
+	color: #166534;
+}
+
+body.cp-admin-portal.cp-admin-portal--quotes .cp-ws-main__scroll:has(.cp-ws-qtv) {
+	background: #e8eaed;
+}
+
+.cp-ws-qtv {
+	padding: 24px 24px 48px;
+	box-sizing: border-box;
+}
+
+.cp-ws-qtv__missing {
+	margin: 24px;
+	font-size: 14px;
+	color: #111827;
+}
+
+.cp-ws-qtv__alert {
+	max-width: 818px;
+	margin: 0 auto 16px;
+	padding: 12px 16px;
+	box-sizing: border-box;
+	color: #111827;
+	border-radius: 12px;
+}
+
+.cp-ws-qtv__alert--warn {
+	background: #fde68a;
+}
+
+.cp-ws-qtv__alert--danger {
+	background: #fecaca;
+}
+
+.cp-ws-qtv__alert-title {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+.cp-ws-qtv__alert-quote {
+	margin: 6px 0 0;
+	font-size: 14px;
+	line-height: 1.55;
+	overflow-wrap: anywhere;
+}
+
+.cp-ws-qtv__alert-hint {
+	margin: 4px 0 0;
+	font-size: 13px;
+	line-height: 1.45;
+}
+
+.cp-ws-qtv__stage {
+	overflow: hidden;
+}
+
+.cp-ws-qtv__paper {
+	--cp-inv-sheet-scale: 1;
+	--cp-inv-sheet-h: 1056px;
+	width: calc(816px * var(--cp-inv-sheet-scale));
+	height: calc(var(--cp-inv-sheet-h) * var(--cp-inv-sheet-scale));
+	margin: 0 auto;
+	overflow: hidden;
+	border-radius: calc(16px * var(--cp-inv-sheet-scale));
+}
+
+.cp-ws-qtv__frame {
+	display: block;
+	width: 816px;
+	height: var(--cp-inv-sheet-h);
+	margin: 0;
+	background: transparent;
+	border: 0;
+	transform: scale(var(--cp-inv-sheet-scale));
+	transform-origin: 0 0;
+}
+
+@media (max-width: 640px) {
+
+	.cp-ws-qtv {
+		padding: 12px 12px 32px;
+	}
+
+	.cp-ws-qtv__alert {
+		margin-bottom: 12px;
+	}
+}

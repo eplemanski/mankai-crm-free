@@ -1,0 +1,600 @@
+.cp-cal-wrap {
+	--cp-cal-box-max: 1440px;
+	--cp-cal-box-inner-pad: var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px));
+	--cp-cal-section-gap: clamp(14px, 1vw, 20px);
+}
+
+body.cp-admin-portal .cp-admin-portal-content .cp-cal-wrap {
+	max-width: none !important;
+	width: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border-radius: 0 !important;
+	box-sizing: border-box;
+	background: #ffffff !important;
+	color: var(--ds-text, #0f172a);
+	font-family: 'Montserrat', var(--cpa-font-body), system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+body.wp-admin .wrap.cp-cal-wrap {
+	max-width: none;
+	width: 100%;
+	margin: 0;
+	padding: 20px var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px)) 32px;
+	background: var(--ds-surface-page, #f5f6f8);
+	color: var(--ds-text, #0f172a);
+	box-sizing: border-box;
+	font-family: 'Montserrat', var(--cpa-font-body), system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+body .cp-cal-wrap > * + * {
+	margin-top: var(--cp-cal-section-gap);
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar #cp-cal-app > .cp-cal-panel,
+body.cp-admin-portal.cp-admin-portal--calendar #cp-cal-app > .cp-cal-layer,
+body.cp-admin-portal.cp-admin-portal--calendar #cp-cal-app > .cp-cal-modal,
+body.cp-admin-portal.cp-admin-portal--calendar #cp-cal-app > .cp-cal-quick-modal {
+	margin-top: 0 !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar {
+	--cpa-bg: #ffffff;
+	--cp-sv-page-bg: #ffffff;
+	--cp-sv-text-1: #0a0a0a;
+	--cp-sv-text-2: #3f3f46;
+	--cp-sv-text-3: #5c6673;
+	--cp-sv-surface-card: #ffffff;
+	--cp-sv-surface-inset: #ffffff;
+	--cp-sv-border-strong: rgba(15, 23, 42, 0.08);
+
+	--cp-sv-divider: #9aa6b7;
+
+	--cp-sv-calendar-card-border: rgba(15, 23, 42, 0.07);
+	background: #ffffff;
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar .cp-admin-portal-content {
+	background: #ffffff !important;
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	--cpa-portal-pad-x: 0px;
+	--cpa-portal-pad-extra-top: 0 !important;
+}
+
+@media (min-width: 1024px) {
+
+	body.cp-admin-portal.cp-admin-portal--calendar:not(.cp-admin-portal--mobile-surface)
+		.cp-admin-portal-shell--top-nav
+		.cp-admin-portal-content {
+		display: flex !important;
+		flex-direction: column !important;
+		padding-top: 0 !important;
+		box-sizing: border-box !important;
+		flex: 1 1 auto !important;
+		min-height: 0 !important;
+		height: auto !important;
+		max-height: none !important;
+		overflow: hidden !important;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--calendar:not(.cp-admin-portal--mobile-surface)
+		.cp-admin-portal-shell--top-nav
+		.cp-admin-portal-content > .cp-admin-wrap,
+	body.cp-admin-portal.cp-admin-portal--calendar:not(.cp-admin-portal--mobile-surface)
+		.cp-admin-portal-shell--top-nav
+		#cp-cal-app.cp-cal-wrap--portal-shell {
+		display: flex !important;
+		flex-direction: column !important;
+		flex: 1 1 auto !important;
+		min-height: 0 !important;
+		height: auto !important;
+		max-height: none !important;
+		overflow: hidden !important;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--calendar:not(.cp-admin-portal--mobile-surface)
+		.cp-admin-portal-shell--top-nav
+		#cp-cal-app.cp-cal-wrap--portal-shell .cp-cal-body {
+		flex: 1 1 auto !important;
+		min-height: 0 !important;
+		height: auto !important;
+		max-height: none !important;
+		overflow: hidden !important;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--calendar:not(.cp-admin-portal--mobile-surface)
+		.cp-admin-portal-shell--top-nav
+		#cp-cal-app.cp-cal-wrap--portal-shell .cp-cal-month-scroll,
+	body.cp-admin-portal.cp-admin-portal--calendar:not(.cp-admin-portal--mobile-surface)
+		.cp-admin-portal-shell--top-nav
+		#cp-cal-app.cp-cal-wrap--portal-shell .cp-cal-month {
+		flex: 1 1 auto !important;
+		height: auto !important;
+		min-height: 0 !important;
+		overflow: hidden !important;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--calendar:not(.cp-admin-portal--mobile-surface)
+		.cp-admin-portal-shell--top-nav
+		#cp-cal-app.cp-cal-wrap--portal-shell .cp-cal-month {
+		grid-auto-rows: minmax(0, 1fr) !important;
+	}
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar .cp-admin-portal-content > .cp-ap-context-command-bar {
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+	width: 100% !important;
+	max-width: none !important;
+	box-sizing: border-box !important;
+	--cp-ap-cmd-pad-x: var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px));
+	padding-left: var(--cp-ap-cmd-pad-x) !important;
+	padding-right: var(--cp-ap-cmd-pad-x) !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar .cp-admin-portal-content .cp-cal-wrap.cp-cal-wrap--portal-shell {
+	padding-left: var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px)) !important;
+	padding-right: var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px)) !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar .cp-admin-portal-content > .cp-ap-context-command-bar.cp-ap-context-command-bar--shell-dark + .cp-admin-wrap {
+	margin-top: 0 !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar .cp-cal-body {
+	border-color: var(--cp-sv-calendar-card-border, rgba(15, 23, 42, 0.07)) !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar #cp-cal-app.cp-cal-wrap--portal-shell .cp-cal-body {
+	margin-top: 0 !important;
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	background: var(--cp-sv-surface-card, #fff);
+	padding: clamp(6px, 0.6vw, 12px) 0 !important;
+	box-sizing: border-box;
+}
+
+@media (min-width: 1024px) {
+
+	body.cp-admin-portal.cp-admin-portal--calendar .cp-cal-panel {
+		top: var(--cp-ap-drawer-top, 0px) !important;
+		bottom: 0 !important;
+		height: auto !important;
+		max-height: none !important;
+	}
+}
+
+@media (min-width: 1024px) {
+
+	body.cp-admin-portal.cp-admin-portal--calendar .cp-cal-layer {
+		top: var(--cp-ap-drawer-top, 0px) !important;
+		left: var(--cp-ap-drawer-left, 0px) !important;
+		right: 0 !important;
+		bottom: 0 !important;
+		height: auto !important;
+	}
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar .cp-cal-panel .cp-cal-panel__footer .crm-btn {
+	border-radius: var(--cpa-btn-radius, 999px) !important;
+	min-height: var(--cpa-btn-height, 40px) !important;
+	font-weight: 600 !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar .cp-cal-panel__footer .crm-btn--secondary {
+	background: var(--cp-sv-surface-card, #fff) !important;
+	color: var(--cp-sv-text-1, #0a0a0a) !important;
+	border: 1px solid var(--cp-sv-btn-secondary-border, #94a3b8) !important;
+	box-shadow: var(--crm-shadow-card, 0 1px 2px rgba(15, 23, 42, 0.06)) !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar
+	.cp-ap-context-command-bar[data-cp-shell-context="calendar"]
+	.cp-ap-context-command-bar__inner--hub-stacked {
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar
+	.cp-ap-context-command-bar[data-cp-shell-context="calendar"]
+	.cp-hub-shell-row--title {
+	padding-top: 8px !important;
+	padding-bottom: 8px !important;
+
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	box-sizing: border-box !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar
+	.cp-ap-context-command-bar[data-cp-shell-context="calendar"]
+	.cp-projects-shell-title-rail__lead.cp-cal-portal-shell-lead-calendar {
+	display: flex !important;
+	flex-direction: row !important;
+	flex-wrap: nowrap !important;
+	align-items: center !important;
+	justify-content: flex-start !important;
+	justify-self: start !important;
+	gap: 10px !important;
+	min-width: 0 !important;
+	max-width: none !important;
+	width: auto !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar .cp-cal-portal-shell-title-range,
+body.cp-admin-portal.cp-admin-portal--calendar
+	.cp-ap-context-command-bar[data-cp-shell-context="calendar"]
+	.cp-cal-portal-shell-title-range {
+	flex: 0 1 auto !important;
+	min-width: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: none !important;
+	background: transparent !important;
+	font-size: var(--cpa-page-title-size, clamp(1.125rem, 2.5vw, 1.375rem)) !important;
+	font-weight: 500 !important;
+	line-height: var(--cpa-page-title-line-height, 1.25) !important;
+	letter-spacing: -0.02em !important;
+	color: var(--cp-sv-text-1, var(--cpa-text, #0a0a0a)) !important;
+	-webkit-text-fill-color: var(--cp-sv-text-1, var(--cpa-text, #0a0a0a)) !important;
+	font-family: inherit !important;
+	white-space: nowrap !important;
+	text-align: left !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar .cp-cal-portal-shell-title-range .cp-cal-hero__range-text,
+body.cp-admin-portal.cp-admin-portal--calendar .cp-cal-portal-shell-title-range #cp-cal-title {
+	display: block !important;
+	min-width: 0 !important;
+	overflow: hidden !important;
+	text-overflow: ellipsis !important;
+	white-space: nowrap !important;
+	font-size: inherit !important;
+	font-weight: inherit !important;
+	line-height: inherit !important;
+	letter-spacing: inherit !important;
+	color: inherit !important;
+	-webkit-text-fill-color: inherit !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar .cp-cal-portal-shell-combo,
+body.cp-admin-portal.cp-admin-portal--calendar
+	.cp-ap-context-command-bar[data-cp-shell-context="calendar"]
+	.cp-cal-portal-shell-combo {
+	display: inline-flex !important;
+	flex: 0 0 auto !important;
+	flex-direction: row !important;
+	flex-wrap: nowrap !important;
+	align-items: center !important;
+	height: 34px !important;
+	min-height: 34px !important;
+	max-width: 100% !important;
+	margin: 0 !important;
+	padding: 0 4px !important;
+	border: 1px solid rgba(15, 23, 42, 0.08) !important;
+	border-radius: 999px !important;
+	background: #E9E9E8BF !important;
+	box-shadow: none !important;
+	overflow: hidden !important;
+	box-sizing: border-box !important;
+	gap: 0 !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar .cp-cal-combo-nav__btn {
+	-webkit-appearance: none !important;
+	appearance: none !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	align-self: center !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: none !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	font-family: inherit !important;
+	font-size: 12px !important;
+	font-weight: 550 !important;
+	line-height: 1 !important;
+	color: #0a0a0a !important;
+	-webkit-text-fill-color: #0a0a0a !important;
+	cursor: pointer !important;
+	transition: color 0.15s ease, opacity 0.15s ease !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar .cp-cal-combo-nav__btn--icon {
+	width: 28px !important;
+	min-width: 28px !important;
+	height: 34px !important;
+	border: none !important;
+	background: transparent !important;
+	font-size: 16px !important;
+	font-weight: 500 !important;
+	color: #0a0a0a !important;
+	-webkit-text-fill-color: #0a0a0a !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar .cp-cal-combo-nav__btn--icon span {
+	display: block !important;
+	transform: translateY(-0.5px);
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar .cp-cal-combo-nav__btn--today {
+	min-width: 0 !important;
+	height: 34px !important;
+	min-height: 34px !important;
+	margin: 0 !important;
+	padding: 0 8px !important;
+	border: none !important;
+	background: transparent !important;
+	font-size: 12px !important;
+	font-weight: 550 !important;
+	letter-spacing: -0.01em !important;
+	color: #0a0a0a !important;
+	-webkit-text-fill-color: #0a0a0a !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar .cp-cal-combo-nav__btn:hover,
+body.cp-admin-portal.cp-admin-portal--calendar .cp-cal-combo-nav__btn:focus-visible {
+	background: transparent !important;
+	color: #0f172a !important;
+	-webkit-text-fill-color: #0f172a !important;
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	outline: none !important;
+	opacity: 0.72;
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar
+	.cp-ap-context-command-bar[data-cp-shell-context="calendar"]
+	.cp-cal-portal-shell-side-actions {
+	display: flex !important;
+	flex-wrap: nowrap !important;
+	align-items: center !important;
+	justify-content: flex-end;
+	gap: 6px !important;
+	min-width: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar
+	.cp-ap-context-command-bar[data-cp-shell-context="calendar"]
+	.cp-project-view-shell-actions-row {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+	min-width: 0;
+	width: 100%;
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar
+	.cp-ap-context-command-bar[data-cp-shell-context="calendar"]
+	.cp-cal-shell-side-btn {
+	display: inline-flex !important;
+	align-items: center !important;
+	gap: 6px !important;
+	min-height: 34px !important;
+	height: 34px !important;
+	padding: 0 12px !important;
+	border-radius: 999px !important;
+	border-width: 1px !important;
+	border-style: solid !important;
+	border-color: rgba(15, 23, 42, 0.08) !important;
+	background: #E9E9E8BF !important;
+	box-shadow: none !important;
+	font-size: 12px !important;
+	font-weight: 550 !important;
+	line-height: 1 !important;
+	color: #0a0a0a !important;
+	-webkit-text-fill-color: #0a0a0a !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar
+	.cp-ap-context-command-bar[data-cp-shell-context="calendar"]
+	.cp-cal-shell-side-btn:hover,
+body.cp-admin-portal.cp-admin-portal--calendar
+	.cp-ap-context-command-bar[data-cp-shell-context="calendar"]
+	.cp-cal-shell-side-btn:focus-visible {
+	background: #DDDDDC !important;
+	border-color: rgba(15, 23, 42, 0.12) !important;
+	box-shadow: none !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar
+	.cp-ap-context-command-bar[data-cp-shell-context="calendar"]
+	.cp-cal-shell-side-btn__icon {
+	display: inline-flex !important;
+	flex: 0 0 15px !important;
+	align-items: center !important;
+	justify-content: center !important;
+	width: 15px !important;
+	height: 15px !important;
+	color: inherit !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar
+	.cp-ap-context-command-bar[data-cp-shell-context="calendar"]
+	.cp-cal-shell-side-btn__icon svg {
+	display: block !important;
+	width: 15px !important;
+	height: 15px !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar
+	.cp-ap-context-command-bar[data-cp-shell-context="calendar"]
+	.cp-cal-shell-side-btn--primary,
+body.cp-admin-portal.cp-admin-portal--calendar
+	.cp-ap-context-command-bar[data-cp-shell-context="calendar"]
+	.cp-cal-shell-side-btn.cp-ap-context-command-bar__item--primary {
+	background: var(--ds-btn-primary-bg, #1d4ed8) !important;
+	border-color: var(--ds-btn-primary-bg, #1d4ed8) !important;
+	color: #fff !important;
+	-webkit-text-fill-color: #fff !important;
+	box-shadow: none !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar
+	.cp-ap-context-command-bar[data-cp-shell-context="calendar"]
+	.cp-cal-shell-side-btn--primary:hover,
+body.cp-admin-portal.cp-admin-portal--calendar
+	.cp-ap-context-command-bar[data-cp-shell-context="calendar"]
+	.cp-cal-shell-side-btn--primary:focus-visible,
+body.cp-admin-portal.cp-admin-portal--calendar
+	.cp-ap-context-command-bar[data-cp-shell-context="calendar"]
+	.cp-cal-shell-side-btn.cp-ap-context-command-bar__item--primary:hover,
+body.cp-admin-portal.cp-admin-portal--calendar
+	.cp-ap-context-command-bar[data-cp-shell-context="calendar"]
+	.cp-cal-shell-side-btn.cp-ap-context-command-bar__item--primary:focus-visible {
+	background: var(--ds-btn-primary-bg-hover, #1e40af) !important;
+	border-color: var(--ds-btn-primary-bg-hover, #1e40af) !important;
+	color: #fff !important;
+	-webkit-text-fill-color: #fff !important;
+	box-shadow: none !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar
+	.cp-ap-context-command-bar[data-cp-shell-context="calendar"]
+	.cp-cal-shell-side-btn .cp-ap-context-command-bar__label--short {
+	display: none !important;
+}
+
+@media (max-width: 1280px) {
+
+	body.cp-admin-portal.cp-admin-portal--calendar
+		.cp-ap-context-command-bar[data-cp-shell-context="calendar"]
+		.cp-cal-shell-side-btn .cp-ap-context-command-bar__label--long {
+		display: none !important;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--calendar
+		.cp-ap-context-command-bar[data-cp-shell-context="calendar"]
+		.cp-cal-shell-side-btn .cp-ap-context-command-bar__label--short {
+		display: inline !important;
+	}
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar #cp-cal-app.cp-cal-wrap--portal-shell .cp-cal-view-dock {
+	position: fixed !important;
+	right: max(20px, env(safe-area-inset-right, 0px)) !important;
+	bottom: max(20px, env(safe-area-inset-bottom, 0px)) !important;
+	z-index: 40 !important;
+	display: inline-flex !important;
+	flex-wrap: nowrap !important;
+	align-items: center !important;
+	gap: 2px !important;
+	margin: 0 !important;
+	padding: 4px !important;
+	border: 1px solid rgba(15, 23, 42, 0.1) !important;
+	border-radius: 999px !important;
+	background: rgba(255, 255, 255, 0.92) !important;
+	backdrop-filter: blur(10px) !important;
+	-webkit-backdrop-filter: blur(10px) !important;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+	box-sizing: border-box !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar #cp-cal-app.cp-cal-wrap--portal-shell .cp-cal-view-dock .cp-cal-view-btn {
+	margin: 0 !important;
+	border: none !important;
+	border-radius: 999px !important;
+	min-height: 30px !important;
+	height: 30px !important;
+	padding: 0 14px !important;
+	font-size: 12px !important;
+	font-weight: 600 !important;
+	letter-spacing: -0.01em !important;
+	line-height: 1 !important;
+	background: transparent !important;
+	color: #64748b !important;
+	-webkit-text-fill-color: #64748b !important;
+	box-shadow: none !important;
+	white-space: nowrap !important;
+	cursor: pointer !important;
+	transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar #cp-cal-app.cp-cal-wrap--portal-shell .cp-cal-view-dock .cp-cal-view-btn:hover,
+body.cp-admin-portal.cp-admin-portal--calendar #cp-cal-app.cp-cal-wrap--portal-shell .cp-cal-view-dock .cp-cal-view-btn:focus-visible {
+	background: #f1f5f9 !important;
+	color: #0f172a !important;
+	-webkit-text-fill-color: #0f172a !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar #cp-cal-app.cp-cal-wrap--portal-shell .cp-cal-view-dock .cp-cal-view-btn.is-active {
+	background: #0f172a !important;
+	color: #ffffff !important;
+	-webkit-text-fill-color: #ffffff !important;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.18) !important;
+}
+
+@media (max-width: 900px) {
+
+	body.cp-admin-portal.cp-admin-portal--calendar
+		.cp-ap-context-command-bar[data-cp-shell-context="calendar"]
+		.cp-projects-shell-title-rail__lead.cp-cal-portal-shell-lead-calendar {
+		max-width: min(280px, 100%) !important;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--calendar
+		#cp-cal-app.cp-cal-wrap--portal-shell
+		.cp-cal-portal-shell-combo {
+		width: auto !important;
+		max-width: 100% !important;
+		justify-content: center !important;
+		height: 32px !important;
+		min-height: 32px !important;
+		padding: 0 4px !important;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--calendar
+		#cp-cal-app.cp-cal-wrap--portal-shell
+		.cp-cal-combo-nav__btn--icon {
+		width: 26px !important;
+		min-width: 26px !important;
+		height: 32px !important;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--calendar
+		#cp-cal-app.cp-cal-wrap--portal-shell
+		.cp-cal-combo-nav__btn--today {
+		height: 32px !important;
+		min-height: 32px !important;
+		padding: 0 8px !important;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--calendar
+		#cp-cal-app.cp-cal-wrap--portal-shell
+		.cp-cal-view-dock {
+		right: max(12px, env(safe-area-inset-right, 0px)) !important;
+		bottom: max(12px, env(safe-area-inset-bottom, 0px)) !important;
+		padding: 3px !important;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--calendar
+		#cp-cal-app.cp-cal-wrap--portal-shell
+		.cp-cal-view-dock .cp-cal-view-btn {
+		min-height: 28px !important;
+		height: 28px !important;
+		padding: 0 11px !important;
+		font-size: 11px !important;
+	}
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar #cp-cal-app.cp-cal-wrap,
+body.cp-admin-portal.cp-admin-portal--calendar .cp-cal-wrap {
+	font-family: var(--cpa-font-body, Montserrat, "Segoe UI", system-ui, sans-serif);
+	color: var(--cp-sv-text-1, #0a0a0a);
+	--cpa-text: var(--cp-sv-text-1, #0a0a0a);
+	--cpa-text-muted: var(--cp-sv-text-3, #5c6673);
+	--cpa-text-body: var(--cp-sv-text-2, #3f3f46);
+	--cpa-card-bg: var(--cp-sv-surface-card, #ffffff);
+	--cpa-card-border: var(--cp-sv-divider, #e5e5e5);
+	--cpa-th-bg: var(--cpa-surface-hover, #f4f4f5);
+}

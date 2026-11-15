@@ -1,0 +1,44 @@
+body.cp-admin-portal.cp-admin-portal--session-types .cp-admin-wrap.cp-ste-wrap *:not(.dashicons) {
+	font-family: inherit;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar.cp-ap-context-command-bar--session-type-edit-shell.cp-ap-context-command-bar--shell-dark .cp-ap-context-command-bar__edit-heading {
+	max-width: min(92vw, 720px);
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar.cp-ap-context-command-bar--session-types-hub .cp-session-types-shell-heading-row {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-width: 0;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar.cp-ap-context-command-bar--session-type-edit-shell .cp-ste-shell-heading-row {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-width: 0;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="session-type-add"] .cp-ap-context-command-bar__col--right,
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="session-type-edit"] .cp-ap-context-command-bar__col--right {
+	grid-column: 3;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 10px;
+}
+
+body.cp-admin-portal .cp-pe-footer-actions--narrow-only {
+	display: none;
+}
+
+@media (max-width: 1024px) {
+
+	body.cp-admin-portal .cp-pe-footer-actions--narrow-only {
+		display: none !important;
+	}
+}

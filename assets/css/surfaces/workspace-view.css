@@ -1,0 +1,113 @@
+body.cp-admin-portal .cp-sv-wrap {
+	max-width: 100%;
+	min-width: 0;
+	box-sizing: border-box;
+}
+
+@media (min-width: 1024px) {
+
+	body.cp-admin-portal .cp-sv-wrap.cp-sv-view {
+		max-width: 100%;
+		overflow-x: clip;
+	}
+}
+
+body.cp-admin-portal .cp-sv-wrap .crm-table-wrap {
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal .cp-sv-wrap .crm-card {
+	max-width: 100%;
+}
+
+body.cp-admin-portal .cp-sv-wrap .cp-sv-main {
+	min-width: 0;
+	max-width: 100%;
+}
+
+body.cp-admin-portal .cp-sv-wrap .crm-page-head {
+	min-width: 0;
+	max-width: 100%;
+}
+
+body.cp-admin-portal .cp-sv-wrap .crm-page-head__title {
+	min-width: 0;
+	flex: 1 1 200px;
+	max-width: 100%;
+	overflow-wrap: break-word;
+	word-break: break-word;
+}
+
+body.cp-admin-portal .cp-sv-wrap:not(.cp-sv-view) .crm-page-head__title {
+	flex: 0 1 auto;
+}
+
+body.cp-admin-portal .cp-sv-wrap:not(.cp-sv-view) .crm-page-head {
+	align-items: flex-start;
+}
+
+body.cp-admin-portal .cp-sv-view .crm-card__title {
+	margin: 0;
+	line-height: 1.35;
+	padding-bottom: 2px;
+}
+
+body.cp-admin-portal .cp-sv-wrap .crm-card__header {
+	min-width: 0;
+	flex-wrap: wrap;
+	align-items: center;
+	row-gap: 10px;
+}
+
+body.cp-admin-portal .cp-sv-wrap .crm-card__header .crm-card__title {
+	min-width: 0;
+	flex: 1 1 160px;
+	overflow-wrap: break-word;
+	word-break: break-word;
+}
+
+body.cp-admin-portal .cp-sv-wrap .crm-card__header .crm-btn {
+	flex-shrink: 0;
+	margin-left: auto;
+}
+
+@media (max-width: 1024px) {
+
+	body.cp-admin-portal .cp-sv-view .crm-card__header {
+		flex-direction: row;
+		flex-wrap: nowrap;
+		align-items: center !important;
+		justify-content: space-between;
+		gap: 10px;
+		min-width: 0;
+	}
+
+	body.cp-admin-portal .cp-sv-view .crm-card__header .crm-card__title {
+		flex: 1 1 auto;
+		min-width: 0;
+		margin: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		align-self: center;
+	}
+
+	body.cp-admin-portal .cp-sv-view .crm-card__header .crm-btn {
+		width: auto;
+		max-width: 100%;
+		flex: 0 0 auto;
+		flex-shrink: 0;
+		align-self: center;
+	}
+
+	body.cp-admin-portal .cp-sv-section {
+		padding-left: 0;
+		padding-right: 0;
+		margin-bottom: 20px;
+	}
+
+	body.cp-admin-portal .cp-deliver-gallery-form-inner .cp-sv-section.cp-pe-edit-section {
+		margin-bottom: 20px;
+	}
+}

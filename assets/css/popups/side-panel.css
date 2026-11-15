@@ -1,0 +1,77 @@
+:root {
+
+	--cp-drw-panel-width: min(100%, var(--chat-w, 460px));
+	--cp-drw-panel-z: 120600;
+	--cp-drw-panel-z-wf: 120602;
+	--cp-drw-backdrop-z: 120598;
+	--cp-drw-backdrop-z-wf: 120601;
+
+	--cp-drw-transition-duration: 0.25s;
+	--cp-drw-transition-easing: ease;
+
+	--cp-drw-title-font-size: 16px;
+	--cp-drw-title-font-weight: 600;
+	--cp-drw-body-font-size: 14px;
+	--cp-drw-body-font-weight: 400;
+
+	--cp-drw-radius: 0;
+	--cp-drw-mobile-sheet-radius: var(--cp-shell-sheet-top-radius, 16px);
+	--cp-drw-backdrop-color: rgba(15, 23, 42, 0.45);
+	--cp-drw-edge-shadow: var(--cp-shell-slide-edge-shadow);
+	--cp-drw-bottom-sheet-shadow: var(--cp-shell-bottom-sheet-shadow, 0 -10px 36px rgba(15, 23, 42, 0.16));
+}
+
+body.cp-admin-portal:not(.cp-admin-portal--mobile-surface) .cp-sv-side-panel__title {
+	font-family: 'Montserrat', var(--cpa-font-body), system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+	font-weight: var(--cp-drw-title-font-weight, 600);
+}
+
+body.cp-admin-portal:not(.cp-admin-portal--mobile-surface) .cp-sv-side-panel__body {
+	font-family: 'Montserrat', var(--cpa-font-body), system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+:where(.cp-ws-panel-root--session) .cp-sv-side-panel-backdrop {
+	display: none;
+}
+
+:where(.cp-ws-panel-root--session) .cp-sv-side-panel {
+	position: absolute;
+	inset: 0;
+	z-index: var(--cp-drw-panel-z);
+	display: flex;
+	flex-direction: column;
+	background: var(--cp-sv-surface-inset, #fff);
+	border: 1px solid var(--cp-sv-border-strong, #b8bcc4);
+	border-radius: 0;
+	box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+	transform: translateX(108%);
+	opacity: 0;
+	visibility: hidden;
+	transition: transform 0.28s ease, opacity 0.22s ease, visibility 0.22s;
+	box-sizing: border-box;
+	max-width: 100%;
+	min-width: 0;
+	overflow: hidden;
+}
+
+:where(.cp-ws-panel-root--session) .cp-sv-side-panel.is-open {
+	transform: translateX(0);
+	opacity: 1;
+	visibility: visible;
+}
+
+:where(.cp-ws-panel-root--session) .cp-sv-side-panel__loading {
+	text-align: center;
+}
+
+:where(.cp-ws-panel-root--session) #cp-sv-wf-backdrop {
+	z-index: var(--cp-drw-backdrop-z-wf);
+}
+
+:where(.cp-ws-panel-root--session) #cp-sv-wf-panel.cp-sv-side-panel {
+	z-index: var(--cp-drw-panel-z-wf);
+}
+
+:where(.cp-ws-panel-root--session) .cp-wf-panel__result {
+	padding: 12px 0;
+}

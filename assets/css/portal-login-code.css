@@ -1,0 +1,65 @@
+.login.cp-login #nav .cp-code-or {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0 0 18px;
+	color: var(--epl-muted);
+	font-size: 13px;
+	white-space: nowrap;
+}
+
+.login.cp-login #nav .cp-code-or::before,
+.login.cp-login #nav .cp-code-or::after {
+	content: "";
+	flex: 1;
+	height: 1px;
+	background: #e4e4e7;
+}
+
+.login.cp-login #nav a.cp-code-offer {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: var(--epl-field-height);
+	margin: 0 0 18px;
+	border: 1px solid var(--epl-line);
+	border-radius: var(--epl-btn-radius);
+	background: #fff;
+	box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+	color: var(--epl-ink);
+	font-size: 16px;
+	font-weight: 600;
+	text-decoration: none;
+	transition: background-color 0.15s, border-color 0.15s;
+}
+
+.login.cp-login #nav a.cp-code-offer:hover {
+	border-color: var(--epl-line-strong);
+	background: #fafafa;
+	text-decoration: none;
+}
+
+.login.cp-login #login form input.cp-code-input {
+	font-size: 24px;
+	font-weight: 600;
+	letter-spacing: 0.25em;
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+}
+
+.login.cp-login #nav .cp-code-resend {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--epl-muted);
+	font: inherit;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.login.cp-login #nav .cp-code-resend:hover {
+	color: var(--epl-ink);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}

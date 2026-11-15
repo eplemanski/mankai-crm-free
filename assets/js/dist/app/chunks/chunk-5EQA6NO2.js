@@ -1,0 +1,1 @@
+function r(e){return[{id:"editor",resource:"gallery_editor",op:"open",args:{cp_edit_gallery:Number(e.cp_edit_gallery)||0,cp_gallery_created:!!e.cp_gallery_created,cp_gallery_delivered:!!e.cp_gallery_delivered}},{id:"editor_strings",resource:"gallery_editor",op:"strings"}]}export{r as a};

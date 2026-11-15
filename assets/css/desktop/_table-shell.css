@@ -1,0 +1,734 @@
+:where(.cp-ap-card-list-wrap, .cp-ap-list-toolbar) {
+	--ts-surface: var(--ds-surface-card, #ffffff);
+	--ts-sunken: var(--ds-surface-sunken, #fafbfc);
+	--ts-divider: var(--ds-divider, #eef0f3);
+	--ts-border: rgba(15, 23, 42, 0.04);
+	--ts-border-strong: rgba(15, 23, 42, 0.08);
+	--ts-ink: #1c1c1e;
+	--ts-text-1: var(--ds-text, #0f172a);
+	--ts-text-2: var(--ds-text-muted, #64748b);
+	--ts-text-3: var(--ds-text-dim, #94a3b8);
+	--ts-text-strong: var(--ds-text-strong, #1f2937);
+	--ts-row-hover: #f8fafc;
+	--ts-radius-card: 14px;
+	--ts-radius-pill: 999px;
+	--ts-shadow-card:
+		0 1px 2px rgba(15, 23, 42, 0.03),
+		0 6px 16px rgba(15, 23, 42, 0.05);
+	--ts-shadow-control:
+		0 1px 3px rgba(15, 23, 42, 0.055),
+		0 1px 2px rgba(15, 23, 42, 0.035);
+	--ts-shadow-ink:
+		0 1px 3px rgba(0, 0, 0, 0.1),
+		0 1px 2px rgba(0, 0, 0, 0.06);
+	--ts-shadow-overlay:
+		0 8px 28px rgba(15, 23, 42, 0.14),
+		0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+.cp-admin-wrap .crm-table-wrap.cp-ap-card-list-wrap {
+	background: var(--ts-surface) !important;
+	border: 1px solid var(--ts-border) !important;
+	border-radius: var(--ts-radius-card) !important;
+	box-shadow: var(--ts-shadow-card) !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	overflow: hidden;
+	box-sizing: border-box;
+}
+
+.cp-admin-wrap .crm-table-wrap.cp-ap-card-list-wrap--with-toolbar {
+	overflow: visible !important;
+}
+
+.cp-admin-wrap .crm-table-wrap.cp-ap-card-list-wrap--with-toolbar > .cp-ap-list-body {
+	overflow-x: auto;
+	max-width: 100%;
+	-webkit-overflow-scrolling: touch;
+}
+
+.cp-admin-wrap .crm-table-wrap.cp-ap-card-list-wrap--with-toolbar .crm-table > tbody > tr:last-child > td:first-child,
+.cp-admin-wrap .crm-table-wrap.cp-ap-card-list-wrap--with-toolbar .crm-table > tbody > tr:has(+ tr[hidden]:last-child) > td:first-child {
+	border-bottom-left-radius: var(--ts-radius-card);
+}
+
+.cp-admin-wrap .crm-table-wrap.cp-ap-card-list-wrap--with-toolbar .crm-table > tbody > tr:last-child > td:last-child,
+.cp-admin-wrap .crm-table-wrap.cp-ap-card-list-wrap--with-toolbar .crm-table > tbody > tr:has(+ tr[hidden]:last-child) > td:last-child {
+	border-bottom-right-radius: var(--ts-radius-card);
+}
+
+.cp-admin-wrap .cp-ap-card-list-wrap--with-toolbar .cp-ap-list-toolbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	flex-wrap: wrap;
+	padding: 14px 16px;
+	margin: 0;
+	background: var(--ts-surface);
+	border: none;
+	border-bottom: 1px solid var(--ts-divider);
+	border-top-left-radius: var(--ts-radius-card);
+	border-top-right-radius: var(--ts-radius-card);
+	box-shadow: none;
+	box-sizing: border-box;
+	position: relative;
+	z-index: 4;
+	isolation: isolate;
+}
+
+.cp-admin-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__scope {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	padding: 3px;
+	background: var(--ts-sunken);
+	border: 1px solid var(--ts-border);
+	border-radius: var(--ts-radius-pill);
+	box-shadow: var(--ts-shadow-control);
+	box-sizing: border-box;
+	flex: 0 0 auto;
+}
+
+.cp-admin-wrap .cp-ap-list-toolbar .cp-ap-list-scope-pill {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 28px;
+	min-height: 28px;
+	padding: 0 14px;
+	border-radius: var(--ts-radius-pill);
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1;
+	color: var(--ts-text-2);
+	background: transparent;
+	border: 1px solid transparent;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+	box-sizing: border-box;
+	white-space: nowrap;
+}
+
+.cp-admin-wrap .cp-ap-list-toolbar .cp-ap-list-scope-pill:hover {
+	color: var(--ts-text-1);
+	text-decoration: none;
+}
+
+.cp-admin-wrap .cp-ap-list-toolbar .cp-ap-list-scope-pill.is-active {
+	background: var(--ts-ink);
+	color: #ffffff;
+	border-color: transparent;
+	box-shadow: none;
+}
+
+.cp-admin-wrap .cp-ap-list-toolbar .cp-ap-list-scope-pill.is-active:hover {
+	color: #ffffff;
+	filter: brightness(1.06);
+}
+
+.cp-admin-wrap .cp-ap-list-toolbar .cp-ap-list-scope-pill:focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+.cp-admin-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__actions {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex: 1 1 auto;
+	min-width: 0;
+	justify-content: flex-end;
+	max-width: 100%;
+	flex-wrap: nowrap;
+}
+
+.cp-admin-wrap .cp-ap-card-list-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__form.cp-ap-list-search-form--joined {
+	display: flex !important;
+	align-items: center;
+	gap: 8px;
+	flex: 0 1 360px;
+	min-width: 0;
+	max-width: 360px;
+	width: auto !important;
+	margin: 0;
+	padding: 0;
+	border: none !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	overflow: visible !important;
+	box-sizing: border-box;
+}
+
+.cp-admin-wrap .cp-ap-card-list-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__form.cp-ap-list-search-form--joined:focus-within {
+	border: none !important;
+	box-shadow: none !important;
+}
+
+.cp-admin-wrap .cp-ap-card-list-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__form.cp-ap-list-search-form--joined .cp-admin-filter-search__input {
+	flex: 1 1 auto;
+	min-width: 0;
+	width: auto;
+	height: 36px !important;
+	min-height: 36px !important;
+	padding: 0 12px !important;
+	margin: 0 !important;
+	border: 1px solid var(--ts-border-strong) !important;
+	border-radius: var(--ts-radius-pill) !important;
+	background: var(--ts-surface) !important;
+	box-shadow: var(--ts-shadow-control) !important;
+	font-family: inherit;
+	font-size: 13px;
+	color: var(--ts-text-1);
+	box-sizing: border-box;
+	transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.cp-admin-wrap .cp-ap-card-list-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__form.cp-ap-list-search-form--joined .cp-admin-filter-search__input::placeholder {
+	color: var(--ts-text-3);
+}
+
+.cp-admin-wrap .cp-ap-card-list-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__form.cp-ap-list-search-form--joined .cp-admin-filter-search__input:focus {
+	outline: none;
+	border-color: var(--ts-text-1) !important;
+	box-shadow: var(--ts-shadow-control), 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
+}
+
+.cp-admin-wrap .cp-ap-card-list-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__form.cp-ap-list-search-form--joined .cp-ap-list-search-submit--icon {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	width: 36px !important;
+	min-width: 36px !important;
+	height: 36px !important;
+	min-height: 36px !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	border: 1px solid var(--ts-border-strong) !important;
+	border-radius: var(--ts-radius-pill) !important;
+	background: var(--ts-surface) !important;
+	box-shadow: var(--ts-shadow-control) !important;
+	color: var(--ts-text-1) !important;
+	box-sizing: border-box;
+	cursor: pointer;
+	transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+	flex: 0 0 auto;
+}
+
+.cp-admin-wrap .cp-ap-card-list-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__form.cp-ap-list-search-form--joined .cp-ap-list-search-submit--icon:hover {
+	background: var(--ts-row-hover) !important;
+	color: var(--ts-text-1) !important;
+}
+
+.cp-admin-wrap .cp-ap-card-list-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__form.cp-ap-list-search-form--joined .cp-ap-list-search-submit--icon:focus-visible {
+	outline: none;
+	border-color: var(--ts-text-1) !important;
+	box-shadow: var(--ts-shadow-control), 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
+}
+
+.cp-admin-wrap .cp-ap-card-list-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__form.cp-ap-list-search-form--joined .cp-ap-list-search-submit--icon .dashicons,
+.cp-admin-wrap .cp-ap-card-list-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__form.cp-ap-list-search-form--joined .cp-ap-list-search-submit--icon .cp-ap-list-search-submit__icon {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	line-height: 1;
+	color: var(--ts-text-2);
+}
+
+.cp-admin-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__filters,
+.cp-admin-wrap .cp-ap-list-toolbar .cp-projects-shell-filters-wrap {
+	flex: 0 0 auto;
+	position: relative;
+	align-self: center;
+	margin: 0;
+	display: inline-flex;
+	flex-direction: column;
+	align-items: flex-end;
+	height: auto;
+	min-height: 0;
+}
+
+.cp-admin-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__filters > button,
+.cp-admin-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__filters .cp-projects-content-search__filters-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	min-width: 36px;
+	height: 36px;
+	min-height: 36px;
+	padding: 0;
+	margin: 0;
+	border: 1px solid var(--ts-border-strong);
+	border-radius: 50%;
+	background: var(--ts-surface);
+	color: var(--ts-text-1);
+	cursor: pointer;
+	line-height: 1;
+	font-family: inherit;
+	box-shadow: var(--ts-shadow-control);
+	box-sizing: border-box;
+	transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.cp-admin-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__filters > button:hover,
+.cp-admin-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__filters .cp-projects-content-search__filters-btn:hover {
+	background: var(--ts-row-hover);
+}
+
+.cp-admin-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__filters > button:focus-visible,
+.cp-admin-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__filters .cp-projects-content-search__filters-btn:focus-visible {
+	outline: none;
+	border-color: var(--ts-text-1);
+	box-shadow: var(--ts-shadow-control), 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.cp-admin-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__filters .cp-projects-shell-filters-btn--active {
+	background: var(--ts-ink);
+	border-color: var(--ts-ink);
+	color: #ffffff;
+	box-shadow: var(--ts-shadow-ink);
+}
+
+.cp-admin-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__filters > button .dashicons,
+.cp-admin-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__filters .cp-projects-content-search__filters-btn .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	line-height: 1;
+}
+
+.cp-admin-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__filters .cp-ap-filters-dropdown__details {
+	border: none !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	border-radius: 0 !important;
+	overflow: visible !important;
+	margin: 0;
+	padding: 0;
+}
+
+.cp-admin-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__filters .cp-ap-filters-dropdown__summary {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	gap: 0;
+	width: 36px !important;
+	min-width: 36px !important;
+	max-width: 36px !important;
+	height: 36px !important;
+	min-height: 36px !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	position: relative;
+	border: 1px solid var(--ts-border-strong) !important;
+	border-radius: 50% !important;
+	background: var(--ts-surface) !important;
+	box-shadow: var(--ts-shadow-control) !important;
+	color: var(--ts-text-1) !important;
+	font-family: inherit !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	line-height: 1 !important;
+	cursor: pointer;
+	list-style: none !important;
+	box-sizing: border-box;
+	transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.cp-admin-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__filters .cp-ap-filters-dropdown__summary::-webkit-details-marker {
+	display: none !important;
+}
+
+.cp-admin-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__filters .cp-ap-filters-dropdown__summary::marker {
+	display: none !important;
+	content: '' !important;
+}
+
+.cp-admin-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__filters .cp-ap-filters-dropdown__summary::after {
+	content: none !important;
+	display: none !important;
+	border: none !important;
+	background: transparent !important;
+	width: 0 !important;
+	height: 0 !important;
+	transform: none !important;
+	position: static !important;
+}
+
+.cp-admin-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__filters .cp-ap-filters-dropdown__summary:hover {
+	background: var(--ts-row-hover) !important;
+}
+
+.cp-admin-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__filters .cp-ap-filters-dropdown__summary:focus-visible {
+	outline: none;
+	border-color: var(--ts-text-1) !important;
+	box-shadow: var(--ts-shadow-control), 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
+}
+
+.cp-admin-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__filters .cp-ap-filters-dropdown__summary-inner {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	gap: 0;
+	position: relative;
+	width: 100%;
+	height: 100%;
+}
+
+.cp-admin-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__filters .cp-ap-filters-dropdown__summary-dashicon {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	width: 16px !important;
+	height: 16px !important;
+	font-size: 16px !important;
+	line-height: 1 !important;
+	color: var(--ts-text-2) !important;
+}
+
+.cp-admin-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__filters .cp-ap-filters-dropdown__summary-label {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	padding: 0 !important;
+	margin: -1px !important;
+	overflow: hidden !important;
+	clip: rect(0, 0, 0, 0) !important;
+	clip-path: inset(50%) !important;
+	white-space: nowrap !important;
+	border: 0 !important;
+	font-weight: 600;
+	color: inherit;
+}
+
+.cp-admin-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__filters .cp-ap-filters-dropdown__badge {
+	position: absolute;
+	top: -5px;
+	right: -5px;
+	z-index: 1;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 18px;
+	height: 18px;
+	padding: 0 6px;
+	font-size: 11px;
+	font-weight: 700;
+	line-height: 1;
+	background: var(--ts-text-1);
+	color: #ffffff;
+	border-radius: var(--ts-radius-pill);
+	margin-left: 0;
+}
+
+.cp-admin-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__filters .cp-ap-filters-dropdown__details[open] > .cp-ap-filters-dropdown__summary {
+	background: var(--ts-ink) !important;
+	border-color: var(--ts-ink) !important;
+	color: #ffffff !important;
+	box-shadow: var(--ts-shadow-ink) !important;
+	border-bottom: none !important;
+}
+
+.cp-admin-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__filters .cp-ap-filters-dropdown__details[open] > .cp-ap-filters-dropdown__summary .cp-ap-filters-dropdown__summary-dashicon {
+	color: #ffffff !important;
+}
+
+.cp-admin-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__filters .cp-ap-filters-dropdown__details[open] > .cp-ap-filters-dropdown__body {
+	position: absolute;
+	right: 0;
+	top: calc(100% + 8px);
+	z-index: 30;
+	min-width: min(96vw, 320px);
+	max-width: min(96vw, 420px);
+	margin: 0;
+	padding: 16px 16px 12px;
+	background: var(--ts-surface);
+	border: 1px solid var(--ts-border);
+	border-radius: var(--ts-radius-card);
+	box-shadow: var(--ts-shadow-overlay);
+	box-sizing: border-box;
+}
+
+.cp-admin-wrap .cp-ap-card-list-wrap .crm-table {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+	background: transparent;
+	font-family: inherit;
+	font-size: 13px;
+	color: var(--ts-text-1);
+	margin: 0;
+}
+
+.cp-admin-wrap .cp-ap-card-list-wrap .crm-table thead th {
+	background: var(--ts-sunken) !important;
+	color: var(--ts-text-strong) !important;
+	font-family: inherit;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0;
+	text-transform: none;
+	text-align: left;
+	padding: 12px 14px !important;
+	border-top: none;
+	border-left: none;
+	border-right: none;
+	border-bottom: 1px solid var(--ts-divider) !important;
+	box-shadow: none;
+	white-space: nowrap;
+	vertical-align: middle;
+}
+
+.cp-admin-wrap .cp-ap-card-list-wrap .crm-table tbody td {
+	background: var(--ts-surface);
+	color: var(--ts-text-1) !important;
+	padding: 14px !important;
+	border-top: none;
+	border-left: none;
+	border-right: none;
+	border-bottom: 1px solid var(--ts-divider) !important;
+	vertical-align: middle;
+}
+
+.cp-admin-wrap .cp-ap-card-list-wrap .crm-table tbody tr:last-child td,
+.cp-admin-wrap .cp-ap-card-list-wrap .crm-table tbody tr:has(+ tr[hidden]:last-child) td {
+	border-bottom: none !important;
+}
+
+.cp-admin-wrap .cp-ap-card-list-wrap .crm-table tbody tr:hover td {
+	background: var(--ts-row-hover);
+}
+
+.cp-admin-wrap .cp-ap-card-table .cp-admin-status--success {
+	background: var(--ds-pill-success-solid-bg, #16a34a);
+	color: var(--ds-pill-success-solid-fg, #fff);
+	border-color: transparent;
+}
+
+.cp-admin-wrap .cp-ap-card-table .cp-admin-status--danger {
+	background: var(--ds-pill-danger-solid-bg, #dc2626);
+	color: var(--ds-pill-danger-solid-fg, #fff);
+	border-color: transparent;
+}
+
+.cp-admin-wrap .cp-ap-card-table .cp-admin-status--info {
+	background: var(--ds-pill-info-solid-bg, #2563eb);
+	color: var(--ds-pill-info-solid-fg, #fff);
+	border-color: transparent;
+}
+
+.cp-admin-wrap .cp-ap-card-table .cp-admin-status--warning {
+	background: var(--ds-pill-warning-solid-bg, #d97706);
+	color: var(--ds-pill-warning-solid-fg, #fff);
+	border-color: transparent;
+}
+
+.cp-admin-wrap .cp-ap-card-table .cp-admin-status--neutral {
+	background: var(--ds-pill-neutral-solid-bg, #475569);
+	color: var(--ds-pill-neutral-solid-fg, #fff);
+	border-color: transparent;
+}
+
+.cp-admin-wrap .cp-ap-card-table .cp-admin-status--accent {
+	background: var(--ds-pill-accent-solid-bg, #ea580c);
+	color: var(--ds-pill-accent-solid-fg, #fff);
+	border-color: transparent;
+}
+
+.cp-admin-wrap .cp-ap-card-table thead th .crm-th-inner__icon.dashicons {
+	color: var(--ts-text-2, #64748b);
+	opacity: 1;
+}
+
+.cp-admin-wrap .cp-ap-kpi-cards {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px;
+	margin: 0 0 16px;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.cp-admin-wrap .cp-ap-kpi-card {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	flex: 1 1 200px;
+	min-width: 0;
+	padding: 16px 18px;
+	background: var(--ts-surface, #fff);
+	border: 1px solid var(--ts-border, rgba(15, 23, 42, 0.08));
+	border-radius: var(--ts-radius-card, 12px);
+	box-shadow: var(--ts-shadow-card, 0 1px 2px rgba(15, 23, 42, 0.04));
+	box-sizing: border-box;
+}
+
+.cp-admin-wrap .cp-ap-kpi-card__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 10px;
+	flex-shrink: 0;
+	color: #fff;
+}
+
+.cp-admin-wrap .cp-ap-kpi-card__icon .dashicons {
+	font-size: 20px;
+	width: 20px;
+	height: 20px;
+	line-height: 1;
+}
+
+.cp-admin-wrap .cp-ap-kpi-card__icon--blue   { background: #2563eb; }
+
+.cp-admin-wrap .cp-ap-kpi-card__icon--green  { background: #16a34a; }
+
+.cp-admin-wrap .cp-ap-kpi-card__icon--orange { background: #ea580c; }
+
+.cp-admin-wrap .cp-ap-kpi-card__icon--purple { background: #7c3aed; }
+
+.cp-admin-wrap .cp-ap-kpi-card__icon--red    { background: #dc2626; }
+
+.cp-admin-wrap .cp-ap-kpi-card__icon--slate  { background: #64748b; }
+
+.cp-admin-wrap .cp-ap-kpi-card__icon--teal   { background: #0d9488; }
+
+.cp-admin-wrap .cp-ap-kpi-card__body {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.cp-admin-wrap .cp-ap-kpi-card__label {
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--ts-text-2, #64748b);
+	line-height: 1.3;
+}
+
+.cp-admin-wrap .cp-ap-kpi-card__value {
+	font-size: 22px;
+	font-weight: 700;
+	color: var(--ts-text-1, #0f172a);
+	line-height: 1.2;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: -0.02em;
+}
+
+.cp-admin-wrap .cp-ap-kpi-card__sub {
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--ts-text-2, #64748b);
+	line-height: 1.3;
+	font-variant-numeric: tabular-nums;
+}
+
+.cp-admin-wrap .cp-ap-kpi-card__sub--success { color: #059669; }
+
+.cp-admin-wrap .cp-ap-kpi-card__sub--danger  { color: #dc2626; }
+
+@media (max-width: 720px) {
+
+	.cp-admin-wrap .cp-ap-kpi-card { flex: 1 1 42%; }
+}
+
+.cp-admin-wrap .cp-ap-card-table .cp-ap-row-actions {
+	display: inline-flex;
+	flex-wrap: nowrap !important;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+	max-width: 100%;
+	vertical-align: middle;
+}
+
+.cp-admin-wrap .cp-ap-card-table .cp-ap-row-actions .crm-btn {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto !important;
+	height: var(--cpa-btn-height-sm) !important;
+	min-height: var(--cpa-btn-height-sm) !important;
+	max-height: var(--cpa-btn-height-sm) !important;
+	padding: 0 14px !important;
+	margin: 0 !important;
+	font-family: inherit;
+	font-size: var(--cpa-btn-font-size-sm, 13px) !important;
+	font-weight: 600 !important;
+	line-height: 1 !important;
+	text-decoration: none;
+	border-radius: var(--ts-radius-pill, 999px) !important;
+	border: 1px solid #94a3b8 !important;
+	background: var(--ts-surface, #fff) !important;
+	color: var(--ts-text-1, #0f172a) !important;
+	box-shadow: none !important;
+	cursor: pointer;
+	white-space: nowrap;
+	transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.cp-admin-wrap .cp-ap-card-table .cp-ap-row-actions .crm-btn:hover {
+	background: var(--ts-row-hover, #f8fafc) !important;
+	border-color: #64748b !important;
+	color: var(--ts-text-1, #0f172a) !important;
+}
+
+.cp-admin-wrap .cp-ap-card-table .cp-ap-row-actions .crm-btn--primary {
+	background: var(--ts-ink, #0f172a) !important;
+	border-color: var(--ts-ink, #0f172a) !important;
+	color: #fff !important;
+}
+
+.cp-admin-wrap .cp-ap-card-table .cp-ap-row-actions .crm-btn--primary:hover {
+	filter: brightness(1.08);
+	color: #fff !important;
+}
+
+.cp-admin-wrap .cp-ap-card-table .cp-ap-row-actions .crm-btn--danger {
+	background: #dc2626 !important;
+	border-color: #dc2626 !important;
+	color: #fff !important;
+}
+
+.cp-admin-wrap .cp-ap-card-table .cp-ap-row-actions .crm-btn--danger:hover {
+	background: #b91c1c !important;
+	border-color: #b91c1c !important;
+	color: #fff !important;
+}
+
+.cp-admin-wrap .cp-ap-card-table .cp-ap-row-actions .crm-btn--success {
+	background: #16a34a !important;
+	border-color: #16a34a !important;
+	color: #fff !important;
+}
+
+.cp-admin-wrap .cp-ap-card-table .cp-ap-row-actions .crm-btn--success:hover {
+	background: #15803d !important;
+	border-color: #15803d !important;
+	color: #fff !important;
+}
+
+@media (max-width: 720px) {
+
+	.cp-admin-wrap .cp-ap-card-list-wrap--with-toolbar .cp-ap-list-toolbar {
+		padding: 12px;
+		gap: 10px;
+	}
+
+	.cp-admin-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__actions {
+		width: 100%;
+		flex-wrap: wrap;
+	}
+
+	.cp-admin-wrap .cp-ap-card-list-wrap .cp-ap-list-toolbar .cp-ap-list-toolbar__form.cp-ap-list-search-form--joined {
+		flex: 1 1 auto;
+		max-width: none;
+	}
+}

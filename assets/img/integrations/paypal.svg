@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="PayPal">
+	<title>PayPal</title>
+	<!--
+		Hand-authored PayPal monogram: the two overlapping "P" glyphs, light blue
+		behind and offset down-right, dark blue in front. One shape defined once
+		and placed twice, so the two P's can never drift apart.
+		Brand colours: #009cde (light) / #003087 (dark).
+	-->
+	<defs>
+		<path id="mk-pp-glyph" fill-rule="evenodd" d="M6 4h13.2c6.6 0 10.6 3.6 9.7 9.6-.9 6.3-5.6 9.8-12 9.8h-4.2L11.3 34H4.4L6 4zm6.1 6.1-1 7.2h3c2.8 0 4.7-1.3 5.1-3.8.4-2.4-.9-3.4-3.5-3.4h-3.6z"/>
+	</defs>
+	<use href="#mk-pp-glyph" x="11" y="8" fill="#009cde"/>
+	<use href="#mk-pp-glyph" x="4" y="3" fill="#003087"/>
+</svg>

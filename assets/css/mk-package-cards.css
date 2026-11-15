@@ -1,0 +1,455 @@
+.mk-packages__grid,
+.mk-packages__grid *,
+.mk-packages__grid *::before,
+.mk-packages__grid *::after {
+	box-sizing: border-box;
+}
+
+.mk-offering-packages-block--stacked-cards.mk-session-pricing,
+.mk-session-page .mk-session-pricing {
+	width: 100%;
+	max-width: none;
+	margin-inline: 0;
+	background: transparent;
+	border-top: 0;
+}
+
+.mk-offering-packages-block--stacked-cards > .mk-container,
+.mk-session-page .mk-session-pricing > .mk-container {
+	max-width: min(100%, 75rem);
+}
+
+.mk-offering-packages-block--stacked-cards .mk-session-pricing__head .mk-eyebrow {
+	display: block;
+	margin: 0 0 0.9rem;
+	padding: 0;
+	background: none;
+	border: 0;
+	border-radius: 0;
+	font-size: 0.75rem;
+	font-weight: 600;
+	color: var(--mk-muted, #7a7a7a);
+}
+
+.mk-offering-packages--stacked-cards,
+.mk-session-page .mk-session-plans {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1.5rem;
+	align-items: stretch;
+
+	justify-items: center;
+	width: 100%;
+	max-width: none;
+	margin-inline: 0;
+}
+
+.mk-offering-packages--stacked-cards.mk-offering-packages--count-1,
+.mk-packages__grid--count-1,
+.mk-session-plans--count-1 {
+	grid-template-columns: minmax(0, 26.25rem);
+	justify-content: center;
+	max-width: 26.25rem;
+	margin-inline: auto;
+}
+
+.mk-offering-packages--stacked-cards.mk-offering-packages--count-2,
+.mk-packages__grid--count-2,
+.mk-session-plans--count-2 {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	max-width: 55rem;
+	margin-inline: auto;
+}
+
+.mk-offering-packages--stacked-cards.mk-offering-packages--count-3,
+.mk-packages__grid--count-3,
+.mk-session-plans--count-3 {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.mk-offering-packages--stacked-cards.mk-offering-packages--count-4,
+.mk-packages__grid--count-4,
+.mk-session-plans--count-4 {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.mk-offering-packages--stacked-cards.mk-offering-packages--count-5,
+.mk-offering-packages--stacked-cards.mk-offering-packages--count-6,
+.mk-packages__grid--count-5,
+.mk-packages__grid--count-6,
+.mk-session-plans--count-5,
+.mk-session-plans--count-6 {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.mk-offering-packages--stacked-cards .mk-session-plan,
+.mk-offering-packages--stacked-cards .mk-package-card,
+.mk-session-page .mk-session-plan {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	width: 100%;
+	min-width: min(300px, 100%);
+	max-width: 400px;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	background: var(--mk-surface-card, #fff);
+	color: var(--mk-on-card, #1a1a1a);
+	border: 1px solid var(--mk-border-strong, #e8e4df);
+	border-radius: 12px;
+	box-shadow: none;
+	text-align: left;
+	transition: box-shadow 0.25s ease;
+}
+
+.mk-offering-packages--stacked-cards .mk-session-plan:hover,
+.mk-offering-packages--stacked-cards .mk-package-card:hover,
+.mk-session-page .mk-session-plan:hover {
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+	transform: none;
+}
+
+.mk-offering-packages--stacked-cards .mk-session-plan--featured,
+.mk-offering-packages--stacked-cards .mk-package-card--highlight {
+	border-width: 2px;
+	border-color: var(--mk-surface-accent, #c9a96e);
+}
+
+.mk-offering-packages--stacked-cards .mk-session-plan__badge,
+.mk-offering-packages--stacked-cards .mk-package-card__highlight {
+	position: absolute;
+	top: 0.85rem;
+	right: 0.85rem;
+	z-index: 2;
+	display: inline-block;
+	margin: 0;
+	padding: 0.3rem 0.75rem;
+	background: var(--mk-surface-accent, #c9a96e);
+	color: var(--mk-on-accent, #1a1a1a);
+	border-radius: var(--mk-radius-pill, 999px);
+	font-size: 0.75rem;
+	font-weight: 700;
+	line-height: 1.2;
+	white-space: nowrap;
+}
+
+.mk-offering-packages--stacked-cards .mk-session-plan__media,
+.mk-offering-packages--stacked-cards .mk-package-card__media {
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	border-radius: 0;
+	aspect-ratio: 4 / 3;
+	background: var(--mk-surface-raised, #f8f5f0);
+}
+
+.mk-offering-packages--stacked-cards .mk-package-card__media > a,
+.mk-offering-packages--stacked-cards .mk-session-plan__media > a {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+:is(.mk-main, .editor-styles-wrapper) .mk-offering-packages--stacked-cards .mk-session-plan__media img,
+.mk-offering-packages--stacked-cards .mk-session-plan__media img,
+.mk-offering-packages--stacked-cards .mk-session-plan__media-img,
+.mk-offering-packages--stacked-cards .mk-package-card__media img,
+.mk-offering-packages--stacked-cards .mk-package-card__media-img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: 100%;
+	margin: 0;
+	border-radius: 0;
+	object-fit: cover;
+}
+
+.mk-package-card .mk-package-card__media,
+.mk-offering-packages--stacked-cards .mk-package-card .mk-package-card__media,
+.mk-offering-packages--stacked-cards .mk-session-plan .mk-session-plan__media {
+	width: 100%;
+	overflow: hidden;
+	aspect-ratio: 4 / 3;
+}
+
+.mk-package-card .mk-package-card__media > img,
+.mk-package-card .mk-package-card__media > a > img,
+.mk-package-card .mk-package-card__media .mk-package-card__media-img,
+.mk-offering-packages--stacked-cards .mk-package-card .mk-package-card__media img,
+.mk-offering-packages--stacked-cards .mk-session-plan .mk-session-plan__media img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: 100%;
+	margin: 0;
+	border-radius: 0;
+	object-fit: cover;
+}
+
+.mk-package-card .mk-package-card__media > a,
+.mk-offering-packages--stacked-cards .mk-package-card .mk-package-card__media > a,
+.mk-offering-packages--stacked-cards .mk-session-plan .mk-session-plan__media > a {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.mk-offering-packages--stacked-cards .mk-package-card__media--tile,
+.mk-package-card .mk-package-card__media--tile,
+.mk-offering-packages--stacked-cards .mk-package-card .mk-package-card__media--tile {
+	display: grid;
+	place-items: center;
+	background: var(--mk-surface-sunken, #f2eee8);
+}
+
+.mk-offering-packages--stacked-cards .mk-package-card__monogram {
+	font-family: var(--mk-font-heading, Montserrat, sans-serif);
+	font-size: 2.25rem;
+	font-weight: 500;
+	line-height: 1;
+	letter-spacing: 0.02em;
+	color: var(--mk-muted, #7a7a7a);
+}
+
+.mk-offering-packages--stacked-cards .mk-package-card__body {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	padding: 1.25rem;
+}
+
+.mk-offering-packages--stacked-cards .mk-session-plan__top,
+.mk-offering-packages--stacked-cards .mk-package-card__top {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.85rem;
+	margin: 0 0 0.6rem;
+	padding: 0;
+	border: 0;
+}
+
+.mk-offering-packages--stacked-cards .mk-session-plan__name,
+.mk-offering-packages--stacked-cards .mk-package-card__name {
+	margin: 0;
+	font-family: var(--mk-font-heading, Montserrat, sans-serif);
+	font-size: 1.05rem;
+	font-weight: 600;
+	line-height: 1.3;
+	color: var(--mk-on-card, #1a1a1a);
+}
+
+.mk-offering-packages--stacked-cards .mk-session-plan__price,
+.mk-offering-packages--stacked-cards .mk-package-card__price {
+	flex: 0 0 auto;
+	margin: 0;
+	font-family: var(--mk-font-heading, Montserrat, sans-serif);
+	font-size: 1rem;
+	font-weight: 500;
+	line-height: 1.3;
+	color: var(--mk-on-card, #1a1a1a);
+	white-space: nowrap;
+}
+
+.mk-offering-packages--stacked-cards .mk-session-plan__desc,
+.mk-offering-packages--stacked-cards .mk-package-card__desc {
+	margin: 0;
+	font-size: 0.9rem;
+	line-height: 1.5;
+	color: var(--mk-muted, #7a7a7a);
+}
+
+.mk-offering-packages--stacked-cards .mk-session-plan__features,
+.mk-offering-packages--stacked-cards .mk-package-card__features {
+	margin: 0;
+}
+
+.mk-offering-packages--stacked-cards .mk-session-plan__features--optional,
+.mk-offering-packages--stacked-cards .mk-package-card__features--optional {
+	margin-top: 0;
+}
+
+.mk-offering-packages--stacked-cards .mk-session-plan__features-label,
+.mk-offering-packages--stacked-cards .mk-package-card__features-label,
+.mk-offering-packages--stacked-cards .mk-package-card__list-label {
+	display: block;
+	margin: 0.9rem 0 0.35rem;
+	font-size: 0.75rem;
+	font-weight: 600;
+	line-height: 1.3;
+	letter-spacing: 0;
+	text-transform: none;
+	color: var(--mk-muted, #7a7a7a);
+}
+
+.mk-offering-packages--stacked-cards .mk-session-plan__list,
+.mk-offering-packages--stacked-cards .mk-package-card__list,
+.mk-offering-packages--stacked-cards .mk-package-card__inclusions {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.mk-offering-packages--stacked-cards .mk-session-plan__list li,
+.mk-offering-packages--stacked-cards .mk-package-card__list li,
+.mk-offering-packages--stacked-cards .mk-package-card__inclusion {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.5rem;
+	margin: 0;
+	padding: 0.25rem 0;
+	font-size: 0.875rem;
+	line-height: 1.45;
+	color: var(--mk-on-card, #1a1a1a);
+	list-style: none;
+}
+
+.mk-offering-packages--stacked-cards .mk-session-plan__list li::before,
+.mk-offering-packages--stacked-cards .mk-package-card__list li::before {
+	content: none;
+}
+
+.mk-offering-packages--stacked-cards .mk-package-card__icon {
+	flex-shrink: 0;
+	margin-top: 0.15rem;
+	color: var(--mk-muted, #7a7a7a);
+}
+
+.mk-offering-packages--stacked-cards .mk-package-card__icon--check {
+	color: var(--mk-on-card, #1a1a1a);
+}
+
+.mk-offering-packages--stacked-cards .mk-package-card__actions {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.75rem;
+	margin-top: auto;
+	padding-top: 1rem;
+}
+
+.mk-offering-packages--stacked-cards .mk-btn--block,
+.mk-offering-packages--stacked-cards .mk-session-plan__cta,
+.mk-offering-packages--stacked-cards .mk-package-card__cta {
+	display: inline-flex;
+	align-items: center;
+	width: auto;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	color: var(--mk-on-card, #1a1a1a);
+	font-size: 0.9rem;
+	font-weight: 700;
+	letter-spacing: 0.01em;
+	text-align: left;
+	text-decoration: none;
+	box-shadow: none;
+	transition: none;
+}
+
+.mk-offering-packages--stacked-cards .mk-package-card__cta::after {
+	content: "\00a0\2192";
+	text-decoration: none;
+}
+
+.mk-offering-packages--stacked-cards .mk-package-card__portfolio {
+	display: inline-flex;
+	align-items: center;
+	flex: 0 0 auto;
+	margin: 0;
+	padding: 0;
+	background: none;
+	border: 0;
+	font-size: 0.85rem;
+	font-weight: 500;
+	line-height: 1.4;
+	text-align: right;
+	text-decoration: none;
+	color: var(--mk-muted, #7a7a7a);
+}
+
+.mk-offering-packages--stacked-cards .mk-package-card .mk-package-card__actions a.mk-package-card__cta:not(.mk-btn) {
+	color: var(--mk-on-card, #1a1a1a);
+}
+
+.mk-offering-packages--stacked-cards .mk-package-card .mk-package-card__actions a.mk-package-card__portfolio:not(.mk-btn) {
+	color: var(--mk-muted, #7a7a7a);
+}
+
+.mk-offering-packages--stacked-cards .mk-package-card .mk-package-card__actions a.mk-package-card__cta:not(.mk-btn):hover,
+.mk-offering-packages--stacked-cards .mk-package-card .mk-package-card__actions a.mk-package-card__cta:not(.mk-btn):focus-visible,
+.mk-offering-packages--stacked-cards .mk-package-card .mk-package-card__actions a.mk-package-card__portfolio:not(.mk-btn):hover,
+.mk-offering-packages--stacked-cards .mk-package-card .mk-package-card__actions a.mk-package-card__portfolio:not(.mk-btn):focus-visible {
+	color: var(--mk-on-card, #1a1a1a);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+@media (max-width: 1024px) {
+
+	.mk-offering-packages--stacked-cards.mk-offering-packages--count-3,
+	.mk-offering-packages--stacked-cards.mk-offering-packages--count-4,
+	.mk-offering-packages--stacked-cards.mk-offering-packages--count-5,
+	.mk-offering-packages--stacked-cards.mk-offering-packages--count-6,
+	.mk-packages__grid--count-3,
+	.mk-packages__grid--count-4,
+	.mk-packages__grid--count-5,
+	.mk-packages__grid--count-6,
+	.mk-session-plans--count-3,
+	.mk-session-plans--count-4,
+	.mk-session-plans--count-5,
+	.mk-session-plans--count-6 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		max-width: 55rem;
+		margin-inline: auto;
+	}
+}
+
+@media (max-width: 640px) {
+
+	.mk-offering-packages--stacked-cards,
+	.mk-offering-packages--stacked-cards.mk-offering-packages--count-1,
+	.mk-offering-packages--stacked-cards.mk-offering-packages--count-2,
+	.mk-offering-packages--stacked-cards.mk-offering-packages--count-3,
+	.mk-offering-packages--stacked-cards.mk-offering-packages--count-4,
+	.mk-offering-packages--stacked-cards.mk-offering-packages--count-5,
+	.mk-offering-packages--stacked-cards.mk-offering-packages--count-6,
+	.mk-packages__grid,
+	.mk-session-page .mk-session-plans,
+	.mk-session-plans--count-1,
+	.mk-session-plans--count-2,
+	.mk-session-plans--count-3,
+	.mk-session-plans--count-4,
+	.mk-session-plans--count-5,
+	.mk-session-plans--count-6 {
+		grid-template-columns: minmax(0, 1fr);
+		max-width: 26.25rem;
+		margin-inline: auto;
+	}
+
+	.mk-offering-packages--stacked-cards .mk-session-plan__top,
+	.mk-offering-packages--stacked-cards .mk-package-card__top {
+		flex-wrap: wrap;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.mk-offering-packages--stacked-cards .mk-session-plan,
+	.mk-offering-packages--stacked-cards .mk-package-card,
+	.mk-session-page .mk-session-plan,
+	.mk-offering-packages--stacked-cards .mk-package-card__cta {
+		transition: none;
+	}
+
+	.mk-offering-packages--stacked-cards .mk-session-plan:hover,
+	.mk-offering-packages--stacked-cards .mk-package-card:hover,
+	.mk-session-page .mk-session-plan:hover {
+		transform: none;
+	}
+}

@@ -1,0 +1,887 @@
+body.cp-admin-portal.cp-admin-portal--website-public-galleries:has(.mk-portfolio-editor-page) {
+	--cpa-content-max-width: none;
+	--cpa-bg: #e8eaed;
+	--cp-sv-page-bg: #e8eaed;
+	--cp-dte-rail-pad: 24px;
+	background: #e8eaed;
+	--cp-dte-gutter: var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px));
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .cp-admin-portal-content:has(.mk-portfolio-editor-page) {
+	--cpa-shell-content-pad-x: 0;
+	--cpa-portal-pad-x: 0;
+	--cpa-portal-pad-y: 0;
+	--cpa-portal-pad-extra-top: 0;
+	padding: 0;
+	background: #e8eaed;
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .cp-admin-portal-content:has(.mk-portfolio-editor-page) > .cp-ap-context-command-bar__flow-spacer {
+	display: none;
+	height: 0;
+	min-height: 0;
+	max-height: 0;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+}
+
+@media (min-width:1024px) {
+
+	html:has(body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-page),
+	body.cp-admin-portal.cp-admin-portal--website-public-galleries:has(.mk-portfolio-editor-page) {
+		height: var(--cp-vv-height,100dvh);
+		max-height: var(--cp-vv-height,100dvh);
+		overflow: hidden;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--website-public-galleries .cp-admin-portal-shell:has(.mk-portfolio-editor-page) {
+		height: 100%;
+		max-height: 100%;
+		min-height: 0;
+		overflow: hidden;
+		background: #e8eaed;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--website-public-galleries .cp-admin-portal-body:has(.mk-portfolio-editor-page) {
+		--cpa-shell-body-margin-top: var(--cpa-header-height,56px);
+		--cpa-shell-body-height: calc(var(--cp-vv-height,100dvh) - var(--cpa-header-height,56px));
+		max-height: calc(var(--cp-vv-height,100dvh) - var(--cpa-header-height,56px));
+		background: #e8eaed;
+		box-sizing: border-box;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--website-public-galleries .cp-admin-portal-content:has(.mk-portfolio-editor-page) {
+		--cpa-shell-content-height: 100%;
+		--cpa-shell-content-max-height: 100%;
+		--cpa-shell-content-overflow-y: hidden;
+		position: relative;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--website-public-galleries .cp-admin-portal-content:has(.mk-portfolio-editor-page) > .cp-admin-wrap {
+		position: fixed;
+		top: var(--cpa-header-height,56px);
+		left: var(--cpa-sidebar-width,260px);
+		right: 0;
+		bottom: 0;
+		width: auto;
+		max-width: none;
+		height: auto;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+		box-sizing: border-box;
+		background: #e8eaed;
+		z-index: 1;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--website-public-galleries .cp-admin-portal-shell--unified-chrome.cp-admin-portal-shell--sidebar-collapsed .cp-admin-portal-content:has(.mk-portfolio-editor-page) > .cp-admin-wrap,
+	html.cp-sidebar-collapsed-init body.cp-admin-portal.cp-admin-portal--website-public-galleries .cp-admin-portal-shell--unified-chrome .cp-admin-portal-content:has(.mk-portfolio-editor-page) > .cp-admin-wrap {
+		left: var(--cpa-sidebar-width,72px);
+	}
+
+	body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-page {
+		--cp-dte-rail-w: 448px;
+		display: flex;
+		flex-direction: column;
+		flex: 1 1 auto;
+		min-height: 0;
+		height: 100%;
+		overflow: hidden;
+		background: #e8eaed;
+		padding: 0;
+		margin: 0;
+		width: 100%;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-form {
+		flex: 1 1 auto;
+		min-height: 0;
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+		background: #e8eaed;
+		width: 100%;
+		max-width: none;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-shell {
+		flex: 1 1 auto;
+		min-height: 0;
+		height: 100%;
+		overflow: hidden;
+		width: 100%;
+		max-width: none;
+		display: grid;
+		grid-template-columns: var(--cp-dte-rail-w,448px) minmax(0,1fr);
+	}
+
+	body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-page .cp-doc-editor-rail {
+		min-height: 0;
+		height: 100%;
+		overflow: auto;
+		overscroll-behavior: contain;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-page .cp-doc-editor-canvas {
+		min-width: 0;
+		min-height: 0;
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-page .cp-doc-editor-canvas__scroll {
+		flex: 1 1 auto;
+		min-height: 0;
+		overflow: hidden;
+		padding: 0;
+		box-sizing: border-box;
+	}
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-page .cp-doc-editor-sticky-save {
+	display: none;
+	height: 0;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-sheet {
+	height: 100%;
+	width: 100%;
+	max-width: none;
+	margin: 0;
+	padding: 24px;
+	box-sizing: border-box;
+	display: block;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-canvas-frame,
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-preview {
+	height: 100%;
+	width: 100%;
+	border-radius: 8px;
+	overflow: hidden;
+	border: 1px solid rgba(15,23,42,.12);
+	box-shadow: none;
+	background: #fff;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-canvas-frame iframe,
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-preview iframe {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border: 0;
+	background: #fff;
+	opacity: 1;
+	transition: opacity .18s ease;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-canvas-frame iframe.mk-bp-fading,
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-preview iframe.mk-bp-fading {
+	opacity: 0;
+}
+
+@media (max-width:980px) {
+
+	body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-sheet {
+		padding: 12px;
+	}
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail {
+	--cp-dte-muted: #1e293b;
+	color: #0f172a;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .cp-doc-editor-rail__tabs {
+	padding: 0 12px;
+	gap: 0;
+	flex-wrap: nowrap;
+	overflow: hidden;
+	scrollbar-width: none;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .cp-doc-editor-rail__tabs::-webkit-scrollbar {
+	display: none;
+	width: 0;
+	height: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .cp-doc-editor-rail__tab {
+	flex: 1 1 0;
+	min-width: 0;
+	color: #334155;
+	padding: 0 8px;
+	font-size: 12px;
+	text-align: center;
+	white-space: nowrap;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .cp-doc-editor-rail__tab:first-child {
+	padding-left: 4px;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .cp-doc-editor-rail__tab.is-active {
+	color: #0f172a;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .cp-doc-editor-rail__label {
+	color: #0f172a;
+	font-weight: 700;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .cp-doc-editor-rail__hint {
+	color: #334155;
+	margin: 0 0 8px;
+	font-size: 12px;
+	line-height: 1.4;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .cp-doc-editor-rail__control {
+	color: #0f172a;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .cp-doc-editor-rail__control::placeholder {
+	color: #64748b;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .cp-doc-editor-rail__field {
+	margin-bottom: 12px;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .cp-doc-editor-rail__field:last-child {
+	margin-bottom: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-portfolio-rail-field-row {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px;
+	margin: 0 0 12px;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-portfolio-rail-field-row .cp-doc-editor-rail__field {
+	margin: 0;
+	min-width: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-portfolio-rail-cta-intro {
+	margin: 0 0 14px;
+	color: #334155;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-rail-types {
+	margin: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-rail-checkboxes {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-top: 8px;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-rail-checkboxes .mk-session-rail-check {
+	margin: 0;
+	padding: 8px 10px;
+	border: 1px solid rgba(15,23,42,.08);
+	border-radius: 8px;
+	background: #fff;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-rail-checkboxes .mk-session-rail-check:hover {
+	border-color: rgba(15,23,42,.16);
+	background: #f8fafc;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-rail-checkboxes .mk-session-rail-check:has(input:checked) {
+	border-color: rgba(15,23,42,.2);
+	background: #f1f5f9;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-rail-check {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 13px;
+	font-weight: 650;
+	color: #0f172a;
+	cursor: pointer;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-session-rail-image-card .mk-featured-card {
+	position: relative;
+	width: 100%;
+	border: 1px solid rgba(15,23,42,.12);
+	border-radius: 12px;
+	background: #f8fafc;
+	overflow: hidden;
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-session-rail-image-card .mk-featured-card__surface {
+	display: block;
+	width: 100%;
+	padding: 0;
+	margin: 0;
+	border: 0;
+	background: transparent;
+	cursor: pointer;
+	text-align: left;
+	color: inherit;
+	font: inherit;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-session-rail-image-card .mk-featured-card__preview,
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-session-rail-image-card #mk-featured-preview {
+	display: block;
+	position: relative;
+	width: 100%;
+	margin: 0;
+	aspect-ratio: 16/10;
+	height: auto;
+	min-height: 0;
+	background: #e2e8f0;
+	overflow: hidden;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-session-rail-image-card .mk-featured-card__preview img,
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-session-rail-image-card #mk-featured-preview img,
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-session-rail-image-card .mk-featured-preview-img {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	max-height: none;
+	object-fit: cover;
+	object-position: center;
+	border: 0;
+	border-radius: 0;
+	margin: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-session-rail-image-card .mk-featured-card__empty {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 16px;
+	color: #475569;
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-session-rail-image-card .mk-featured-card__empty-label {
+	font-size: 13px;
+	font-weight: 650;
+	color: #1e293b;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-session-rail-image-card .mk-featured-card__cta {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 38px;
+	padding: 0 12px;
+	border-top: 1px solid rgba(15,23,42,.08);
+	background: #fff;
+	color: #0f172a;
+	font-size: 12px;
+	font-weight: 650;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-session-rail-image-card .mk-featured-card__surface:hover .mk-featured-card__cta {
+	background: #f8fafc;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-session-rail-image-card .mk-featured-card__remove {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	z-index: 2;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: #dc2626;
+	color: #fff;
+	cursor: pointer;
+	box-shadow: 0 1px 3px rgba(15,23,42,.2);
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-session-rail-image-card .mk-featured-card__remove:hover {
+	background: #b91c1c;
+	color: #fff;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-session-rail-image-card .mk-featured-card__remove svg,
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-session-rail-image-card .mk-featured-card__remove svg path {
+	fill: #fff;
+	color: #fff;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-session-rail-image-card .mk-featured-card.is-empty .mk-featured-card__remove {
+	display: none;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-session-rail-image-card .mk-featured-card.is-empty .mk-featured-card__cta {
+	display: none;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-session-rail-image-card .mk-featured-actions {
+	display: none;
+}
+
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-rail-gallery,
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-portfolio-editor-gallery {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+}
+
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-rail-gallery__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin: 0;
+}
+
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-rail-gallery__head .cp-doc-editor-rail__label {
+	margin: 0;
+}
+
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-rail-gallery__actions {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: nowrap;
+	align-items: center;
+	gap: 10px;
+	flex-shrink: 0;
+}
+
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-rail-gallery__btn {
+	appearance: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: #0f172a;
+	font: inherit;
+	font-size: 12px;
+	font-weight: 650;
+	cursor: pointer;
+	line-height: 1.2;
+	box-shadow: none;
+}
+
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-rail-gallery__btn:hover {
+	color: #2563eb;
+	text-decoration: underline;
+}
+
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-rail-gallery__btn--muted {
+	color: #dc2626;
+	font-weight: 600;
+}
+
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-rail-gallery__btn--muted:hover {
+	color: #b91c1c;
+}
+
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-rail-gallery__btn[hidden] {
+	display: none;
+}
+
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-rail-gallery .cp-doc-editor-rail__hint {
+	margin: 14px 0 18px;
+}
+
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail #mk-gallery-thumbs.mk-session-gallery-preview,
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-gallery-preview {
+	margin: 0;
+	padding: 0;
+	min-height: 0;
+	list-style: none;
+	box-sizing: border-box;
+	border: 0;
+	background: transparent;
+	border-radius: 0;
+}
+
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail #mk-gallery-thumbs.mk-gallery-thumbs--masonry {
+	display: block;
+	columns: 3;
+	column-count: 3;
+	column-gap: 8px;
+	column-fill: balance;
+	grid-template-columns: none;
+}
+
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail #mk-gallery-thumbs.mk-gallery-thumbs--grid {
+	display: grid;
+	columns: auto;
+	grid-template-columns: repeat(3,minmax(0,1fr));
+	grid-auto-flow: row;
+	gap: 8px;
+}
+
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail #mk-gallery-thumbs .mk-gallery-thumb,
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-gallery-preview .mk-gallery-thumb {
+	position: relative;
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	flex: none;
+	border-radius: 8px;
+	overflow: hidden;
+	border: 1px solid rgba(15,23,42,.1);
+	background: #e2e8f0;
+	box-sizing: border-box;
+	cursor: grab;
+	user-select: none;
+}
+
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail #mk-gallery-thumbs.mk-gallery-thumbs--masonry .mk-gallery-thumb {
+	display: inline-block;
+	break-inside: avoid;
+	-webkit-column-break-inside: avoid;
+	aspect-ratio: auto;
+	height: auto;
+	margin: 0 0 8px;
+}
+
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail #mk-gallery-thumbs.mk-gallery-thumbs--grid .mk-gallery-thumb {
+	display: block;
+	aspect-ratio: 1;
+	height: auto;
+	margin: 0;
+}
+
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail #mk-gallery-thumbs .mk-gallery-thumb.is-dragging {
+	opacity: .4;
+	cursor: grabbing;
+}
+
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail #mk-gallery-thumbs .mk-gallery-thumb img {
+	display: block;
+	width: 100%;
+	pointer-events: none;
+	-webkit-user-drag: none;
+}
+
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail #mk-gallery-thumbs.mk-gallery-thumbs--masonry .mk-gallery-thumb img {
+	height: auto;
+	object-fit: unset;
+}
+
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail #mk-gallery-thumbs.mk-gallery-thumbs--grid .mk-gallery-thumb img {
+	height: 100%;
+	object-fit: cover;
+}
+
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail #mk-gallery-thumbs .mk-gallery-remove {
+	position: absolute;
+	top: 6px;
+	right: 6px;
+	z-index: 2;
+	width: 22px;
+	height: 22px;
+	border-radius: 999px;
+	background: #dc2626;
+	color: #fff;
+	box-shadow: none;
+}
+
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail #mk-gallery-thumbs .mk-gallery-remove:hover {
+	background: #b91c1c;
+	color: #fff;
+}
+
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail #mk-gallery-thumbs .mk-gallery-remove svg,
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail #mk-gallery-thumbs .mk-gallery-remove svg path {
+	fill: #fff;
+	color: #fff;
+}
+
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail #mk-gallery-thumbs .mk-gallery-thumb.is-dragging .mk-gallery-remove {
+	visibility: hidden;
+}
+
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-rail-gallery__empty {
+	display: none;
+	width: 100%;
+	margin: 0;
+	padding: 18px 12px;
+	border: 1px dashed rgba(15,23,42,.18);
+	border-radius: 8px;
+	background: transparent;
+	color: #475569;
+	font: inherit;
+	font-size: 13px;
+	font-weight: 650;
+	text-align: center;
+	cursor: pointer;
+	box-sizing: border-box;
+}
+
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-rail-gallery.is-empty .mk-session-rail-gallery__empty {
+	display: block;
+}
+
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-rail-gallery.is-empty #mk-gallery-thumbs {
+	display: none;
+}
+
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-rail-gallery__empty:hover {
+	border-color: rgba(15,23,42,.28);
+	color: #0f172a;
+	background: #f8fafc;
+}
+
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-rail-gallery.is-empty #mk-gallery-clear {
+	display: none;
+}
+
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-rail-icon-btn,
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail button.mk-session-rail-icon-btn,
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-gallery-remove {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	border: 0;
+	cursor: pointer;
+	line-height: 0;
+	box-shadow: none;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-portfolio-rail-layout {
+	margin: 0;
+	flex: 0 0 auto;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-portfolio-rail-block {
+	margin: 18px 0 0;
+	padding: 16px 0 0;
+	border-top: 1px solid rgba(15,23,42,.08);
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-portfolio-rail-block[hidden] {
+	display: none;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-portfolio-rail-block__title {
+	display: block;
+	margin: 0 0 10px;
+	font-size: 11px;
+	font-weight: 700;
+	color: #64748b;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-portfolio-layout-seg {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	padding: 2px;
+	border: 0;
+	border-radius: 999px;
+	background: #f1f5f9;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-portfolio-layout-seg__opt {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin: 0;
+	padding: 5px 12px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 650;
+	line-height: 1.2;
+	color: #64748b;
+	cursor: pointer;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-portfolio-layout-seg__opt input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-portfolio-layout-seg__opt:has(input:checked) {
+	background: #fff;
+	color: #0f172a;
+	box-shadow: 0 1px 2px rgba(15,23,42,.1);
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-portfolio-rail-cta .mk-portfolio-rail-cta-image {
+	margin-bottom: 12px;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .cp-website-offering-preview-placeholder {
+	min-height: 280px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 48px 24px;
+	box-sizing: border-box;
+	color: #64748b;
+	font-size: 14px;
+	font-weight: 650;
+	text-align: center;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .cp-admin-portal-content > .cp-ap-context-command-bar[data-cp-shell-context="website-public-galleries-edit"] {
+	--cp-ap-cmd-pad-x: var(--cp-dte-rail-pad,24px);
+	padding-left: var(--cp-dte-rail-pad,24px);
+	padding-right: var(--cp-dte-gutter,clamp(14px,1.75vw,28px));
+	left: var(--cpa-sidebar-width,260px);
+	right: 0;
+	width: auto;
+	max-width: none;
+	box-sizing: border-box;
+	margin-left: 0;
+	margin-right: 0;
+}
+
+html.cp-sidebar-collapsed-init body.cp-admin-portal.cp-admin-portal--website-public-galleries .cp-admin-portal-shell--unified-chrome .cp-admin-portal-content > .cp-ap-context-command-bar[data-cp-shell-context="website-public-galleries-edit"],
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .cp-admin-portal-shell--unified-chrome.cp-admin-portal-shell--sidebar-collapsed .cp-admin-portal-content > .cp-ap-context-command-bar[data-cp-shell-context="website-public-galleries-edit"] {
+	left: var(--cpa-sidebar-width,72px);
+}
+
+@media (max-width:980px) {
+
+	body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-shell {
+		grid-template-columns: 1fr;
+		overflow: auto;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-portfolio-rail-field-row {
+		grid-template-columns: 1fr;
+	}
+
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-switch-row {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 12px 14px;
+	border: 1px solid rgba(15,23,42,.1);
+	border-radius: 12px;
+	background: #fff;
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-switch-row--status {
+	align-items: center;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-pub-pill {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 4px 10px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 700;
+	line-height: 1.2;
+	background: #e5e7eb;
+	color: #111827;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-pub-pill.is-on {
+	background: #15803d;
+	color: #fff;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-switch {
+	position: relative;
+	flex: 0 0 44px;
+	width: 44px;
+	height: 26px;
+	margin: 1px 0 0;
+	cursor: pointer;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-switch__input {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-switch__track {
+	display: block;
+	width: 44px;
+	height: 26px;
+	border-radius: 999px;
+	background: #cbd5e1;
+	position: relative;
+	transition: background .18s ease;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-switch__track::after {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 1px 3px rgba(15,23,42,.28);
+	transition: transform .18s ease;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-switch__input:checked + .mk-session-switch__track {
+	background: #0f172a;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-switch__input:checked + .mk-session-switch__track::after {
+	transform: translateX(18px);
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-switch__input:focus-visible + .mk-session-switch__track {
+	outline: 2px solid #2563eb;
+	outline-offset: 2px;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail .mk-session-rail-copy-intro {
+	margin: 0 0 14px;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-rail textarea.cp-doc-editor-rail__control {
+	min-height: 0;
+	resize: vertical;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-public-galleries .mk-portfolio-editor-page .mk-portfolio-session-types,
+.mk-portfolio-editor-page .mk-tax-checkboxes--cards {
+	display: none;
+}

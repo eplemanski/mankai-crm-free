@@ -1,0 +1,104 @@
+body.cp-admin-portal .button,
+body.cp-admin-portal .button-secondary {
+	background: var(--cpa-btn-secondary-bg, #f4f4f5);
+	border: 1px solid var(--cpa-btn-secondary-border, #404040);
+	color: #0a0a0a;
+	border-radius: var(--cpa-btn-radius, 8px);
+	font-family: inherit;
+	font-size: var(--cpa-btn-font-size);
+	font-weight: 600;
+	height: var(--cpa-btn-height);
+	min-height: var(--cpa-btn-height);
+	padding: 0 16px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	line-height: 1.2;
+	cursor: pointer;
+	text-decoration: none;
+	white-space: nowrap;
+	box-sizing: border-box;
+	box-shadow: var(--cpa-btn-shadow);
+	-webkit-appearance: none;
+	appearance: none;
+	transition:
+		background 0.15s,
+		border-color 0.15s,
+		color 0.15s,
+		box-shadow 0.15s;
+}
+
+body.cp-admin-portal .button:hover,
+body.cp-admin-portal .button-secondary:hover {
+	background: var(--cpa-btn-secondary-hover-bg, #e8e8ea);
+	border-color: #0a0a0a;
+	color: #0a0a0a;
+	box-shadow: var(--cpa-btn-shadow-hover);
+	border-radius: var(--cpa-btn-radius, 9999px);
+}
+
+body.cp-admin-portal .button-primary,
+body.cp-admin-portal input[type="submit"].button-primary {
+	background: #0a0a0a;
+	border: 1px solid #0a0a0a;
+	color: #fff;
+	border-radius: var(--cpa-btn-radius, 8px);
+	font-family: inherit;
+	font-size: var(--cpa-btn-font-size);
+	font-weight: 600;
+	height: var(--cpa-btn-height);
+	min-height: var(--cpa-btn-height);
+	padding: 0 16px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	line-height: 1.2;
+	cursor: pointer;
+	text-decoration: none;
+	white-space: nowrap;
+	box-sizing: border-box;
+	box-shadow: var(--cpa-btn-primary-shadow);
+	-webkit-appearance: none;
+	appearance: none;
+	transition:
+		background 0.15s,
+		border-color 0.15s,
+		color 0.15s,
+		box-shadow 0.15s;
+}
+
+body.cp-admin-portal .button-primary:hover,
+body.cp-admin-portal input[type="submit"].button-primary:hover {
+	background: #171717;
+	border-color: #171717;
+	color: #fff;
+	box-shadow: var(--cpa-btn-primary-shadow-hover);
+	border-radius: var(--cpa-btn-radius, 9999px);
+}
+
+body.cp-admin-portal a.button,
+body.cp-admin-portal a.button-secondary,
+body.cp-admin-portal a.button:visited,
+body.cp-admin-portal a.button-secondary:visited,
+body.cp-admin-portal a.button:hover,
+body.cp-admin-portal a.button-secondary:hover,
+body.cp-admin-portal a.button:focus,
+body.cp-admin-portal a.button-secondary:focus,
+body.cp-admin-portal a.button:focus-visible,
+body.cp-admin-portal a.button-secondary:focus-visible {
+	color: #0a0a0a !important;
+	-webkit-text-fill-color: #0a0a0a !important;
+	text-decoration: none !important;
+}
+
+body.cp-admin-portal a.button-primary,
+body.cp-admin-portal a.button-primary:visited,
+body.cp-admin-portal a.button-primary:hover,
+body.cp-admin-portal a.button-primary:focus,
+body.cp-admin-portal a.button-primary:focus-visible {
+	color: #fff !important;
+	-webkit-text-fill-color: #fff !important;
+	text-decoration: none !important;
+}

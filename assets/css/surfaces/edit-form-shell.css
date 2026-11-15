@@ -1,0 +1,76 @@
+.cp-entity-split {
+	display: grid;
+	grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+	gap: 24px;
+	align-items: start;
+	width: 100%;
+	max-width: min(1200px, 100%);
+	margin-left: auto;
+	margin-right: auto;
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal .cp-pe-wrap .cp-entity-split {
+	max-width: 100%;
+	margin-left: 0;
+	margin-right: 0;
+	overflow: visible;
+}
+
+body.cp-admin-portal .wrap.cp-pe-wrap.cp-pe-edit.cp-pe-edit-app {
+	overflow-x: visible;
+}
+
+@media (max-width: 1024px) {
+
+	.cp-entity-split {
+		grid-template-columns: 1fr;
+		max-width: 100%;
+	}
+}
+
+.cp-entity-split__main {
+	min-width: 0;
+	max-width: 100%;
+}
+
+body.cp-admin-portal .cp-pe-wrap.cp-pe-edit-app.cp-sv-form-shell {
+	--cp-sv-comp-gap: 24px;
+	--cp-sv-comp-gap-sm: 8px;
+	min-width: 0;
+	box-sizing: border-box;
+	color: var(--cp-sv-text-2, #3f3f46);
+}
+
+body.cp-admin-portal .cp-pe-wrap.cp-pe-edit-app.cp-sv-form-shell .cp-entity-split {
+	align-items: start;
+}
+
+body.cp-admin-portal .cp-pe-wrap.cp-pe-edit-app.cp-sv-form-shell .cp-form-section__desc,
+body.cp-admin-portal .cp-pe-wrap.cp-pe-edit-app.cp-sv-form-shell .crm-field__hint {
+	color: var(--cp-sv-text-3, #5c6673);
+}
+
+body.cp-admin-portal .cp-pe-wrap.cp-pe-edit-app.cp-sv-form-shell .cp-pe-field input,
+body.cp-admin-portal .cp-pe-wrap.cp-pe-edit-app.cp-sv-form-shell .cp-pe-field select,
+body.cp-admin-portal .cp-pe-wrap.cp-pe-edit-app.cp-sv-form-shell .cp-pe-field textarea,
+body.cp-admin-portal .cp-pe-wrap.cp-pe-edit-app.cp-sv-form-shell .cp-pe-field__input,
+body.cp-admin-portal .cp-pe-wrap.cp-pe-edit-app.cp-sv-form-shell .crm-field__input,
+body.cp-admin-portal .cp-pe-wrap.cp-pe-edit-app.cp-sv-form-shell .crm-field__select,
+body.cp-admin-portal .cp-pe-wrap.cp-pe-edit-app.cp-sv-form-shell .crm-field__textarea {
+	color: var(--cp-sv-text-1, #0a0a0a);
+}
+
+body.cp-admin-portal .cp-entity-split__main .cp-pe-field-grid {
+	grid-template-columns: 1fr;
+}
+
+body.cp-admin-portal .cp-pe-wrap.cp-pe-edit-app > form.cp-pe-edit-main-form {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 0;
+	width: 100%;
+	box-sizing: border-box;
+	margin: 0;
+}

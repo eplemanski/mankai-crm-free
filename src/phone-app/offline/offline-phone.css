@@ -1,0 +1,80 @@
+.cp-offline-banner {
+	position: sticky;
+	top: 0;
+	z-index: 199;
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 10px 16px;
+	background: #000;
+	color: #fff;
+	font-size: 14px;
+	line-height: 20px;
+}
+
+.cp-offline-banner__text {
+	margin: 0;
+}
+
+.cp-offline-banner__refresh {
+	flex: 0 0 auto;
+	min-height: 32px;
+	padding: 6px 14px;
+	border: 0;
+	border-radius: 999px;
+	background: #fff;
+	color: #000;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.cp-offline-banner__refresh:empty {
+	display: none;
+}
+
+.cp-offline-notice {
+	margin: 0 0 10px;
+	padding: 10px 12px;
+	background: #000;
+	color: #fff;
+	font-size: 14px;
+	line-height: 20px;
+}
+
+.cpm-offline__line {
+	margin: 2px 0 0;
+	font-size: 13px;
+	font-weight: 400;
+	line-height: 1.45;
+	color: #6b7280;
+}
+
+.cpm-offline__line--main {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.4;
+	color: #111827;
+}
+
+.cpm-offline__actions {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 14px 0 0;
+}
+
+.cpm-offline__actions > button {
+	width: 100%;
+}
+
+.cpm-offline__status {
+	margin: 12px 0 0;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.4;
+	color: #374151;
+}

@@ -1,0 +1,26 @@
+body.cp-admin-portal .crm-card,
+body.cp-admin-portal .cp-admin-card {
+	background: #fff;
+	border: 1px solid #e5e5e5;
+	border-radius: var(--crm-radius-md);
+	box-shadow: var(--crm-shadow-card);
+	margin-bottom: var(--cpa-card-stack-gap, 20px);
+	overflow: hidden;
+}
+
+body.cp-admin-portal .crm-card__header {
+	padding: var(--cpa-card-header-pad-y, 12px) var(--cpa-card-header-pad-x, 16px);
+	border-bottom: 1px solid #f0f0f0;
+}
+
+body.cp-admin-portal .crm-card__title,
+body.cp-admin-portal .cp-admin-card__title {
+	font-size: 14px;
+	font-weight: 700;
+	color: #0a0a0a;
+	margin: 0;
+}
+
+body.cp-admin-portal .crm-card__body {
+	padding: var(--cpa-card-body-pad-y, 14px) var(--cpa-card-body-pad-x, 16px);
+}

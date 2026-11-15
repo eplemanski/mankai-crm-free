@@ -1,0 +1,237 @@
+body.cp-admin-portal #cp-cal-golden-hour-modal.cp-cal-golden-hour-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 120560;
+	display: none;
+	box-sizing: border-box;
+	font-family: Montserrat, var(--cpa-font-body), system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+body.cp-admin-portal #cp-cal-golden-hour-modal.cp-cal-golden-hour-modal[style*="flex"] {
+	display: flex !important;
+}
+
+body.cp-admin-portal #cp-cal-golden-hour-modal .cp-cal-modal__overlay {
+	position: absolute;
+	inset: 0;
+}
+
+body.cp-admin-portal #cp-cal-golden-hour-modal .cp-cal-modal__content {
+
+	--cp-popup-w: 480px;
+
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal #cp-cal-golden-hour-modal .cp-cal-modal__header {
+	min-width: 0;
+}
+
+body.cp-admin-portal #cp-cal-golden-hour-modal .cp-cal-modal__close {
+	cursor: pointer;
+	transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+body.cp-admin-portal #cp-cal-golden-hour-modal .cp-cal-modal__close:hover {
+	background: #f8fafc;
+	border-color: #cbd5e1;
+	color: var(--cpa-text, #0a0a0a);
+}
+
+body.cp-admin-portal #cp-cal-golden-hour-modal .cp-cal-modal__body {
+	-webkit-overflow-scrolling: touch;
+}
+
+body.cp-admin-portal #cp-cal-golden-hour-modal .cp-cal-golden-hour__loading {
+	margin: 16px 0 0;
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--cpa-text-muted, #64748b);
+}
+
+body.cp-admin-portal #cp-cal-golden-hour-modal .cp-cal-gh-modal {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+body.cp-admin-portal #cp-cal-golden-hour-modal .cp-cal-gh-modal__crest {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 0 -20px 0;
+	padding: 4px 10px 8px 20px;
+	min-height: 148px;
+	background: #fff;
+}
+
+body.cp-admin-portal #cp-cal-golden-hour-modal .cp-cal-gh-modal__crest-copy {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: center;
+	gap: 6px;
+	min-width: 0;
+	flex: 1 1 auto;
+}
+
+body.cp-admin-portal #cp-cal-golden-hour-modal .cp-cal-gh-modal__crest-art {
+	display: block;
+	width: 136px;
+	height: auto;
+	max-height: 136px;
+	flex: 0 0 136px;
+	object-fit: contain;
+	object-position: center bottom;
+	pointer-events: none;
+	user-select: none;
+	background: transparent;
+}
+
+body.cp-admin-portal #cp-cal-golden-hour-modal .cp-cal-gh-modal__date {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 750;
+	letter-spacing: -0.02em;
+	line-height: 1.25;
+	color: #9a3412;
+}
+
+body.cp-admin-portal #cp-cal-golden-hour-modal .cp-cal-gh-modal__intro {
+	margin: 0;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1.4;
+	color: #78716c;
+}
+
+body.cp-admin-portal #cp-cal-golden-hour-modal .cp-cal-gh-modal__daylight {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px 16px;
+	padding: 0 0 14px;
+	border-bottom: 1px solid #e8ecf1;
+}
+
+body.cp-admin-portal #cp-cal-golden-hour-modal .cp-cal-gh-modal__stat {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	min-width: 0;
+}
+
+body.cp-admin-portal #cp-cal-golden-hour-modal .cp-cal-gh-modal__stat-label {
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1.2;
+	color: #b45309;
+}
+
+body.cp-admin-portal #cp-cal-golden-hour-modal .cp-cal-gh-modal__stat-value {
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 1.25;
+	color: var(--cpa-text, #0a0a0a);
+}
+
+body.cp-admin-portal #cp-cal-golden-hour-modal .cp-cal-gh-modal__sections {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px;
+}
+
+body.cp-admin-portal #cp-cal-golden-hour-modal .cp-cal-gh-modal__block {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 0;
+	border: none;
+	background: transparent;
+	min-width: 0;
+}
+
+body.cp-admin-portal #cp-cal-golden-hour-modal .cp-cal-gh-modal__block-title {
+	margin: 0;
+	font-size: 12px;
+	font-weight: 750;
+	line-height: 1.2;
+	color: var(--cpa-text, #0a0a0a);
+}
+
+body.cp-admin-portal #cp-cal-golden-hour-modal .cp-cal-gh-modal__line {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+body.cp-admin-portal #cp-cal-golden-hour-modal .cp-cal-gh-modal__line-label {
+	font-size: 11px;
+	font-weight: 650;
+	line-height: 1.2;
+	color: var(--cpa-text-muted, #64748b);
+}
+
+body.cp-admin-portal #cp-cal-golden-hour-modal .cp-cal-gh-modal__line--golden .cp-cal-gh-modal__line-label {
+	color: #b45309;
+}
+
+body.cp-admin-portal #cp-cal-golden-hour-modal .cp-cal-gh-modal__line--blue .cp-cal-gh-modal__line-label {
+	color: #2563eb;
+}
+
+body.cp-admin-portal #cp-cal-golden-hour-modal .cp-cal-gh-modal__line-value {
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.35;
+	color: var(--cpa-text, #0a0a0a);
+}
+
+body.cp-admin-portal #cp-cal-golden-hour-modal .cp-cal-gh-modal__note {
+	margin: 0;
+	font-size: 11px;
+	font-weight: 500;
+	line-height: 1.4;
+	color: var(--cpa-text-muted, #94a3b8);
+}
+
+body.cp-admin-portal #cp-cal-golden-hour-modal .cp-cal-gh-modal__credit {
+	color: inherit;
+	text-decoration: underline;
+	white-space: nowrap;
+}
+
+body.cp-admin-portal #cp-cal-golden-hour-modal .cp-cal-gh-modal__credit:hover {
+	color: var(--cpa-text, #0a0a0a);
+}
+
+body.cp-admin-portal #cp-cal-golden-hour-modal .cp-cal-golden-hour__err {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.45;
+	color: #b91c1c;
+}
+
+body.cp-admin-portal #cp-cal-golden-hour-modal .cp-cal-golden-hour__settings {
+	margin: 10px 0 0;
+}
+
+@media (max-width: 420px) {
+
+	body.cp-admin-portal #cp-cal-golden-hour-modal .cp-cal-gh-modal__sections {
+		grid-template-columns: 1fr;
+	}
+
+	body.cp-admin-portal #cp-cal-golden-hour-modal .cp-cal-gh-modal__crest {
+		min-height: 128px;
+		padding-right: 6px;
+	}
+
+	body.cp-admin-portal #cp-cal-golden-hour-modal .cp-cal-gh-modal__crest-art {
+		width: 110px;
+		max-height: 110px;
+		flex-basis: 110px;
+	}
+}

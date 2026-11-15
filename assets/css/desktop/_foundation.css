@@ -1,0 +1,16 @@
+body.cp-admin-portal,
+.cp-admin-portal {
+	background: var(--ds-surface-page);
+	font-family: 'Montserrat', var(--cpa-font-body), system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+	color: var(--ds-text);
+}
+
+body.cp-admin-portal .wrap.admin-page-layout,
+body.cp-admin-portal .cp-admin-wrap {
+	background: var(--ds-surface-page);
+}
+
+body.cp-admin-portal .ds-section {
+	border: none;
+	background: transparent;
+}

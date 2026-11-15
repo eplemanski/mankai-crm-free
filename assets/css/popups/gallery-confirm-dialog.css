@@ -1,0 +1,242 @@
+body.cp-admin-portal .cp-choice-dialog[data-cp-g-ask] {
+	z-index: var(--ds-popup-z-dialog, 500200);
+}
+
+body.cp-admin-portal .cp-g-confirm__summary {
+
+	--cpk-ink: var(--cpa-text, #0a0a0a);
+	--cpk-muted: #64748b;
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	min-height: 56px;
+	padding: 7px 12px;
+	background: #fff;
+	border: 1px solid var(--cpa-card-border, #e5e5e5);
+	border-radius: 12px;
+}
+
+body.cp-admin-portal .cp-g-confirm__cover {
+	flex: 0 0 40px;
+	width: 40px;
+	height: 40px;
+	overflow: hidden;
+	background: #e5e7eb;
+	border-radius: 8px;
+}
+
+body.cp-admin-portal .cp-g-confirm__cover img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+body.cp-admin-portal .cp-g-confirm__cover--none {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #fff;
+	background: var(--ds-pill-neutral-bg, #475569);
+}
+
+body.cp-admin-portal .cp-g-confirm__gallery {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+body.cp-admin-portal .cp-g-confirm__name,
+body.cp-admin-portal .cp-g-confirm__meta {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+body.cp-admin-portal .cp-g-confirm__name {
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1.3;
+	color: var(--cpa-text, #0a0a0a);
+}
+
+body.cp-admin-portal .cp-g-confirm__meta {
+	font-size: 12.5px;
+	line-height: 1.3;
+	color: #64748b;
+}
+
+body.cp-admin-portal .cp-g-confirm__client {
+	display: flex;
+	flex: 0 0 auto;
+	gap: 8px;
+	align-items: center;
+	min-width: 0;
+	max-width: 46%;
+	padding-left: 12px;
+	border-left: 1px solid var(--cpa-card-border, #e5e5e5);
+}
+
+body.cp-admin-portal .cp-g-confirm__rows {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin: 18px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+body.cp-admin-portal .cp-g-confirm__row {
+	display: flex;
+	gap: 12px;
+	align-items: flex-start;
+	margin: 0;
+}
+
+body.cp-admin-portal .cp-g-confirm__badge {
+	display: flex;
+	flex: 0 0 28px;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	color: #fff;
+	background: var(--ds-pill-neutral-bg, #475569);
+	border-radius: 50%;
+}
+
+body.cp-admin-portal .cp-g-confirm__badge .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	line-height: 1;
+}
+
+body.cp-admin-portal .cp-g-confirm__badge--blue {
+	background: var(--ds-pill-info-bg, #2563eb);
+}
+
+body.cp-admin-portal .cp-g-confirm__badge--green {
+	background: var(--ds-pill-success-bg, #15803d);
+}
+
+body.cp-admin-portal .cp-g-confirm__badge--amber {
+	background: var(--ds-pill-warning-bg, #b45309);
+}
+
+body.cp-admin-portal .cp-g-confirm__badge--purple {
+	background: var(--ds-pill-accent-bg, #6d28d9);
+}
+
+body.cp-admin-portal .cp-g-confirm__badge--red {
+	background: var(--ds-pill-danger-bg, #dc2626);
+}
+
+body.cp-admin-portal .cp-g-confirm__words {
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+	min-width: 0;
+	padding-top: 4px;
+}
+
+body.cp-admin-portal .cp-g-confirm__line {
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.4;
+	color: var(--cpa-text, #0a0a0a);
+}
+
+body.cp-admin-portal .cp-g-confirm__more {
+	font-size: 12.5px;
+	line-height: 1.45;
+	color: #64748b;
+}
+
+body.cp-admin-portal .cp-g-send-note {
+	margin: 0;
+}
+
+body.cp-admin-portal .cp-choice-dialog .cp-g-confirm__rows + .cp-g-send-note {
+	margin-top: 20px;
+}
+
+body.cp-admin-portal .cp-g-send-note__head {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin: 0 0 8px;
+}
+
+body.cp-admin-portal .cp-g-send-note__label {
+	margin: 0;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	line-height: 1.4;
+	color: var(--cpa-text, #0a0a0a);
+}
+
+body.cp-admin-portal .cp-g-send-note__tag {
+	flex: 0 0 auto;
+	padding: 2px 9px;
+	font-size: 11px;
+	font-weight: 700;
+	line-height: 1.3;
+	color: #fff;
+	background: var(--ds-pill-neutral-bg, #475569);
+	border-radius: 999px;
+}
+
+body.cp-admin-portal .cp-g-send-note__box {
+	position: relative;
+}
+
+body.cp-admin-portal .cp-g-send-note__box .cp-g-send-note__text {
+	display: block;
+	width: 100%;
+	max-height: 164px;
+	overflow-y: auto;
+	resize: none;
+}
+
+body.cp-admin-portal .cp-g-send-note__count {
+	position: absolute;
+	right: 12px;
+	bottom: -8px;
+	padding: 0 6px;
+	font-size: 11px;
+	line-height: 16px;
+	color: #64748b;
+	pointer-events: none;
+	background: #fff;
+	border-radius: 999px;
+}
+
+body.cp-admin-portal .cp-g-send-note__hint {
+	display: block;
+	margin: 6px 0 0;
+	font-size: 12px;
+	line-height: 1.4;
+	color: #64748b;
+}
+
+@media (max-width: 640px) {
+
+	body.cp-admin-portal .cp-g-confirm__summary {
+		flex-wrap: wrap;
+	}
+
+	body.cp-admin-portal .cp-g-confirm__gallery {
+		flex-basis: calc(100% - 52px);
+	}
+
+	body.cp-admin-portal .cp-g-confirm__client {
+		flex: 1 1 100%;
+		max-width: none;
+		padding: 8px 0 0;
+		border-top: 1px solid var(--cpa-card-border, #e5e5e5);
+		border-left: 0;
+	}
+}

@@ -1,0 +1,315 @@
+html body.cp-admin-portal.cp-admin-portal--website-blog-categories,
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries-categories,
+html body.cp-admin-portal.cp-admin-portal--website-session-offerings-categories,
+html body.cp-admin-portal.cp-admin-portal--session-type-categories,
+html body.cp-admin-portal.cp-admin-portal--website-blog-archives,
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries-archives,
+html body.cp-admin-portal.cp-admin-portal--website-session-offerings-archives,
+html body.cp-admin-portal.cp-admin-portal--session-type-archive,
+html body.cp-admin-portal.cp-admin-portal--todo-templates {
+	--cpa-bg: #ffffff;
+	--cp-sv-page-bg: #ffffff;
+	--cp-tax-gutter: var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px));
+	--cp-tax-cell-pad-x: 16px;
+	--cp-tax-row-pad-y: 16px;
+	--cp-tax-divider: rgba(15, 23, 42, 0.06);
+	--cp-tax-text-1: #0f172a;
+	--cp-tax-text-2: #64748b;
+	--cp-tax-text-3: #94a3b8;
+	--cp-tax-row-hover: #f8fafc;
+	background: #ffffff;
+}
+
+html body.cp-admin-portal.cp-admin-portal--website-blog-categories .cp-admin-portal-content,
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries-categories .cp-admin-portal-content,
+html body.cp-admin-portal.cp-admin-portal--website-session-offerings-categories .cp-admin-portal-content,
+html body.cp-admin-portal.cp-admin-portal--session-type-categories .cp-admin-portal-content,
+html body.cp-admin-portal.cp-admin-portal--website-blog-archives .cp-admin-portal-content,
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries-archives .cp-admin-portal-content,
+html body.cp-admin-portal.cp-admin-portal--website-session-offerings-archives .cp-admin-portal-content,
+html body.cp-admin-portal.cp-admin-portal--session-type-archive .cp-admin-portal-content,
+html body.cp-admin-portal.cp-admin-portal--todo-templates .cp-admin-portal-content {
+
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	background: #ffffff !important;
+}
+
+html body.cp-admin-portal.cp-admin-portal--website-blog-categories .cp-admin-portal-content > .cp-admin-wrap,
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries-categories .cp-admin-portal-content > .cp-admin-wrap,
+html body.cp-admin-portal.cp-admin-portal--website-session-offerings-categories .cp-admin-portal-content > .cp-admin-wrap,
+html body.cp-admin-portal.cp-admin-portal--session-type-categories .cp-admin-portal-content > .cp-admin-wrap,
+html body.cp-admin-portal.cp-admin-portal--website-blog-archives .cp-admin-portal-content > .cp-admin-wrap,
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries-archives .cp-admin-portal-content > .cp-admin-wrap,
+html body.cp-admin-portal.cp-admin-portal--website-session-offerings-archives .cp-admin-portal-content > .cp-admin-wrap,
+html body.cp-admin-portal.cp-admin-portal--session-type-archive .cp-admin-portal-content > .cp-admin-wrap,
+html body.cp-admin-portal.cp-admin-portal--todo-templates .cp-admin-portal-content > .cp-admin-wrap {
+	max-width: none !important;
+	width: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	box-sizing: border-box !important;
+	background: #ffffff !important;
+}
+
+html body.cp-admin-portal .wrap.cp-admin-wrap.mk-tax-manage--portal-shell,
+html body.cp-admin-portal .cp-admin-wrap.mk-tax-manage--portal-shell.mk-theme-cpt-wrap,
+html body.cp-admin-portal .cp-admin-wrap.mk-tax-manage--portal-shell.admin-page-layout,
+html body.cp-admin-portal.cp-admin-portal--website-blog-categories .cp-admin-portal-content .cp-admin-wrap.mk-theme-cpt-wrap.mk-tax-manage.cp-ap-list-page,
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries-categories .cp-admin-portal-content .cp-admin-wrap.mk-theme-cpt-wrap.mk-tax-manage.cp-ap-list-page,
+html body.cp-admin-portal.cp-admin-portal--website-session-offerings-categories .cp-admin-portal-content .cp-admin-wrap.mk-theme-cpt-wrap.mk-tax-manage.cp-ap-list-page,
+html body.cp-admin-portal.cp-admin-portal--session-type-categories .cp-admin-portal-content .cp-admin-wrap.mk-theme-cpt-wrap.mk-tax-manage.cp-ap-list-page,
+html body.cp-admin-portal.cp-admin-portal--website-blog-categories .cp-admin-portal-content .cp-admin-wrap.mk-theme-cpt-wrap.mk-tax-manage.cp-ap-list-page--fullbleed,
+html body.cp-admin-portal.cp-admin-portal--website-public-galleries-categories .cp-admin-portal-content .cp-admin-wrap.mk-theme-cpt-wrap.mk-tax-manage.cp-ap-list-page--fullbleed,
+html body.cp-admin-portal.cp-admin-portal--website-session-offerings-categories .cp-admin-portal-content .cp-admin-wrap.mk-theme-cpt-wrap.mk-tax-manage.cp-ap-list-page--fullbleed,
+html body.cp-admin-portal.cp-admin-portal--session-type-categories .cp-admin-portal-content .cp-admin-wrap.mk-theme-cpt-wrap.mk-tax-manage.cp-ap-list-page--fullbleed {
+	background: #ffffff !important;
+	background-color: #ffffff !important;
+	box-shadow: none !important;
+	border: none !important;
+	outline: none !important;
+	border-radius: 0 !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	max-width: none !important;
+	width: 100% !important;
+	box-sizing: border-box !important;
+}
+
+html body.cp-admin-portal .mk-tax-manage--portal-shell.mk-tax-manage {
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+	width: 100% !important;
+	max-width: none !important;
+	box-sizing: border-box !important;
+}
+
+html body.cp-admin-portal .mk-tax-manage--portal-shell .mk-portal-page-layout,
+html body.cp-admin-portal .mk-tax-manage--portal-shell .mk-portal-page-layout__main {
+	margin: 0 !important;
+	padding: 0 !important;
+	max-width: none !important;
+	width: 100% !important;
+}
+
+html body.cp-admin-portal .mk-tax-manage--portal-shell {
+	font-family: var(--cpa-font-body, Montserrat, "Segoe UI", system-ui, sans-serif) !important;
+}
+
+html body.cp-admin-portal .mk-tax-manage--portal-shell *:not(.dashicons):not(.dashicons-before):not(.cpbk-id) {
+	font-family: var(--cpa-font-body, Montserrat, "Segoe UI", system-ui, sans-serif) !important;
+}
+
+html body.cp-admin-portal .mk-tax-manage--portal-shell .dashicons,
+html body.cp-admin-portal .mk-tax-manage--portal-shell .dashicons-before {
+	font-family: dashicons !important;
+}
+
+html body.cp-admin-portal .mk-tax-manage--portal-shell .mk-tax-records-surface,
+html body.cp-admin-portal .mk-tax-manage--portal-shell .mk-tax-list-surface {
+	box-sizing: border-box !important;
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: none !important;
+	border-radius: 0 !important;
+	background: #ffffff !important;
+	box-shadow: none !important;
+	overflow: visible !important;
+	display: flex !important;
+	flex-direction: column !important;
+}
+
+html body.cp-admin-portal .mk-tax-manage--portal-shell .mk-tax-records-table-wrap,
+html body.cp-admin-portal .mk-tax-manage--portal-shell .crm-table-wrap.mk-tax-records-table-wrap {
+	border: none !important;
+	border-radius: 0 !important;
+	background: #ffffff !important;
+	box-shadow: none !important;
+
+	overflow-x: auto !important;
+	overflow-y: visible !important;
+	margin: 0 !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	box-sizing: border-box !important;
+	-webkit-overflow-scrolling: touch;
+}
+
+html body.cp-admin-portal .mk-tax-manage--portal-shell .mk-tax-records-table-wrap .cp-ap-list-body {
+	overflow: visible !important;
+	min-width: 0 !important;
+}
+
+html body.cp-admin-portal .mk-tax-manage--portal-shell .mk-tax-list-card.crm-card,
+html body.cp-admin-portal .mk-tax-manage--portal-shell .mk-tax-list-card,
+html body.cp-admin-portal .mk-tax-manage--portal-shell .mk-tax-list-card__body.crm-card__body,
+html body.cp-admin-portal .mk-tax-manage--portal-shell .mk-tax-list-card__body {
+	background: transparent !important;
+	border: none !important;
+	box-shadow: none !important;
+	margin: 0 !important;
+	border-radius: 0 !important;
+	padding: 0 !important;
+	overflow: visible !important;
+}
+
+html body.cp-admin-portal .mk-tax-manage--portal-shell .mk-tax-manage-table {
+	width: 100% !important;
+	min-width: 640px !important;
+	border-collapse: separate !important;
+	border-spacing: 0 !important;
+	background: transparent !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	overflow: visible !important;
+	box-sizing: border-box !important;
+	table-layout: auto !important;
+}
+
+html body.cp-admin-portal .mk-tax-manage--portal-shell .mk-tax-manage-table--session-split {
+	table-layout: auto !important;
+	width: 100% !important;
+}
+
+html body.cp-admin-portal .mk-tax-manage--portal-shell .mk-tax-manage-table--session-split thead th:nth-child(3),
+html body.cp-admin-portal .mk-tax-manage--portal-shell .mk-tax-manage-table--session-split tbody td:nth-child(3) {
+	width: 40% !important;
+}
+
+html body.cp-admin-portal .mk-tax-manage--portal-shell .mk-tax-manage-table--session-split thead th:nth-child(4),
+html body.cp-admin-portal .mk-tax-manage--portal-shell .mk-tax-manage-table--session-split tbody td:nth-child(4),
+html body.cp-admin-portal .mk-tax-manage--portal-shell .mk-tax-manage-table--session-split thead th:nth-child(5),
+html body.cp-admin-portal .mk-tax-manage--portal-shell .mk-tax-manage-table--session-split tbody td:nth-child(5) {
+	width: 1% !important;
+	text-align: center !important;
+	white-space: nowrap !important;
+}
+
+html body.cp-admin-portal .mk-tax-manage--portal-shell .mk-tax-manage-table--session-split thead th:nth-child(6),
+html body.cp-admin-portal .mk-tax-manage--portal-shell .mk-tax-manage-table--session-split tbody td.mk-tax-actions {
+	width: 1% !important;
+	min-width: 11.5rem !important;
+	white-space: nowrap !important;
+}
+
+html body.cp-admin-portal .mk-tax-manage--portal-shell .mk-tax-manage-table thead th {
+	padding: 10px var(--cp-tax-cell-pad-x) 12px !important;
+	font-size: 11px !important;
+	font-weight: 600 !important;
+	color: var(--cp-tax-text-1) !important;
+	background: transparent !important;
+	border: none !important;
+	border-top: none !important;
+	border-bottom: 1px solid var(--cp-tax-divider) !important;
+	vertical-align: bottom !important;
+	text-align: left !important;
+	white-space: nowrap !important;
+	box-sizing: border-box !important;
+}
+
+html body.cp-admin-portal .mk-tax-manage--portal-shell .mk-tax-manage-table thead th .dashicons,
+html body.cp-admin-portal .mk-tax-manage--portal-shell .mk-tax-manage-table thead th .mk-tax-th-label .dashicons {
+	display: none !important;
+}
+
+html body.cp-admin-portal .mk-tax-manage--portal-shell .mk-tax-manage-table tbody td {
+	padding: var(--cp-tax-row-pad-y) var(--cp-tax-cell-pad-x) !important;
+	vertical-align: middle !important;
+	border: none !important;
+	border-bottom: 1px solid var(--cp-tax-divider) !important;
+	background: transparent !important;
+	color: var(--cp-tax-text-1) !important;
+	font-size: 13.5px !important;
+	line-height: 1.4 !important;
+	text-align: left !important;
+	box-sizing: border-box !important;
+}
+
+html body.cp-admin-portal .mk-tax-manage--portal-shell .mk-tax-manage-table thead th:first-child,
+html body.cp-admin-portal .mk-tax-manage--portal-shell .mk-tax-manage-table tbody td:first-child {
+	padding-left: var(--cp-tax-gutter) !important;
+}
+
+html body.cp-admin-portal .mk-tax-manage--portal-shell .mk-tax-manage-table thead th:last-child,
+html body.cp-admin-portal .mk-tax-manage--portal-shell .mk-tax-manage-table tbody td:last-child {
+	padding-right: var(--cp-tax-gutter) !important;
+}
+
+html body.cp-admin-portal .mk-tax-manage--portal-shell .mk-tax-manage-table tbody tr:last-child td {
+	border-bottom: none !important;
+}
+
+html body.cp-admin-portal .mk-tax-manage--portal-shell .mk-tax-manage-table tbody tr:hover td {
+	background: var(--cp-tax-row-hover) !important;
+}
+
+html body.cp-admin-portal .mk-tax-manage--portal-shell .mk-tax-name {
+	font-weight: 600 !important;
+	color: var(--cp-tax-text-1) !important;
+}
+
+html body.cp-admin-portal .mk-tax-manage--portal-shell .mk-tax-desc {
+	color: var(--cp-tax-text-2) !important;
+}
+
+html body.cp-admin-portal .mk-tax-manage--portal-shell .mk-tax-count {
+	font-variant-numeric: tabular-nums !important;
+	color: var(--cp-tax-text-1) !important;
+}
+
+html body.cp-admin-portal .mk-tax-manage--portal-shell .cpbk-id {
+	display: inline !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace !important;
+	font-size: 12px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.02em !important;
+	line-height: 1.35 !important;
+	color: var(--cp-tax-text-1) !important;
+	word-break: break-word !important;
+}
+
+html body.cp-admin-portal .mk-tax-manage--portal-shell .mk-tax-manage-table tbody td.mk-tax-actions {
+	display: table-cell !important;
+	white-space: nowrap !important;
+	vertical-align: middle !important;
+	text-align: right !important;
+	width: 1% !important;
+	min-width: 10.5rem !important;
+}
+
+html body.cp-admin-portal .mk-tax-manage--portal-shell td.mk-tax-actions .cp-ap-row-actions {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: flex-end !important;
+	gap: 8px !important;
+	flex-wrap: nowrap !important;
+}
+
+html body.cp-admin-portal .crm-page-head__actions,
+html body.cp-admin-portal .cp-pe-header__actions {
+	gap: var(--cpa-btn-row-gap, 12px) !important;
+}
+
+html body.cp-admin-portal .mk-tax-manage-table td.mk-tax-name .mk-tax-name__text {
+	display: block;
+}
+
+html body.cp-admin-portal .mk-tax-manage-table td.mk-tax-name .mk-tax-name__slug {
+	display: block;
+	margin-top: 2px;
+	font-size: var(--crm-text-xs, 12px);
+	line-height: 1.4;
+	color: var(--cp-tax-text-2, #64748b);
+}
+
+html body.cp-admin-portal .mk-tax-manage-table tbody tr.cp-ap-st-row--inactive td {
+	color: var(--cp-tax-text-2, #64748b);
+}

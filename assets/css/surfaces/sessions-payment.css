@@ -1,0 +1,117 @@
+body.cp-admin-portal .cp-sv-side-panel__body .cp-sv-pay__parts {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-sv-pay__part {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	margin: 0;
+	padding: 12px 14px;
+	background: #fff;
+	border: 1px solid #e2e8f0;
+	border-radius: 12px;
+	cursor: pointer;
+	transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-sv-pay__part:hover {
+	border-color: #cbd5e1;
+}
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-sv-pay__part:has(.cp-sv-pay__radio:checked) {
+	background: #f1f5f9;
+	border-color: #cbd5e1;
+}
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-sv-pay__part:has(.cp-sv-pay__radio:disabled) {
+	border-color: #e2e8f0;
+	cursor: default;
+}
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-sv-pay__radio {
+	display: grid;
+	flex: 0 0 auto;
+	place-content: center;
+	width: 20px;
+	height: 20px;
+	margin: 0;
+	background: #fff;
+	border: 1.5px solid #94a3b8;
+	border-radius: 50%;
+	cursor: inherit;
+	appearance: none;
+}
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-sv-pay__radio::before {
+	width: 10px;
+	height: 10px;
+	background: #1d4ed8;
+	border-radius: 50%;
+	transform: scale(0);
+	transition: transform 0.12s ease;
+	content: "";
+}
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-sv-pay__radio:checked {
+	border-color: #1d4ed8;
+}
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-sv-pay__radio:checked::before {
+	transform: scale(1);
+}
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-sv-pay__radio:focus-visible {
+	outline: 2px solid #1d4ed8;
+	outline-offset: 2px;
+}
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-sv-pay__radio:disabled {
+	background: #f1f5f9;
+	border-color: #cbd5e1;
+}
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-sv-pay__part-text {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-sv-pay__part-title {
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.3;
+	color: #0f172a;
+}
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-sv-pay__part-status {
+	font-size: 12.5px;
+	font-weight: 500;
+	line-height: 1.3;
+	color: #64748b;
+}
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-sv-pay__part-status--late {
+	color: #b91c1c;
+}
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-sv-pay__part-amount {
+	flex: 0 0 auto;
+	font-size: 14px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	color: #0f172a;
+	white-space: nowrap;
+}
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-sv-pay__part--paid :is(.cp-sv-pay__part-title, .cp-sv-pay__part-amount) {
+	color: #64748b;
+}
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-sv-pay__part--paid .cp-sv-pay__part-status {
+	color: #15803d;
+}

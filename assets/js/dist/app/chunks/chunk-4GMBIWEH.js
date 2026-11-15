@@ -1,0 +1,1 @@
+import{a as n}from"./chunk-4ZR7AOYI.js";function t(c,e){let a=n(c);return[...c.children].filter(r=>r.id==="cp-ap-context-command-bar"||r.id==="cp-ap-context-command-bar-spacer").forEach(r=>r.remove()),e.forEach(r=>c.insertBefore(r,a)),e}export{t as a};

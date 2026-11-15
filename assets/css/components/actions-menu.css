@@ -1,0 +1,115 @@
+.cp-ws-split-menus .cp-ws-menupop {
+	position: relative;
+}
+
+.cp-ws-split-menus .cp-ws-menupop > summary {
+	list-style: none;
+	cursor: pointer;
+	gap: 6px;
+}
+
+.cp-ws-split-menus .cp-ws-menupop > summary::-webkit-details-marker {
+	display: none;
+}
+
+.cp-ws-split-menus .cp-ws-menupop__chevron {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 12px;
+	height: 12px;
+	flex: 0 0 12px;
+	line-height: 0;
+	transition: transform 0.16s ease;
+}
+
+.cp-ws-split-menus .cp-ws-menupop[open] > summary .cp-ws-menupop__chevron {
+	transform: rotate(180deg);
+}
+
+.cp-ws-split-menus .cp-ws-menupop__panel {
+	position: absolute;
+	top: calc(100% + 6px);
+	right: 0;
+	width: 228px;
+	padding: 6px;
+	background: #fff;
+	border: 1px solid var(--cpa-card-border, #e5e5e5);
+	border-radius: 12px;
+	box-shadow: var(--crm-shadow-overlay, 0 8px 24px rgba(0, 0, 0, 0.12));
+	z-index: 80;
+}
+
+.cp-ws-split-menus .cp-ws-menupop:not([open]) > .cp-ws-menupop__panel {
+	display: none;
+}
+
+.cp-ws-split-menus .cp-ws-menupop__item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	padding: 8px 10px;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	color: var(--cpa-text, #0a0a0a);
+	font: inherit;
+	font-size: 13px;
+	font-weight: 550;
+	text-align: left;
+	text-decoration: none;
+	box-sizing: border-box;
+	cursor: pointer;
+}
+
+.cp-ws-split-menus a.cp-ws-menupop__item,
+.cp-ws-split-menus a.cp-ws-menupop__item:visited {
+	color: var(--cpa-text, #0a0a0a);
+	text-decoration: none;
+}
+
+.cp-ws-split-menus .cp-ws-menupop__item .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	color: #64748b;
+}
+
+.cp-ws-split-menus .cp-ws-menupop__item:hover {
+	background: #f4f4f5;
+}
+
+.cp-ws-split-menus .cp-ws-menupop__item--danger,
+.cp-ws-split-menus a.cp-ws-menupop__item--danger {
+	color: #b91c1c;
+}
+
+.cp-ws-split-menus .cp-ws-menupop__item--danger .dashicons {
+	color: #b91c1c;
+}
+
+.cp-ws-split-menus .cp-ws-menupop__sep {
+	height: 1px;
+	margin: 5px 6px;
+	background: #eef0f3;
+}
+
+.cp-ap-context-command-bar .cp-ws-split-menus {
+	display: flex;
+	align-items: center;
+	flex: 0 0 auto;
+}
+
+@media (max-width: 600px) {
+
+	.cp-ap-context-command-bar .cp-ws-split-menus .cp-ws-menupop {
+		position: static;
+	}
+
+	.cp-ap-context-command-bar .cp-ws-split-menus .cp-ws-menupop__panel {
+		top: 100%;
+		right: 12px;
+		max-width: calc(100vw - 24px);
+	}
+}

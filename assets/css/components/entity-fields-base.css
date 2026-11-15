@@ -1,0 +1,17 @@
+body.cp-admin-portal .cp-pe-field-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 16px;
+}
+
+body.cp-admin-portal .cp-entity-panel-embed--questionnaire .cp-pu-update-shell--embed .cp-qv {
+	max-width: 100%;
+}
+
+@media (max-width: 1024px) {
+
+	body.cp-admin-portal .cp-pe-field-grid {
+		grid-template-columns: 1fr !important;
+		gap: 18px !important;
+	}
+}

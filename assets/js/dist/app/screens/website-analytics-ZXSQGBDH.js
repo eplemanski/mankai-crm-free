@@ -1,0 +1,1 @@
+import{a as t}from"../chunks/chunk-NKRTNQYR.js";import"../chunks/chunk-HGUILYOQ.js";import"../chunks/chunk-4ZR7AOYI.js";import"../chunks/chunk-5CJTZXW3.js";import"../chunks/chunk-Q4WGGRQN.js";import"../chunks/chunk-2DVFZMH7.js";function n(e){return t(e,"website-analytics")}export{n as start};

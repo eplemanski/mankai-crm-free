@@ -1,0 +1,119 @@
+body.cp-admin-portal .cp-sv-side-panel__body .cp-ep-activity-panel {
+	max-height: min(70vh, 640px);
+	overflow-y: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-ep-activity-panel__empty {
+	margin: 0;
+	color: #6b7280;
+	font-size: 13px;
+}
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-ep-activity-timeline {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-ep-activity-timeline__group {
+	margin: 0 0 22px;
+}
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-ep-activity-timeline__group:last-child {
+	margin-bottom: 0;
+}
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-ep-activity-timeline__day {
+	margin: 0 0 14px;
+	font-size: 12.5px;
+	font-weight: 700;
+	letter-spacing: 0.01em;
+	color: #475569;
+}
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-ep-activity-timeline__items {
+	position: relative;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-ep-activity-timeline__items::before {
+	content: "";
+	position: absolute;
+	top: 4px;
+	bottom: 4px;
+	left: 13px;
+	width: 2px;
+	background: #e2e8f0;
+}
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-ep-activity-timeline__row {
+	position: relative;
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 0 0 18px;
+}
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-ep-activity-timeline__row:last-child {
+	padding-bottom: 0;
+}
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-ep-activity-timeline__icon {
+	position: relative;
+	z-index: 1;
+	flex: 0 0 26px;
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-ep-activity-timeline__icon .dashicons {
+	color: #fff;
+	width: 14px;
+	height: 14px;
+	font-size: 14px;
+}
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-ep-activity-timeline__icon--blue { background: #3b82f6; }
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-ep-activity-timeline__icon--green { background: #059669; }
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-ep-activity-timeline__icon--amber { background: #d97706; }
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-ep-activity-timeline__icon--violet { background: #8b5cf6; }
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-ep-activity-timeline__icon--rose { background: #f43f5e; }
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-ep-activity-timeline__icon--slate { background: #64748b; }
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-ep-activity-timeline__main {
+	flex: 1 1 auto;
+	min-width: 0;
+	padding-top: 2px;
+}
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-ep-activity-timeline__title {
+	margin: 0;
+	font-size: 13.5px;
+	font-weight: 600;
+	color: #0f172a;
+}
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-ep-activity-timeline__time {
+	margin: 2px 0 0;
+	font-size: 12px;
+	color: #6b7280;
+}
+
+body.cp-admin-portal .cp-sv-side-panel__body .cp-ep-activity-timeline__desc {
+	margin: 4px 0 0;
+	font-size: 12.5px;
+	line-height: 1.4;
+	color: #475569;
+}

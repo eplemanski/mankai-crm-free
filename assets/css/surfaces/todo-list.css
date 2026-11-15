@@ -1,0 +1,187 @@
+body.cp-admin-portal.cp-admin-portal--sessions .cp-sv-wrap.cp-sv-view--focused .cp-todo__check {
+	display: inline-block;
+	flex: 0 0 18px;
+	width: 18px;
+	min-width: 18px;
+	height: 18px;
+	margin: 0;
+	padding: 0;
+	border: 2px solid #64748b;
+	border-radius: 5px;
+	background: #fff;
+	box-shadow: none;
+	cursor: pointer;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+body.cp-admin-portal.cp-admin-portal--sessions .cp-sv-wrap.cp-sv-view--focused .cp-todo__check::before {
+	content: none;
+}
+
+body.cp-admin-portal.cp-admin-portal--sessions .cp-sv-wrap.cp-sv-view--focused .cp-todo__check:checked {
+	border-color: #15803d;
+	background: #15803d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 12px 12px no-repeat;
+}
+
+body.cp-admin-portal.cp-admin-portal--sessions .cp-sv-wrap.cp-sv-view--focused .cp-todo__check:focus-visible {
+	outline: 2px solid #1d4ed8;
+	outline-offset: 2px;
+}
+
+body.cp-admin-portal.cp-admin-portal--sessions .cp-sv-wrap.cp-sv-view--focused .cp-todo__count {
+	font-size: 12px;
+	font-weight: 600;
+	color: #475569;
+}
+
+body.cp-admin-portal.cp-admin-portal--sessions .cp-sv-wrap.cp-sv-view--focused .cp-todo__list {
+	display: flex;
+	flex-direction: column;
+	margin: 0 0 10px;
+	padding: 0;
+	list-style: none;
+}
+
+body.cp-admin-portal.cp-admin-portal--sessions .cp-sv-wrap.cp-sv-view--focused .cp-todo__row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 8px 0;
+	border-top: 1px solid #f1f5f9;
+}
+
+body.cp-admin-portal.cp-admin-portal--sessions .cp-sv-wrap.cp-sv-view--focused .cp-todo__row:first-child {
+	padding-top: 2px;
+	border-top: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--sessions .cp-sv-wrap.cp-sv-view--focused .cp-todo__label {
+	display: flex;
+	flex: 1 1 auto;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+	margin: 0;
+	cursor: pointer;
+}
+
+body.cp-admin-portal.cp-admin-portal--sessions .cp-sv-wrap.cp-sv-view--focused .cp-todo__title {
+	min-width: 0;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.35;
+	color: #0f172a;
+	overflow-wrap: anywhere;
+}
+
+body.cp-admin-portal.cp-admin-portal--sessions .cp-sv-wrap.cp-sv-view--focused .cp-todo__row.is-done .cp-todo__title {
+	color: #64748b;
+	text-decoration: line-through;
+}
+
+body.cp-admin-portal.cp-admin-portal--sessions .cp-sv-wrap.cp-sv-view--focused .cp-todo__pill {
+	flex: 0 0 auto;
+	padding: 2px 8px;
+	font-size: 10.5px;
+	font-weight: 650;
+}
+
+body.cp-admin-portal.cp-admin-portal--sessions .cp-sv-wrap.cp-sv-view--focused .cp-todo__remove {
+	display: grid;
+	flex: 0 0 24px;
+	place-items: center;
+	width: 24px;
+	height: 24px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: #fff;
+	font-size: 17px;
+	line-height: 1;
+	color: #64748b;
+	cursor: pointer;
+}
+
+body.cp-admin-portal.cp-admin-portal--sessions .cp-sv-wrap.cp-sv-view--focused .cp-todo__remove:hover,
+body.cp-admin-portal.cp-admin-portal--sessions .cp-sv-wrap.cp-sv-view--focused .cp-todo__remove:focus-visible {
+	background: #be123c;
+	color: #fff;
+}
+
+body.cp-admin-portal.cp-admin-portal--sessions .cp-sv-wrap.cp-sv-view--focused .cp-todo__apply {
+	margin: 0 0 10px;
+}
+
+body.cp-admin-portal.cp-admin-portal--sessions .cp-sv-wrap.cp-sv-view--focused .cp-todo__add {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	padding: 3px 3px 3px 12px;
+	border: 1px solid #cbd5e1;
+	border-radius: 999px;
+	background: #fff;
+}
+
+body.cp-admin-portal.cp-admin-portal--sessions .cp-sv-wrap.cp-sv-view--focused .cp-todo__add:focus-within {
+	border-color: #1d4ed8;
+}
+
+body.cp-admin-portal.cp-admin-portal--sessions .cp-sv-wrap.cp-sv-view--focused .cp-todo__add-input {
+	flex: 1 1 auto;
+	width: auto;
+	min-width: 0;
+	height: 30px;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	font-size: 13px;
+	color: #0f172a;
+	outline: none;
+}
+
+body.cp-admin-portal.cp-admin-portal--sessions .cp-sv-wrap.cp-sv-view--focused .cp-todo__add-input::placeholder {
+	color: #64748b;
+	opacity: 1;
+}
+
+body.cp-admin-portal.cp-admin-portal--sessions .cp-sv-wrap.cp-sv-view--focused .cp-todo__add-btn {
+	flex: 0 0 auto;
+	height: 30px;
+	margin: 0;
+	padding: 0 14px;
+	border: 0;
+	border-radius: 999px;
+	background: #15803d;
+	font-size: 12.5px;
+	font-weight: 700;
+	color: #fff;
+	cursor: pointer;
+}
+
+body.cp-admin-portal.cp-admin-portal--sessions .cp-sv-wrap.cp-sv-view--focused .cp-todo__add-btn:hover,
+body.cp-admin-portal.cp-admin-portal--sessions .cp-sv-wrap.cp-sv-view--focused .cp-todo__add-btn:focus-visible {
+	background: #166534;
+}
+
+body.cp-admin-portal.cp-admin-portal--sessions .cp-sv-wrap.cp-sv-view--focused .cp-todo.is-busy {
+	cursor: progress;
+}
+
+body.cp-admin-portal.cp-admin-portal--sessions .cp-sv-wrap.cp-sv-view--focused .cp-todo.is-busy :is(input, button) {
+	pointer-events: none;
+}
+
+body.cp-admin-portal.cp-admin-portal--sessions .cp-sv-wrap.cp-sv-view--focused .cp-todo__error {
+	margin: 8px 0 0;
+	font-size: 12.5px;
+	font-weight: 600;
+	color: #b91c1c;
+}

@@ -1,0 +1,181 @@
+body.cp-admin-portal .cp-shell-popup--dialog .mk-tax-modal-field-row {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+	align-items: start;
+}
+
+body.cp-admin-portal .cp-shell-popup--dialog .mk-tax-modal-field-row--with-hero {
+	grid-template-columns: minmax(168px, 210px) minmax(0, 1fr);
+	gap: 14px;
+	align-items: stretch;
+}
+
+body.cp-admin-portal .cp-shell-popup--dialog .mk-tax-modal-field-col {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	min-width: 0;
+}
+
+body.cp-admin-portal .cp-shell-popup--dialog .mk-tax-modal-field-row--with-hero > .cp-pe-field {
+	display: flex;
+	flex-direction: column;
+	min-height: 100%;
+}
+
+body.cp-admin-portal .cp-shell-popup--dialog .mk-tax-modal-hero-field {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-height: 0;
+}
+
+body.cp-admin-portal .cp-shell-popup--dialog .mk-featured-card {
+	position: relative;
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 0;
+	overflow: hidden;
+	background: #f8fafc;
+	border: 1px solid #d9dee6;
+	border-radius: 12px;
+}
+
+body.cp-admin-portal .cp-shell-popup--dialog .mk-featured-card__surface {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	width: 100%;
+	min-height: 0;
+	padding: 0;
+	margin: 0;
+	font: inherit;
+	color: inherit;
+	text-align: left;
+	cursor: pointer;
+	background: transparent;
+	border: 0;
+}
+
+body.cp-admin-portal .cp-shell-popup--dialog .mk-featured-card__preview {
+	position: relative;
+	display: block;
+	flex: 1;
+	width: 100%;
+	height: auto;
+	min-height: 110px;
+	margin: 0;
+	overflow: hidden;
+	background: #e2e8f0;
+}
+
+body.cp-admin-portal .cp-shell-popup--dialog .mk-featured-card__preview img {
+	position: absolute;
+	inset: 0;
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	max-height: none;
+	margin: 0;
+	object-fit: cover;
+	object-position: center;
+	border: 0;
+	border-radius: 0;
+}
+
+body.cp-admin-portal .cp-shell-popup--dialog .mk-featured-card__empty {
+	position: absolute;
+	inset: 0;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	align-items: center;
+	justify-content: center;
+	padding: 12px 10px;
+	color: #334155;
+}
+
+body.cp-admin-portal .cp-shell-popup--dialog .mk-featured-card__empty svg {
+	width: 22px;
+	height: 22px;
+}
+
+body.cp-admin-portal .cp-shell-popup--dialog .mk-featured-card__empty-label {
+	font-size: 0.75rem;
+	font-weight: 600;
+	color: #0f172a;
+	text-align: center;
+}
+
+body.cp-admin-portal .cp-shell-popup--dialog .mk-featured-card__cta {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	justify-content: center;
+	min-height: 34px;
+	padding: 0 12px;
+	font-size: 0.6875rem;
+	font-weight: 650;
+	color: #0a0a0a;
+	background: #fff;
+	border-top: 1px solid #e2e8f0;
+}
+
+body.cp-admin-portal .cp-shell-popup--dialog .mk-featured-card__surface:hover .mk-featured-card__cta {
+	background: #f1f5f9;
+}
+
+body.cp-admin-portal .cp-shell-popup--dialog .mk-featured-card__remove {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	z-index: 2;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	color: #fff;
+	cursor: pointer;
+	background: #ef4444;
+	border: 0;
+	border-radius: 50%;
+}
+
+body.cp-admin-portal .cp-shell-popup--dialog .mk-featured-card__remove:hover {
+	background: #b91c1c;
+}
+
+body.cp-admin-portal .cp-shell-popup--dialog .mk-featured-card__remove .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	line-height: 1;
+}
+
+body.cp-admin-portal .cp-shell-popup--dialog .mk-featured-card__remove[hidden],
+body.cp-admin-portal .cp-shell-popup--dialog .mk-featured-card.is-empty .mk-featured-card__remove {
+	display: none;
+}
+
+@media (max-width: 560px) {
+
+	body.cp-admin-portal .cp-shell-popup--dialog .mk-tax-modal-field-row,
+	body.cp-admin-portal .cp-shell-popup--dialog .mk-tax-modal-field-row--with-hero {
+		grid-template-columns: 1fr;
+	}
+
+	body.cp-admin-portal .cp-shell-popup--dialog .mk-featured-card__preview {
+		flex: none;
+		min-height: 0;
+		aspect-ratio: 16 / 10;
+	}
+}

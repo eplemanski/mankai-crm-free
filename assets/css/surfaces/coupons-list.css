@@ -1,0 +1,405 @@
+body.cp-admin-portal.cp-admin-portal--coupons {
+	--cpa-bg: #ffffff;
+	--cp-sv-page-bg: #ffffff;
+	--cp-sv-text-1: #0a0a0a;
+	--cp-sv-text-2: #3f3f46;
+	--cp-sv-text-3: #5c6673;
+	--cp-sv-surface-card: #ffffff;
+	--cp-sv-surface-inset: #ffffff;
+	--cp-sv-border-strong: rgba(15, 23, 42, 0.08);
+	--cp-sv-divider: rgba(15, 23, 42, 0.06);
+	--cp-cpn-gutter: var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px));
+	--cpa-content-max-width: none;
+	background: #ffffff;
+}
+
+body.cp-admin-portal.cp-admin-portal--coupons .cp-admin-portal-content {
+	background: #ffffff !important;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	--cpa-portal-pad-x: 0px;
+}
+
+body.cp-admin-portal.cp-admin-portal--coupons .cp-admin-portal-header {
+	padding-left: var(--cp-cpn-gutter, clamp(14px, 1.75vw, 28px));
+	padding-right: var(--cp-cpn-gutter, clamp(14px, 1.75vw, 28px));
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--coupons .cp-admin-portal-content .cp-admin-wrap.cp-coupons-list-page,
+body.cp-admin-portal.cp-admin-portal--coupons .cp-admin-portal-content > .cp-admin-wrap {
+	background: #ffffff !important;
+	max-width: none !important;
+	width: 100% !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--coupons .cp-admin-portal-content > .cp-ap-context-command-bar.cp-ap-context-command-bar--shell-dark + .cp-admin-wrap {
+	margin-top: 0 !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--coupons .cp-admin-portal-content > .cp-ap-context-command-bar,
+body.cp-admin-portal.cp-admin-portal--coupons .cp-admin-portal-content > .cp-ap-context-command-bar.cp-ap-context-command-bar--coupons-hub {
+	--cp-ap-cmd-pad-x: var(--cp-cpn-gutter);
+	padding-left: var(--cp-cpn-gutter) !important;
+	padding-right: var(--cp-cpn-gutter) !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--coupons .cp-ap-context-command-bar--coupons-hub .cp-hub-shell-row--title {
+	padding-left: var(--cp-cpn-gutter);
+	padding-right: var(--cp-cpn-gutter);
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--coupons .cp-ap-context-command-bar--coupons-hub .cp-projects-shell-title-rail__lead.cp-cpn-hub-search-lead,
+body.cp-admin-portal.cp-admin-portal--coupons .cp-ap-context-command-bar--coupons-hub .cp-cpn-hub-search-lead {
+	display: flex !important;
+	align-items: center;
+	justify-content: flex-start;
+	justify-self: start;
+	min-width: 0;
+	max-width: 300px;
+	width: 100%;
+	visibility: visible;
+	opacity: 1;
+}
+
+body.cp-admin-portal.cp-admin-portal--coupons .cp-ap-context-command-bar--coupons-hub .cp-cpn-hub-search {
+	flex: 1 1 auto;
+	width: 100%;
+	max-width: 300px;
+	min-width: 160px;
+	margin: 0;
+	display: flex !important;
+	align-items: center;
+	gap: 0;
+	height: 30px;
+	padding: 0 4px 0 2px;
+	border: 1px solid var(--cpa-input-border, #e2e8f0) !important;
+	border-radius: 9999px;
+	background: #fff !important;
+	box-shadow: none !important;
+	box-sizing: border-box;
+	overflow: hidden;
+}
+
+body.cp-admin-portal.cp-admin-portal--coupons .cp-ap-context-command-bar--coupons-hub .cp-cpn-hub-search:focus-within {
+	border-color: var(--cpa-input-focus-border, #94a3b8) !important;
+	background: #fff !important;
+	box-shadow: var(--cpa-input-focus-ring, 0 0 0 3px rgba(15, 23, 42, 0.06)) !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--coupons .cp-ap-context-command-bar--coupons-hub .cp-cpn-hub-search .cp-cpn-search-icon {
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 26px;
+	height: 26px;
+	margin: 0;
+	padding: 0;
+	border: none !important;
+	border-radius: 8px;
+	background: transparent !important;
+	box-shadow: none !important;
+	color: #64748b;
+	cursor: pointer;
+}
+
+body.cp-admin-portal.cp-admin-portal--coupons .cp-ap-context-command-bar--coupons-hub .cp-cpn-hub-search .cp-cpn-search-icon .dashicons {
+	font-size: 14px;
+	width: 14px;
+	height: 14px;
+	line-height: 1;
+}
+
+body.cp-admin-portal.cp-admin-portal--coupons .cp-ap-context-command-bar--coupons-hub .cp-cpn-hub-search .cp-cpn-search-input,
+body.cp-admin-portal.cp-admin-portal--coupons .cp-ap-context-command-bar--coupons-hub .cp-cpn-hub-search .cp-admin-filter-search__input {
+	flex: 1 1 auto;
+	min-width: 0;
+	height: 28px;
+	padding: 0 8px 0 0 !important;
+	margin: 0;
+	border: none !important;
+	border-radius: 0;
+	background: transparent !important;
+	box-shadow: none !important;
+	outline: none !important;
+	font: inherit;
+	font-size: 12px;
+	color: #0f172a !important;
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--coupons .cp-ap-context-command-bar--coupons-hub .cp-cpn-hub-search .cp-cpn-search-input::placeholder,
+body.cp-admin-portal.cp-admin-portal--coupons .cp-ap-context-command-bar--coupons-hub .cp-cpn-hub-search .cp-admin-filter-search__input::placeholder {
+	color: #94a3b8;
+}
+
+body.cp-admin-portal.cp-admin-portal--coupons .cp-ap-context-command-bar--coupons-hub .cp-cpn-hub-search .cp-cpn-search-input:focus,
+body.cp-admin-portal.cp-admin-portal--coupons .cp-ap-context-command-bar--coupons-hub .cp-cpn-hub-search .cp-admin-filter-search__input:focus {
+	outline: none;
+	box-shadow: none !important;
+	color: #0f172a !important;
+}
+
+@media (max-width: 900px) {
+
+	body.cp-admin-portal.cp-admin-portal--coupons .cp-ap-context-command-bar--coupons-hub .cp-cpn-hub-search-lead {
+		max-width: 220px;
+	}
+}
+
+body.cp-admin-portal.cp-admin-portal--coupons .cp-ap-context-command-bar--coupons-hub .cp-cpn-new-coupon.cp-ap-context-command-bar__item--primary {
+	height: 34px !important;
+	min-height: 34px !important;
+	max-height: 34px !important;
+	padding: 0 12px !important;
+	gap: 6px !important;
+	font-size: 12px !important;
+	background: #2563eb !important;
+	border: 1px solid #1d4ed8 !important;
+	color: #fff !important;
+	-webkit-text-fill-color: #fff !important;
+	box-shadow: var(--cpa-btn-primary-shadow, none) !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--coupons .cp-ap-context-command-bar--coupons-hub .cp-cpn-new-coupon.cp-ap-context-command-bar__item--primary:hover {
+	background: #1d4ed8 !important;
+	border-color: #1d4ed8 !important;
+	color: #fff !important;
+	-webkit-text-fill-color: #fff !important;
+	box-shadow: var(--cpa-btn-primary-shadow-hover, none) !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--coupons .cp-ap-context-command-bar--coupons-hub .cp-cpn-new-coupon.cp-ap-context-command-bar__item--primary .dashicons {
+	width: 14px !important;
+	height: 14px !important;
+	font-size: 14px !important;
+	color: rgba(255, 255, 255, 0.95) !important;
+	opacity: 1;
+}
+
+.cp-admin-wrap.cp-coupons-list-page,
+.cp-admin-wrap.cp-cpn-page {
+	--cp-cpl-page-head-mt: 0;
+	--cp-cpl-page-head-mb: 20px;
+	--cp-cpl-code-font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+	--cp-cpl-code-font-weight: 600;
+	--cp-cpl-code-letter-spacing: 0.02em;
+	--cp-cpl-divider: rgba(15, 23, 42, 0.06);
+	--cp-cpl-text-1: var(--ds-text, #0f172a);
+	--cp-cpl-text-2: var(--ds-text-muted, #64748b);
+	--cp-cpl-text-3: var(--ds-text-dim, #94a3b8);
+	--cp-cpl-row-hover: #f8fafc;
+	--cp-cpn-gutter: var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px));
+	--cp-cpn-cell-pad-x: 16px;
+	--cp-cpn-row-pad-y: 16px;
+	--cp-cpn-divider: var(--cp-cpl-divider);
+	--cp-cpn-text-1: var(--cp-cpl-text-1);
+	--cp-cpn-text-2: var(--cp-cpl-text-2);
+	--cp-cpn-text-3: var(--cp-cpl-text-3);
+	--cp-cpn-row-hover: var(--cp-cpl-row-hover);
+	--cp-sv-border-strong: rgba(15, 23, 42, 0.08);
+	--cp-sv-divider: rgba(15, 23, 42, 0.06);
+	--ts-shadow-card: none;
+	--ts-border: rgba(15, 23, 42, 0.08);
+	--ts-border-strong: rgba(15, 23, 42, 0.08);
+	--ts-radius-card: 8px;
+}
+
+body.cp-admin-portal.cp-admin-portal--coupons .cp-admin-portal-content .cp-admin-wrap.cp-coupons-list-page--fullbleed,
+body.wp-admin .wrap.cp-coupons-list-page--fullbleed {
+	max-width: none !important;
+	width: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--coupons .cp-coupons-list-page--fullbleed > .cp-ap-list-page-head,
+body.wp-admin .wrap.cp-coupons-list-page--fullbleed > .cp-ap-list-page-head {
+	margin: 0 !important;
+	padding: 0 !important;
+	min-height: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--coupons .cp-cpn-page-head--portal-shell {
+	margin-bottom: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--coupons .cp-cpn-page-head--portal-shell .cp-ap-list-title-line {
+	margin-bottom: 0;
+	min-height: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--coupons .cp-coupons-list-page--fullbleed > .cp-cpn-records-surface,
+body.wp-admin .wrap.cp-coupons-list-page--fullbleed > .cp-cpn-records-surface {
+	margin-top: 0 !important;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	width: 100%;
+}
+
+body.cp-admin-portal.cp-admin-portal--coupons .cp-coupons-list-page .cp-cpn-records-table-wrap,
+body.wp-admin .wrap.cp-coupons-list-page .cp-cpn-records-table-wrap {
+	border: none !important;
+	border-radius: 0 !important;
+	background: #fff !important;
+	box-shadow: none !important;
+	overflow: visible !important;
+	box-sizing: border-box;
+	margin: 0 !important;
+	width: 100%;
+}
+
+body.cp-admin-portal.cp-admin-portal--coupons .cp-coupons-list-page .cp-cpn-records-table-wrap .cp-ap-list-body,
+body.wp-admin .wrap.cp-coupons-list-page .cp-cpn-records-table-wrap .cp-ap-list-body {
+	overflow: visible !important;
+}
+
+@media (min-width: 769px) {
+
+	body.cp-admin-portal.cp-admin-portal--coupons .cp-coupons-list-page .cp-cpn-card-table,
+	body.wp-admin .wrap.cp-coupons-list-page .cp-cpn-card-table,
+	body.cp-admin-portal.cp-admin-portal--coupons .cp-coupons-list-page #cp-cpn-coupons-table,
+	body.wp-admin .wrap.cp-coupons-list-page #cp-cpn-coupons-table {
+		border-collapse: separate;
+		border-spacing: 0;
+		width: 100%;
+		min-width: 760px;
+		background: transparent;
+		table-layout: auto;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--coupons .cp-coupons-list-page .cp-cpn-card-table thead th,
+	body.wp-admin .wrap.cp-coupons-list-page .cp-cpn-card-table thead th,
+	body.cp-admin-portal.cp-admin-portal--coupons .cp-coupons-list-page #cp-cpn-coupons-table thead th,
+	body.wp-admin .wrap.cp-coupons-list-page #cp-cpn-coupons-table thead th {
+		padding: 10px var(--cp-cpn-cell-pad-x) 12px;
+		font-size: 11px;
+		font-weight: 700;
+		color: var(--cp-cpn-text-1, #0f172a);
+		background: transparent !important;
+		border-top: none !important;
+		border-bottom: 1px solid var(--cp-cpn-divider) !important;
+		vertical-align: bottom;
+		white-space: nowrap;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--coupons .cp-coupons-list-page .cp-cpn-card-table thead th .dashicons,
+	body.wp-admin .wrap.cp-coupons-list-page .cp-cpn-card-table thead th .dashicons {
+		display: none !important;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--coupons .cp-coupons-list-page .cp-cpn-card-table tbody td,
+	body.wp-admin .wrap.cp-coupons-list-page .cp-cpn-card-table tbody td,
+	body.cp-admin-portal.cp-admin-portal--coupons .cp-coupons-list-page #cp-cpn-coupons-table tbody td,
+	body.wp-admin .wrap.cp-coupons-list-page #cp-cpn-coupons-table tbody td {
+		padding: var(--cp-cpn-row-pad-y, 16px) var(--cp-cpn-cell-pad-x);
+		vertical-align: middle;
+		border-bottom: 1px solid var(--cp-cpn-divider) !important;
+		background: transparent;
+		color: var(--cp-cpn-text-1);
+		font-size: 13.5px;
+		line-height: 1.4;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--coupons .cp-coupons-list-page .cp-cpn-card-table thead th:first-child,
+	body.wp-admin .wrap.cp-coupons-list-page .cp-cpn-card-table thead th:first-child,
+	body.cp-admin-portal.cp-admin-portal--coupons .cp-coupons-list-page #cp-cpn-coupons-table thead th:first-child,
+	body.wp-admin .wrap.cp-coupons-list-page #cp-cpn-coupons-table thead th:first-child,
+	body.cp-admin-portal.cp-admin-portal--coupons .cp-coupons-list-page .cp-cpn-card-table tbody td:first-child,
+	body.wp-admin .wrap.cp-coupons-list-page .cp-cpn-card-table tbody td:first-child,
+	body.cp-admin-portal.cp-admin-portal--coupons .cp-coupons-list-page #cp-cpn-coupons-table tbody td:first-child,
+	body.wp-admin .wrap.cp-coupons-list-page #cp-cpn-coupons-table tbody td:first-child {
+		padding-left: var(--cp-cpn-gutter);
+	}
+
+	body.cp-admin-portal.cp-admin-portal--coupons .cp-coupons-list-page .cp-cpn-card-table thead th:last-child,
+	body.wp-admin .wrap.cp-coupons-list-page .cp-cpn-card-table thead th:last-child,
+	body.cp-admin-portal.cp-admin-portal--coupons .cp-coupons-list-page #cp-cpn-coupons-table thead th:last-child,
+	body.wp-admin .wrap.cp-coupons-list-page #cp-cpn-coupons-table thead th:last-child,
+	body.cp-admin-portal.cp-admin-portal--coupons .cp-coupons-list-page .cp-cpn-card-table tbody td:last-child,
+	body.wp-admin .wrap.cp-coupons-list-page .cp-cpn-card-table tbody td:last-child,
+	body.cp-admin-portal.cp-admin-portal--coupons .cp-coupons-list-page #cp-cpn-coupons-table tbody td:last-child,
+	body.wp-admin .wrap.cp-coupons-list-page #cp-cpn-coupons-table tbody td:last-child {
+		padding-right: var(--cp-cpn-gutter);
+	}
+
+	body.cp-admin-portal.cp-admin-portal--coupons .cp-coupons-list-page .cp-cpn-card-table tbody tr:last-child td,
+	body.wp-admin .wrap.cp-coupons-list-page .cp-cpn-card-table tbody tr:last-child td,
+	body.cp-admin-portal.cp-admin-portal--coupons .cp-coupons-list-page #cp-cpn-coupons-table tbody tr:last-child td,
+	body.wp-admin .wrap.cp-coupons-list-page #cp-cpn-coupons-table tbody tr:last-child td {
+		border-bottom: none !important;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--coupons .cp-coupons-list-page .cp-cpn-card-table tbody tr:hover td,
+	body.wp-admin .wrap.cp-coupons-list-page .cp-cpn-card-table tbody tr:hover td,
+	body.cp-admin-portal.cp-admin-portal--coupons .cp-coupons-list-page #cp-cpn-coupons-table tbody tr:hover td,
+	body.wp-admin .wrap.cp-coupons-list-page #cp-cpn-coupons-table tbody tr:hover td {
+		background: var(--cp-cpn-row-hover) !important;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--coupons .cp-coupons-list-page .cp-cpn-discount,
+	body.wp-admin .wrap.cp-coupons-list-page .cp-cpn-discount,
+	body.cp-admin-portal.cp-admin-portal--coupons .cp-coupons-list-page .cp-cpn-usage,
+	body.wp-admin .wrap.cp-coupons-list-page .cp-cpn-usage {
+		font-variant-numeric: tabular-nums;
+		color: var(--cp-cpn-text-1);
+		white-space: nowrap;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--coupons .cp-coupons-list-page .cp-cpn-applies,
+	body.wp-admin .wrap.cp-coupons-list-page .cp-cpn-applies,
+	body.cp-admin-portal.cp-admin-portal--coupons .cp-coupons-list-page .cp-cpn-user,
+	body.wp-admin .wrap.cp-coupons-list-page .cp-cpn-user {
+		color: var(--cp-cpn-text-2);
+	}
+}
+
+body.cp-admin-portal.cp-admin-portal--coupons .cp-coupons-list-page .cp-cpn-th,
+body.wp-admin .wrap.cp-coupons-list-page .cp-cpn-th {
+	position: relative;
+	vertical-align: middle !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--coupons .cp-coupons-list-page .cpbk-id,
+body.wp-admin .wrap.cp-coupons-list-page .cpbk-id {
+	display: inline;
+	font-family: var(--cp-cpl-code-font-family);
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--cp-cpn-text-1, #0f172a);
+	background: transparent;
+	padding: 0;
+	border-radius: 0;
+	letter-spacing: var(--cp-cpl-code-letter-spacing, 0.02em);
+}
+
+body.cp-admin-portal.cp-admin-portal--coupons .cp-cpn-records-surface > .cp-cpn-records-empty,
+body.cp-admin-portal.cp-admin-portal--coupons .cp-cpn-records-surface > .cp-cpn-empty.cp-cpn-records-empty,
+body.wp-admin .wrap.cp-coupons-list-page .cp-cpn-records-surface > .cp-cpn-records-empty {
+	margin: 0 !important;
+	padding: 56px var(--cp-cpn-gutter, clamp(14px, 1.75vw, 28px)) !important;
+	border: none !important;
+	border-top: 1px solid var(--cp-cpn-divider, rgba(15, 23, 42, 0.06)) !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	text-align: center;
+	box-sizing: border-box;
+}
+
+body.wp-admin .wrap.cp-coupons-list-page .cp-ap-list-head-actions {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+	padding: 0 0 12px;
+}

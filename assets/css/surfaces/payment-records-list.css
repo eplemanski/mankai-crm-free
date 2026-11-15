@@ -1,0 +1,549 @@
+body.cp-admin-portal.cp-admin-portal--payment-records {
+	--cpa-bg: #ffffff;
+	--cp-sv-page-bg: #ffffff;
+	--cp-sv-text-1: #0a0a0a;
+	--cp-sv-text-2: #3f3f46;
+	--cp-sv-text-3: #5c6673;
+	--cp-sv-surface-card: #ffffff;
+	--cp-sv-surface-inset: #ffffff;
+	--cp-sv-border-strong: rgba(15, 23, 42, 0.08);
+	--cp-sv-divider: rgba(15, 23, 42, 0.06);
+
+	--cp-pr-gutter: var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px));
+
+	--cpa-content-max-width: none;
+	background: #ffffff;
+}
+
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-admin-portal-content {
+	background: #ffffff !important;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	--cpa-portal-pad-x: 0px;
+}
+
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-admin-portal-header {
+	padding-left: var(--cp-pr-gutter, clamp(14px, 1.75vw, 28px));
+	padding-right: var(--cp-pr-gutter, clamp(14px, 1.75vw, 28px));
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-admin-portal-content .cp-admin-wrap.cp-payment-records-list-page,
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-admin-portal-content .cp-admin-wrap.cp-admin-payment-records,
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-admin-portal-content > .cp-admin-wrap {
+	background: #ffffff !important;
+	max-width: none !important;
+	width: 100% !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-admin-portal-content > .cp-ap-context-command-bar.cp-ap-context-command-bar--shell-dark + .cp-admin-wrap {
+	margin-top: 0 !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-admin-portal-content > .cp-ap-context-command-bar,
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-admin-portal-content > .cp-ap-context-command-bar.cp-ap-context-command-bar--payment-records-hub {
+	--cp-ap-cmd-pad-x: var(--cp-pr-gutter);
+	padding-left: var(--cp-pr-gutter) !important;
+	padding-right: var(--cp-pr-gutter) !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-ap-context-command-bar--payment-records-hub .cp-hub-shell-row--title {
+	padding-left: var(--cp-pr-gutter);
+	padding-right: var(--cp-pr-gutter);
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-ap-context-command-bar--payment-records-hub .cp-projects-shell-title-rail__lead.cp-pr-hub-search-lead,
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-ap-context-command-bar--payment-records-hub .cp-pr-hub-search-lead {
+	display: flex !important;
+	align-items: center;
+	justify-content: flex-start;
+	justify-self: start;
+	min-width: 0;
+	max-width: 300px;
+	width: 100%;
+	visibility: visible;
+	opacity: 1;
+}
+
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-ap-context-command-bar--payment-records-hub .cp-pr-hub-search {
+	flex: 1 1 auto;
+	width: 100%;
+	max-width: 300px;
+	min-width: 160px;
+	margin: 0;
+	display: flex !important;
+	align-items: center;
+	gap: 0;
+	height: 30px;
+	padding: 0 4px 0 2px;
+	border: 1px solid var(--cpa-input-border, #e2e8f0) !important;
+	border-radius: 9999px;
+	background: #fff !important;
+	box-shadow: none !important;
+	box-sizing: border-box;
+	overflow: hidden;
+}
+
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-ap-context-command-bar--payment-records-hub .cp-pr-hub-search:focus-within {
+	border-color: var(--cpa-input-focus-border, #94a3b8) !important;
+	background: #fff !important;
+	box-shadow: var(--cpa-input-focus-ring, 0 0 0 3px rgba(15, 23, 42, 0.06)) !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-ap-context-command-bar--payment-records-hub .cp-pr-hub-search .cp-pr-search-icon {
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 26px;
+	height: 26px;
+	margin: 0;
+	padding: 0;
+	border: none !important;
+	border-radius: 8px;
+	background: transparent !important;
+	box-shadow: none !important;
+	color: #64748b;
+	cursor: pointer;
+}
+
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-ap-context-command-bar--payment-records-hub .cp-pr-hub-search .cp-pr-search-icon .dashicons {
+	font-size: 14px;
+	width: 14px;
+	height: 14px;
+	line-height: 1;
+}
+
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-ap-context-command-bar--payment-records-hub .cp-pr-hub-search .cp-pr-search-input,
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-ap-context-command-bar--payment-records-hub .cp-pr-hub-search .cp-admin-filter-search__input {
+	flex: 1 1 auto;
+	min-width: 0;
+	height: 28px;
+	padding: 0 8px 0 0 !important;
+	margin: 0;
+	border: none !important;
+	border-radius: 0;
+	background: transparent !important;
+	box-shadow: none !important;
+	outline: none !important;
+	font: inherit;
+	font-size: 12px;
+	color: #0f172a !important;
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-ap-context-command-bar--payment-records-hub .cp-pr-hub-search .cp-pr-search-input::placeholder,
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-ap-context-command-bar--payment-records-hub .cp-pr-hub-search .cp-admin-filter-search__input::placeholder {
+	color: #94a3b8;
+}
+
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-ap-context-command-bar--payment-records-hub .cp-pr-hub-search .cp-pr-search-input:focus,
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-ap-context-command-bar--payment-records-hub .cp-pr-hub-search .cp-admin-filter-search__input:focus {
+	outline: none;
+	box-shadow: none !important;
+	color: #0f172a !important;
+}
+
+@media (max-width: 900px) {
+
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-ap-context-command-bar--payment-records-hub .cp-pr-hub-search-lead {
+		max-width: 220px;
+	}
+}
+
+.cp-admin-wrap.cp-payment-records-list-page {
+	--cp-pr-divider: rgba(15, 23, 42, 0.06);
+	--cp-pr-border-strong: rgba(15, 23, 42, 0.08);
+	--cp-pr-text-1: var(--ds-text, #0f172a);
+	--cp-pr-text-2: var(--ds-text-muted, #64748b);
+	--cp-pr-text-3: var(--ds-text-dim, #94a3b8);
+	--cp-pr-text-strong: var(--ds-text-strong, #1f2937);
+	--cp-pr-row-hover: #f8fafc;
+
+	--cp-pr-gutter: var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px));
+	--cp-pr-cell-pad-x: 16px;
+	--cp-pr-row-pad-y: 16px;
+
+	--cp-sv-border-strong: rgba(15, 23, 42, 0.08);
+	--cp-sv-divider: rgba(15, 23, 42, 0.06);
+	--ts-shadow-card: none;
+	--ts-border: rgba(15, 23, 42, 0.08);
+	--ts-border-strong: rgba(15, 23, 42, 0.08);
+	--ts-radius-card: 8px;
+}
+
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-admin-portal-content .cp-admin-wrap.cp-payment-records-list-page--fullbleed,
+body.wp-admin .wrap.cp-payment-records-list-page--fullbleed {
+	max-width: none !important;
+	width: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page--fullbleed > .cp-ap-list-page-head,
+body.wp-admin .wrap.cp-payment-records-list-page--fullbleed > .cp-ap-list-page-head {
+	margin: 0 !important;
+	padding: 0 !important;
+	min-height: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page--fullbleed > .cp-pr-records-surface,
+body.wp-admin .wrap.cp-payment-records-list-page--fullbleed > .cp-pr-records-surface {
+	margin-top: 0 !important;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	width: 100%;
+}
+
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-pr-records-table-wrap,
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-payment-records-list-card.cp-pr-records-table-wrap,
+body.wp-admin .wrap.cp-payment-records-list-page .cp-pr-records-table-wrap {
+	border: none !important;
+	border-radius: 0 !important;
+	background: #fff !important;
+	box-shadow: none !important;
+	overflow: visible !important;
+	box-sizing: border-box;
+	margin: 0 !important;
+	width: 100%;
+}
+
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-pr-records-table-wrap .cp-ap-list-body,
+body.wp-admin .wrap.cp-payment-records-list-page .cp-pr-records-table-wrap .cp-ap-list-body {
+	overflow: visible !important;
+}
+
+@media (min-width: 769px) {
+
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-fpr-card-table,
+	body.wp-admin .wrap.cp-payment-records-list-page .cp-fpr-card-table,
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page #cp-pr-payments,
+	body.wp-admin .wrap.cp-payment-records-list-page #cp-pr-payments {
+		border-collapse: separate;
+		border-spacing: 0;
+		width: 100%;
+		min-width: 900px;
+		background: transparent;
+		table-layout: auto;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-fpr-card-table thead th,
+	body.wp-admin .wrap.cp-payment-records-list-page .cp-fpr-card-table thead th,
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page #cp-pr-payments thead th,
+	body.wp-admin .wrap.cp-payment-records-list-page #cp-pr-payments thead th {
+		padding: 10px var(--cp-pr-cell-pad-x) 12px;
+		font-size: 11px;
+		font-weight: 700;
+		color: var(--cp-pr-text-1, #0f172a);
+		background: transparent !important;
+		border-top: none !important;
+		border-bottom: 1px solid var(--cp-pr-divider) !important;
+		vertical-align: bottom;
+		white-space: nowrap;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-fpr-card-table thead th .dashicons,
+	body.wp-admin .wrap.cp-payment-records-list-page .cp-fpr-card-table thead th .dashicons,
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page #cp-pr-payments thead th .dashicons,
+	body.wp-admin .wrap.cp-payment-records-list-page #cp-pr-payments thead th .dashicons {
+		display: none !important;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-fpr-card-table tbody td,
+	body.wp-admin .wrap.cp-payment-records-list-page .cp-fpr-card-table tbody td,
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page #cp-pr-payments tbody td,
+	body.wp-admin .wrap.cp-payment-records-list-page #cp-pr-payments tbody td {
+		padding: var(--cp-pr-row-pad-y, 16px) var(--cp-pr-cell-pad-x);
+		vertical-align: middle;
+		border-bottom: 1px solid var(--cp-pr-divider) !important;
+		background: transparent;
+		color: var(--cp-pr-text-1);
+		font-size: 13.5px;
+		line-height: 1.4;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-fpr-card-table thead th:first-child,
+	body.wp-admin .wrap.cp-payment-records-list-page .cp-fpr-card-table thead th:first-child,
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page #cp-pr-payments thead th:first-child,
+	body.wp-admin .wrap.cp-payment-records-list-page #cp-pr-payments thead th:first-child,
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-fpr-card-table tbody td:first-child,
+	body.wp-admin .wrap.cp-payment-records-list-page .cp-fpr-card-table tbody td:first-child,
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page #cp-pr-payments tbody td:first-child,
+	body.wp-admin .wrap.cp-payment-records-list-page #cp-pr-payments tbody td:first-child {
+		padding-left: var(--cp-pr-gutter);
+	}
+
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-fpr-card-table thead th:last-child,
+	body.wp-admin .wrap.cp-payment-records-list-page .cp-fpr-card-table thead th:last-child,
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page #cp-pr-payments thead th:last-child,
+	body.wp-admin .wrap.cp-payment-records-list-page #cp-pr-payments thead th:last-child,
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-fpr-card-table tbody td:last-child,
+	body.wp-admin .wrap.cp-payment-records-list-page .cp-fpr-card-table tbody td:last-child,
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page #cp-pr-payments tbody td:last-child,
+	body.wp-admin .wrap.cp-payment-records-list-page #cp-pr-payments tbody td:last-child {
+		padding-right: var(--cp-pr-gutter);
+	}
+
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-fpr-card-table tbody tr:last-child td,
+	body.wp-admin .wrap.cp-payment-records-list-page .cp-fpr-card-table tbody tr:last-child td,
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page #cp-pr-payments tbody tr:last-child td,
+	body.wp-admin .wrap.cp-payment-records-list-page #cp-pr-payments tbody tr:last-child td {
+		border-bottom: none !important;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-fpr-card-table tbody tr:hover td,
+	body.wp-admin .wrap.cp-payment-records-list-page .cp-fpr-card-table tbody tr:hover td,
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page #cp-pr-payments tbody tr:hover td,
+	body.wp-admin .wrap.cp-payment-records-list-page #cp-pr-payments tbody tr:hover td {
+		background: var(--cp-pr-row-hover) !important;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-pr-date,
+	body.wp-admin .wrap.cp-payment-records-list-page .cp-pr-date {
+		font-variant-numeric: tabular-nums;
+		color: var(--cp-pr-text-2);
+		white-space: nowrap;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-pr-amount,
+	body.wp-admin .wrap.cp-payment-records-list-page .cp-pr-amount {
+		font-variant-numeric: tabular-nums;
+		text-align: right;
+		font-weight: 650;
+		font-size: 14px;
+		color: var(--cp-pr-text-1);
+		white-space: nowrap;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page th:nth-child(2),
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page th:nth-child(3),
+	body.wp-admin .wrap.cp-payment-records-list-page th:nth-child(2),
+	body.wp-admin .wrap.cp-payment-records-list-page th:nth-child(3) {
+		text-align: right;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-pr-tax,
+	body.wp-admin .wrap.cp-payment-records-list-page .cp-pr-tax {
+		font-variant-numeric: tabular-nums;
+		text-align: right;
+		font-weight: 500;
+		color: var(--cp-pr-text-3);
+		white-space: nowrap;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-pr-method,
+	body.wp-admin .wrap.cp-payment-records-list-page .cp-pr-method {
+		color: var(--cp-pr-text-2);
+		white-space: nowrap;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-pr-method-cell,
+	body.wp-admin .wrap.cp-payment-records-list-page .cp-pr-method-cell {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-width: 0;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-pr-method-icon,
+	body.wp-admin .wrap.cp-payment-records-list-page .cp-pr-method-icon {
+		flex: 0 0 auto;
+		display: inline-flex;
+		width: 20px;
+		height: 20px;
+		border-radius: 5px;
+		overflow: hidden;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-pr-method-icon__svg,
+	body.wp-admin .wrap.cp-payment-records-list-page .cp-pr-method-icon__svg {
+		display: block;
+		width: 20px;
+		height: 20px;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-pr-method-label,
+	body.wp-admin .wrap.cp-payment-records-list-page .cp-pr-method-label {
+		font-weight: 500;
+		color: var(--cp-pr-text-1);
+	}
+
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-pr-client,
+	body.wp-admin .wrap.cp-payment-records-list-page .cp-pr-client {
+		color: var(--cp-pr-text-2);
+		white-space: nowrap;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-pr-client-cell,
+	body.wp-admin .wrap.cp-payment-records-list-page .cp-pr-client-cell {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-width: 0;
+		max-width: 100%;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-pr-client-avatar,
+	body.wp-admin .wrap.cp-payment-records-list-page .cp-pr-client-avatar {
+		flex: 0 0 auto;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 24px;
+		height: 24px;
+		border-radius: 50%;
+		overflow: hidden;
+		color: #475569;
+		font-size: 10px;
+		font-weight: 700;
+		line-height: 1;
+		letter-spacing: 0.02em;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-pr-client-avatar__img,
+	body.wp-admin .wrap.cp-payment-records-list-page .cp-pr-client-avatar__img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-pr-client-avatar__ini,
+	body.wp-admin .wrap.cp-payment-records-list-page .cp-pr-client-avatar__ini {
+		display: block;
+		transform: translateY(0.5px);
+	}
+
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-pr-client-name,
+	body.wp-admin .wrap.cp-payment-records-list-page .cp-pr-client-name {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		color: var(--cp-pr-text-1);
+		font-weight: 500;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-pr-source,
+	body.wp-admin .wrap.cp-payment-records-list-page .cp-pr-source {
+		max-width: 280px;
+		min-width: 140px;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-pr-source-title,
+	body.wp-admin .wrap.cp-payment-records-list-page .cp-pr-source-title {
+		display: block;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		color: var(--cp-pr-text-1);
+		font-weight: 500;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-pr-source-meta,
+	body.wp-admin .wrap.cp-payment-records-list-page .cp-pr-source-meta {
+		display: block;
+		margin-top: 2px;
+		font-size: 12px;
+		font-weight: 500;
+		color: var(--cp-pr-text-3);
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-pr-id,
+	body.wp-admin .wrap.cp-payment-records-list-page .cp-pr-id {
+		text-align: right;
+		white-space: nowrap;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page th:nth-child(8),
+	body.wp-admin .wrap.cp-payment-records-list-page th:nth-child(8) {
+		text-align: right;
+	}
+}
+
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-pr-th,
+body.wp-admin .wrap.cp-payment-records-list-page .cp-pr-th {
+	position: relative;
+	vertical-align: middle !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-pr-status.cp-admin-status,
+body.wp-admin .wrap.cp-payment-records-list-page .cp-pr-status.cp-admin-status {
+	display: inline-flex;
+	align-items: center;
+	gap: 0;
+	min-height: 0;
+	padding: 3px 8px;
+	border-radius: 6px;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	line-height: 1.25;
+	box-shadow: none;
+	border: none;
+}
+
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-pr-status.cp-admin-status--solid,
+body.wp-admin .wrap.cp-payment-records-list-page .cp-pr-status.cp-admin-status--solid {
+
+}
+
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cpbk-id,
+body.wp-admin .wrap.cp-payment-records-list-page .cpbk-id {
+	display: inline;
+	font-family: ui-monospace, 'SF Mono', Consolas, monospace;
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--cp-pr-text-3);
+	background: transparent;
+	padding: 0;
+	border-radius: 0;
+	letter-spacing: 0.02em;
+}
+
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-fpr-card-table tbody tr[data-cp-pay-detail],
+body.wp-admin .wrap.cp-payment-records-list-page .cp-fpr-card-table tbody tr[data-cp-pay-detail] {
+	cursor: pointer;
+}
+
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-payment-records-list-page .cp-fpr-card-table tbody tr[data-cp-pay-detail]:focus-visible,
+body.wp-admin .wrap.cp-payment-records-list-page .cp-fpr-card-table tbody tr[data-cp-pay-detail]:focus-visible {
+	outline: 2px solid var(--cp-pr-text-1);
+	outline-offset: -2px;
+}
+
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-pr-records-surface > .cp-ap-list-pagination,
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-pr-records-surface .cp-ap-list-pagination-bar,
+body.wp-admin .wrap.cp-payment-records-list-page .cp-pr-records-surface .cp-ap-list-pagination-bar {
+	margin: 0;
+	padding: 12px var(--cp-pr-gutter, clamp(20px, 2.8vw, 40px));
+	border-top: 1px solid var(--cp-pr-divider, rgba(15, 23, 42, 0.06));
+	background: #fff;
+	border-radius: 0;
+	box-shadow: none;
+}
+
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-pr-records-surface > .cp-pr-records-empty,
+body.cp-admin-portal.cp-admin-portal--payment-records .cp-pr-records-surface > .cp-fpr-empty.cp-pr-records-empty,
+body.wp-admin .wrap.cp-payment-records-list-page .cp-pr-records-surface > .cp-pr-records-empty {
+	margin: 0 !important;
+	padding: 56px var(--cp-pr-gutter, clamp(20px, 2.8vw, 40px)) !important;
+	border: none !important;
+	border-top: 1px solid var(--cp-pr-divider, rgba(15, 23, 42, 0.06)) !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	text-align: center;
+	box-sizing: border-box;
+}

@@ -1,0 +1,22 @@
+:root {
+	--cp-pane-shadow: 6px 0 14px rgba(16, 24, 40, 0.06);
+}
+
+.cp-ws-list,
+.cp-conv-workspace__rail,
+.cp-conv-workspace__list {
+	z-index: 5;
+	box-shadow: var(--cp-pane-shadow);
+}
+
+.cp-ws--stacked .cp-ws-list {
+	box-shadow: none;
+}
+
+@media (max-width: 900px) {
+
+	.cp-conv-workspace__rail,
+	.cp-conv-workspace__list {
+		box-shadow: none;
+	}
+}

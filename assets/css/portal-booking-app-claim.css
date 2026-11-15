@@ -1,0 +1,69 @@
+.cp-bf-claim {
+	margin-top: 22px;
+	padding: 16px 18px;
+	border: 1px solid var(--mk-ba-line, #e5e5e5);
+	border-radius: var(--mk-ba-radius, 12px);
+	text-align: left;
+}
+
+.cp-bf-claim__title {
+	margin: 0 0 6px;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.cp-bf-claim__lede {
+	margin: 0 0 12px;
+	font-size: 13px;
+	line-height: 1.55;
+}
+
+.cp-bf-claim__form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.cp-bf-claim__label {
+	flex: 1 0 100%;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.cp-bf-claim__input {
+	flex: 0 1 160px;
+	font-size: 18px;
+	letter-spacing: 0.2em;
+	text-align: center;
+}
+
+.cp-bf-claim__resend {
+	margin-top: 10px;
+	padding: 0;
+	border: 0;
+	background: none;
+	font: inherit;
+	font-size: 13px;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+	cursor: pointer;
+}
+
+.cp-bf-claim__status {
+	margin: 10px 0 0;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.cp-bf-claim__status.is-done {
+	font-weight: 600;
+}
+
+.cp-bf-claim-note {
+	max-width: 520px;
+	margin: 16px auto 0;
+	font-size: 13px;
+	line-height: 1.55;
+	text-align: center;
+}

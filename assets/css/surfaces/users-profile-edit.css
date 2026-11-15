@@ -1,0 +1,130 @@
+body.cp-admin-portal .cp-ue-wrap .cp-ue-headcard__avatar {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: flex-start;
+}
+
+body.cp-admin-portal .cp-ue-wrap .cp-ue-headcard__avatar .cp-ue-avatar-block__ring {
+	width: 80px;
+	height: 80px;
+	border-radius: 999px;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+body.cp-admin-portal .cp-ue-wrap .cp-ue-headcard__name {
+	margin: 0;
+	font-weight: 700;
+	line-height: 1.25;
+	overflow-wrap: anywhere;
+}
+
+body.cp-admin-portal .cp-ue-wrap .cp-ue-headcard__email {
+	margin: 2px 0 0;
+	overflow-wrap: anywhere;
+}
+
+body.cp-admin-portal .cp-ue-wrap .cp-ue-headcard__facts {
+	margin: 10px 0 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+body.cp-admin-portal .cp-ue-wrap .cp-ue-headcard__facts li {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 6px;
+	padding: 4px 10px;
+	font-size: 12px;
+	white-space: nowrap;
+}
+
+body.cp-admin-portal .cp-ue-wrap .cp-ue-headcard__fact-k {
+	font-weight: 500;
+}
+
+body.cp-admin-portal .cp-ue-wrap .cp-ue-headcard__fact-v {
+	font-weight: 600;
+}
+
+body.cp-admin-portal .cp-ue-wrap .cp-ue-headcard__action {
+	flex: 0 0 auto;
+}
+
+body.cp-admin-portal .cp-ue-wrap .cp-ue-pw-section .cp-pe-field input[type="password"]::placeholder {
+	color: #64748b;
+	font-weight: 400;
+	opacity: 1;
+}
+
+body.cp-admin-portal .cp-ue-wrap .cp-ue-avatar-block__img {
+	display: block;
+	width: 80px;
+	height: 80px;
+	object-fit: cover;
+	border-radius: 50%;
+}
+
+body.cp-admin-portal .cp-ue-wrap .cp-ue-avatar-block__pick {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+}
+
+body.cp-admin-portal .cp-ue-wrap .cp-ue-avatar-block__pick .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	line-height: 1;
+}
+
+body.cp-admin-portal .cp-ue-wrap .cp-ue-avatar-block__remove-wrap {
+	display: inline-flex;
+}
+
+body.cp-admin-portal .cp-ue-wrap .cp-ue-avatar-block__remove-wrap[hidden] {
+	display: none;
+}
+
+@media (max-width: 720px) {
+
+	body.cp-admin-portal .cp-ue-wrap .cp-ue-headcard__avatar {
+		flex-direction: row;
+		gap: 14px;
+	}
+}
+
+.cp-up-qr-details summary {
+	list-style: none;
+}
+
+.cp-up-qr-details summary::-webkit-details-marker {
+	display: none;
+}
+
+.cp-up-qr-details summary::marker {
+	display: none;
+	content: '';
+}
+
+.cp-up-qr-chevron {
+	width: 16px;
+	height: 16px;
+	flex-shrink: 0;
+	transition: transform .15s ease;
+	color: #737373;
+}
+
+.cp-up-qr-details[open] > summary .cp-up-qr-chevron {
+	transform: rotate(90deg);
+}
+
+.cp-up-profile .cp-up-qr-details > summary.cp-up-qr-details__summary {
+	cursor: pointer;
+	gap: 8px;
+}

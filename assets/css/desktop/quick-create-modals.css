@@ -1,0 +1,16 @@
+:root {
+
+	--cp-qcm-modal-max-width: 440px;
+	--cp-qcm-modal-max-height: min(90vh, 90dvh);
+
+	--cp-qcm-modal-radius: var(--ds-popup-radius, 14px);
+
+	--cp-qcm-title-font-size: 18px;
+	--cp-qcm-title-font-weight: 600;
+	--cp-qcm-body-font-size: 14px;
+	--cp-qcm-body-font-weight: 400;
+
+	--cp-qcm-label-font-size: 11px;
+	--cp-qcm-label-font-weight: 600;
+	--cp-qcm-input-font-size: var(--crm-text-md, 14px);
+}

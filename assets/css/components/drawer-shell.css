@@ -1,0 +1,15 @@
+@media (max-width: 1024px) {
+
+	@keyframes cp-portal-drawer-up {
+
+		from {
+			opacity: 0.97;
+			transform: translateY(100%);
+		}
+
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+}

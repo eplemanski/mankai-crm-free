@@ -1,0 +1,275 @@
+.mk-services,
+.mk-services *,
+.mk-services *::before,
+.mk-services *::after {
+	box-sizing: border-box;
+}
+
+.mk-services {
+	overflow-x: clip;
+	padding-block-start: clamp(2.5rem, 6vw, 4rem);
+}
+
+.mk-services > .mk-main__content > * {
+	width: 100%;
+	max-width: 75rem;
+	margin-inline: auto;
+	padding-inline: var(--mk-content-gutter, max(1.5rem, calc((100% - 75rem) / 2)));
+}
+
+.mk-services > .mk-main__content {
+	padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3rem, 7vw, 5rem);
+}
+
+.mk-services__head {
+	margin-block-end: clamp(1.5rem, 4vw, 2.5rem);
+	text-align: center;
+}
+
+.mk-services__title {
+	margin: 0;
+	font-size: clamp(1.75rem, 4vw, 2.75rem);
+	font-weight: 600;
+	line-height: 1.15;
+	letter-spacing: -0.01em;
+	color: inherit;
+	overflow-wrap: break-word;
+}
+
+.mk-services__intro {
+	margin: 0.75rem auto 0;
+	max-width: 44rem;
+	font-size: clamp(0.95rem, 1.4vw, 1.0625rem);
+	line-height: 1.6;
+	color: var(--mk-muted, #7a7a7a);
+	overflow-wrap: break-word;
+}
+
+.mk-services__filters {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.5rem;
+	margin-block-end: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.mk-services__pill {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.25rem;
+	margin: 0;
+	padding: 0.45rem 1rem;
+	font: inherit;
+	font-size: 0.875rem;
+	font-weight: 500;
+	line-height: 1.2;
+	letter-spacing: 0.01em;
+	text-align: center;
+	background: var(--mk-surface-card, #ffffff);
+	color: var(--mk-on-card, #1a1a1a);
+	border: 1px solid var(--mk-border-strong, #e8e4df);
+	border-radius: 999px;
+	cursor: pointer;
+	transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.mk-services__pill:hover {
+	border-color: var(--mk-surface-inverse, #1a1a1a);
+}
+
+.mk-services__pill:focus-visible {
+	outline: 2px solid var(--mk-surface-inverse, #1a1a1a);
+	outline-offset: 2px;
+}
+
+.mk-services__pill[aria-pressed="true"],
+.mk-services__pill.is-selected {
+	background: var(--mk-surface-inverse, #1a1a1a);
+	color: var(--mk-on-inverse, #fdfcfa);
+	border-color: var(--mk-surface-inverse, #1a1a1a);
+}
+
+.mk-services__rows {
+	display: flex;
+	flex-direction: column;
+	gap: clamp(3rem, 7vw, 4.5rem);
+}
+
+.mk-services__row {
+	margin: 0;
+	min-width: 0;
+}
+
+.mk-services__row:not([hidden]) ~ .mk-services__row:not([hidden]) {
+	border-top: 1px solid var(--mk-border-hairline, #e8e4df);
+	padding-top: clamp(2rem, 5vw, 3rem);
+}
+
+.mk-services__row-label {
+	margin: 0 0 clamp(1rem, 2.5vw, 1.5rem);
+	font-size: clamp(1.125rem, 2vw, 1.5rem);
+	font-weight: 600;
+	line-height: 1.25;
+	color: inherit;
+	overflow-wrap: break-word;
+}
+
+.mk-services .mk-services__rows .mk-packages__grid {
+	justify-content: start;
+	justify-items: start;
+	margin-inline: 0;
+}
+
+.mk-services .mk-services__row[hidden],
+.mk-services .mk-services__row.is-hidden,
+.mk-services .mk-services__row-label[hidden],
+.mk-services .mk-services__row-label.is-hidden {
+	display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.mk-services__pill {
+		transition: none;
+	}
+}
+
+.mk-services.mk-services--dark {
+
+	--mk-on-base: #f5f5f5;
+	--mk-surface-card: #161616;
+	--mk-on-card: #f5f5f5;
+	--mk-muted: #a3a3a3;
+	--mk-border-hairline: #333333;
+	--mk-border-strong: #333333;
+	--mk-surface-sunken: #222222;
+	--mk-surface-raised: #1c1c1c;
+	--mk-surface-inverse: #ffffff;
+	--mk-on-inverse: #111111;
+}
+
+.mk-services.mk-services--dark .mk-services__pill {
+	background: transparent;
+	color: inherit;
+	border-color: var(--mk-border-strong, #333333);
+}
+
+.mk-services.mk-services--dark .mk-services__pill:hover {
+	border-color: currentColor;
+}
+
+.mk-services.mk-services--dark .mk-services__pill[aria-pressed="true"],
+.mk-services.mk-services--dark .mk-services__pill.is-selected {
+	background: var(--mk-surface-inverse, #ffffff);
+	color: var(--mk-on-inverse, #111111);
+	border-color: var(--mk-surface-inverse, #ffffff);
+}
+
+.mk-services .cp-bk-picker {
+	background: transparent;
+	color: inherit;
+	max-width: none;
+	padding-inline: 0;
+}
+
+.mk-services .cp-bk-empty__title {
+	color: inherit;
+}
+
+.mk-services .cp-bk-empty__note {
+	color: var(--mk-muted, #7a7a7a);
+}
+
+.mk-services .cp-bk-empty__link {
+	color: inherit;
+	border-bottom-color: var(--mk-border-strong, #e8e4df);
+}
+
+.mk-services .cp-bk-empty__link:hover,
+.mk-services .cp-bk-empty__link:focus-visible {
+	border-bottom-color: currentColor;
+}
+
+:root {
+	--cp-bk-page: var(--cp-bg, #ffffff);
+	--cp-bk-border: var(--cp-border, #e5e5e5);
+	--cp-bk-ink: var(--cp-heading-text, #0a0a0a);
+	--cp-bk-text: var(--cp-text, #262626);
+	--cp-bk-muted: var(--cp-muted-62, #525252);
+	--cp-bk-gutter: 28px;
+	--cp-bk-font: var(--cp-font-body, Montserrat, "Segoe UI", system-ui, -apple-system, sans-serif);
+}
+
+.cp-bk-picker,
+.cp-bk-picker *,
+.cp-bk-picker *::before,
+.cp-bk-picker *::after {
+	box-sizing: border-box;
+}
+
+.cp-bk-picker {
+	background: var(--cp-bk-page, #ffffff);
+	color: var(--cp-bk-text, #262626);
+	font-family: var(--cp-bk-font, Montserrat, "Segoe UI", system-ui, sans-serif);
+	font-weight: 400;
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+	padding-inline: var(--cp-bk-gutter, 28px);
+	padding-block: 40px 56px;
+	max-width: 1180px;
+	margin-inline: auto;
+	overflow-x: hidden;
+}
+
+.cp-bk-picker--empty {
+	display: flex;
+	justify-content: center;
+	padding-block: 72px 80px;
+}
+
+.cp-bk-empty {
+	max-width: 30rem;
+	text-align: center;
+}
+
+.cp-bk-empty__title {
+	margin: 0;
+	font-size: 1.0625rem;
+	font-weight: 600;
+	line-height: 1.4;
+	color: var(--cp-bk-ink, #0a0a0a);
+}
+
+.cp-bk-empty__note {
+	margin: 10px 0 0;
+	font-size: 0.875rem;
+	line-height: 1.55;
+	color: var(--cp-bk-muted, #525252);
+}
+
+.cp-bk-empty__link {
+	display: inline-block;
+	margin-top: 14px;
+	font-size: 0.875rem;
+	font-weight: 500;
+	color: var(--cp-bk-ink, #0a0a0a);
+	text-decoration: none;
+	border-bottom: 1px solid var(--cp-bk-border, #e5e5e5);
+	padding-bottom: 2px;
+}
+
+.cp-bk-empty__link:hover,
+.cp-bk-empty__link:focus-visible {
+	border-bottom-color: var(--cp-bk-ink, #0a0a0a);
+}
+
+@media (max-width: 640px) {
+
+	:root {
+		--cp-bk-gutter: 16px;
+	}
+
+	.cp-bk-picker {
+		padding-block: 24px 36px;
+	}
+}

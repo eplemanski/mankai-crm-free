@@ -1,0 +1,72 @@
+body.cp-admin-portal .crm-table,
+body.cp-admin-portal .cp-admin-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: var(--crm-text-base);
+}
+
+body.cp-admin-portal .crm-table th,
+body.cp-admin-portal .cp-admin-table th,
+body.cp-admin-portal .cp-admin-bookkeeping-table th {
+	background: var(--cpa-th-bg, #fafafa);
+	font-size: var(--crm-text-base);
+	font-weight: 700;
+	text-transform: none;
+	letter-spacing: normal;
+	color: var(--cpa-text, #0a0a0a);
+	padding: 10px 16px;
+	text-align: left;
+	border-bottom: 1px solid var(--cpa-card-border, #e5e5e5);
+	white-space: nowrap;
+}
+
+body.cp-admin-portal .crm-table td,
+body.cp-admin-portal .cp-admin-table td,
+body.cp-admin-portal .cp-admin-bookkeeping-table td {
+	padding: 12px 16px;
+	border-bottom: 1px solid var(--cpa-border-light, #f0f0f0);
+	vertical-align: middle;
+	color: var(--cpa-text, #0a0a0a);
+}
+
+body.cp-admin-portal .crm-table tbody tr:last-child td,
+body.cp-admin-portal .cp-admin-table tbody tr:last-child td,
+body.cp-admin-portal .cp-admin-bookkeeping-table tbody tr:last-child td {
+	border-bottom: none;
+}
+
+body.cp-admin-portal .crm-table tbody tr,
+body.cp-admin-portal .cp-admin-table tbody tr,
+body.cp-admin-portal .cp-admin-bookkeeping-table tbody tr {
+	transition: background .15s ease;
+}
+
+body.cp-admin-portal .crm-table tbody tr:hover,
+body.cp-admin-portal .cp-admin-table tbody tr:hover,
+body.cp-admin-portal .cp-admin-bookkeeping-table tbody tr:hover {
+	background: var(--cpa-row-hover, #f7f8fa);
+}
+
+body.cp-admin-portal .crm-table-wrap,
+body.cp-admin-portal .cp-admin-table-responsive {
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 600px) {
+
+	body.cp-admin-portal .crm-table-wrap,
+	body.cp-admin-portal .cp-admin-table-responsive {
+		margin: 0 -14px;
+		padding: 0 14px;
+	}
+
+	body.cp-admin-portal .crm-table-wrap.cp-ap-card-list-wrap,
+	body.cp-admin-portal .crm-table-wrap:has(.crm-table--responsive.cp-ap-card-table) {
+		margin: 0;
+		padding: 0;
+		width: 100%;
+		max-width: 100%;
+		box-sizing: border-box;
+	}
+}

@@ -1,0 +1,32 @@
+.cp-doc-sheet__session {
+	margin: 0 0 24px;
+	padding: 12px 0 0;
+	border-top: 1px solid #e5e7eb;
+}
+
+.cp-doc-sheet__session-text {
+	font-size: 13px;
+	color: #111827;
+}
+
+.cp-doc-sheet__options {
+	margin: 20px 0 0;
+	page-break-inside: avoid;
+}
+
+.cp-doc-sheet__options .cp-doc-sheet__cell {
+	color: #6b7280;
+}
+
+.cp-doc-sheet__options-note {
+	margin: 6px 0 0;
+	padding: 0 12px;
+	font-size: 11px;
+	color: #6b7280;
+}
+
+.cp-doc-sheet__grid .cp-doc-sheet__t-after {
+	padding-top: 4px;
+	font-size: 11px;
+	color: #6b7280;
+}

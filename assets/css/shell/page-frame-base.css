@@ -1,0 +1,25 @@
+body.cp-admin-portal .cp-admin-portal-content .cp-admin-wrap .cp-admin-wrap {
+	margin: 0 !important;
+	padding: 0 !important;
+	padding-right: 0 !important;
+	width: 100%;
+	max-width: none !important;
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal .cp-admin-portal-content .admin-page-layout {
+	margin: 0 !important;
+	padding-right: 0 !important;
+	max-width: none;
+}
+
+@media print {
+
+	.cp-admin-portal-header {
+		display: none !important;
+	}
+
+	.cp-admin-portal-sidebar {
+		display: none !important;
+	}
+}

@@ -1,0 +1,43 @@
+body.cp-admin-portal.cp-admin-portal--website-blog-categories .cp-admin-portal-content,
+body.cp-admin-portal.cp-admin-portal--website-public-galleries-categories .cp-admin-portal-content,
+body.cp-admin-portal.cp-admin-portal--website-session-offerings-categories .cp-admin-portal-content {
+	font-family: var(--cpa-font-body, Montserrat, "Segoe UI", system-ui, sans-serif);
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar.cp-ap-context-command-bar--website-public-galleries-categories-edit.cp-ap-context-command-bar--shell-dark .cp-ap-context-command-bar__edit-heading {
+	max-width: min(92vw, 720px);
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar.cp-ap-context-command-bar--website-public-galleries-categories-edit .cp-ap-context-command-bar__col--right,
+body.cp-admin-portal .cp-ap-context-command-bar.cp-ap-context-command-bar--website-public-galleries-categories-edit .cp-portfolio-categories-shell-actions {
+	flex-wrap: wrap;
+	gap: 10px var(--cpa-btn-row-gap, 12px);
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar.cp-ap-context-command-bar--website-session-offerings-categories-edit.cp-ap-context-command-bar--shell-dark .cp-ap-context-command-bar__edit-heading {
+	max-width: min(92vw, 720px);
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar.cp-ap-context-command-bar--website-session-offerings-categories-edit .cp-ap-context-command-bar__col--right,
+body.cp-admin-portal .cp-ap-context-command-bar.cp-ap-context-command-bar--website-session-offerings-categories-edit .cp-session-offerings-categories-shell-actions {
+	flex-wrap: wrap;
+	gap: 10px var(--cpa-btn-row-gap, 12px);
+}
+
+body.cp-admin-portal.cp-admin-portal--website-blog-categories .mk-tax-manage--portal-shell .mk-tax-slug-code,
+body.cp-admin-portal.cp-admin-portal--website-public-galleries-categories .mk-tax-manage--portal-shell .mk-tax-slug-code,
+body.cp-admin-portal.cp-admin-portal--website-session-offerings-categories .mk-tax-manage--portal-shell .mk-tax-slug-code,
+body.cp-admin-portal.cp-admin-portal--website-blog-categories .mk-tax-manage--portal-shell .cpbk-id,
+body.cp-admin-portal.cp-admin-portal--website-public-galleries-categories .mk-tax-manage--portal-shell .cpbk-id,
+body.cp-admin-portal.cp-admin-portal--website-session-offerings-categories .mk-tax-manage--portal-shell .cpbk-id {
+	max-width: 100%;
+}
+
+@media (max-width: 1024px) {
+
+	body.cp-admin-portal.cp-admin-portal--website-blog-categories .mk-tax-manage--portal-shell .mk-tax-actions .crm-btn,
+	body.cp-admin-portal.cp-admin-portal--website-public-galleries-categories .mk-tax-manage--portal-shell .mk-tax-actions .crm-btn,
+	body.cp-admin-portal.cp-admin-portal--website-session-offerings-categories .mk-tax-manage--portal-shell .mk-tax-actions .crm-btn {
+		min-width: 44px;
+	}
+}

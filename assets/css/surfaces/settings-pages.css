@@ -1,0 +1,571 @@
+body.cp-admin-portal .cps-page .cps-page__empty {
+	margin: 0;
+	padding: 24px;
+	font-size: 14px;
+	color: #64748b;
+	text-align: center;
+	background: #fff;
+	border: 1px solid #e2e8f0;
+	border-radius: 16px;
+}
+
+body.cp-admin-portal .cps-page .cps-field-status {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.5;
+	color: #64748b;
+}
+
+body.cp-admin-portal .cps-page .cps-field-status.is-ok {
+	color: #047857;
+}
+
+body.cp-admin-portal .cps-page .cps-field-status.is-error {
+	color: #b91c1c;
+}
+
+body.cp-admin-portal .cps-page .cps-link-btn {
+	padding: 4px 2px;
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 600;
+	color: #b91c1c;
+	cursor: pointer;
+	background: none;
+	border: 0;
+}
+
+body.cp-admin-portal .cps-page .cps-link-btn:hover {
+	text-decoration: underline;
+}
+
+body.cp-admin-portal .cps-page .cps-link-btn[hidden] {
+	display: none;
+}
+
+body.cp-admin-portal .cps-page .cps-pair {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+}
+
+body.cp-admin-portal .cps-page .cps-reveal[hidden] {
+	display: none;
+}
+
+body.cp-admin-portal .cps-page .cps-reveal > .cps-row,
+body.cp-admin-portal .cps-page .cps-reveal + .cps-row {
+	border-top: 1px solid #e9eef4;
+}
+
+body.cp-admin-portal .cps-page .cps-card--danger {
+	border-color: #fecaca;
+}
+
+body.cp-admin-portal .cps-page .cp-comm-log__date,
+body.cp-admin-portal .cps-page .cp-comm-log__time {
+	display: block;
+}
+
+body.cp-admin-portal .cps-page .cp-comm-log__time {
+	font-size: 12px;
+	color: #94a3b8;
+}
+
+body.cp-admin-portal .cps-page .cp-comm-log__kind {
+	min-width: 130px;
+}
+
+body.cp-admin-portal .cps-page .cps-logos {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+	padding: 20px 0;
+}
+
+body.cp-admin-portal .cps-page .cps-logo {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	overflow: hidden;
+	background: #fff;
+	border: 1px solid #e2e8f0;
+	border-radius: 14px;
+}
+
+body.cp-admin-portal .cps-page .cps-logo__stage {
+	position: relative;
+	display: grid;
+	place-items: center;
+	height: 132px;
+	padding: 20px;
+	background: #fff;
+	border-bottom: 1px solid #e2e8f0;
+}
+
+body.cp-admin-portal .cps-page .cps-logo--dark .cps-logo__stage {
+	background: #0f172a;
+	border-bottom-color: #0f172a;
+}
+
+body.cp-admin-portal .cps-page .cps-logo__img {
+	display: block;
+	max-width: 80%;
+	max-height: 72px;
+	object-fit: contain;
+}
+
+body.cp-admin-portal .cps-page .cps-logo__img[hidden],
+body.cp-admin-portal .cps-page .cps-logo__empty[hidden],
+body.cp-admin-portal .cps-page .cps-logo__badge[hidden] {
+	display: none;
+}
+
+body.cp-admin-portal .cps-page .cps-logo__empty {
+	font-size: 13px;
+	font-weight: 600;
+	color: #94a3b8;
+}
+
+body.cp-admin-portal .cps-page .cps-logo--dark .cps-logo__empty {
+	color: #cbd5e1;
+}
+
+body.cp-admin-portal .cps-page .cps-logo--dark.is-empty .cps-logo__img {
+	opacity: 0.55;
+}
+
+body.cp-admin-portal .cps-page .cps-logo__badge {
+	position: absolute;
+	bottom: 10px;
+	left: 10px;
+	padding: 3px 9px;
+	font-size: 11.5px;
+	font-weight: 600;
+	color: #0f172a;
+	background: #fff;
+	border-radius: 999px;
+}
+
+body.cp-admin-portal .cps-page .cps-logo__body {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	padding: 14px 16px 16px;
+}
+
+body.cp-admin-portal .cps-page .cps-logo__title {
+	font-size: 14px;
+	font-weight: 600;
+	color: #0f172a;
+}
+
+body.cp-admin-portal .cps-page .cps-logo__hint {
+	font-size: 13px;
+	line-height: 1.45;
+	color: #64748b;
+}
+
+body.cp-admin-portal .cps-page .cps-logo__actions {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	margin-top: 10px;
+}
+
+body.cp-admin-portal .cps-page .cps-logo__remove {
+	padding: 4px 2px;
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 600;
+	color: #b91c1c;
+	cursor: pointer;
+	background: none;
+	border: 0;
+}
+
+body.cp-admin-portal .cps-page .cps-logo__remove[hidden] {
+	display: none;
+}
+
+body.cp-admin-portal .cps-page #cps-sec-watermark .cps-wm-studio__preview {
+	padding: 20px 0 4px;
+}
+
+body.cp-admin-portal .cps-page .cps-wm-thumb {
+	display: grid;
+	place-items: center;
+	width: 72px;
+	height: 44px;
+	padding: 4px;
+	overflow: hidden;
+	background: repeating-conic-gradient(#cbd5e1 0 25%, #94a3b8 0 50%) 50% / 12px 12px;
+	border-radius: 8px;
+}
+
+body.cp-admin-portal .cps-page .cps-wm-thumb:empty {
+	display: none;
+}
+
+body.cp-admin-portal .cps-page .cps-wm-thumb__img {
+	display: block;
+	max-width: 100%;
+	max-height: 100%;
+	object-fit: contain;
+}
+
+body.cp-admin-portal .cps-page .cps-wm-spots {
+	display: flex;
+	gap: 14px;
+	align-items: stretch;
+}
+
+body.cp-admin-portal .cps-page .cps-wm-frame {
+	position: relative;
+	display: block;
+	flex: 0 0 auto;
+	width: 210px;
+	height: 140px;
+	background: #f1f5f9;
+	border: 1px solid #cbd5e1;
+	border-radius: 12px;
+}
+
+body.cp-admin-portal .cps-page .cps-wm-spot {
+	position: relative;
+	margin: 0;
+	cursor: pointer;
+}
+
+body.cp-admin-portal .cps-page .cps-wm-frame .cps-wm-spot {
+	position: absolute;
+	display: grid;
+	place-items: center;
+	width: 56px;
+	height: 42px;
+}
+
+body.cp-admin-portal .cps-page .cps-wm-spot--top-left {
+	top: 4px;
+	left: 4px;
+}
+
+body.cp-admin-portal .cps-page .cps-wm-spot--top-center {
+	top: 4px;
+	left: calc(50% - 28px);
+}
+
+body.cp-admin-portal .cps-page .cps-wm-spot--top-right {
+	top: 4px;
+	right: 4px;
+}
+
+body.cp-admin-portal .cps-page .cps-wm-spot--center {
+	top: calc(50% - 21px);
+	left: calc(50% - 28px);
+}
+
+body.cp-admin-portal .cps-page .cps-wm-spot--bottom-left {
+	bottom: 4px;
+	left: 4px;
+}
+
+body.cp-admin-portal .cps-page .cps-wm-spot--bottom-center {
+	bottom: 4px;
+	left: calc(50% - 28px);
+}
+
+body.cp-admin-portal .cps-page .cps-wm-spot--bottom-right {
+	right: 4px;
+	bottom: 4px;
+}
+
+body.cp-admin-portal .cps-page .cps-wm-spot__input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+}
+
+body.cp-admin-portal .cps-page .cps-wm-frame .cps-wm-spot__face {
+	display: block;
+	width: 14px;
+	height: 14px;
+	background: #fff;
+	border: 2px solid #94a3b8;
+	border-radius: 999px;
+	transition: width 0.12s ease, height 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
+}
+
+body.cp-admin-portal .cps-page .cps-wm-spot--tiled .cps-wm-spot__face {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 104px;
+	height: 140px;
+	font-size: 12.5px;
+	font-weight: 600;
+	color: #334155;
+	background: #fff;
+	border: 1px solid #cbd5e1;
+	border-radius: 10px;
+	transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+body.cp-admin-portal .cps-page .cps-wm-spot--tiled:hover .cps-wm-spot__face {
+	border-color: #1d4ed8;
+}
+
+body.cp-admin-portal .cps-page .cps-wm-spot__input:focus-visible + .cps-wm-spot__face {
+	outline: 2px solid #1d4ed8;
+	outline-offset: 2px;
+}
+
+body.cp-admin-portal .cps-page .cps-wm-frame .cps-wm-spot:hover .cps-wm-spot__face {
+	border-color: #1d4ed8;
+}
+
+body.cp-admin-portal .cps-page .cps-wm-frame .cps-wm-spot__input:checked + .cps-wm-spot__face {
+	width: 40px;
+	height: 24px;
+	background: #1d4ed8;
+	border-color: #1d4ed8;
+	border-radius: 5px;
+}
+
+body.cp-admin-portal .cps-page .cps-wm-spot--tiled .cps-wm-spot__input:checked + .cps-wm-spot__face {
+	color: #fff;
+	background: #1d4ed8;
+	border-color: #1d4ed8;
+}
+
+body.cp-admin-portal .cps-page .cps-wm-spot__pattern {
+	display: block;
+	width: 44px;
+	height: 34px;
+	background-image: radial-gradient(circle, currentcolor 2.5px, transparent 3px);
+	background-size: 11px 9px;
+	opacity: 0.75;
+}
+
+body.cp-admin-portal .cps-page .cps-row--slider .cps-row__control {
+	gap: 14px;
+	width: 300px;
+}
+
+body.cp-admin-portal .cps-page .cps-slider {
+	flex: 1 1 auto;
+	min-width: 0;
+	margin: 0;
+	accent-color: #1d4ed8;
+}
+
+body.cp-admin-portal .cps-page .cps-slider__value {
+	min-width: 44px;
+	font-size: 13.5px;
+	font-weight: 600;
+	color: #0f172a;
+	font-variant-numeric: tabular-nums;
+	text-align: right;
+}
+
+body.cp-admin-portal .cps-page .cps-avail {
+	padding: 12px 0;
+}
+
+body.cp-admin-portal .cps-page .cps-avail__day {
+	display: flex;
+	gap: 14px;
+	align-items: center;
+}
+
+body.cp-admin-portal .cps-page .cps-avail__name {
+	min-width: 92px;
+	font-size: 14px;
+	font-weight: 600;
+	color: #0f172a;
+}
+
+body.cp-admin-portal .cps-page .cps-avail__closed {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 13px;
+	font-weight: 600;
+	color: #475569;
+	background: #f1f5f9;
+	border-radius: 10px;
+}
+
+body.cp-admin-portal .cps-page .cps-avail.is-open .cps-avail__closed {
+	display: none;
+}
+
+body.cp-admin-portal .cps-page .cps-avail:not(.is-open) .cps-avail__times > :not(.cps-avail__closed) {
+	visibility: hidden;
+}
+
+body.cp-admin-portal .cps-page .cps-avail__times {
+	position: relative;
+	gap: 10px;
+}
+
+body.cp-admin-portal .cps-page .cps-avail__times .cps-ctl--short {
+	width: 150px;
+}
+
+body.cp-admin-portal .cps-page .cps-avail__to {
+	font-size: 13px;
+	color: #64748b;
+}
+
+body.cp-admin-portal .cps-page .cps-presets {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	padding: 20px 0 8px;
+}
+
+body.cp-admin-portal .cps-page .cps-preset {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 16px;
+	background: #f1f5f9;
+	border: 1px solid #e2e8f0;
+	border-radius: 14px;
+}
+
+body.cp-admin-portal .cps-page .cps-preset__name {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+
+body.cp-admin-portal .cps-page .cps-preset__terms {
+	display: grid;
+	grid-template-columns: minmax(0, 1.1fr) repeat(3, minmax(0, 1fr));
+	gap: 10px;
+	align-items: center;
+}
+
+body.cp-admin-portal .cps-page .cps-preset__full-note {
+	grid-column: 2 / -1;
+	padding: 0 4px;
+	font-size: 13px;
+	color: #64748b;
+}
+
+body.cp-admin-portal .cps-page .cps-preset.is-full .cps-preset__terms > .cps-ctl--num,
+body.cp-admin-portal .cps-page .cps-preset:not(.is-full) .cps-preset__full-note {
+	display: none;
+}
+
+body.cp-admin-portal .cps-page .cps-preset .cps-ctl--num .cps-ctl__input {
+	flex-basis: 50px;
+	width: 50px;
+	padding-right: 2px;
+}
+
+body.cp-admin-portal .cps-page .cps-preset__remove {
+	display: grid;
+	flex: 0 0 auto;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	color: #fff;
+	cursor: pointer;
+	background: #ef4444;
+	border: 0;
+	border-radius: 50%;
+	transition: background-color 0.12s ease;
+}
+
+body.cp-admin-portal .cps-page .cps-preset__remove:hover,
+body.cp-admin-portal .cps-page .cps-preset__remove:focus-visible {
+	background: #dc2626;
+}
+
+body.cp-admin-portal .cps-page .cps-preset__remove:focus-visible {
+	outline: 2px solid #1d4ed8;
+	outline-offset: 2px;
+}
+
+body.cp-admin-portal .cps-page .cps-presets__empty {
+	margin: 6px 0 0;
+	font-size: 13px;
+	color: #64748b;
+}
+
+body.cp-admin-portal .cps-page .cps-presets__empty[hidden] {
+	display: none;
+}
+
+body.cp-admin-portal .cps-page .cps-presets__foot {
+	padding: 10px 0 20px;
+}
+
+body.cp-admin-portal .cps-page .cps-lp-drawers {
+	display: contents;
+}
+
+body.cp-admin-portal .cps-page #cps-sec-login-page .cps-lp-preview {
+	padding: 20px 0 0;
+}
+
+body.cp-admin-portal .cps-page #cps-sec-login-page .cps-lp-part {
+	border-top: 1px solid #e9eef4;
+}
+
+body.cp-admin-portal .cps-page #cps-sec-login-page .cps-lp-part .cps-row__hint strong {
+	font-weight: 600;
+	color: #334155;
+}
+
+@media (max-width: 782px) {
+
+	body.cp-admin-portal .cps-drawer .cps-dgrid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@container cps-card (max-width: 720px) {
+
+	body.cp-admin-portal .cps-page .cps-preset__terms {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	body.cp-admin-portal .cps-page .cps-preset__terms > .cps-ctl--select,
+	body.cp-admin-portal .cps-page .cps-preset__full-note {
+		grid-column: 1 / -1;
+	}
+}
+
+@container cps-card (max-width: 600px) {
+
+	body.cp-admin-portal .cps-page .cps-logos,
+	body.cp-admin-portal .cps-page .cps-pair {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	body.cp-admin-portal .cps-page .cps-row--slider .cps-row__control {
+		width: 100%;
+	}
+
+	body.cp-admin-portal .cps-page .cps-avail__times .cps-ctl--short {
+		width: 128px;
+	}
+}
+
+@container cps-card (max-width: 420px) {
+
+	body.cp-admin-portal .cps-page .cps-preset__terms {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

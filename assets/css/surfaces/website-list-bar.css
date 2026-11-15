@@ -1,0 +1,9 @@
+body.cp-admin-portal .cp-ap-context-command-bar.cp-ap-context-command-bar--shell-dark .cp-mk-shell-cta-group {
+	display: inline-flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+	flex: 0 0 auto;
+	min-width: 0;
+	max-width: 100%;
+}

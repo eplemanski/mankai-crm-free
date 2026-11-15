@@ -1,0 +1,103 @@
+:root,
+.cp-admin-wrap {
+
+	--ds-pill-success-bg: #15803d;
+	--ds-pill-success-fg: #ffffff;
+	--ds-pill-success-border: transparent;
+
+	--ds-pill-warning-bg: #b45309;
+	--ds-pill-warning-fg: #ffffff;
+	--ds-pill-warning-border: transparent;
+
+	--ds-pill-danger-bg: #dc2626;
+	--ds-pill-danger-fg: #ffffff;
+	--ds-pill-danger-border: transparent;
+
+	--ds-pill-info-bg: #2563eb;
+	--ds-pill-info-fg: #ffffff;
+	--ds-pill-info-border: transparent;
+
+	--ds-pill-neutral-bg: #475569;
+	--ds-pill-neutral-fg: #ffffff;
+	--ds-pill-neutral-border: transparent;
+
+	--ds-pill-accent-bg: #6d28d9;
+	--ds-pill-accent-fg: #ffffff;
+	--ds-pill-accent-border: transparent;
+
+	--ds-pill-success-solid-bg: #15803d;
+	--ds-pill-success-solid-fg: #ffffff;
+	--ds-pill-danger-solid-bg: #dc2626;
+	--ds-pill-danger-solid-fg: #ffffff;
+	--ds-pill-info-solid-bg: #2563eb;
+	--ds-pill-info-solid-fg: #ffffff;
+	--ds-pill-warning-solid-bg: #b45309;
+	--ds-pill-warning-solid-fg: #ffffff;
+	--ds-pill-neutral-solid-bg: #475569;
+	--ds-pill-neutral-solid-fg: #ffffff;
+	--ds-pill-accent-solid-bg: #6d28d9;
+	--ds-pill-accent-solid-fg: #ffffff;
+
+	--ds-pill-padding: 4px 10px;
+	--ds-pill-radius: 999px;
+	--ds-pill-font-size: 11px;
+	--ds-pill-font-weight: 700;
+	--ds-pill-letter-spacing: 0;
+	--ds-pill-text-transform: none;
+}
+
+:root,
+.cp-admin-wrap {
+
+	--ds-popup-scrim: rgba(15, 23, 42, 0.45);
+	--ds-popup-radius: 14px;
+	--ds-popup-shadow:
+		0 8px 28px rgba(15, 23, 42, 0.14),
+		0 1px 2px rgba(15, 23, 42, 0.06);
+	--ds-popup-bg: #ffffff;
+	--ds-popup-padding: 24px;
+	--ds-popup-padding-compact: 16px;
+	--ds-popup-header-pad: 20px 24px;
+	--ds-popup-body-pad: 16px 24px;
+	--ds-popup-footer-pad: 16px 24px;
+	--ds-popup-title-size: 18px;
+	--ds-popup-title-weight: 600;
+	--ds-popup-body-size: 14px;
+	--ds-popup-body-weight: 400;
+	--ds-popup-divider: rgba(15, 23, 42, 0.08);
+
+	--ds-popup-z-drawer: 499000;
+	--ds-popup-z-modal:  500000;
+	--ds-popup-z-toast:  500100;
+	--ds-popup-z-dialog: 500200;
+
+	--ds-popup-anim-fast: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+	--ds-popup-anim-drawer: 240ms cubic-bezier(0.4, 0, 0.2, 1);
+	--ds-popup-scale-from: 0.96;
+
+	--ds-drawer-width-default: 480px;
+	--ds-drawer-width-wide: 560px;
+}
+
+:root,
+.cp-admin-wrap {
+	--ds-empty-bg: var(--ds-surface-card, #ffffff);
+	--ds-empty-border: rgba(15, 23, 42, 0.04);
+	--ds-empty-radius: 14px;
+	--ds-empty-shadow:
+		0 1px 2px rgba(15, 23, 42, 0.03),
+		0 6px 16px rgba(15, 23, 42, 0.05);
+	--ds-empty-padding-y: clamp(28px, 4vw, 56px);
+	--ds-empty-padding-x: clamp(20px, 3vw, 40px);
+	--ds-empty-icon-size: 40px;
+	--ds-empty-icon-color: var(--ds-text-dim, #94a3b8);
+	--ds-empty-title-size: 18px;
+	--ds-empty-title-weight: 600;
+	--ds-empty-text-size: 14px;
+	--ds-empty-content-max: 480px;
+}
+
+:root,
+.cp-admin-wrap {
+	--ds-section-gap: clamp(14px, 1vw, 20px);
+}

@@ -1,0 +1,144 @@
+.cp-admin-wrap.cp-ap-list-page,
+.cp-admin-wrap.cp-admin-payment-records,
+.cp-admin-wrap.cp-galleries-wrap,
+.cp-admin-wrap.cp-print-catalog-page,
+.cp-admin-wrap.cp-ar-hub,
+.cp-admin-wrap.cp-fb-hub-page,
+.cp-admin-wrap.cp-comm-qe-page,
+.cp-admin-wrap.cp-quotes-list-page,
+.cp-admin-wrap.cp-clients-list-page,
+.cp-admin-wrap.cp-expenses-list-page,
+.cp-admin-wrap.cp-payment-records-list-page,
+.cp-admin-wrap.cp-session-types-list-page,
+.cp-admin-wrap.cp-print-catalog-list-page,
+.cp-admin-wrap.cp-forms-list-page,
+.cp-admin-wrap.cp-workflows-list-page,
+.cp-admin-wrap.cp-doc-templates-list-page,
+.cp-admin-wrap.cp-quick-emails-list-page,
+.cp-admin-wrap.cp-coupons-list-page,
+.cp-admin-wrap.cp-gift-cards-list-page,
+.cp-admin-wrap.cp-action-requests-list-page {
+	--cp-lp-box-max: 1440px;
+	--cp-lp-box-inner-pad: var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px));
+	--cp-lp-section-gap: var(--ds-section-gap, clamp(14px, 1vw, 20px));
+}
+
+body.cp-admin-portal .cp-admin-portal-content .cp-admin-wrap.cp-ap-list-page,
+body.cp-admin-portal .cp-admin-portal-content .cp-admin-wrap.cp-admin-payment-records,
+body.cp-admin-portal .cp-admin-portal-content .cp-admin-wrap.cp-galleries-wrap,
+body.cp-admin-portal .cp-admin-portal-content .cp-admin-wrap.cp-print-catalog-page,
+body.cp-admin-portal .cp-admin-portal-content .cp-admin-wrap.cp-ar-hub,
+body.cp-admin-portal .cp-admin-portal-content .cp-admin-wrap.cp-fb-hub-page,
+body.cp-admin-portal .cp-admin-portal-content .cp-admin-wrap.cp-comm-qe-page,
+body.cp-admin-portal .cp-admin-portal-content .cp-admin-wrap.cp-quotes-list-page,
+body.cp-admin-portal .cp-admin-portal-content .cp-admin-wrap.cp-clients-list-page,
+body.cp-admin-portal .cp-admin-portal-content .cp-admin-wrap.cp-expenses-list-page,
+body.cp-admin-portal .cp-admin-portal-content .cp-admin-wrap.cp-payment-records-list-page,
+body.cp-admin-portal .cp-admin-portal-content .cp-admin-wrap.cp-session-types-list-page,
+body.cp-admin-portal .cp-admin-portal-content .cp-admin-wrap.cp-print-catalog-list-page,
+body.cp-admin-portal .cp-admin-portal-content .cp-admin-wrap.cp-forms-list-page,
+body.cp-admin-portal .cp-admin-portal-content .cp-admin-wrap.cp-workflows-list-page,
+body.cp-admin-portal .cp-admin-portal-content .cp-admin-wrap.cp-doc-templates-list-page,
+body.cp-admin-portal .cp-admin-portal-content .cp-admin-wrap.cp-quick-emails-list-page,
+body.cp-admin-portal .cp-admin-portal-content .cp-admin-wrap.cp-coupons-list-page,
+body.cp-admin-portal .cp-admin-portal-content .cp-admin-wrap.cp-gift-cards-list-page,
+body.cp-admin-portal .cp-admin-portal-content .cp-admin-wrap.cp-action-requests-list-page {
+	max-width: none !important;
+	width: 100% !important;
+	margin: 0 !important;
+	padding: clamp(14px, 1.2vw, 22px) var(--cp-lp-box-inner-pad) clamp(18px, 1.4vw, 28px) !important;
+	box-sizing: border-box;
+	background: transparent !important;
+	color: var(--ds-text, #0f172a);
+	font-family: 'Montserrat', var(--cpa-font-body), system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-blog-categories .cp-admin-portal-content > .cp-admin-wrap,
+body.cp-admin-portal.cp-admin-portal--website-public-galleries-categories .cp-admin-portal-content > .cp-admin-wrap,
+body.cp-admin-portal.cp-admin-portal--website-session-offerings-categories .cp-admin-portal-content > .cp-admin-wrap,
+body.cp-admin-portal.cp-admin-portal--website-testimonials .cp-admin-portal-content > .cp-admin-wrap {
+	max-width: none !important;
+	width: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	background: transparent !important;
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-testimonials .cp-admin-portal-content .cp-admin-wrap.mk-theme-cpt-wrap.cp-ap-list-page--fullbleed,
+body.cp-admin-portal.cp-admin-portal--website-testimonials .cp-admin-portal-content .cp-admin-wrap.cp-testimonials-list-page--fullbleed {
+	max-width: none !important;
+	width: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	box-sizing: border-box;
+	background: #ffffff !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-blog-categories .cp-admin-portal-content .cp-admin-wrap.mk-theme-cpt-wrap.mk-tax-manage.cp-ap-list-page,
+body.cp-admin-portal.cp-admin-portal--website-public-galleries-categories .cp-admin-portal-content .cp-admin-wrap.mk-theme-cpt-wrap.mk-tax-manage.cp-ap-list-page,
+body.cp-admin-portal.cp-admin-portal--website-session-offerings-categories .cp-admin-portal-content .cp-admin-wrap.mk-theme-cpt-wrap.mk-tax-manage.cp-ap-list-page,
+body.cp-admin-portal.cp-admin-portal--website-blog-categories .cp-admin-portal-content .cp-admin-wrap.mk-theme-cpt-wrap.mk-tax-manage.cp-ap-list-page--fullbleed,
+body.cp-admin-portal.cp-admin-portal--website-public-galleries-categories .cp-admin-portal-content .cp-admin-wrap.mk-theme-cpt-wrap.mk-tax-manage.cp-ap-list-page--fullbleed,
+body.cp-admin-portal.cp-admin-portal--website-session-offerings-categories .cp-admin-portal-content .cp-admin-wrap.mk-theme-cpt-wrap.mk-tax-manage.cp-ap-list-page--fullbleed {
+	max-width: none !important;
+	width: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	box-sizing: border-box;
+	background: #ffffff !important;
+	color: var(--ds-text, #0f172a);
+	font-family: 'Montserrat', var(--cpa-font-body), system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+body.wp-admin .wrap.cp-ap-list-page,
+body.wp-admin .wrap.cp-admin-payment-records,
+body.wp-admin .wrap.cp-print-catalog-page,
+body.wp-admin .wrap.cp-ar-hub,
+body.wp-admin .wrap.cp-fb-hub-page,
+body.wp-admin .wrap.cp-comm-qe-page,
+body.wp-admin .wrap.cp-quotes-list-page,
+body.wp-admin .wrap.cp-clients-list-page,
+body.wp-admin .wrap.cp-expenses-list-page,
+body.wp-admin .wrap.cp-payment-records-list-page,
+body.wp-admin .wrap.cp-session-types-list-page,
+body.wp-admin .wrap.cp-print-catalog-list-page,
+body.wp-admin .wrap.cp-forms-list-page,
+body.wp-admin .wrap.cp-workflows-list-page,
+body.wp-admin .wrap.cp-doc-templates-list-page,
+body.wp-admin .wrap.cp-quick-emails-list-page,
+body.wp-admin .wrap.cp-coupons-list-page,
+body.wp-admin .wrap.cp-gift-cards-list-page,
+body.wp-admin .wrap.cp-action-requests-list-page {
+	max-width: none;
+	width: 100%;
+	margin: 0;
+	padding: 20px var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px)) 32px;
+	background: var(--ds-surface-page, #f5f6f8);
+	color: var(--ds-text, #0f172a);
+	box-sizing: border-box;
+	font-family: 'Montserrat', var(--cpa-font-body), system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+.cp-admin-wrap.cp-ap-list-page > * + *,
+.cp-admin-wrap.cp-admin-payment-records > * + *,
+.cp-admin-wrap.cp-galleries-wrap > * + *,
+.cp-admin-wrap.cp-print-catalog-page > * + *,
+.cp-admin-wrap.cp-ar-hub > * + *,
+.cp-admin-wrap.cp-fb-hub-page > * + *,
+.cp-admin-wrap.cp-comm-qe-page > * + *,
+.cp-admin-wrap.cp-quotes-list-page > * + *,
+.cp-admin-wrap.cp-clients-list-page > * + *,
+.cp-admin-wrap.cp-expenses-list-page > * + *,
+.cp-admin-wrap.cp-payment-records-list-page > * + *,
+.cp-admin-wrap.cp-session-types-list-page > * + *,
+.cp-admin-wrap.cp-print-catalog-list-page > * + *,
+.cp-admin-wrap.cp-forms-list-page > * + *,
+.cp-admin-wrap.cp-workflows-list-page > * + *,
+.cp-admin-wrap.cp-doc-templates-list-page > * + *,
+.cp-admin-wrap.cp-quick-emails-list-page > * + *,
+.cp-admin-wrap.cp-coupons-list-page > * + *,
+.cp-admin-wrap.cp-gift-cards-list-page > * + *,
+.cp-admin-wrap.cp-action-requests-list-page > * + * {
+	margin-top: var(--cp-lp-section-gap);
+}

@@ -1,0 +1,832 @@
+.cp-pay-detail-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: var(--ds-popup-z-modal, 100000);
+	display: none;
+	box-sizing: border-box;
+}
+
+.cp-pay-detail-overlay.is-open {
+	display: flex;
+	animation: cp-pay-detail-overlay-in 180ms ease-out both;
+}
+
+.cp-pay-detail-backdrop {
+	position: absolute;
+	inset: 0;
+	backdrop-filter: blur(2px);
+	-webkit-backdrop-filter: blur(2px);
+	cursor: pointer;
+}
+
+.cp-pay-detail-modal {
+	font-family: 'Montserrat', var(--cpa-font-body), system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+	color: var(--cpa-text, #0a0a0a);
+	box-sizing: border-box;
+}
+
+.cp-pay-detail-modal__head {
+	box-sizing: border-box;
+}
+
+.cp-pay-detail-modal__head h2 {
+	font-family: 'Montserrat', var(--cpa-font-body), system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+	flex: 1;
+	min-width: 0;
+}
+
+.cp-pay-detail-modal__body {
+	-webkit-overflow-scrolling: touch;
+	scrollbar-gutter: stable;
+	font-family: 'Montserrat', var(--cpa-font-body), system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+	font-size: 13.5px;
+	font-weight: 400;
+	line-height: 1.45;
+	color: var(--cpa-text-body, #404040);
+	box-sizing: border-box;
+}
+
+.cp-pay-detail-modal__foot {
+	box-sizing: border-box;
+}
+
+#cp-ex-expense-overlay .cp-pay-detail-modal > form.cp-expense-form {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	min-height: 0;
+	min-width: 0;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+#cp-ex-expense-overlay .cp-pay-detail-modal__body {
+	-webkit-overflow-scrolling: touch;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+@media (max-width: 1024px) {
+
+	#cp-ex-expense-overlay .cp-pay-detail-modal__foot {
+		padding-bottom: max(10px, var(--cpa-mobile-popup-pad-bottom));
+	}
+}
+
+#cp-ex-expense-overlay .cp-expense-form .crm-field,
+#cp-ex-expense-overlay .cp-expense-form .cp-ex-files-field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin: 0;
+}
+
+#cp-ex-expense-overlay .cp-expense-form .crm-field__label,
+#cp-ex-expense-overlay .cp-expense-form .cp-ep-field__label {
+	display: block;
+	margin: 0 0 var(--cpa-field-label-margin-bottom, 5px);
+	line-height: 1.3;
+	font-size: var(--cpa-field-label-font-size, 11px);
+	font-weight: var(--cpa-field-label-font-weight, 600);
+	letter-spacing: var(--cpa-field-label-letter-spacing, 0.01em);
+	text-transform: none;
+	color: var(--cpa-field-label-color, #64748b);
+}
+
+#cp-ex-expense-overlay .cp-expense-form .cp-finance-uap__req {
+	margin-left: 0.2em;
+}
+
+#cp-ex-expense-overlay .cp-expense-form__compact {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+#cp-ex-expense-overlay .cp-expense-form__row {
+	display: grid;
+	gap: 10px 12px;
+	align-items: start;
+}
+
+#cp-ex-expense-overlay .cp-expense-form__row--title-cat {
+	grid-template-columns: minmax(0, 1.35fr) minmax(120px, 1fr);
+}
+
+#cp-ex-expense-overlay .cp-expense-form__row--amount-date {
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+#cp-ex-expense-overlay .cp-expense-form__row--full {
+	grid-template-columns: 1fr;
+}
+
+#cp-ex-expense-overlay .cp-expense-form__compact .cp-expense-notes-field--stacked {
+	margin: 0;
+}
+
+#cp-ex-expense-overlay .cp-expense-form__compact .cp-expense-textarea--full {
+	min-height: 44px;
+	padding: 8px 10px;
+	resize: vertical;
+}
+
+#cp-ex-expense-overlay .cp-expense-notes-field--stacked,
+#cp-ex-expense-overlay .cp-ex-files-field--stacked {
+	grid-column: 1 / -1;
+	margin-bottom: 0;
+}
+
+#cp-ex-expense-overlay .cp-finance-uap {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin: 0;
+}
+
+#cp-ex-expense-overlay .cp-finance-uap .cp-finance-uap__field {
+	margin: 0;
+}
+
+#cp-ex-expense-overlay .cp-expense-input,
+#cp-ex-expense-overlay select.cp-expense-input,
+#cp-ex-expense-overlay .cp-expense-input--full {
+	min-height: 36px;
+	height: 36px;
+	padding: 0 10px;
+	font-size: 13px;
+	box-sizing: border-box;
+	border: 1px solid var(--cpa-input-border, #e2e8f0);
+	border-radius: var(--cpa-input-radius, 8px);
+	background: var(--cpa-card-bg, #fff);
+	color: var(--cpa-text, #0a0a0a);
+	box-shadow: none;
+}
+
+#cp-ex-expense-overlay select.cp-expense-input {
+	border-radius: var(--cpa-select-radius, 8px);
+}
+
+#cp-ex-expense-overlay .cp-expense-textarea,
+#cp-ex-expense-overlay .cp-expense-textarea--full {
+	height: auto;
+	min-height: 44px;
+	max-height: none;
+	padding: 8px 10px;
+	font-size: 13px;
+	box-sizing: border-box;
+	border: 1px solid var(--cpa-input-border, #e2e8f0);
+	border-radius: var(--cpa-input-radius, 8px);
+	background: var(--cpa-card-bg, #fff);
+	color: var(--cpa-text, #0a0a0a);
+	box-shadow: none;
+	overflow: auto;
+	resize: vertical;
+}
+
+#cp-ex-expense-overlay .cp-expense-input:hover,
+#cp-ex-expense-overlay select.cp-expense-input:hover,
+#cp-ex-expense-overlay .cp-expense-input--full:hover,
+#cp-ex-expense-overlay .cp-expense-textarea:hover,
+#cp-ex-expense-overlay .cp-expense-textarea--full:hover {
+	border-color: var(--cpa-input-border-hover, #cbd5e1);
+}
+
+#cp-ex-expense-overlay .cp-expense-input:focus,
+#cp-ex-expense-overlay select.cp-expense-input:focus,
+#cp-ex-expense-overlay .cp-expense-input--full:focus,
+#cp-ex-expense-overlay .cp-expense-textarea:focus,
+#cp-ex-expense-overlay .cp-expense-textarea--full:focus {
+	outline: none;
+	border-color: var(--cpa-input-focus-border, #94a3b8);
+	box-shadow: var(--cpa-input-focus-ring, 0 0 0 3px rgba(15, 23, 42, 0.06));
+}
+
+#cp-ex-expense-overlay .cp-finance-uap .cp-pe-search-wrap {
+	position: relative;
+	z-index: 2;
+}
+
+#cp-ex-expense-overlay .cp-finance-uap .cp-pe-search-wrap.open {
+	z-index: 20;
+}
+
+#cp-ex-expense-overlay .cp-finance-uap__field--account--solo {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+#cp-ex-expense-overlay .cp-ex-files-field--stacked {
+	margin: 0;
+}
+
+#cp-ex-expense-overlay .cp-ex-files-field.cp-ep-field--upload .cp-entity-upload-dropzone,
+#cp-ex-expense-overlay .cp-entity-upload-dropzone {
+	min-height: 0;
+	padding: 0;
+	border: 1.5px dashed #e2e8f0;
+	border-radius: 10px;
+	background: #f8fafc;
+	box-shadow: none;
+	transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+@media (max-width: 1024px) {
+
+	#cp-ex-expense-overlay .cp-ex-files-field.cp-ep-field--upload .cp-entity-upload-dropzone {
+		border-radius: 14px;
+	}
+}
+
+#cp-ex-expense-overlay .cp-ex-files-field.cp-ep-field--upload .cp-entity-upload-dropzone:hover,
+#cp-ex-expense-overlay .cp-entity-upload-dropzone:hover,
+#cp-ex-expense-overlay .cp-entity-upload-dropzone.is-dragover {
+	border-color: #93c5fd;
+	background: #f8fbff;
+	box-shadow: none;
+}
+
+#cp-ex-expense-overlay .cp-entity-upload-dropzone__face {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	width: 100%;
+	min-height: 0;
+	padding: 14px 12px;
+	margin: 0;
+	text-align: center;
+	text-transform: none;
+	letter-spacing: normal;
+	cursor: pointer;
+	box-sizing: border-box;
+}
+
+#cp-ex-expense-overlay .cp-entity-upload-dropzone__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	margin: 0;
+	flex: 0 0 auto;
+	border-radius: 10px;
+	background: #eff6ff;
+	color: #2563eb;
+	opacity: 1;
+}
+
+#cp-ex-expense-overlay .cp-entity-upload-dropzone__icon svg {
+	width: 18px;
+	height: 18px;
+	opacity: 1;
+}
+
+#cp-ex-expense-overlay .cp-entity-upload-dropzone__title,
+#cp-ex-expense-overlay .cp-entity-upload-dropzone__hint {
+	display: block;
+	width: auto;
+	max-width: none;
+	line-height: 1.35;
+	margin: 0;
+	text-transform: none;
+	letter-spacing: normal;
+}
+
+#cp-ex-expense-overlay .cp-entity-upload-dropzone__title {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--cpa-text, #0a0a0a);
+}
+
+#cp-ex-expense-overlay .cp-entity-upload-dropzone__hint {
+	font-size: 11.5px;
+	font-weight: 400;
+	color: var(--cpa-text-muted, #64748b);
+	text-align: center;
+	opacity: 1;
+}
+
+#cp-ex-expense-overlay .cp-ex-files-uploaded {
+	margin-top: 8px;
+	gap: 4px;
+}
+
+#cp-ex-expense-overlay .cp-ex-files-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+#cp-ex-expense-overlay .cp-ex-files-list.cp-entity-upload-filelist {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+#cp-ex-expense-overlay .cp-finance-uap__client-hint {
+	display: none;
+}
+
+#cp-ex-expense-overlay .cp-ex-file-chip {
+	background: var(--cpa-card-bg, #fff);
+}
+
+#cp-ex-expense-overlay .cp-expense-textarea--full::placeholder {
+	color: var(--cpa-text-muted, #737373);
+	opacity: 1;
+}
+
+@media (max-width: 480px) {
+
+	#cp-ex-expense-overlay .cp-expense-form__row--title-cat,
+	#cp-ex-expense-overlay .cp-expense-form__row--amount-date {
+		grid-template-columns: 1fr;
+	}
+}
+
+.cp-finance-ajax-shell {
+	box-sizing: border-box;
+	min-width: 0;
+}
+
+.cp-finance-ajax-shell--loading {
+	min-height: 120px;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 8px 0 12px;
+}
+
+.cp-finance-ajax-shell--loading::before,
+.cp-finance-ajax-shell--loading::after {
+	content: '';
+	display: block;
+	height: 10px;
+	border-radius: 4px;
+	background: var(--cpa-row-hover, #f0f0f0);
+}
+
+.cp-finance-ajax-shell--loading::before {
+	width: 58%;
+	animation: cp-finance-ajax-skeleton-pulse 1.15s ease-in-out infinite;
+}
+
+.cp-finance-ajax-shell--loading::after {
+	width: 42%;
+	animation: cp-finance-ajax-skeleton-pulse 1.15s ease-in-out 0.15s infinite;
+}
+
+.cp-finance-ajax-shell--loading .cp-pay-detail-loading {
+	margin: 0;
+}
+
+.cp-finance-ajax-shell--error {
+	padding: 8px 0;
+}
+
+@keyframes cp-finance-ajax-skeleton-pulse {
+
+	0%,
+	100% {
+		opacity: 0.55;
+	}
+
+	50% {
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.cp-finance-ajax-shell--loading::before,
+	.cp-finance-ajax-shell--loading::after {
+		animation: none !important;
+		opacity: 0.75;
+	}
+}
+
+.cp-pay-detail-loading {
+	margin: 0;
+	color: var(--cpa-label, #737373);
+	font-weight: 500;
+}
+
+.cp-pay-detail-hero {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin: 0 0 14px;
+	padding: 0 0 12px;
+	border-bottom: 1px solid var(--cpa-card-border, #e5e5e5);
+}
+
+.cp-pay-detail-hero__amount {
+	margin: 0;
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+	color: var(--cpa-text, #0a0a0a);
+	font-variant-numeric: tabular-nums;
+}
+
+.cp-pay-detail-hero__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--cpa-text-muted, #64748b);
+	line-height: 1.35;
+}
+
+.cp-pay-detail-hero__sep {
+	opacity: 0.55;
+}
+
+.cp-pay-detail-hero__status,
+.cp-pay-detail-hero__method {
+	color: inherit;
+}
+
+.cp-pay-detail-dl {
+	margin: 0;
+	display: grid;
+	grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
+	gap: 4px 12px;
+	align-items: baseline;
+}
+
+.cp-pay-detail-dl dt {
+	margin: 0;
+	font-weight: 600;
+	color: var(--cpa-label, #737373);
+	font-size: 11px;
+}
+
+.cp-pay-detail-dl dd {
+	margin: 0 0 8px;
+	word-break: break-word;
+	overflow-wrap: anywhere;
+	font-variant-numeric: tabular-nums;
+	font-weight: 500;
+	color: var(--cpa-text, #0a0a0a);
+	font-size: 13.5px;
+	line-height: 1.4;
+}
+
+.cp-pay-detail-dl dd:last-of-type {
+	margin-bottom: 0;
+}
+
+.cp-pay-detail-dl dd a {
+	color: var(--cpa-link, #2563eb);
+	text-decoration: none;
+	overflow-wrap: anywhere;
+	word-break: break-word;
+}
+
+.cp-pay-detail-dl dd a:hover {
+	text-decoration: underline;
+}
+
+.cp-exp-detail-account {
+	min-width: 0;
+}
+
+.cp-pay-detail-inline-meta {
+	color: var(--cpa-label, #737373);
+	font-size: var(--crm-text-sm, 12px);
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+}
+
+.cp-pay-detail-refunds {
+	margin-top: 14px;
+	padding-top: 14px;
+	border-top: 1px solid var(--cpa-card-border, #e5e5e5);
+}
+
+.cp-pay-detail-refunds__title {
+	font-size: var(--crm-text-sm, 12px);
+	font-weight: 700;
+	color: var(--cpa-label, #737373);
+	margin: 0 0 8px;
+}
+
+.cp-pay-detail-refunds__list {
+	margin: 0;
+	padding-left: 1.15rem;
+	color: var(--cpa-text-body, #404040);
+	font-size: var(--crm-text-base, 13px);
+	font-variant-numeric: tabular-nums;
+	line-height: 1.45;
+}
+
+.cp-pay-detail-refunds__list li {
+	margin-bottom: 6px;
+}
+
+.cp-pay-detail-refund-box {
+	margin-top: 14px;
+	padding-top: 14px;
+	border-top: 1px solid var(--cpa-card-border, #e5e5e5);
+}
+
+.cp-pay-detail-refund-box label {
+	display: block;
+	font-size: var(--cpa-field-label-font-size, 11px);
+	font-weight: var(--cpa-field-label-font-weight, 600);
+	letter-spacing: var(--cpa-field-label-letter-spacing, 0.01em);
+	text-transform: none;
+	color: var(--cpa-field-label-color, #64748b);
+	margin-bottom: var(--cpa-field-label-margin-bottom, 5px);
+}
+
+.cp-pay-detail-refund-hint {
+	margin: 0 0 10px;
+	color: var(--cpa-label, #737373);
+	font-size: var(--crm-text-sm, 12px);
+	line-height: 1.45;
+}
+
+.cp-pay-detail-refund-hint--tight-bottom {
+	margin-bottom: 12px;
+}
+
+.cp-pay-detail-refund-box input[type="number"] {
+	width: 100%;
+	max-width: 220px;
+	box-sizing: border-box;
+	height: var(--cpa-input-height, 38px);
+	min-height: var(--cpa-input-height, 38px);
+	padding: 0 12px;
+	border: 1px solid var(--cpa-input-border, #e2e8f0);
+	border-radius: var(--cpa-input-radius, 8px);
+	font-size: var(--crm-text-base, 13px);
+	font-variant-numeric: tabular-nums;
+	color: var(--cpa-text, #0a0a0a);
+	background: var(--cpa-card-bg, #fff);
+	box-shadow: none;
+}
+
+.cp-pay-detail-refund-box input[type="number"]:hover {
+	border-color: var(--cpa-input-border-hover, #cbd5e1);
+}
+
+.cp-pay-detail-refund-box input[type="number"]:focus {
+	outline: none;
+	border-color: var(--cpa-input-focus-border, #94a3b8);
+	box-shadow: var(--cpa-input-focus-ring, 0 0 0 3px rgba(15, 23, 42, 0.06));
+}
+
+.cp-pay-detail-refund-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+	margin-top: 12px;
+}
+
+.cp-pay-detail-refund-msg {
+	font-size: var(--crm-text-base, 13px);
+	margin: 8px 0 0;
+	color: var(--cpa-text, #0a0a0a);
+	line-height: 1.45;
+}
+
+.cp-pay-detail-refund-msg.is-error {
+	color: var(--crm-status-danger, #b91c1c);
+	font-weight: 600;
+}
+
+.cp-exp-detail-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	margin-top: 14px;
+	padding-top: 12px;
+	border-top: 1px solid var(--cpa-card-border, #e5e5e5);
+}
+
+.cp-exp-detail-trash-form {
+	display: inline-flex;
+	margin: 0;
+}
+
+.cp-exp-detail-actions .crm-btn--primary {
+	background: #2563eb !important;
+	border-color: #1d4ed8 !important;
+	color: #fff !important;
+}
+
+.cp-exp-detail-actions .crm-btn--primary:hover {
+	background: #1d4ed8 !important;
+	border-color: #1d4ed8 !important;
+	color: #fff !important;
+}
+
+#cp-pay-detail-overlay .cp-pay-detail-modal__foot {
+	display: none !important;
+}
+
+#cp-pay-detail-overlay .cp-pay-detail-modal__body {
+	padding-bottom: 16px;
+}
+
+#cpbk-recent-payments [data-cp-pay-detail],
+#cpbk-recent-payments [data-cp-expense-detail],
+#cp-pr-payments tbody tr[data-cp-pay-detail],
+#cp-ex-expenses tbody tr[data-cp-expense-detail] {
+	cursor: pointer;
+}
+
+#cp-pr-payments tbody tr[data-cp-pay-detail]:focus,
+#cp-ex-expenses tbody tr[data-cp-expense-detail]:focus {
+	outline: 2px solid var(--cpa-accent, #2563eb);
+	outline-offset: 2px;
+}
+
+@media (max-width: 1024px) {
+
+	.cp-pay-detail-modal__body {
+		padding-bottom: max(var(--cp-shell-popup-body-pad-y, 16px), var(--cpa-mobile-popup-pad-bottom, calc(28px + max(12px, env(safe-area-inset-bottom, 0px)))));
+	}
+
+	.cp-pay-detail-dl {
+		grid-template-columns: 1fr;
+		gap: 2px 0;
+	}
+
+	.cp-pay-detail-dl dt {
+		margin-top: 10px;
+	}
+
+	.cp-pay-detail-dl dt:first-child {
+		margin-top: 0;
+	}
+
+	.cp-pay-detail-dl dd {
+		margin-bottom: 8px;
+	}
+
+	.cp-pay-detail-modal__foot .crm-btn {
+		width: 100%;
+		justify-content: center;
+	}
+}
+
+@keyframes cp-pay-detail-overlay-in {
+
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes cp-pay-detail-modal-in {
+
+	from {
+		opacity: 0;
+		transform: scale(0.96);
+	}
+
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+@keyframes cp-pay-detail-sheet-up {
+
+	from {
+		opacity: 0.98;
+		transform: translateY(100%);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.cp-pay-detail-overlay,
+	.cp-pay-detail-overlay.is-open,
+	.cp-pay-detail-modal {
+		animation: none !important;
+	}
+}
+
+.cp-pay-detail-modal .crm-btn--sm {
+	min-height: var(--cpa-btn-height-sm, 30px);
+	height: var(--cpa-btn-height-sm, 30px);
+	padding: 0 14px;
+	font-size: var(--cpa-btn-font-size-sm, 13px);
+}
+
+@media (max-width: 1024px) {
+
+	.cp-pay-detail-modal .crm-btn--sm {
+		min-height: var(--cpa-btn-height, 44px);
+		height: auto;
+	}
+}
+
+.cp-pay-detail-modal__foot .crm-btn:not(.crm-btn--sm) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	height: var(--cpa-btn-height, 38px);
+	min-height: var(--cpa-btn-height, 38px);
+	padding: 0 18px;
+	border-radius: var(--cpa-btn-radius, 999px);
+	font-size: var(--cpa-btn-font-size, var(--crm-text-base, 13px));
+	font-weight: 600;
+	cursor: pointer;
+	font-family: inherit;
+	line-height: 1.2;
+	box-sizing: border-box;
+	white-space: nowrap;
+	text-decoration: none;
+	transition:
+		background 0.15s ease,
+		border-color 0.15s ease,
+		color 0.15s ease,
+		box-shadow 0.15s ease,
+		opacity 0.15s ease;
+}
+
+.cp-pay-detail-modal .crm-btn:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+
+.cp-pay-detail-modal__foot .crm-btn--secondary:not(.crm-btn--sm) {
+	border: 1px solid var(--cpa-btn-secondary-border, #94a3b8);
+	background: var(--cpa-btn-secondary-bg, #fff);
+	color: #0a0a0a;
+	box-shadow: var(--cpa-btn-shadow, 0 1px 3px rgba(15, 23, 42, 0.08));
+}
+
+.cp-pay-detail-modal__foot .crm-btn--secondary:not(.crm-btn--sm):hover:not(:disabled) {
+	background: var(--cpa-btn-secondary-hover-bg, #f1f5f9);
+	border-color: var(--cpa-btn-secondary-hover-border, #64748b);
+	color: #0a0a0a;
+	box-shadow: var(--cpa-btn-shadow-hover, 0 2px 6px rgba(15, 23, 42, 0.1));
+}
+
+.cp-pay-detail-modal__foot .crm-btn--primary:not(.crm-btn--sm) {
+	border: 1px solid #0a0a0a;
+	background: #0a0a0a;
+	color: #fff;
+	box-shadow: var(--cpa-btn-primary-shadow, 0 2px 4px rgba(0, 0, 0, 0.18));
+}
+
+.cp-pay-detail-modal__foot .crm-btn--primary:not(.crm-btn--sm):hover:not(:disabled) {
+	background: #171717;
+	border-color: #171717;
+	color: #fff;
+	box-shadow: var(--cpa-btn-primary-shadow-hover, 0 6px 18px rgba(0, 0, 0, 0.28));
+}
+
+.cp-pay-detail-modal__foot .crm-btn--danger:not(.crm-btn--sm) {
+	border: 1px solid #dc2626;
+	background: #dc2626;
+	color: #fff;
+	box-shadow: 0 2px 4px rgba(220, 38, 38, 0.35);
+}
+
+.cp-pay-detail-modal__foot .crm-btn--danger:not(.crm-btn--sm):hover:not(:disabled) {
+	background: #b91c1c;
+	border-color: #b91c1c;
+	color: #fff;
+	box-shadow: 0 6px 18px rgba(185, 28, 28, 0.35);
+}
+
+@media (max-width: 1024px) {
+
+	.cp-pay-detail-modal__foot .crm-btn:not(.crm-btn--sm) {
+		height: var(--cpa-btn-height, 42px);
+		min-height: var(--cpa-btn-height, 42px);
+	}
+}

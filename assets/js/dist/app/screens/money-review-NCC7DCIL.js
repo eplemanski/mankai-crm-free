@@ -1,0 +1,1 @@
+import{a as e}from"../chunks/chunk-NKRTNQYR.js";import"../chunks/chunk-HGUILYOQ.js";import"../chunks/chunk-4ZR7AOYI.js";import"../chunks/chunk-5CJTZXW3.js";import"../chunks/chunk-Q4WGGRQN.js";import"../chunks/chunk-2DVFZMH7.js";function n(r){return e(r,"money-review","die")}export{n as start};

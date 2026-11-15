@@ -1,0 +1,63 @@
+.cp-admin-status,
+.crm-status {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: var(--ds-pill-padding);
+	border-radius: var(--ds-pill-radius);
+	font-size: var(--ds-pill-font-size);
+	font-weight: var(--ds-pill-font-weight);
+	letter-spacing: var(--ds-pill-letter-spacing);
+	text-transform: var(--ds-pill-text-transform);
+	line-height: 1.2;
+	white-space: nowrap;
+	border: 1px solid transparent;
+}
+
+.cp-admin-status--success { background: var(--ds-pill-success-bg); color: var(--ds-pill-success-fg); border-color: var(--ds-pill-success-border); }
+
+.cp-admin-status--warning { background: var(--ds-pill-warning-bg); color: var(--ds-pill-warning-fg); border-color: var(--ds-pill-warning-border); }
+
+.cp-admin-status--danger  { background: var(--ds-pill-danger-bg);  color: var(--ds-pill-danger-fg);  border-color: var(--ds-pill-danger-border); }
+
+.cp-admin-status--info    { background: var(--ds-pill-info-bg);    color: var(--ds-pill-info-fg);    border-color: var(--ds-pill-info-border); }
+
+.cp-admin-status--neutral { background: var(--ds-pill-neutral-bg); color: var(--ds-pill-neutral-fg); border-color: var(--ds-pill-neutral-border); }
+
+.cp-admin-status--accent  { background: var(--ds-pill-accent-bg);  color: var(--ds-pill-accent-fg);  border-color: var(--ds-pill-accent-border); }
+
+.cp-admin-status--solid.cp-admin-status--success { background: var(--ds-pill-success-solid-bg); color: var(--ds-pill-success-solid-fg); }
+
+.cp-admin-status--solid.cp-admin-status--warning { background: var(--ds-pill-warning-solid-bg); color: var(--ds-pill-warning-solid-fg); }
+
+.cp-admin-status--solid.cp-admin-status--danger  { background: var(--ds-pill-danger-solid-bg);  color: var(--ds-pill-danger-solid-fg); }
+
+.cp-admin-status--solid.cp-admin-status--info    { background: var(--ds-pill-info-solid-bg);    color: var(--ds-pill-info-solid-fg); }
+
+.cp-admin-status--solid.cp-admin-status--neutral { background: var(--ds-pill-neutral-solid-bg); color: var(--ds-pill-neutral-solid-fg); }
+
+.cp-admin-status--solid.cp-admin-status--accent  { background: var(--ds-pill-accent-solid-bg);  color: var(--ds-pill-accent-solid-fg); }
+
+body.cp-admin-portal .cp-admin-status.cp-admin-status--sm {
+	min-height: 20px;
+	padding: 2px 8px;
+	font-size: 11px;
+}
+
+body.cp-admin-portal .cp-admin-status {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 4px 10px;
+	min-height: 26px;
+	box-sizing: border-box;
+	font-size: var(--crm-text-sm);
+	font-weight: 500;
+	line-height: 1.25;
+	border-radius: var(--crm-radius-pill);
+	white-space: nowrap;
+	border: none;
+	box-shadow: none;
+	text-transform: none;
+	letter-spacing: 0;
+}

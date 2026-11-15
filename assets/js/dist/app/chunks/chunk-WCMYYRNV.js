@@ -1,0 +1,1 @@
+function u(e){return!!e&&e.getAttribute("aria-busy")==="true"}async function s(e,i){if(u(e))return;let a=e?e.disabled:!1;e&&(e.setAttribute("aria-busy","true"),e.disabled=!0);try{return await i()}finally{e&&(e.removeAttribute("aria-busy"),e.disabled=a)}}export{u as a,s as b};

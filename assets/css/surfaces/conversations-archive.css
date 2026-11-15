@@ -1,0 +1,212 @@
+body.cp-admin-portal.cp-admin-portal--conversations-archive:has(.cp-conv-archive-page--fullbleed) {
+	--cpa-bg: #ffffff;
+	--cpa-content-max-width: none;
+	background: #ffffff;
+}
+
+body.cp-admin-portal.cp-admin-portal--conversations-archive .cp-admin-portal-content:has(.cp-conv-archive-page--fullbleed) {
+	background: #ffffff !important;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	--cpa-portal-pad-x: 0px;
+}
+
+body.cp-admin-portal.cp-admin-portal--conversations-archive .cp-admin-portal-content > .cp-ap-context-command-bar.cp-ap-context-command-bar--shell-dark + .cp-admin-wrap {
+	margin-top: 0 !important;
+}
+
+.cp-admin-wrap.cp-conv-archive-page {
+	--cp-cva-divider: rgba(15, 23, 42, 0.06);
+	--cp-cva-text-1: var(--ds-text, #0f172a);
+	--cp-cva-text-2: var(--ds-text-muted, #64748b);
+	--cp-cva-text-3: var(--ds-text-dim, #94a3b8);
+	--cp-cva-row-hover: #f8fafc;
+	--cp-cva-gutter: var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px));
+	--cp-cva-cell-pad-x: 16px;
+	--cp-cva-row-pad-y: 16px;
+}
+
+body.cp-admin-portal.cp-admin-portal--conversations-archive .cp-admin-portal-content .cp-admin-wrap.cp-conv-archive-page--fullbleed,
+body.wp-admin .wrap.cp-conv-archive-page--fullbleed {
+	max-width: none !important;
+	width: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	background: #ffffff !important;
+	box-sizing: border-box;
+	font-family: var(--cpa-font-body, inherit);
+	color: var(--cp-cva-text-1);
+}
+
+body.cp-admin-portal.cp-admin-portal--conversations-archive .cp-conv-archive-page--fullbleed > .cp-ap-list-page-head,
+body.wp-admin .wrap.cp-conv-archive-page--fullbleed > .cp-ap-list-page-head {
+	margin: 0 !important;
+	padding: 0 !important;
+	min-height: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--conversations-archive .cp-conv-archive-page--fullbleed > .cp-conv-archive-records,
+body.wp-admin .wrap.cp-conv-archive-page--fullbleed > .cp-conv-archive-records {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	min-width: 0;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: none !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	overflow: visible !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--conversations-archive .cp-conv-archive-page .cp-conv-archive-table,
+body.wp-admin .wrap.cp-conv-archive-page .cp-conv-archive-table {
+	border: none !important;
+	border-radius: 0 !important;
+	outline: none !important;
+	box-shadow: none !important;
+	background: transparent !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--conversations-archive .cp-conv-archive-page .cp-conv-archive-table thead th,
+body.wp-admin .wrap.cp-conv-archive-page .cp-conv-archive-table thead th {
+	border-top: none !important;
+	border-left: none !important;
+	border-right: none !important;
+	box-shadow: none !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--conversations-archive .cp-conv-archive-page .cp-conv-archive-table tbody td,
+body.wp-admin .wrap.cp-conv-archive-page .cp-conv-archive-table tbody td {
+	border-left: none !important;
+	border-right: none !important;
+	border-top: none !important;
+	box-shadow: none !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--conversations-archive .cp-conv-archive-page .cp-conv-archive-table tbody tr:last-child > td,
+body.wp-admin .wrap.cp-conv-archive-page .cp-conv-archive-table tbody tr:last-child > td {
+	border-bottom: none !important;
+}
+
+@media (min-width: 769px) {
+
+	body.cp-admin-portal.cp-admin-portal--conversations-archive .cp-conv-archive-page .cp-conv-archive-table,
+	body.wp-admin .wrap.cp-conv-archive-page .cp-conv-archive-table {
+		border-collapse: separate;
+		border-spacing: 0;
+		width: 100%;
+		min-width: 960px;
+		table-layout: auto;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--conversations-archive .cp-conv-archive-page .cp-conv-archive-table thead th,
+	body.wp-admin .wrap.cp-conv-archive-page .cp-conv-archive-table thead th {
+		padding: 10px var(--cp-cva-cell-pad-x) 12px;
+		font-size: 11px;
+		font-weight: 700;
+		color: var(--cp-cva-text-1);
+		background: transparent !important;
+		border-bottom: 1px solid var(--cp-cva-divider) !important;
+		vertical-align: bottom;
+		white-space: nowrap;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--conversations-archive .cp-conv-archive-page .cp-conv-archive-table tbody td,
+	body.wp-admin .wrap.cp-conv-archive-page .cp-conv-archive-table tbody td {
+		padding: var(--cp-cva-row-pad-y) var(--cp-cva-cell-pad-x);
+		vertical-align: middle;
+		border-bottom: 1px solid var(--cp-cva-divider) !important;
+		background: transparent;
+		color: var(--cp-cva-text-1);
+		font-size: 13.5px;
+		line-height: 1.4;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--conversations-archive .cp-conv-archive-page .cp-conv-archive-table thead th:first-child,
+	body.wp-admin .wrap.cp-conv-archive-page .cp-conv-archive-table thead th:first-child,
+	body.cp-admin-portal.cp-admin-portal--conversations-archive .cp-conv-archive-page .cp-conv-archive-table tbody td:first-child,
+	body.wp-admin .wrap.cp-conv-archive-page .cp-conv-archive-table tbody td:first-child {
+		padding-left: var(--cp-cva-gutter);
+	}
+
+	body.cp-admin-portal.cp-admin-portal--conversations-archive .cp-conv-archive-page .cp-conv-archive-table thead th:last-child,
+	body.wp-admin .wrap.cp-conv-archive-page .cp-conv-archive-table thead th:last-child,
+	body.cp-admin-portal.cp-admin-portal--conversations-archive .cp-conv-archive-page .cp-conv-archive-table tbody td:last-child,
+	body.wp-admin .wrap.cp-conv-archive-page .cp-conv-archive-table tbody td:last-child {
+		padding-right: var(--cp-cva-gutter);
+	}
+
+	body.cp-admin-portal.cp-admin-portal--conversations-archive .cp-conv-archive-page .cp-conv-archive-table tbody tr:hover td,
+	body.wp-admin .wrap.cp-conv-archive-page .cp-conv-archive-table tbody tr:hover td {
+		background: var(--cp-cva-row-hover) !important;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--conversations-archive .cp-conv-archive-page .cp-conv-archive-col-started,
+	body.cp-admin-portal.cp-admin-portal--conversations-archive .cp-conv-archive-page .cp-conv-archive-col-ended,
+	body.wp-admin .wrap.cp-conv-archive-page .cp-conv-archive-col-started,
+	body.wp-admin .wrap.cp-conv-archive-page .cp-conv-archive-col-ended {
+		width: 180px;
+		color: var(--cp-cva-text-2);
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--conversations-archive .cp-conv-archive-page .cp-conv-archive-col-messages,
+	body.wp-admin .wrap.cp-conv-archive-page .cp-conv-archive-col-messages {
+		width: 100px;
+		text-align: right;
+		font-variant-numeric: tabular-nums;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--conversations-archive .cp-conv-archive-page .cp-conv-archive-col-rating,
+	body.wp-admin .wrap.cp-conv-archive-page .cp-conv-archive-col-rating {
+		width: 110px;
+		font-variant-numeric: tabular-nums;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--conversations-archive .cp-conv-archive-page .cp-conv-archive-col-actions,
+	body.wp-admin .wrap.cp-conv-archive-page .cp-conv-archive-col-actions {
+		width: 190px;
+		white-space: nowrap;
+	}
+}
+
+body.cp-admin-portal.cp-admin-portal--conversations-archive .cp-conv-archive-records > .cp-conv-archive-empty,
+body.wp-admin .wrap.cp-conv-archive-page .cp-conv-archive-records > .cp-conv-archive-empty {
+	margin: 0 !important;
+	padding: 56px var(--cp-cva-gutter, clamp(14px, 1.75vw, 28px)) !important;
+	border: none !important;
+	border-top: 1px solid var(--cp-cva-divider, rgba(15, 23, 42, 0.06)) !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	text-align: center;
+	box-sizing: border-box;
+	max-width: 100%;
+}
+
+body.cp-admin-portal.cp-admin-portal--conversations-archive .cp-conv-archive-page .cp-conv-archive-chat,
+body.wp-admin .wrap.cp-conv-archive-page .cp-conv-archive-chat {
+	font-weight: 600;
+	color: var(--cp-cva-text-1);
+}
+
+body.cp-admin-portal.cp-admin-portal--conversations-archive .cp-conv-archive-page .cp-conv-archive-muted,
+body.wp-admin .wrap.cp-conv-archive-page .cp-conv-archive-muted {
+	color: var(--cp-cva-text-3);
+}
+
+body.cp-admin-portal.cp-admin-portal--conversations-archive .cp-conv-archive-page .cp-conv-archive-actions,
+body.wp-admin .wrap.cp-conv-archive-page .cp-conv-archive-actions {
+	display: inline-flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 6px;
+	align-items: center;
+	width: 100%;
+}

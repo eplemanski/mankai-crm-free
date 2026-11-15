@@ -1,0 +1,8 @@
+body.cp-admin-portal,
+body.cp-portal {
+	-webkit-tap-highlight-color: transparent;
+}
+
+body.cp-admin-portal [hidden] {
+	display: none !important;
+}

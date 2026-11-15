@@ -1,0 +1,60 @@
+.cp-g-cover-picker {
+	--cp-popup-z: var(--ds-popup-z-dialog, 100200);
+}
+
+.cp-g-cover-picker__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+	gap: 8px;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.cp-g-cover-picker__grid > li {
+	margin: 0;
+}
+
+.cp-g-cover-picker__item {
+	position: relative;
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	aspect-ratio: 1;
+	padding: 0;
+	overflow: hidden;
+	cursor: pointer;
+	background: #e8ebf0;
+	border: 2px solid #fff;
+	border-radius: 8px;
+}
+
+.cp-g-cover-picker__item img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.cp-g-cover-picker__item:hover,
+.cp-g-cover-picker__item:focus-visible {
+	border-color: #0f172a;
+	outline: 0;
+}
+
+.cp-g-cover-picker__item.is-current {
+	border-color: #1d4ed8;
+}
+
+.cp-g-cover-picker__current {
+	position: absolute;
+	bottom: 4px;
+	left: 4px;
+	padding: 2px 6px;
+	font-size: 0.6875rem;
+	font-weight: 600;
+	line-height: 1.3;
+	color: #fff;
+	background: #1d4ed8;
+	border-radius: 4px;
+}

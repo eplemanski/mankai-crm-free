@@ -1,0 +1,11 @@
+body.cp-admin-portal .cp-qv-admin-page .crm-page-head__subtitle {
+	color: var(--cpa-text-muted, #525252);
+}
+
+@media print {
+
+	body.cp-admin-portal .cp-qv-admin-page .cp-page-back-row,
+	body.cp-admin-portal .cp-qv-admin-page .crm-page-head {
+		display: none !important;
+	}
+}

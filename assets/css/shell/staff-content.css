@@ -1,0 +1,48 @@
+body.cp-admin-portal .cp-admin-portal-content a:not([class]) {
+	color: #0a0a0a;
+	text-decoration: none;
+	font-weight: 500;
+	transition: color .12s;
+}
+
+body.cp-admin-portal .cp-admin-portal-content a:not([class]):hover {
+	color: var(--cpa-accent, #2563eb);
+}
+
+body.cp-admin-portal [style*="border-radius:10px"][style*="border:1px solid"],
+body.cp-admin-portal [style*="border-radius: 10px"][style*="border: 1px solid"] {
+	transition: box-shadow .15s, border-color .15s;
+}
+
+body.cp-admin-portal [style*="border-radius:10px"][style*="border:1px solid"]:hover,
+body.cp-admin-portal [style*="border-radius: 10px"][style*="border: 1px solid"]:hover {
+	border-color: #d4d4d4 !important;
+	box-shadow: var(--crm-shadow-panel);
+}
+
+@media (max-width: 1024px) {
+
+	body.cp-admin-portal a.crm-btn,
+	body.cp-admin-portal a.crm-link-action {
+		border-radius: var(--cpa-btn-radius) !important;
+	}
+
+	body.cp-admin-portal .crm-card,
+	body.cp-admin-portal .cp-admin-card {
+		border-color: rgba(0, 0, 0, 0.06) !important;
+		box-shadow: var(--crm-shadow-card) !important;
+	}
+}
+
+@media print {
+
+	.cp-admin-portal-content {
+		margin-left: 0 !important;
+		padding: 0 !important;
+		--cpa-portal-pad-x: 0 !important;
+	}
+
+	.cp-admin-portal-body {
+		margin-top: 0 !important;
+	}
+}

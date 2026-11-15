@@ -1,0 +1,26 @@
+.cp-admin-portal-shell {
+	position: relative;
+}
+
+.cp-ws-main__body {
+	position: relative;
+}
+
+.cp-mankai-loader--pane {
+	--mkl-start: 360ms;
+
+	position: absolute;
+	inset: 0;
+	z-index: 30;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 220px;
+	background: #fff;
+
+	animation: cp-mankai-loader-fade-in 200ms ease 340ms both;
+}
+
+.cp-mankai-loader--pane .cp-mankai-spin {
+	--mks-size: 96px;
+}

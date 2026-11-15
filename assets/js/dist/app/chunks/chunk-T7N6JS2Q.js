@@ -1,0 +1,1 @@
+import{b as r}from"./chunk-2DVFZMH7.js";function o(l){return r("table",{class:[l.lead||"","crm-table crm-table--hover crm-table--responsive",l.classes],id:l.id||null},r("thead",null,l.head),l.rows&&l.rows.length?r("tbody",null,l.rows):null)}function n(l,t,a){return r("div",{class:["crm-table-wrap",l]},r("div",{class:["cp-ap-list-body",t]},a))}export{o as a,n as b};

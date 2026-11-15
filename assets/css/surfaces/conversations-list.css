@@ -1,0 +1,495 @@
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] {
+	--cpa-bg: #ffffff;
+	--cp-sv-page-bg: #ffffff;
+	--cp-sv-text-1: #0a0a0a;
+	--cp-sv-text-2: #3f3f46;
+	--cp-sv-text-3: #5c6673;
+	--cp-sv-surface-card: #ffffff;
+	--cp-sv-surface-inset: #ffffff;
+	--cp-sv-border-strong: rgba(15, 23, 42, 0.08);
+	--cp-sv-divider: rgba(15, 23, 42, 0.06);
+	--cp-conv-gutter: var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px));
+	--cp-conv-cell-pad-x: 16px;
+	--cp-conv-row-hover: rgba(15, 23, 42, 0.03);
+	--cpa-content-max-width: none;
+	background: #ffffff;
+}
+
+body.cp-admin-portal.cp-admin-portal--conversations .cp-admin-portal-shell--no-page-chrome {
+	--cpa-header-height: 0px !important;
+	--cpa-chrome-height: 0px !important;
+	--cp-ap-cmd-bar-height: 0px !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--conversations .cp-admin-portal-shell--no-page-chrome .cp-admin-portal-body {
+	margin-top: 0 !important;
+	min-height: 0 !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--conversations .cp-admin-portal-content > .cp-ap-context-command-bar,
+body.cp-admin-portal.cp-admin-portal--conversations .cp-admin-portal-content > .cp-ap-context-command-bar__flow-spacer,
+body.cp-admin-portal.cp-admin-portal--conversations .cp-admin-portal-breadcrumb-slot {
+	display: none !important;
+	height: 0 !important;
+	min-height: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+body.wp-admin .cp-ap-list-page.cp-conversations-list-page,
+body.wp-admin .wrap.cp-conversations-list-page {
+	--cp-sv-page-bg: #ffffff;
+	--cp-sv-text-1: #0a0a0a;
+	--cp-sv-text-2: #3f3f46;
+	--cp-sv-text-3: #5c6673;
+	--cp-sv-surface-card: #ffffff;
+	--cp-sv-border-strong: rgba(15, 23, 42, 0.08);
+	--cp-sv-divider: rgba(15, 23, 42, 0.06);
+	--cp-conv-gutter: var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px));
+	--cp-conv-cell-pad-x: 16px;
+	--cp-conv-row-hover: rgba(15, 23, 42, 0.03);
+	font-family: var(--cpa-font-body) !important;
+	box-sizing: border-box;
+}
+
+body.wp-admin .cp-ap-list-page.cp-conversations-list-page *:not(.dashicons),
+body.wp-admin .wrap.cp-conversations-list-page *:not(.dashicons) {
+	font-family: var(--cpa-font-body) !important;
+}
+
+body.wp-admin .cp-ap-list-page.cp-conversations-list-page .dashicons,
+body.wp-admin .wrap.cp-conversations-list-page .dashicons {
+	font-family: dashicons !important;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-admin-portal-content {
+	background: #ffffff !important;
+	padding-top: 0 !important;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	padding-bottom: 0 !important;
+	--cpa-portal-pad-x: 0px;
+	--cpa-portal-pad-extra-top: 0px;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-admin-portal-header {
+	padding-left: var(--cp-conv-gutter, clamp(14px, 1.75vw, 28px));
+	padding-right: var(--cp-conv-gutter, clamp(14px, 1.75vw, 28px));
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-admin-portal-content .cp-admin-wrap.cp-conversations-list-page,
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-admin-portal-content > .cp-admin-wrap {
+	background: #ffffff !important;
+	max-width: none !important;
+	width: 100% !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-admin-portal-content > .cp-ap-context-command-bar.cp-ap-context-command-bar--shell-dark + .cp-admin-wrap {
+	margin-top: 0 !important;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-admin-portal-content > .cp-ap-context-command-bar,
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-admin-portal-content > .cp-ap-context-command-bar.cp-ap-context-command-bar--conversations-hub {
+	--cp-ap-cmd-pad-x: var(--cp-conv-gutter);
+	padding-left: var(--cp-conv-gutter) !important;
+	padding-right: var(--cp-conv-gutter) !important;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-ap-context-command-bar--conversations-hub .cp-hub-shell-row--title {
+	padding-left: var(--cp-conv-gutter);
+	padding-right: var(--cp-conv-gutter);
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-list-page:not(.cp-conversations-workspace-page) .cp-conv-status-select,
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-ap-context-command-bar--conversations-hub .cp-conv-status-select,
+body.wp-admin .wrap.cp-conversations-list-page:not(.cp-conversations-workspace-page) .cp-conv-status-select {
+	height: 30px;
+	padding: 0 8px;
+	border: 1px solid var(--cpa-input-border, #e2e8f0);
+	border-radius: 8px;
+	background: #fff;
+	font-size: 13px;
+	color: var(--cp-sv-text-1, #0a0a0a);
+}
+
+body.cp-admin-portal .cp-conv-unread-badge,
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conv-unread-badge,
+body.wp-admin .wrap.cp-conversations-list-page .cp-conv-unread-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 18px;
+	height: 18px;
+	padding: 0 6px;
+	border-radius: 99px;
+	background: #dc2626;
+	color: #fff !important;
+	-webkit-text-fill-color: #fff !important;
+	font-size: 11px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-ap-pagination,
+body.wp-admin .wrap.cp-conversations-list-page .cp-ap-pagination {
+	padding: 16px var(--cp-conv-gutter) 24px;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page,
+body.wp-admin .wrap.cp-conversations-thread-page {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-thread-back,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-thread-back {
+	color: #fff;
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-thread-back {
+	color: var(--cp-sv-text-1, #0a0a0a);
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-thread-back:hover,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-thread-back:hover {
+	text-decoration: underline;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-presence,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-presence {
+	display: inline-block;
+	margin-left: 8px;
+	color: rgba(255, 255, 255, 0.72);
+	font-size: 12px;
+	font-weight: 500;
+}
+
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-presence {
+	color: var(--cp-sv-text-3, #5c6673);
+	margin-left: 0;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-thread-toolbar,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-thread-toolbar {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex-wrap: wrap;
+	padding: 12px var(--cp-conv-gutter, clamp(14px, 1.75vw, 28px)) 0;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-assign-select,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-assign-select {
+	min-height: 34px;
+	padding: 4px 10px;
+	border: 1px solid var(--cp-sv-border-strong, rgba(15, 23, 42, 0.12));
+	border-radius: 8px;
+	background: #fff;
+	color: var(--cp-sv-text-1, #0a0a0a);
+	font-size: 13px;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-thread,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-thread {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding: 16px var(--cp-conv-gutter, clamp(14px, 1.75vw, 28px)) 28px;
+	min-height: 0;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-thread__log,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-thread__log {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	min-height: 240px;
+	max-height: min(62vh, 720px);
+	overflow: auto;
+	padding: 4px 2px 8px;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-thread__empty,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-thread__empty {
+	margin: 24px 0;
+	color: var(--cp-sv-text-3, #5c6673);
+	font-size: 14px;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-msg,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-msg {
+	max-width: 40rem;
+	padding: 12px 14px;
+	border: 1px solid var(--cp-sv-border-strong, rgba(15, 23, 42, 0.08));
+	border-radius: 12px;
+	background: #fff;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-msg--staff,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-msg--staff {
+	margin-left: auto;
+	background: #f8fafc;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-msg--note,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-msg--note {
+	margin-left: 0;
+	margin-right: auto;
+	background: #fff7ed;
+	border-color: #fdba74;
+	border-left: 4px solid #ea580c;
+	box-shadow: inset 0 0 0 1px rgba(234, 88, 12, 0.06);
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-msg__meta,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-msg__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 8px 10px;
+	margin-bottom: 6px;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-msg__author,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-msg__author {
+	font-size: 13px;
+	font-weight: 700;
+	color: var(--cp-sv-text-1, #0a0a0a);
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-msg__time,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-msg__time {
+	font-size: 12px;
+	color: var(--cp-sv-text-3, #5c6673);
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-msg__note-flag,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-msg__note-flag {
+	display: inline-flex;
+	align-items: center;
+	padding: 1px 8px;
+	border-radius: 99px;
+	background: #ea580c;
+	color: #fff;
+	font-size: 10px;
+	font-weight: 700;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-msg__body,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-msg__body {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	font-size: 14px;
+	line-height: 1.5;
+	color: var(--cp-sv-text-1, #0a0a0a);
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-msg__attachments,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-msg__attachments {
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-msg__attachment,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-msg__attachment {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 10px;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-msg__attachment-link,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-msg__attachment-link {
+	font-size: 13px;
+	font-weight: 600;
+	color: #1d4ed8;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-msg__attachment-meta,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-msg__attachment-meta {
+	font-size: 12px;
+	color: var(--cp-sv-text-3, #5c6673);
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-reply,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-reply {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding-top: 8px;
+	border-top: 1px solid var(--cp-sv-divider, rgba(15, 23, 42, 0.06));
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-reply__input,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-reply__input {
+	width: 100%;
+	min-height: 88px;
+	padding: 10px 12px;
+	border: 1px solid var(--cp-sv-border-strong, rgba(15, 23, 42, 0.12));
+	border-radius: 10px;
+	font-size: 14px;
+	line-height: 1.45;
+	resize: vertical;
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-reply__drop,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-reply__drop {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 10px;
+	padding: 10px 12px;
+	border: 1px dashed var(--cp-sv-border-strong, rgba(15, 23, 42, 0.18));
+	border-radius: 10px;
+	background: var(--cpa-surface, #fff);
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-reply__drop.is-over,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-reply__drop.is-over {
+	border-color: #1d4ed8;
+	background: #eff6ff;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-reply__file,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-reply__file {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+	overflow: hidden;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-reply__file-label,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-reply__file-label {
+	font-size: 13px;
+	font-weight: 600;
+	color: #1d4ed8;
+	cursor: pointer;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-reply__drop-hint,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-reply__drop-hint {
+	font-size: 12px;
+	color: var(--cp-sv-text-3, #5c6673);
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-reply__pending,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-reply__pending {
+	flex-basis: 100%;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-reply__pending-item,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-reply__pending-item {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 10px;
+	font-size: 13px;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-reply__pending-item--uploading,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-reply__pending-item--uploading {
+	flex-direction: column;
+	align-items: stretch;
+	min-width: 180px;
+	padding: 8px 10px;
+	border-radius: 12px;
+	background: #eff6ff;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-reply__pending-meta,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-reply__pending-meta,
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-reply__pending-remove,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-reply__pending-remove {
+	font-size: 12px;
+	color: var(--cp-sv-text-3, #5c6673);
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-reply__pending-remove,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-reply__pending-remove {
+	border: 0;
+	padding: 0;
+	background: none;
+	color: #b91c1c;
+	cursor: pointer;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-reply__actions,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-reply__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-reply__note-hint,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-reply__note-hint {
+	margin: 0;
+	font-size: 12px;
+	color: var(--cp-sv-text-3, #5c6673);
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-reply__error,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-reply__error {
+	margin: 0;
+	color: #b91c1c;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conv-identity-chip,
+body.wp-admin .wrap.cp-conversations-list-page .cp-conv-identity-chip {
+	display: inline-block;
+	margin-left: 8px;
+	padding: 1px 7px;
+	border-radius: 99px;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.5;
+	letter-spacing: 0.01em;
+	vertical-align: middle;
+	background: #64748b;
+	color: #fff;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conv-identity-chip--unproven,
+body.wp-admin .wrap.cp-conversations-list-page .cp-conv-identity-chip--unproven {
+	background: #d97706;
+	color: #fff;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conv-identity-chip--ambiguous,
+body.wp-admin .wrap.cp-conversations-list-page .cp-conv-identity-chip--ambiguous {
+	background: #dc2626;
+	color: #fff;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conv-identity-chip--verified,
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conv-identity-chip--staff_linked,
+body.wp-admin .wrap.cp-conversations-list-page .cp-conv-identity-chip--verified,
+body.wp-admin .wrap.cp-conversations-list-page .cp-conv-identity-chip--staff_linked {
+	background: #16a34a;
+	color: #fff;
+}
+
+body.cp-admin-portal[class*="cp-admin-portal--conversations"] .cp-conversations-thread-page .cp-conv-msg--unproven,
+body.wp-admin .wrap.cp-conversations-thread-page .cp-conv-msg--unproven {
+	border-left: 3px solid #d97706;
+}

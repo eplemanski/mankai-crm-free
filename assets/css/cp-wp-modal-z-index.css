@@ -1,0 +1,63 @@
+:root {
+	--cp-z-wp-media-backdrop: 559900;
+	--cp-z-wp-media-modal: 560000;
+	--cp-z-wp-thickbox: 559800;
+	--cp-z-wp-mce-fullscreen: 559700;
+	--cp-z-wp-link-backdrop: 560860;
+	--cp-z-wp-link-wrap: 560870;
+	--cp-z-wp-link-autocomplete: 560880;
+}
+
+body.cp-admin-portal .media-modal-backdrop,
+body.cp-portal-managed-route .media-modal-backdrop {
+	z-index: var(--cp-z-wp-media-backdrop) !important;
+}
+
+body.cp-admin-portal .media-modal,
+body.cp-portal-managed-route .media-modal {
+	z-index: var(--cp-z-wp-media-modal) !important;
+}
+
+body.wp-admin:not(.cp-admin-portal) .media-modal-backdrop {
+	z-index: var(--cp-z-wp-media-backdrop) !important;
+}
+
+body.wp-admin:not(.cp-admin-portal) .media-modal {
+	z-index: var(--cp-z-wp-media-modal) !important;
+}
+
+body.cp-admin-portal #TB_overlay,
+body.cp-admin-portal #TB_window,
+body.cp-admin-portal #TB_load,
+body.cp-portal-managed-route #TB_overlay,
+body.cp-portal-managed-route #TB_window,
+body.cp-portal-managed-route #TB_load,
+body.wp-admin:not(.cp-admin-portal) #TB_overlay,
+body.wp-admin:not(.cp-admin-portal) #TB_window,
+body.wp-admin:not(.cp-admin-portal) #TB_load {
+	z-index: var(--cp-z-wp-thickbox) !important;
+}
+
+body.cp-admin-portal .mce-fullscreen,
+body.cp-portal-managed-route .mce-fullscreen,
+body.wp-admin:not(.cp-admin-portal) .mce-fullscreen {
+	z-index: var(--cp-z-wp-mce-fullscreen) !important;
+}
+
+body.cp-admin-portal #wp-link-backdrop,
+body.cp-portal-managed-route #wp-link-backdrop,
+body.wp-admin:not(.cp-admin-portal) #wp-link-backdrop {
+	z-index: var(--cp-z-wp-link-backdrop) !important;
+}
+
+body.cp-admin-portal #wp-link-wrap,
+body.cp-portal-managed-route #wp-link-wrap,
+body.wp-admin:not(.cp-admin-portal) #wp-link-wrap {
+	z-index: var(--cp-z-wp-link-wrap) !important;
+}
+
+body.cp-admin-portal .ui-autocomplete.wplink-autocomplete,
+body.cp-portal-managed-route .ui-autocomplete.wplink-autocomplete,
+body.wp-admin:not(.cp-admin-portal) .ui-autocomplete.wplink-autocomplete {
+	z-index: var(--cp-z-wp-link-autocomplete) !important;
+}

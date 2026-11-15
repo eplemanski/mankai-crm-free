@@ -1,0 +1,40 @@
+body.cp-admin-portal .submit {
+	padding: 8px 0 !important;
+	border-top: none !important;
+}
+
+body.cp-admin-portal .cp-admin-portal-content p.submit {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--cpa-btn-row-gap, 12px);
+}
+
+body.cp-admin-portal .crm-link-action {
+	color: var(--cpa-text-muted, #737373);
+	font-family: inherit;
+}
+
+body.cp-admin-portal .crm-link-action:hover {
+	color: var(--cpa-text, #0a0a0a);
+}
+
+body.cp-admin-portal a.crm-link-action,
+body.cp-admin-portal a.crm-link-action:visited {
+	color: var(--cpa-text-muted, #737373) !important;
+	-webkit-text-fill-color: var(--cpa-text-muted, #737373) !important;
+	text-decoration: none !important;
+}
+
+body.cp-admin-portal a.crm-link-action:hover,
+body.cp-admin-portal a.crm-link-action:focus,
+body.cp-admin-portal a.crm-link-action:focus-visible {
+	color: var(--cpa-text, #0a0a0a) !important;
+	-webkit-text-fill-color: var(--cpa-text, #0a0a0a) !important;
+	text-decoration: none !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--website .wp-editor-wrap,
+body.cp-admin-portal.cp-admin-portal--website .wp-editor-wrap *:not(.dashicons) {
+	font-family: revert !important;
+}

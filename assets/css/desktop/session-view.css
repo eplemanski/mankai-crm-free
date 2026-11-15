@@ -1,0 +1,117 @@
+.cp-sv-wrap.cp-sv-view {
+
+	--cp-sv-box-max: 1440px;
+	--cp-sv-box-inner-pad: var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px));
+	--cp-sv-section-gap: clamp(14px, 1vw, 20px);
+	--cp-sv-comp-gap: 14px;
+	--cp-sv-comp-gap-sm: 10px;
+
+	--cp-sv-surface-page: var(--ds-surface-page, #f5f6f8);
+	--cp-sv-surface-card: var(--ds-surface-card, #ffffff);
+	--cp-sv-surface-sunken: var(--ds-surface-sunken, #fafbfc);
+
+	--cp-sv-text-1: var(--ds-text, #0f172a);
+	--cp-sv-text-2: var(--ds-text-body, #334155);
+	--cp-sv-text-3: var(--ds-text-muted, #64748b);
+	--cp-sv-text-dim: var(--ds-text-dim, #94a3b8);
+
+	--cp-sv-text-strong: var(--ds-text-strong, #1f2937);
+
+	--cp-sv-border-soft: rgba(15, 23, 42, 0.06);
+	--cp-sv-divider: var(--ds-divider, #eef0f3);
+	--cp-sv-border: var(--ds-border, #e2e8f0);
+
+	--cp-sv-ink: #1c1c1e;
+
+	--cp-sv-shadow-card:
+		0 1px 2px rgba(15, 23, 42, 0.03),
+		0 6px 16px rgba(15, 23, 42, 0.05);
+	--cp-sv-shadow-card-hover:
+		0 2px 4px rgba(15, 23, 42, 0.05),
+		0 8px 20px rgba(15, 23, 42, 0.07);
+	--cp-sv-shadow-control:
+		0 1px 3px rgba(15, 23, 42, 0.055),
+		0 1px 2px rgba(15, 23, 42, 0.035);
+	--cp-sv-shadow-ink:
+		0 1px 3px rgba(0, 0, 0, 0.1),
+		0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+body.cp-admin-portal.cp-admin-portal--sessions .cp-admin-portal-content .cp-sv-wrap.cp-sv-view {
+	max-width: var(--cp-sv-box-max) !important;
+	width: 100% !important;
+	margin: 0 auto !important;
+	padding: clamp(14px, 1.2vw, 22px) var(--cp-sv-box-inner-pad) clamp(18px, 1.4vw, 28px) !important;
+	box-sizing: border-box;
+	background: transparent !important;
+	color: var(--ds-text, #0f172a);
+	font-family: 'Montserrat', var(--cpa-font-body), system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+body.wp-admin .wrap.cp-sv-wrap.cp-sv-view {
+	max-width: var(--cp-sv-box-max);
+	width: 100%;
+	margin: 0 auto;
+	padding: 20px var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px)) 32px;
+	background: var(--cp-sv-surface-page);
+	color: var(--cp-sv-text-1);
+	box-sizing: border-box;
+	font-family: 'Montserrat', var(--cpa-font-body), system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+body.cp-admin-portal.cp-admin-portal--sessions .cp-sv-wrap.cp-sv-view > * + *,
+body.wp-admin .wrap.cp-sv-wrap.cp-sv-view > * + * {
+	margin-top: var(--cp-sv-section-gap);
+}
+
+.cp-sv-wrap.cp-sv-view--focused {
+	--cp-sv-comp-gap: 12px;
+	--cp-sv-comp-gap-sm: 8px;
+	--cp-sv-comp-row-pad: 10px 12px;
+	--cp-sv-comp-radius: var(--crm-radius-sm);
+}
+
+.cp-sv-wrap.cp-sv-view--focused .cp-sv-section__head .cp-sv-section__title {
+	flex: 1;
+	min-width: 0;
+}
+
+.cp-sv-wrap.cp-sv-view--focused .crm-btn--primary:active {
+	filter: brightness(0.9);
+}
+
+.cp-sv-wrap.cp-sv-view--focused .cp-admin-status {
+	font-weight: 600;
+	letter-spacing: 0.01em;
+}
+
+.cp-sv-wrap.cp-sv-view--focused .cp-sv-pd-comm-grid {
+	display: grid;
+	gap: 20px;
+	align-items: stretch;
+}
+
+.cp-sv-wrap.cp-sv-view--focused .cp-sv-pd-comm-grid > .cp-sv-section {
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+}
+
+.cp-sv-wrap.cp-sv-view--focused .cp-sv-pd-comm-grid > .cp-sv-section > .cp-sv-section__body {
+	flex-grow: 1;
+}
+
+@media (max-width: 900px) {
+
+	.cp-sv-wrap.cp-sv-view--focused .cp-sv-pd-comm-grid {
+		gap: 16px;
+	}
+}
+
+@media (max-width: 1024px) {
+
+	.cp-sv-wrap.cp-sv-view--focused .cp-sv-gallery-deliver-btn {
+		flex-shrink: 0;
+	}
+}

@@ -1,0 +1,122 @@
+body.cp-admin-portal--mobile-surface .cpm-mobile-header__tasks {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	background: #f3f4f6;
+	color: #111827;
+	text-decoration: none;
+	-webkit-tap-highlight-color: transparent;
+	transition: background 0.15s ease;
+}
+
+body.cp-admin-portal--mobile-surface .cpm-mobile-header__tasks:active {
+	background: #e5e7eb;
+}
+
+body.cp-admin-portal--mobile-surface .cpm-mobile-header__tasks::after {
+	content: "";
+	position: absolute;
+	inset: -6px -4px;
+}
+
+body.cp-admin-portal--mobile-surface .cpm-mobile-header__tasks-badge {
+	position: absolute;
+	top: -7px;
+	right: -8px;
+	box-sizing: border-box;
+	min-width: 18px;
+	height: 18px;
+	padding: 0 4px;
+	border: 2px solid #fff;
+	border-radius: 999px;
+	background: #dc2626;
+	color: #fff;
+	font-size: 10px;
+	font-weight: 700;
+	line-height: 14px;
+	text-align: center;
+}
+
+body.cp-admin-portal--mobile-surface:has(.cpm-tasks) .cp-admin-portal-dock {
+	display: none;
+}
+
+body.cp-admin-portal--mobile-surface:has(.cpm-tasks) {
+	--cpa-dock-pad-bottom: 0px;
+}
+
+body.cp-admin-portal--mobile-surface:has(.cpm-tasks) .cp-admin-portal-content {
+	padding: 0;
+	background: #fff;
+}
+
+body.cp-admin-portal--mobile-surface .cpm-tasks {
+	display: flex;
+	flex-direction: column;
+	min-height: 100dvh;
+	background: #fff;
+}
+
+body.cp-admin-portal--mobile-surface .cpm-tasks__bar {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex-shrink: 0;
+	position: sticky;
+	top: 0;
+	z-index: 200;
+	padding: max(10px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
+	background: #fff;
+	color: #111827;
+	border-bottom: 1px solid var(--cpm-header-bar-border, #e5e5e5);
+}
+
+body.cp-admin-portal--mobile-surface .cpm-tasks__leading {
+	flex: 0 0 auto;
+}
+
+body.cp-admin-portal--mobile-surface .cpm-tasks__title {
+	flex: none;
+	margin: 0;
+	padding: 18px 16px 0;
+	font-size: 26px;
+	font-weight: 700;
+	line-height: 1.2;
+	color: #111827;
+	text-align: center;
+}
+
+body.cp-admin-portal--mobile-surface .cpm-tasks__progress {
+	flex: 0 0 auto;
+	margin-left: auto;
+}
+
+body.cp-admin-portal--mobile-surface .cpm-tasks__progress .cp-tasks-deck-progress:not([hidden]) {
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 6px;
+}
+
+body.cp-admin-portal--mobile-surface .cpm-tasks__progress .cp-tasks-deck-progress__line {
+	font-size: 13px;
+}
+
+body.cp-admin-portal--mobile-surface .cpm-tasks__progress .cp-tasks-deck-bar {
+	width: 76px;
+}
+
+body.cp-admin-portal--mobile-surface .cpm-tasks__progress .cp-tasks-deck-streak {
+	display: none;
+}
+
+body.cp-admin-portal--mobile-surface .cpm-tasks .cp-tasks-deck-host {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	min-height: 0;
+}

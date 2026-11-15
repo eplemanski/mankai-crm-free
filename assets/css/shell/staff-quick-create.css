@@ -1,0 +1,104 @@
+body.cp-admin-portal .cp-add-client-overlay {
+	display: none;
+	position: fixed;
+	inset: 0;
+	z-index: 100055;
+	background: rgba(0, 0, 0, 0.4);
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal .cp-add-client-overlay[data-cp-quick-create-client] .cp-add-client-modal.cp-shell-popup {
+	transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	body.cp-admin-portal .cp-add-client-overlay[data-cp-quick-create-client] .cp-add-client-modal.cp-shell-popup {
+		animation: none !important;
+	}
+}
+
+body.cp-admin-portal .cp-qc-overlay {
+	display: none;
+	position: fixed;
+	inset: 0;
+	z-index: 100055;
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal .cp-qc-overlay.is-open {
+	display: flex;
+	padding-right: max(24px, env(safe-area-inset-right, 0px));
+	padding-left: max(24px, env(safe-area-inset-left, 0px));
+}
+
+body.cp-admin-portal .cp-qc-modal.cp-shell-popup {
+	box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	body.cp-admin-portal .cp-qc-modal.cp-shell-popup { animation: none; }
+}
+
+body.cp-admin-portal .cp-qc-modal__close:hover {
+	background: var(--cpa-muted-surface, #f1f5f9);
+	border-color: var(--cpa-card-border, #cbd5e1);
+	color: var(--cpa-text, #0a0a0a);
+}
+
+body.cp-admin-portal .cp-qc-modal__close:focus-visible {
+	outline: 2px solid var(--cpa-accent, #2563eb);
+	outline-offset: 2px;
+}
+
+body.cp-admin-portal .cp-qc-field { margin: 0 0 14px; }
+
+body.cp-admin-portal .cp-qc-field:last-child { margin-bottom: 0; }
+
+body.cp-admin-portal .cp-qc-field__label {
+	display: block;
+	margin: 0 0 6px;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--cpa-text, #0a0a0a);
+}
+
+body.cp-admin-portal .cp-qc-field__req { color: #dc2626; }
+
+body.cp-admin-portal .cp-qc-input,
+body.cp-admin-portal .cp-qc-modal select.cp-qc-input,
+body.cp-admin-portal textarea.cp-qc-input {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 9px 12px;
+	border: 1px solid var(--cpa-input-border, #e5e7eb);
+	border-radius: 10px;
+	background: var(--cpa-card-bg, #fff);
+	font-size: 14px;
+	font-family: inherit;
+	color: var(--cpa-text, #0a0a0a);
+}
+
+body.cp-admin-portal .cp-qc-input:focus {
+	outline: 0;
+	border-color: var(--cpa-text, #0a0a0a);
+	box-shadow: var(--crm-shadow-focus);
+}
+
+body.cp-admin-portal .cp-qc-field--row {
+	display: flex;
+	gap: 12px;
+}
+
+body.cp-admin-portal .cp-qc-field--row > .cp-qc-field { flex: 1; margin-bottom: 0; }
+
+body.cp-admin-portal .cp-qc-error {
+	margin: 0 0 12px;
+	padding: 9px 12px;
+	border-radius: 10px;
+	background: rgba(220, 38, 38, 0.08);
+	color: #b91c1c;
+	font-size: 13px;
+	font-weight: 500;
+}

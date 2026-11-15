@@ -1,0 +1,1 @@
+import{b as n}from"./chunk-2DVFZMH7.js";function i(c,o=""){return n("span",{class:["cp-conv-av",c.tone||"cp-conv-av--p"+Number(c.palette||0),c.size?"cp-conv-av--"+c.size:"",o],"aria-hidden":"true"},n("span",{class:"cp-conv-av__txt"},c.initials),c.photo?n("img",{class:"cp-conv-av__img",src:c.photo,alt:""}):null)}export{i as a};

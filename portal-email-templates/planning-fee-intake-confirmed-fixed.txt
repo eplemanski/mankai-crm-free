@@ -1,0 +1,114 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="x-apple-disable-message-reformatting">
+    <meta name="color-scheme" content="light">
+    <meta name="supported-color-schemes" content="light">
+    <title>Planning fee received. Intake confirmed.</title>
+    <style>
+      html, body { margin:0 !important; padding:0 !important; width:100% !important; background:#ffffff !important; }
+      body { -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%; }
+      table, td { border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt; }
+      img { border:0; outline:none; text-decoration:none; -ms-interpolation-mode:bicubic; display:block; }
+      a { text-decoration:underline; }
+      @media screen and (max-width:680px){
+        .px-outer{ padding-left:10px !important; padding-right:10px !important; }
+        .px-inner{ padding-left:12px !important; padding-right:12px !important; }
+        .h1{ font-size:20px !important; line-height:1.25 !important; }
+        .btn a{ display:block !important; width:100% !important; }
+      }
+    </style>
+  </head>
+  <body style="margin:0;padding:0;background:#ffffff;">
+    <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">Planning fee received. Your intake is confirmed.</div>
+
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;background:#ffffff;">
+      <tr><td bgcolor="#E10600" style="background:#E10600;height:4px;line-height:4px;font-size:0;">&nbsp;</td></tr>
+      <tr>
+        <td align="center" class="px-outer" style="padding:24px 24px;background:#ffffff;">
+          <table role="presentation" width="680" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:680px;background:#ffffff;table-layout:fixed;">
+
+            <tr>
+              <td align="center" style="padding:6px 0 14px 0;">
+                <!-- Optional studio logo. Paste your own <img src="https://your-site.tld/logo.png" width="64" height="64" alt="{{site_name}}"> here, or leave this comment in place to show the name alone. -->
+                <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;margin-top:12px;font-size:13px;line-height:1.4;font-weight:600;color:#111827;">{{site_name}}</div>
+                <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;margin-top:2px;font-size:12px;line-height:1.4;color:#6B7280;"><a href="{{site_url}}" style="color:#6B7280;text-decoration:underline;">{{site_name}}</a></div>
+                <div class="h1" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;margin-top:14px;font-size:22px;line-height:1.25;font-weight:700;color:#111827;">Planning fee received. Intake confirmed.</div>              </td>
+            </tr>
+
+            <tr>
+              <td class="px-inner" style="padding:0 26px 14px 26px;">
+                <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:16px;line-height:1.6;color:#111827;">Hey %full_name%,</div>
+                <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;margin-top:10px;font-size:15px;line-height:1.7;color:#111827;">I received your intake, and the $250.00 planning fee has been paid. You are officially in my review queue.</div>
+                <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;margin-top:10px;font-size:14px;line-height:1.7;color:#374151;">Quick clarity: the planning fee is <strong style="font-weight:700;">non-refundable</strong> if you cancel or back out. It is separate from the project price, and it does not reduce the final cost of the build.</div>
+              </td>
+            </tr>
+
+            <tr><td style="padding:0 26px;"><div style="height:1px;background:#E5E7EB;line-height:1px;font-size:0;">&nbsp;</div></td></tr>
+
+            <tr>
+              <td class="px-inner" style="padding:16px 26px 6px 26px;">
+                <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:700;color:#6B7280;">Receipt summary</div>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-top:10px;background:#F6F8FB;border-radius:12px;">
+                  <tr><td style="padding:14px 16px;border-bottom:1px solid #E5E7EB;"><div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;color:#6B7280;font-weight:600;">Amount paid</div><div style="margin-top:4px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:15px;color:#111827;font-weight:700;">$250.00</div></td></tr>
+                  <tr><td style="padding:14px 16px;border-bottom:1px solid #E5E7EB;"><div style="font-size:12px;color:#6B7280;font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">Status</div><div style="margin-top:4px;font-size:15px;color:#111827;font-weight:700;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">Paid</div></td></tr>
+                  <tr><td style="padding:14px 16px;border-bottom:1px solid #E5E7EB;"><div style="font-size:12px;color:#6B7280;font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">Paid on</div><div style="margin-top:4px;font-size:15px;color:#111827;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">%submitted_date% (captured at submission)</div></td></tr>
+                  <tr><td style="padding:14px 16px;border-bottom:1px solid #E5E7EB;"><div style="font-size:12px;color:#6B7280;font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">Client</div><div style="margin-top:4px;font-size:15px;color:#111827;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">%email%</div></td></tr>
+                  <tr><td style="padding:14px 16px;border-bottom:1px solid #E5E7EB;"><div style="font-size:12px;color:#6B7280;font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">Paid for</div><div style="margin-top:4px;font-size:15px;color:#111827;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">Planning fee</div></td></tr>
+                  <tr><td style="padding:14px 16px;"><div style="font-size:12px;color:#6B7280;font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">Confirmation</div><div style="margin-top:4px;font-size:15px;color:#111827;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">%submitted_time%</div></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="px-inner" style="padding:16px 26px 6px 26px;">
+                <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:700;color:#6B7280;">What happens next</div>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-top:10px;background:#ffffff;border:1px solid #E5E7EB;border-radius:12px;">
+                  <tr><td style="padding:14px 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:14px;line-height:1.7;color:#111827;">1) I review your intake and flag anything unclear or risky.</td></tr>
+                  <tr><td style="padding:0 16px 14px 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:14px;line-height:1.7;color:#111827;">2) I send a follow-up confirmation email that confirms your appointment time and how we will meet.</td></tr>
+                  <tr><td style="padding:0 16px 14px 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:14px;line-height:1.7;color:#111827;">3) If Zoom is needed and it is not automated, I will send the link manually.</td></tr>
+                  <tr><td style="padding:0 16px 14px 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:14px;line-height:1.7;color:#111827;">4) In the session, we lock scope, timeline, and the right build plan.</td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="px-inner" style="padding:14px 26px 6px 26px;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;background:#FFF7ED;border-radius:12px;">
+                  <tr><td style="padding:12px 14px;"><div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:14px;line-height:1.6;color:#111827;"><strong style="font-weight:700;">Responsiveness matters.</strong> If you picked a live text session, you must be active and responsive the entire time. If you go quiet, we may need to reschedule to keep planning time productive.</div></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="px-inner" style="padding:16px 26px 6px 26px;">
+                <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:700;color:#6B7280;">Key details</div>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-top:10px;background:#ffffff;border:1px solid #E5E7EB;border-radius:12px;">
+                  <tr><td style="padding:14px 16px;border-bottom:1px solid #E5E7EB;"><div style="font-size:12px;color:#6B7280;font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">Project type</div><div style="margin-top:4px;font-size:15px;color:#111827;font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">%intent_choice%</div></td></tr>
+                  <tr><td style="padding:14px 16px;border-bottom:1px solid #E5E7EB;"><div style="font-size:12px;color:#6B7280;font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">Main goal</div><div style="margin-top:4px;font-size:15px;color:#111827;font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">%primary_action%</div></td></tr>
+                  <tr><td style="padding:14px 16px;border-bottom:1px solid #E5E7EB;"><div style="font-size:12px;color:#6B7280;font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">Rough page count</div><div style="margin-top:4px;font-size:15px;color:#111827;font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">%pages_range%</div></td></tr>
+                  <tr><td style="padding:14px 16px;border-bottom:1px solid #E5E7EB;"><div style="font-size:12px;color:#6B7280;font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">Session</div><div style="margin-top:4px;font-size:15px;color:#111827;font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">%schedule_preference%</div><div style="margin-top:4px;font-size:14px;color:#111827;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">%appointment_start|format_date(F j, Y)% - %appointment_start|format_date(g:i a)% to %appointment_end|format_date(g:i a)%</div><div style="margin-top:2px;font-size:14px;color:#111827;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">%meeting_phone%</div><div style="margin-top:6px;font-size:12px;color:#6B7280;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">If the date or time above is missing, I will confirm the exact session details in the follow-up email.</div></td></tr>
+                  <tr><td style="padding:14px 16px;border-bottom:1px solid #E5E7EB;"><div style="font-size:12px;color:#6B7280;font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">Estimated hours</div><div style="margin-top:4px;font-size:15px;color:#111827;font-weight:700;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">%hours_est% hours</div></td></tr>
+                  <tr><td style="padding:14px 16px;border-bottom:1px solid #E5E7EB;"><div style="font-size:12px;color:#6B7280;font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">Estimated build cost</div><div style="margin-top:4px;font-size:15px;color:#111827;font-weight:700;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">%estimated_cost_display%</div><div style="margin-top:6px;font-size:12px;color:#6B7280;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">This is a starting point. Final scope and pricing are confirmed during the session, and the number can increase if scope expands.</div></td></tr>
+                  <tr><td style="padding:14px 16px;"><div style="font-size:12px;color:#6B7280;font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">Planning fee</div><div style="margin-top:4px;font-size:15px;color:#111827;font-weight:700;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">$250.00 - Paid</div></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="px-inner" style="padding:18px 26px 8px 26px;">
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="btn" style="border-collapse:separate;"><tr><td bgcolor="#E10600" style="background:#E10600;border-radius:12px;"><a href="%generate_pdf_4294_url%" style="display:inline-block;padding:12px 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:14px;line-height:1.2;font-weight:700;color:#ffffff;text-decoration:none;">View intake PDF</a></td></tr></table>
+                <div style="margin-top:10px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:13px;line-height:1.6;color:#6B7280;">Have a question? Email <a href="mailto:{{support_email}}" style="color:#111827;text-decoration:underline;">{{support_email}}</a> and I will help.</div>
+              </td>
+            </tr>
+
+            <tr><td class="px-inner" style="padding:18px 26px 6px 26px;"><div style="height:1px;background:#E5E7EB;line-height:1px;font-size:0;">&nbsp;</div></td></tr>
+            <tr><td class="px-inner" style="padding:12px 26px 18px 26px;"><div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;line-height:1.6;color:#6B7280;">Questions: <a href="mailto:{{support_email}}" style="color:#111827;text-decoration:underline;">{{support_email}}</a></div></td></tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

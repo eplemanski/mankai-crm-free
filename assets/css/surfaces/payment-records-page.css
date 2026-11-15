@@ -1,0 +1,57 @@
+#cp-fpr-app {
+	--cp-sv-border-strong: rgba(15, 23, 42, 0.08);
+	--cp-sv-divider: rgba(15, 23, 42, 0.06);
+	font-family: var(--cpa-font-body, Montserrat, "Segoe UI", system-ui, sans-serif);
+}
+
+.cp-fpr-head.crm-page-head {
+	text-align: left;
+}
+
+.cp-fpr-head__titles {
+	min-width: 0;
+	flex: 1 1 220px;
+	max-width: 46rem;
+}
+
+.cp-fpr-head__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px 16px;
+	width: 100%;
+}
+
+.cp-fpr-table-wrap {
+	max-width: 100%;
+}
+
+@media (max-width: 768px) {
+
+	.cp-fpr-wrap #cp-pr-payments.crm-table--responsive tr {
+		display: block;
+		margin-bottom: 10px;
+		padding: 12px 14px;
+	}
+
+	.cp-fpr-wrap #cp-pr-payments.crm-table--responsive td {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		gap: 12px;
+		border-bottom-style: none;
+		padding-top: 8px;
+		padding-bottom: 8px;
+	}
+
+	.cp-fpr-wrap #cp-pr-payments.crm-table--responsive td::before {
+		font-weight: 600;
+		flex-shrink: 0;
+		max-width: 42%;
+	}
+
+	.cp-fpr-wrap #cp-pr-payments.crm-table--responsive td:first-child {
+		padding-top: 0;
+	}
+}

@@ -1,0 +1,295 @@
+.cp-session-archive-screen,
+.cp-user-archive-screen {
+
+	--cp-ea-box-max: 1440px;
+	--cp-ea-box-inner-pad: var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px));
+	--cp-ea-section-gap: clamp(14px, 1vw, 20px);
+
+	--cp-ea-surface-page: var(--ds-surface-page, #f5f6f8);
+	--cp-ea-text-1: var(--ds-text, #0f172a);
+	--cp-ea-text-2: var(--ds-text-body, #334155);
+	--cp-ea-text-3: var(--ds-text-muted, #64748b);
+	--cp-ea-divider: var(--ds-divider, #eef0f3);
+}
+
+body.cp-admin-portal .cp-admin-portal-content .cp-session-archive-screen.cp-session-archive-screen--portal-shell,
+body.cp-admin-portal .cp-admin-portal-content .cp-user-archive-screen.cp-user-archive-screen--portal-shell {
+	max-width: none !important;
+	width: 100% !important;
+	margin: 0 !important;
+	padding: clamp(14px, 1.2vw, 22px) var(--cp-ea-box-inner-pad) clamp(18px, 1.4vw, 28px) !important;
+	box-sizing: border-box;
+	background: transparent !important;
+	color: var(--cp-ea-text-1);
+	font-family: 'Montserrat', var(--cpa-font-body), system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+body.wp-admin .wrap.cp-session-archive-screen,
+body.wp-admin .wrap.cp-user-archive-screen {
+	max-width: none;
+	width: 100%;
+	margin: 0;
+	padding: 20px var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px)) 32px;
+	background: var(--cp-ea-surface-page);
+	color: var(--cp-ea-text-1);
+	box-sizing: border-box;
+	font-family: 'Montserrat', var(--cpa-font-body), system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+body .cp-session-archive-screen > * + *,
+body .cp-user-archive-screen > * + * {
+	margin-top: var(--cp-ea-section-gap);
+}
+
+.cp-session-archive-screen > h1.screen-reader-text,
+.cp-user-archive-screen > h1.screen-reader-text {
+	margin-top: 0 !important;
+}
+
+body.wp-admin .cp-session-archive-screen .cp-page-back-row,
+body.wp-admin .cp-user-archive-screen .cp-page-back-row {
+	margin: 0 0 10px;
+}
+
+body.wp-admin .cp-session-archive-screen .cp-page-back-row .crm-link-action,
+body.wp-admin .cp-user-archive-screen .cp-page-back-row .crm-link-action {
+	display: inline-flex;
+	align-items: center;
+	min-height: 0;
+	padding: 2px 0;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--cp-ea-text-2);
+	text-decoration: none;
+	transition: color 140ms ease;
+}
+
+body.wp-admin .cp-session-archive-screen .cp-page-back-row .crm-link-action:hover,
+body.wp-admin .cp-user-archive-screen .cp-page-back-row .crm-link-action:hover {
+	color: var(--cp-ea-text-1);
+}
+
+body.wp-admin .cp-session-archive-screen .crm-page-head,
+body.wp-admin .cp-user-archive-screen .crm-page-head {
+	margin: 0 0 var(--cp-ea-section-gap);
+	padding: 0;
+	background: transparent;
+	border: none;
+	box-shadow: none;
+}
+
+body.cp-admin-portal .cp-session-archive-screen.cp-session-archive-screen--portal-shell .crm-table-wrap.cp-ap-card-list-wrap,
+body.cp-admin-portal .cp-user-archive-screen.cp-user-archive-screen--portal-shell .crm-table-wrap.cp-ap-card-list-wrap {
+	margin-top: var(--cp-ea-section-gap) !important;
+}
+
+.cp-session-archive-screen .cp-ap-card-table--entity-archive,
+.cp-user-archive-screen .cp-ap-card-table--entity-archive {
+	table-layout: fixed;
+}
+
+.cp-session-archive-screen .cp-ap-card-table--entity-archive th,
+.cp-user-archive-screen .cp-ap-card-table--entity-archive th {
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	color: var(--cp-ea-text-3);
+	padding: 12px 16px !important;
+	white-space: nowrap;
+}
+
+.cp-session-archive-screen .cp-ap-card-table--entity-archive td,
+.cp-user-archive-screen .cp-ap-card-table--entity-archive td {
+	font-size: 13.5px;
+	color: var(--cp-ea-text-1);
+	padding: 14px 16px !important;
+	vertical-align: middle;
+}
+
+.cp-session-archive-screen .cp-ap-card-table--entity-archive th.cp-admin-col-date,
+.cp-user-archive-screen .cp-ap-card-table--entity-archive th.cp-admin-col-date {
+	width: 140px;
+}
+
+.cp-session-archive-screen .cp-ap-card-table--entity-archive td.cp-admin-col-date,
+.cp-user-archive-screen .cp-ap-card-table--entity-archive td.cp-admin-col-date {
+	font-variant-numeric: tabular-nums;
+	color: var(--cp-ea-text-2);
+	white-space: nowrap;
+}
+
+.cp-session-archive-screen .cp-ap-card-table--entity-archive th.cp-admin-col-total,
+.cp-user-archive-screen .cp-ap-card-table--entity-archive th.cp-admin-col-total {
+	width: 160px;
+}
+
+.cp-session-archive-screen .cp-ap-card-table--entity-archive td.cp-admin-col-total,
+.cp-user-archive-screen .cp-ap-card-table--entity-archive td.cp-admin-col-total {
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	color: var(--cp-ea-text-1);
+	white-space: nowrap;
+}
+
+.cp-session-archive-screen .cp-ap-card-table--entity-archive .cp-project-archive-screen__amount {
+	font: inherit;
+	color: inherit;
+	font-variant-numeric: tabular-nums;
+}
+
+.cp-user-archive-screen .cp-ap-card-table--entity-archive .cp-user-archive-screen__amount {
+	font: inherit;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	color: #16a34a;
+}
+
+.cp-session-archive-screen .cp-ap-card-table--entity-archive th.cp-admin-col-status {
+	width: 140px;
+}
+
+.cp-session-archive-screen .cp-ap-card-table--entity-archive th.cp-admin-col-method,
+.cp-user-archive-screen .cp-ap-card-table--entity-archive th.cp-admin-col-method {
+	width: 140px;
+}
+
+.cp-session-archive-screen .cp-ap-card-table--entity-archive td.cp-admin-col-method,
+.cp-user-archive-screen .cp-ap-card-table--entity-archive td.cp-admin-col-method {
+	color: var(--cp-ea-text-2);
+	text-transform: lowercase;
+}
+
+.cp-session-archive-screen .cp-ap-card-table--entity-archive td.cp-admin-col-title strong,
+.cp-user-archive-screen .cp-ap-card-table--entity-archive td.cp-admin-col-title strong {
+	font-weight: 600;
+	color: var(--cp-ea-text-1);
+}
+
+.cp-session-archive-screen .cp-ap-card-table--entity-archive td.cp-admin-col-message,
+.cp-user-archive-screen .cp-ap-card-table--entity-archive td.cp-admin-col-message {
+	color: var(--cp-ea-text-2);
+	line-height: 1.5;
+}
+
+.cp-session-archive-screen .crm-empty.crm-empty--ap-list,
+.cp-user-archive-screen .crm-empty.crm-empty--ap-list {
+	background: var(--ds-surface-card, #ffffff);
+	border: 1px solid var(--ds-border, #e2e8f0);
+	border-radius: 14px;
+	box-shadow: var(--ds-shadow-flat, 0 1px 2px rgba(15, 23, 42, 0.04));
+	padding: 48px 24px !important;
+	text-align: center;
+}
+
+.cp-session-archive-screen .crm-empty.crm-empty--ap-list .crm-empty__icon-dash,
+.cp-user-archive-screen .crm-empty.crm-empty--ap-list .crm-empty__icon-dash {
+	display: block;
+	margin: 0 auto 12px;
+	width: 40px;
+	height: 40px;
+	font-size: 40px;
+	line-height: 1;
+	color: var(--cp-ea-text-3);
+}
+
+.cp-session-archive-screen .crm-empty.crm-empty--ap-list .crm-empty__title,
+.cp-user-archive-screen .crm-empty.crm-empty--ap-list .crm-empty__title {
+	margin: 0 0 6px;
+	font-size: 15px;
+	font-weight: 700;
+	color: var(--cp-ea-text-1);
+}
+
+.cp-session-archive-screen .crm-empty.crm-empty--ap-list .crm-empty__text,
+.cp-user-archive-screen .crm-empty.crm-empty--ap-list .crm-empty__text {
+	margin: 0;
+	font-size: 13px;
+	color: var(--cp-ea-text-3);
+	line-height: 1.5;
+}
+
+@media (max-width: 780px) {
+
+	.cp-session-archive-screen .cp-ap-card-table--entity-archive th,
+	.cp-user-archive-screen .cp-ap-card-table--entity-archive th,
+	.cp-session-archive-screen .cp-ap-card-table--entity-archive td,
+	.cp-user-archive-screen .cp-ap-card-table--entity-archive td {
+		padding: 12px 12px !important;
+	}
+}
+
+body.cp-admin-portal .cp-session-archive-screen .crm-page-head {
+	margin-bottom: 12px;
+}
+
+body.cp-admin-portal .cp-session-archive-screen > p.description {
+	margin-top: 0;
+}
+
+body.cp-admin-portal .cp-session-archive-screen__title-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+	width: 100%;
+}
+
+body.cp-admin-portal .cp-session-archive-screen__title-row .crm-page-head__title {
+	margin: 0;
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+body.cp-admin-portal .cp-session-archive-screen__badge {
+	flex-shrink: 0;
+}
+
+body.cp-admin-portal .cp-session-archive-screen .crm-empty--ap-list {
+	margin-top: 4px;
+}
+
+body.cp-admin-portal .cp-session-archive-screen .crm-empty__text {
+	margin-top: 0;
+	margin-bottom: 0;
+	max-width: 36rem;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+body.cp-admin-portal .cp-session-archive-screen--portal-shell .cp-session-archive-screen__head {
+	margin-top: 0;
+}
+
+@media (min-width: 769px) {
+
+	body.cp-admin-portal.cp-admin-portal--sessions .cp-ap-list-page.cp-session-archive-screen.cp-session-archive-screen--portal-shell .crm-table-wrap.cp-ap-card-list-wrap {
+		border: 1px solid var(--cp-sv-border-strong, rgba(15, 23, 42, 0.08));
+		border-radius: var(--cpa-card-radius, var(--crm-radius-md, 8px));
+		background: var(--cpa-card-bg, var(--cp-sv-surface-card, #fff));
+		box-shadow: var(--crm-shadow-card, none);
+		overflow: hidden;
+		box-sizing: border-box;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--sessions .cp-ap-list-page.cp-session-archive-screen.cp-session-archive-screen--portal-shell .crm-table.cp-ap-card-table--entity-archive {
+		border-collapse: separate;
+		border-spacing: 0;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--sessions .cp-ap-list-page.cp-session-archive-screen.cp-session-archive-screen--portal-shell .crm-table.cp-ap-card-table--entity-archive thead th {
+		border-bottom: 1px solid var(--cp-sv-divider, rgba(15, 23, 42, 0.06));
+		background: var(--cpa-table-header-bg, var(--cpa-th-bg, #f5f5f5));
+		font-weight: 700;
+		color: var(--cpa-text, #0a0a0a);
+		vertical-align: bottom;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--sessions .cp-ap-list-page.cp-session-archive-screen.cp-session-archive-screen--portal-shell .crm-table.cp-ap-card-table--entity-archive tbody td {
+		border-bottom: 1px solid var(--cpa-border-light, #f0f0f0);
+	}
+
+	body.cp-admin-portal.cp-admin-portal--sessions .cp-ap-list-page.cp-session-archive-screen.cp-session-archive-screen--portal-shell .crm-table.cp-ap-card-table--entity-archive tbody tr:last-child td {
+		border-bottom: none;
+	}
+}

@@ -1,0 +1,174 @@
+html.cp-portal-html,
+body.cp-portal-managed-route {
+	background: #ffffff !important;
+	margin-top: 0 !important;
+	padding-top: 0 !important;
+}
+
+.cp-portal .cp-portal-dock,
+.cp-portal .cp-app-wrapper-footer {
+	display: none !important;
+}
+
+.cp-portal .cp-app-header,
+.cp-portal.cp-portal--pwa-surface .cp-app-header {
+	background: #ffffff !important;
+	color: #111827 !important;
+	border-bottom: 1px solid #e5e5e5 !important;
+	box-shadow: none !important;
+}
+
+@media (max-width: 1024px) {
+
+	.cp-portal .cp-app-header {
+		border-bottom: 1px solid #e5e5e5 !important;
+	}
+
+	.cp-portal .cp-app-header__hello-title {
+		color: #111827 !important;
+	}
+
+	.cp-portal .cp-app-header__hello-sub {
+		color: #6b7280 !important;
+	}
+
+	.cp-portal .cp-header-icon-btn {
+		color: #111827 !important;
+	}
+
+	.cp-portal .cp-app-sidebar,
+	.cp-portal .cp-app-header__pill-nav:not(.cp-app-header__pill-nav--trail) {
+		display: none !important;
+	}
+}
+
+.cp-mobile-menu__panel,
+.cp-mobile-menu__bar {
+	background: #ffffff !important;
+}
+
+.cp-portal img.cp-mobile-menu__logo,
+.cp-mobile-menu__logo {
+	width: auto !important;
+	height: 26px !important;
+	max-width: 28px !important;
+	max-height: 26px !important;
+	object-fit: contain !important;
+}
+
+.cp-portal .cp-mobile-menu__close-btn,
+.cp-portal .cp-mobile-menu__close-btn:hover,
+.cp-portal .cp-mobile-menu__close-btn:focus,
+.cp-portal .cp-mobile-menu__close-btn:active {
+	background: transparent !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	color: #0a0a0a !important;
+}
+
+.cp-portal .cp-mobile-menu__link,
+.cp-portal .cp-mobile-menu__link:hover,
+.cp-portal .cp-mobile-menu__link:focus,
+.cp-portal .cp-mobile-menu__link:focus-visible,
+.cp-portal .cp-mobile-menu__link:active,
+.cp-portal .cp-mobile-menu__link.is-active,
+.cp-portal .cp-mobile-menu__link.is-active:hover,
+.cp-portal .cp-mobile-menu__link.is-active:focus {
+	background: transparent !important;
+	color: #0a0a0a !important;
+	-webkit-text-fill-color: #0a0a0a !important;
+	font-weight: 400 !important;
+	text-transform: none !important;
+	text-decoration: none !important;
+}
+
+.cp-portal[data-route-key="dashboard"] .cp-hub-session .cp-hub-row--idle,
+.cp-portal.cp-portal--pwa-surface[data-route-key="dashboard"] .cp-hub-session .cp-hub-row--idle {
+	--cp-hub-chip: #c5ccd4;
+	pointer-events: none;
+}
+
+.cp-portal[data-route-key="dashboard"] .cp-hub-session .cp-hub-row--idle strong,
+.cp-portal.cp-portal--pwa-surface[data-route-key="dashboard"] .cp-hub-session .cp-hub-row--idle strong {
+	color: #9aa3ad !important;
+	font-weight: 500 !important;
+}
+
+.cp-portal[data-route-key="dashboard"] .cp-hub-session .cp-hub-row--idle small,
+.cp-portal.cp-portal--pwa-surface[data-route-key="dashboard"] .cp-hub-session .cp-hub-row--idle small {
+	color: #b4bac2 !important;
+}
+
+.cp-portal[data-route-key="dashboard"] .cp-home-hero__inner,
+.cp-home-hero__inner,
+.cp-act-page,
+.cp-txn-page,
+.cp-sess-page,
+.cp-inv-page,
+.cp-bill-pay-page,
+.cp-iv,
+.cp-prints-page,
+.cp-prints--record,
+.cp-dv,
+.cp-qf-fill-page,
+.cp-msg-page:not(.cp-msg-page--thread),
+.cp-svp-page {
+	width: min(1120px, calc(100% - 48px));
+	max-width: 100%;
+	margin-left: auto;
+	margin-right: auto;
+	box-sizing: border-box;
+}
+
+.cp-portal[data-route-key="settings"] .cp-as-page,
+.cp-as-page {
+	width: min(800px, calc(100% - 48px));
+	max-width: 100%;
+	margin-left: auto;
+	margin-right: auto;
+	box-sizing: border-box;
+}
+
+.cp-msg-page--thread {
+	width: 100%;
+	max-width: none;
+	margin-left: 0;
+	margin-right: 0;
+}
+
+@media (min-width: 1025px) {
+
+	body:not(.cp-portal--pwa-surface) .cp-msg-page--thread .composer-wrap {
+		width: min(1120px, calc(100% - 48px));
+		max-width: 100%;
+		margin: 0 auto 20px;
+		padding: 10px 12px 12px;
+		border: 1px solid #e8eaee;
+		border-radius: 16px;
+		background: #fff;
+		box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08), 0 1px 4px rgba(15, 23, 42, 0.05);
+		box-sizing: border-box;
+	}
+}
+
+@media (max-width: 860px) {
+
+	.cp-home-hero__inner,
+	.cp-act-page,
+	.cp-txn-page,
+	.cp-sess-page,
+	.cp-inv-page,
+	.cp-bill-pay-page,
+	.cp-iv,
+	.cp-prints-page,
+	.cp-prints--record,
+	.cp-dv,
+	.cp-qf-fill-page,
+	.cp-msg-page:not(.cp-msg-page--thread),
+	.cp-svp-page,
+	.cp-as-page {
+		width: 100%;
+		max-width: 100%;
+	}
+}

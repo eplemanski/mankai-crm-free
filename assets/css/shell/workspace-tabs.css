@@ -1,0 +1,96 @@
+.cp-ap-workspace-tabs--masthead {
+
+	display: none;
+	align-items: center;
+	gap: 2px;
+	min-width: 0;
+	margin-left: 10px;
+	padding-left: 12px;
+	border-left: 1px solid var(--cpa-header-border, rgba(255, 255, 255, 0.08));
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+.cp-ap-workspace-tabs--masthead::-webkit-scrollbar {
+	display: none;
+}
+
+:where(body:not(.cp-admin-portal--mobile-surface)) .cp-admin-portal-header__lead .cp-ap-workspace-tabs--masthead {
+	display: flex;
+}
+
+.cp-ap-workspace-tabs__link {
+	display: inline-flex;
+	align-items: center;
+	height: 32px;
+	padding: 0 12px;
+	border-radius: 8px;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1;
+	color: var(--cpa-header-muted, rgba(255, 255, 255, 0.72));
+	text-decoration: none;
+	white-space: nowrap;
+	transition: background 0.15s, color 0.15s;
+	box-sizing: border-box;
+}
+
+.cp-ap-workspace-tabs__link:hover {
+	background: rgba(255, 255, 255, 0.08);
+	color: var(--cpa-header-fg, #ffffff);
+	text-decoration: none;
+}
+
+body.cp-admin-portal a.cp-ap-workspace-tabs__link,
+body.cp-admin-portal a.cp-ap-workspace-tabs__link:visited {
+	color: var(--cpa-header-muted, rgba(255, 255, 255, 0.72));
+	text-decoration: none;
+}
+
+body.cp-admin-portal a.cp-ap-workspace-tabs__link:hover,
+body.cp-admin-portal a.cp-ap-workspace-tabs__link:focus-visible {
+	color: var(--cpa-header-fg, #ffffff);
+	text-decoration: none;
+}
+
+.cp-ap-workspace-tabs__link.is-active,
+body.cp-admin-portal a.cp-ap-workspace-tabs__link.is-active {
+	background: rgba(255, 255, 255, 0.14);
+	color: var(--cpa-header-fg, #ffffff);
+	font-weight: 600;
+}
+
+.cp-ap-workspace-tabs__link:focus-visible {
+	outline: 2px solid rgba(255, 255, 255, 0.45);
+	outline-offset: 2px;
+}
+
+.cp-admin-portal-shell--workspace-switcher .cp-ap-workspace-tabs__link {
+	border-radius: 10px;
+}
+
+.cp-admin-portal-shell--workspace-switcher .cp-ap-workspace-tabs__link:hover {
+	background: #2a2a2a;
+}
+
+.cp-admin-portal-shell--workspace-switcher .cp-ap-workspace-tabs__link.is-active,
+body.cp-admin-portal .cp-admin-portal-shell--workspace-switcher a.cp-ap-workspace-tabs__link.is-active {
+	background: #333333;
+}
+
+.cp-admin-portal-shell--workspace-switcher .cp-ap-workspace-tabs__link:focus-visible {
+	outline: 2px solid rgba(255, 255, 255, 0.5);
+	outline-offset: 2px;
+}
+
+@media (max-width: 1360px) {
+
+	:where(body:not(.cp-admin-portal--mobile-surface)) .cp-ap-workspace-tabs__link {
+		padding: 0 9px;
+		font-size: 12.5px;
+	}
+
+	:where(body:not(.cp-admin-portal--mobile-surface)) .cp-admin-portal-header--with-tabs .cp-admin-portal-header__lead {
+		max-width: 56%;
+	}
+}

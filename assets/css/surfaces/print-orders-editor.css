@@ -1,0 +1,524 @@
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-ws-ptoolbar__lead {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 10px;
+	min-width: 0;
+	padding-right: 12px;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-ws-ptoolbar__lead .cp-ws-ptoolbar__title {
+	margin: 0;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: 20px;
+	font-weight: 700;
+	letter-spacing: -0.03em;
+	line-height: 1.2;
+	color: var(--cpa-text, #0a0a0a);
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-ws-ptoolbar__lead .cp-admin-status {
+	flex: 0 0 auto;
+	padding: 5px 8px;
+	font-size: 11px;
+	font-weight: 650;
+	line-height: 1;
+	border-radius: 999px;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-ws-ptoolbar__meta {
+	min-width: 0;
+	font-size: 13px;
+	font-weight: 500;
+	color: #64748b;
+	white-space: nowrap;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-ws-pod__title .cp-ws-pod__client-link {
+	font-weight: inherit;
+	color: inherit;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-ws-pod--porder-view {
+	container-name: cp-po-view;
+	container-type: inline-size;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 320px;
+	align-items: start;
+	gap: 24px;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-layout__main {
+	min-width: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-layout__side {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	min-width: 0;
+}
+
+@container cp-po-view (max-width: 680px) {
+
+	body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-layout {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 680px) {
+
+	body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-layout {
+		grid-template-columns: 1fr;
+	}
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-card {
+	background: #ffffff;
+	border: 1px solid #e7e5e4;
+	border-radius: 12px;
+	padding: 16px;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-card__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 12px;
+	margin: 0 0 6px;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-card__title {
+	margin: 0;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: -0.005em;
+	color: #0f172a;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-card__link {
+	font-size: 12px;
+	font-weight: 650;
+	color: #1d4ed8;
+	text-decoration: none;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-card__link:hover,
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-card__link:focus-visible {
+	text-decoration: underline;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-card__body {
+	min-width: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-card__lede {
+	margin: 0 0 12px;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.5;
+	color: #475569;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-card__muted {
+	margin: 0;
+	font-size: 13px;
+	font-weight: 500;
+	color: #64748b;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-card__acts {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-card--next .cp-po-side-card__title {
+	font-size: 14px;
+	line-height: 1.35;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-card--wait .cp-po-side-card__title {
+	color: #475569;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-card--next .cp-po-side-card__acts {
+	margin-top: 8px;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-card--next .cp-po-side-card__acts .crm-btn {
+	width: 100%;
+	justify-content: center;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-card--next .cp-po-side-card__acts .crm-btn.crm-btn--secondary,
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-card__acts .crm-btn.crm-btn--secondary,
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-card__head .crm-btn.crm-btn--secondary {
+	background: #ffffff;
+	border: 1px solid #c8cbd0;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+	color: #0f172a;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-card__head .crm-btn.crm-btn--secondary:hover,
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-card__head .crm-btn.crm-btn--secondary:focus-visible {
+	background: #f8f8f7;
+	border-color: #9aa0a8;
+	box-shadow: 0 2px 4px rgba(15, 23, 42, 0.12);
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-card .cp-ws-pod__kv-row {
+	min-height: 0;
+	padding: 8px 0;
+	gap: 12px;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-card .cp-ws-pod__kv-row:first-child {
+	padding-top: 2px;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-card .cp-ws-pod__kv-row:last-child {
+	padding-bottom: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-card .cp-ws-pod__kv-row dt {
+	font-size: 12px;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-card .cp-ws-pod__kv-row dd {
+	font-size: 13px;
+	word-break: break-word;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-card .cp-ws-pod__kv-row--stack {
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 4px;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-card .cp-ws-pod__kv-row--stack dd {
+	text-align: left;
+	white-space: pre-line;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-ws-pod--porder-view .cp-ws-pod__hero > .crm-card__body {
+	padding: 0 0 16px !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-identity {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 20px;
+	align-items: center;
+	padding: 20px;
+	background: #f3f3f1;
+	border-radius: 14px;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-identity__who {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 12px;
+	min-width: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-identity .cp-ws-pod__who-main {
+	align-items: flex-start;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-identity .cp-ws-pod__chips {
+	justify-content: flex-start;
+	margin-top: 6px;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-rush-chip {
+	appearance: none;
+	-webkit-appearance: none;
+	cursor: pointer;
+	font-family: inherit;
+	margin: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-rush-chip.is-off {
+	background: transparent;
+	color: #64748b;
+	box-shadow: inset 0 0 0 1px #cbd5e1;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-rush-chip.is-off:hover,
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-rush-chip.is-off:focus-visible {
+	background: #fff7ed;
+	color: #c2410c;
+	box-shadow: inset 0 0 0 1px #fdba74;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-card__head-acts {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-card--problem.is-flagged {
+	border-color: #fecaca;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-card--problem.is-flagged .cp-po-side-card__title {
+	color: #b91c1c;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-identity-ship {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+	padding-left: 20px;
+	border-left: 1px solid #dbe2ea;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-identity-ship__method {
+	margin: 0;
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 1.35;
+	color: #0f172a;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-identity-ship__addr,
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-identity-ship__track {
+	margin: 0;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.45;
+	color: #475569;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-identity-ship__addr {
+	white-space: pre-line;
+	word-break: break-word;
+}
+
+@media (max-width: 640px) {
+
+	body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-identity {
+		grid-template-columns: 1fr;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-identity-ship {
+		padding-left: 0;
+		padding-top: 16px;
+		border-left: 0;
+		border-top: 1px solid #dbe2ea;
+	}
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-identity-ship__track a {
+	font-weight: 650;
+	color: #1d4ed8;
+	text-decoration: none;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-identity-ship__track a:hover,
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-identity-ship__track a:focus-visible {
+	text-decoration: underline;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-identity-ship__sep {
+	margin: 0 6px;
+	color: #cbd5e1;
+	font-weight: 700;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-notes__text {
+	margin: 0;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.55;
+	color: #0f172a;
+	white-space: pre-line;
+	word-break: break-word;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-card--activity {
+	background: transparent;
+	border: none;
+	border-radius: 0;
+	padding: 0 16px;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-activity {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-activity__row {
+	display: grid;
+	grid-template-columns: 28px minmax(0, 1fr);
+	gap: 10px;
+	align-items: start;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-activity__icon {
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 999px;
+	background: var(--crm-status-neutral-light, #57534e);
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-activity__icon .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	line-height: 1;
+	color: #ffffff;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-activity__icon--money {
+	background: var(--crm-status-success, #047857);
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-activity__icon--document {
+	background: var(--crm-status-info-alt, #4338ca);
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-activity__icon--gallery {
+	background: var(--crm-status-accent, #c2410c);
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-activity__icon--schedule {
+	background: var(--crm-status-info, #1d4ed8);
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-activity__icon--task {
+	background: var(--crm-status-neutral, #475569);
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-activity__main {
+	min-width: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-activity__title {
+	margin: 0;
+	font-size: 13px;
+	font-weight: 650;
+	line-height: 1.35;
+	color: #0f172a;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-side-activity__time {
+	margin: 2px 0 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: 11px;
+	font-weight: 500;
+	color: #94a3b8;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-ws-pod--porder-view .cp-ws-pod__card--order,
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-ws-pod--porder-view .cp-ws-pod__card--order .crm-card__header,
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-ws-pod--porder-view .cp-ws-pod__card--order .crm-card__body {
+	overflow: visible;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-order-head-end {
+	position: relative;
+	z-index: 20;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 14px;
+	margin-left: auto;
+	min-width: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-status-bar {
+	display: flex;
+	align-items: center;
+	flex: 0 0 auto;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-status-bar .cp-sv-status-picker {
+	position: relative;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-status-bar .cp-sv-status-picker__current {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	list-style: none;
+	cursor: pointer;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-status-bar .cp-sv-status-picker__current::-webkit-details-marker {
+	display: none;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-status-bar .cp-sv-status-picker__current::after {
+	content: none;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-status-bar__chevron {
+	display: inline-flex;
+	flex: 0 0 auto;
+	color: #6b6a66;
+	line-height: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-status-bar .cp-sv-status-picker[open] .cp-po-status-bar__chevron {
+	transform: rotate(180deg);
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-status-bar .cp-sv-status-picker__list {
+	position: absolute;
+	top: calc(100% + 6px);
+	right: 0;
+	left: auto;
+	z-index: 80;
+	margin: 0;
+	padding: 6px;
+	min-width: 220px;
+	list-style: none;
+	border: 1px solid #e8e8e6;
+	border-radius: 12px;
+	background: #fff;
+	box-shadow: 0 8px 24px rgba(17, 17, 16, 0.08);
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-status-bar .cp-sv-status-picker__opt {
+	display: flex;
+	width: 100%;
+	margin: 0;
+	padding: 8px 10px;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	cursor: pointer;
+	text-align: left;
+}
+
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-status-bar .cp-sv-status-picker__opt:hover,
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-status-bar .cp-sv-status-picker__opt:focus,
+body.cp-admin-portal.cp-admin-portal--print-orders .cp-po-status-bar .cp-sv-status-picker__opt[aria-selected="true"] {
+	background: #f4f4f3;
+}

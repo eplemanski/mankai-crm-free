@@ -1,0 +1,329 @@
+body.cp-admin-portal .cp-native-update-page .cp-pu-page-head {
+	margin: 0 0 var(--cpa-page-head-margin-bottom, 28px);
+	padding: 0 0 var(--cpa-page-head-inner-pad-bottom, 4px);
+	border-bottom: none;
+}
+
+body.cp-admin-portal .cp-native-update-page .cp-pu-native-form__form {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+body.cp-admin-portal .cp-native-update-page .cp-pu-summary-card,
+body.cp-admin-portal .cp-native-update-page .cp-pu-fields-card {
+	background: var(--cpa-card-bg, #fff);
+	border: 1px solid var(--cpa-card-border, #e8eaee);
+	border-radius: var(--crm-radius-md);
+	box-shadow: var(--crm-shadow-card);
+	padding: 18px 20px;
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal .cp-native-update-page .cp-pu-summary-card__title {
+	margin: 0 0 12px;
+	font-size: var(--crm-text-sm);
+	font-weight: 700;
+	color: var(--cpa-text-muted, #525252);
+}
+
+body.cp-admin-portal .cp-native-update-page .cp-pu-summary-card__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+	gap: 12px 16px;
+}
+
+body.cp-admin-portal .cp-native-update-page .cp-pu-stat__label {
+	display: block;
+	font-size: 10px;
+	font-weight: 700;
+	color: var(--cpa-text-muted, #737373);
+	margin-bottom: 5px;
+}
+
+body.cp-admin-portal .cp-native-update-page .cp-pu-stat__value {
+	display: block;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.4;
+	color: var(--cpa-text, #0a0a0a);
+	word-break: break-word;
+}
+
+body.cp-admin-portal .cp-native-update-page .cp-pu-card-heading {
+	margin: 0 0 12px;
+	padding-bottom: 10px;
+	border-bottom: 1px solid var(--cpa-border-light, #eceff2);
+	font-size: var(--crm-text-sm);
+	font-weight: 700;
+	color: var(--cpa-text-muted, #525252);
+}
+
+body.cp-admin-portal .cp-admin-session-update .cp-admin-form-table {
+	width: 100%;
+	max-width: 100%;
+	table-layout: fixed;
+	border-collapse: collapse;
+}
+
+body.cp-admin-portal .cp-admin-session-update .cp-admin-form-table th {
+	width: 200px;
+	max-width: 34%;
+	padding: 12px 20px 12px 0;
+	vertical-align: top;
+	text-align: left;
+	font-weight: 600;
+}
+
+body.cp-admin-portal .cp-native-update-page .cp-pu-fields-card .cp-admin-form-table th {
+	padding: 10px 16px 4px 0;
+	vertical-align: top;
+	font-size: var(--crm-text-base);
+	font-weight: 600;
+	color: var(--cpa-text-muted, #525252);
+}
+
+body.cp-admin-portal .cp-native-update-page .cp-pu-fields-card .cp-admin-form-table td {
+	padding: 4px 0 12px;
+	vertical-align: top;
+	min-width: 0;
+	max-width: 100%;
+}
+
+body.cp-admin-portal .cp-native-update-page .cp-pu-fields-card .cp-admin-form-table tr:first-child th {
+	padding-top: 0;
+}
+
+body.cp-admin-portal .cp-native-update-page .cp-pu-fields-card .cp-admin-form-table .description {
+	margin: 6px 0 0;
+	font-size: var(--crm-text-base);
+	line-height: 1.4;
+	color: var(--cpa-text-muted, #525252);
+}
+
+body.cp-admin-portal .cp-native-update-page .cp-pu-fields-card .cp-admin-form-table input.regular-text,
+body.cp-admin-portal .cp-native-update-page .cp-pu-fields-card .cp-admin-form-table input.large-text,
+body.cp-admin-portal .cp-native-update-page .cp-pu-fields-card .cp-admin-form-table select,
+body.cp-admin-portal .cp-native-update-page .cp-pu-fields-card .cp-admin-form-table input[type="date"],
+body.cp-admin-portal .cp-native-update-page .cp-pu-fields-card .cp-admin-form-table input[type="number"] {
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	height: var(--cpa-input-height);
+	padding: 0 12px;
+	border: 1px solid var(--cpa-input-border, #d4d4d4);
+	border-radius: var(--cpa-input-radius, 8px);
+	font-size: var(--cpa-btn-font-size);
+	font-family: inherit;
+	color: var(--cpa-text, #0a0a0a);
+	background: var(--cpa-card-bg, #fff);
+	box-sizing: border-box;
+	transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+body.cp-admin-portal .cp-native-update-page .cp-pu-fields-card .cp-admin-form-table textarea.large-text {
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	min-height: 96px;
+	height: auto;
+	padding: 10px 12px;
+	border: 1px solid var(--cpa-input-border, #d4d4d4);
+	border-radius: var(--cpa-input-radius, 8px);
+	font-size: var(--crm-text-base);
+	font-family: inherit;
+	line-height: 1.55;
+	color: var(--cpa-text, #0a0a0a);
+	background: var(--cpa-card-bg, #fff);
+	box-sizing: border-box;
+	transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+body.cp-admin-portal .cp-native-update-page .cp-pu-fields-card .cp-admin-form-table select {
+	-webkit-appearance: none;
+	appearance: none;
+	padding-right: 30px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23404040' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 10px center;
+	cursor: pointer;
+}
+
+body.cp-admin-portal .cp-native-update-page .cp-pu-fields-card .cp-admin-form-table input:focus,
+body.cp-admin-portal .cp-native-update-page .cp-pu-fields-card .cp-admin-form-table textarea:focus,
+body.cp-admin-portal .cp-native-update-page .cp-pu-fields-card .cp-admin-form-table select:focus {
+	border-color: var(--cpa-text, #0a0a0a);
+	outline: none;
+	box-shadow: var(--crm-shadow-focus);
+}
+
+body.cp-admin-portal .cp-native-update-page .cp-pu-form-actions {
+	margin-top: 4px;
+	padding-top: 14px;
+	border-top: 1px solid var(--cpa-border-light, #eceff2);
+	display: flex;
+	justify-content: flex-end;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+body.cp-admin-portal .cp-native-update-page .cp-pu-form-actions .crm-btn--primary {
+	min-width: 160px;
+	justify-content: center;
+}
+
+body.cp-admin-portal .cp-native-update-page.cp-session-delete-confirm-page .cp-session-delete-confirm__head .cp-ap-list-title-stack {
+	min-width: 0;
+	width: 100%;
+}
+
+body.cp-admin-portal .cp-native-update-page.cp-session-post-update-page .cp-pu-page-head.cp-ap-list-page-head .cp-ap-list-title-stack {
+	min-width: 0;
+	width: 100%;
+}
+
+body.cp-admin-portal .cp-native-update-page.cp-session-post-update-page .crm-page-head__title.cp-pu-page-head__title {
+	font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+	font-weight: 700;
+	line-height: 1.25;
+	letter-spacing: -0.02em;
+}
+
+body.cp-admin-portal .cp-native-update-page.cp-session-post-update-page .cp-pu-update-shell {
+	display: flex;
+	flex-direction: column;
+	gap: var(--cpa-card-stack-gap, 16px);
+}
+
+body.cp-admin-portal .cp-native-update-page.cp-session-post-update-page .cp-pu-native-form__form {
+	gap: var(--cpa-card-stack-gap, 16px);
+}
+
+body.cp-admin-portal .cp-native-update-page.cp-session-post-update-page .cp-pu-fields-card .cp-admin-form-table .description.cp-pu-fields-card__hint {
+	font-size: var(--crm-text-sm);
+	color: var(--cpa-text-muted, #737373);
+}
+
+body.cp-admin-portal .cp-native-update-page .cp-pu-ios-shell {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	overflow: hidden;
+	border: 1px solid var(--cpa-input-border, #d4d4d4);
+	border-radius: var(--cpa-input-radius, 8px);
+	background: var(--cpa-card-bg, #fff);
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal .cp-native-update-page .cp-pu-fields-card .cp-admin-form-table .cp-pu-ios-shell input[type="date"] {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	height: auto;
+	min-height: var(--cpa-input-height);
+	margin: 0;
+	padding: 8px 12px;
+	border: none;
+	border-radius: 0;
+	box-shadow: none !important;
+	font-size: var(--cpa-btn-font-size);
+	font-family: inherit;
+	line-height: 1.25;
+	color: var(--cpa-text, #0a0a0a);
+	background: transparent;
+	box-sizing: border-box;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+body.cp-admin-portal .cp-native-update-page .cp-pu-fields-card .cp-admin-form-table .cp-pu-ios-shell input[type="date"]:focus {
+	outline: none;
+	box-shadow: none;
+}
+
+body.cp-admin-portal .cp-native-update-page .cp-pu-fields-card .cp-admin-form-table .cp-pu-ios-shell:focus-within {
+	border-color: var(--cpa-text, #0a0a0a);
+	box-shadow: var(--crm-shadow-focus);
+}
+
+body.cp-admin-portal .cp-native-update-page.cp-session-delete-confirm-page .cp-session-delete-confirm__head .crm-page-head__title {
+	font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+	font-weight: 700;
+	line-height: 1.25;
+	letter-spacing: -0.02em;
+}
+
+body.cp-admin-portal .cp-native-update-page.cp-session-delete-confirm-page .cp-session-delete-confirm__head .crm-page-head__subtitle {
+	color: var(--cpa-text-muted, #737373);
+	font-size: var(--crm-text-base);
+	margin-top: 6px;
+}
+
+@media (max-width: 1024px) {
+
+	body.cp-admin-portal .cp-native-update-page .cp-pu-summary-card,
+	body.cp-admin-portal .cp-native-update-page .cp-pu-fields-card {
+		padding: 18px 16px;
+		border-radius: var(--crm-radius-md);
+	}
+
+	body.cp-admin-portal .cp-native-update-page .cp-pu-summary-card__grid {
+		grid-template-columns: 1fr;
+		gap: 14px;
+	}
+
+	body.cp-admin-portal .cp-native-update-page .cp-pu-form-actions {
+		justify-content: stretch;
+	}
+
+	body.cp-admin-portal .cp-native-update-page .cp-pu-fields-card .cp-admin-form-table,
+	body.cp-admin-portal .cp-native-update-page .cp-pu-fields-card .cp-admin-form-table tbody,
+	body.cp-admin-portal .cp-native-update-page .cp-pu-fields-card .cp-admin-form-table tr {
+		display: block;
+		width: 100%;
+		max-width: 100%;
+	}
+
+	body.cp-admin-portal .cp-native-update-page .cp-pu-fields-card .cp-admin-form-table th,
+	body.cp-admin-portal .cp-native-update-page .cp-pu-fields-card .cp-admin-form-table td {
+		display: block;
+		width: 100%;
+		max-width: 100%;
+		box-sizing: border-box;
+		padding-left: 0;
+		padding-right: 0;
+	}
+
+	body.cp-admin-portal .cp-native-update-page .cp-pu-fields-card .cp-admin-form-table th {
+		padding: 14px 0 6px;
+	}
+
+	body.cp-admin-portal .cp-native-update-page .cp-pu-fields-card .cp-admin-form-table td {
+		padding: 0 0 16px;
+	}
+
+	body.cp-admin-portal .cp-native-update-page .cp-pu-fields-card .cp-admin-form-table input.regular-text,
+	body.cp-admin-portal .cp-native-update-page .cp-pu-fields-card .cp-admin-form-table input.large-text,
+	body.cp-admin-portal .cp-native-update-page .cp-pu-fields-card .cp-admin-form-table select,
+	body.cp-admin-portal .cp-native-update-page .cp-pu-fields-card .cp-admin-form-table input[type="number"] {
+		font-size: 16px;
+		min-height: var(--cpa-input-height);
+		height: auto;
+		padding-top: 10px;
+		padding-bottom: 10px;
+	}
+
+	body.cp-admin-portal .cp-native-update-page .cp-pu-fields-card .cp-admin-form-table .cp-pu-ios-shell input[type="date"] {
+		font-size: 16px;
+		min-height: var(--cpa-input-height);
+		padding: 10px 12px;
+	}
+
+	body.cp-admin-portal .cp-native-update-page .cp-pu-form-actions .crm-btn--primary {
+		width: 100%;
+		min-width: 0;
+		min-height: var(--cpa-btn-height);
+	}
+}

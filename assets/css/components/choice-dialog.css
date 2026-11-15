@@ -1,0 +1,344 @@
+.cp-choice-dialog {
+	--cp-choice-pad-x: 28px;
+
+	position: fixed;
+	inset: 0;
+	z-index: 100200;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	padding: 24px;
+}
+
+.cp-choice-dialog.is-open {
+	display: flex;
+}
+
+html.cp-choice-dialog-open,
+html.cp-choice-dialog-open body {
+	overflow: hidden;
+}
+
+.cp-choice-dialog__backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(15, 23, 42, 0.45);
+}
+
+.cp-choice-dialog__dialog {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	width: min(640px, 100%);
+	max-height: min(90vh, 720px);
+	padding: 0;
+	overflow: hidden;
+	font-family: Montserrat, "Segoe UI", system-ui, sans-serif;
+	background: #fff;
+	border: 1px solid var(--cpa-card-border, #e5e5e5);
+	border-radius: 16px;
+	outline: none;
+	box-shadow: 0 18px 48px rgba(15, 23, 42, 0.18);
+}
+
+.cp-choice-dialog__close {
+	position: absolute;
+	top: 14px;
+	right: 14px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	color: #525252;
+	cursor: pointer;
+	background: #fff;
+	border: 1px solid var(--cpa-card-border, #e5e5e5);
+	border-radius: 50%;
+}
+
+.cp-choice-dialog__close:hover,
+.cp-choice-dialog__close:focus-visible {
+	color: #0a0a0a;
+	border-color: #cfcfcf;
+}
+
+.cp-choice-dialog__pane:not([hidden]) {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	min-height: 0;
+}
+
+.cp-choice-dialog__head {
+	flex: 0 0 auto;
+}
+
+.cp-choice-dialog__title {
+	margin: 0;
+	padding: 28px 76px 20px var(--cp-choice-pad-x);
+	font-size: 1.25rem;
+	font-weight: 650;
+	line-height: 1.3;
+	color: #0a0a0a;
+}
+
+.cp-choice-dialog__title:has(+ .cp-choice-dialog__lede) {
+	padding-bottom: 10px;
+}
+
+.cp-choice-dialog__lede {
+	margin: 0 0 16px;
+	padding: 0 var(--cp-choice-pad-x);
+	font-size: 0.9375rem;
+	line-height: 1.6;
+	color: #525252;
+}
+
+.cp-choice-dialog__body {
+	flex: 1 1 auto;
+	min-height: 0;
+	padding: 4px var(--cp-choice-pad-x) 28px;
+	overflow-x: hidden;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+.cp-choice-dialog__body--bleed {
+	display: flex;
+	flex-direction: column;
+	padding: 0;
+	overflow: visible;
+}
+
+body.cp-admin-portal .cp-choice-dialog__footer.cp-shell-popup__footer {
+	flex: 0 0 auto;
+	flex-wrap: nowrap;
+	gap: 16px;
+	align-items: center;
+	justify-content: space-between;
+	padding: 14px var(--cp-choice-pad-x) 16px;
+	background: #fff;
+	border-top: 1px solid #e2e8f0;
+}
+
+body.cp-admin-portal .cp-choice-dialog__footer.cp-shell-popup__footer .crm-btn:not(.crm-btn--sm) {
+	height: var(--cpa-btn-height);
+	min-height: var(--cpa-btn-height);
+}
+
+body.cp-admin-portal .cp-choice-dialog__footer .crm-btn[hidden] {
+	display: none;
+}
+
+.cp-choice-dialog__footer > .crm-btn--primary:last-child,
+.cp-choice-dialog__footer > .crm-btn--success:last-child {
+	margin-left: auto;
+}
+
+.cp-choice-dialog__footer-form {
+	display: contents;
+}
+
+.cp-choice-dialog__dialog:has(.cp-choice-dialog__pane[data-cp-choice-dialog-pinned]:not([hidden])) {
+	height: min(36rem, 90vh);
+}
+
+.cp-choice-dialog__pane[data-cp-choice-dialog-pinned] .cp-choice-dialog__body {
+	display: flex;
+	flex-direction: column;
+}
+
+body.cp-admin-portal .cp-choice-dialog__pane[data-cp-choice-dialog-pinned] .crm-field {
+	margin-bottom: 0;
+}
+
+.cp-choice-dialog__cards {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 14px;
+}
+
+.cp-choice-dialog__card {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	box-sizing: border-box;
+	width: 100%;
+	padding: 0;
+	overflow: hidden;
+	font: inherit;
+	color: inherit;
+	text-align: left;
+	text-decoration: none;
+	cursor: pointer;
+	background: #fff;
+	border: 1px solid #ececec;
+	border-radius: 16px;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+	transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.cp-choice-dialog__card:focus {
+	border-radius: 16px;
+	outline: none;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.cp-choice-dialog__card:hover,
+.cp-choice-dialog__card:focus-visible {
+	border-color: #e0e0e0;
+	outline: none;
+	box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+	transform: translateY(-2px);
+}
+
+.cp-choice-dialog__card:focus-visible {
+	border-color: #1d4ed8;
+}
+
+.cp-choice-dialog__card-cover {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	height: 160px;
+	overflow: hidden;
+	background: #eee8e2;
+}
+
+.cp-choice-dialog__card-cover[data-tone="remind"],
+.cp-choice-dialog__card-cover[data-tone="sand"] {
+	background: #f3ead6;
+}
+
+.cp-choice-dialog__card-cover[data-tone="pay"],
+.cp-choice-dialog__card-cover[data-tone="sage"] {
+	background: #e8efe4;
+}
+
+.cp-choice-dialog__card-cover[data-tone="sky"] {
+	background: #e6ebf3;
+}
+
+.cp-choice-dialog__card-img {
+	display: block;
+	width: 220px;
+	max-width: none;
+	height: 220px;
+	object-fit: contain;
+	transform: scale(1.5);
+	pointer-events: none;
+	user-select: none;
+}
+
+.cp-choice-dialog__card-body {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	box-sizing: border-box;
+	padding: 16px 16px 18px;
+}
+
+.cp-choice-dialog__card-title {
+	font-size: 1rem;
+	font-weight: 650;
+	line-height: 1.3;
+	color: #0a0a0a;
+}
+
+.cp-choice-dialog__card-text {
+	font-size: 0.875rem;
+	line-height: 1.45;
+	color: #525252;
+}
+
+.cp-choice-dialog__badge {
+	align-self: flex-start;
+	padding: 3px 8px;
+	font-size: 0.75rem;
+	font-weight: 650;
+	color: #fff;
+	background: #0a0a0a;
+	border-radius: 999px;
+}
+
+.cp-choice-dialog__cta {
+	align-self: flex-start;
+	margin-top: 4px;
+}
+
+div.cp-choice-dialog__card {
+	cursor: default;
+}
+
+div.cp-choice-dialog__card:hover {
+	border-color: #ececec;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+	transform: none;
+}
+
+.cp-choice-dialog__card--off {
+	cursor: not-allowed;
+}
+
+.cp-choice-dialog__card--off:hover {
+	border-color: #ececec;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+	transform: none;
+}
+
+.cp-choice-dialog__card--off .cp-choice-dialog__card-cover {
+	background: #f1f1f1;
+}
+
+.cp-choice-dialog__card--off .cp-choice-dialog__card-img {
+	filter: grayscale(1);
+}
+
+.cp-choice-dialog__card--off .cp-choice-dialog__card-title {
+	color: #737373;
+}
+
+.cp-choice-dialog__text {
+	margin: 0 0 10px;
+	font-size: 0.9375rem;
+	line-height: 1.55;
+	color: #262626;
+}
+
+.cp-choice-dialog__note {
+	margin: 0;
+	font-size: 0.8125rem;
+	line-height: 1.45;
+	color: #737373;
+}
+
+@media (max-width: 640px) {
+
+	.cp-choice-dialog {
+		align-items: flex-end;
+		padding: 0;
+	}
+
+	.cp-choice-dialog__dialog {
+		width: 100%;
+		border-radius: 16px 16px 0 0;
+	}
+
+	.cp-choice-dialog__cards {
+		grid-template-columns: 1fr;
+	}
+
+	body.cp-admin-portal .cp-choice-dialog__footer.cp-shell-popup__footer {
+		flex-wrap: wrap;
+	}
+
+	.cp-choice-dialog__card-cover {
+		height: 120px;
+	}
+}

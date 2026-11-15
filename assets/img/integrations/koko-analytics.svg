@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -29.95 498.9 498.9" width="48" height="48" role="img" aria-label="Koko Analytics">
+	<title>Koko Analytics</title>
+	<!--
+		Koko Analytics' own icon, as the plugin ships it
+		(koko-analytics/assets/img/icon.svg, v2.5.3, GPL-3.0-or-later), centred in a square.
+		Brand colours: #021630 / #069494.
+	-->
+	<path fill-rule="evenodd" clip-rule="evenodd" fill="#021630" d="M258.7,227.4L455.5,0H285.6L149.3,160.9L149.4,0H0v345.1l113.4-136c25.9-32.3,43.1-34.6,71.9-6.4 l27.1,24.4C234.7,247.3,235.8,253.8,258.7,227.4"/>
+	<path fill-rule="evenodd" clip-rule="evenodd" fill="#069494" d="M498.9,439l-170-198.8l-52,55c-22.8,24.6-38.7,31-66.4,11.1L176,273.5 c-16.1-18.4-31.5-12.7-43.4,0.8L0,439H498.9z"/>
+</svg>

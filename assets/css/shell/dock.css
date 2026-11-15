@@ -1,0 +1,7 @@
+.cp-admin-portal-dock {
+	display: none;
+}
+
+body.cp-admin-portal .cp-ws-sheet {
+	display: none;
+}

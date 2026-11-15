@@ -1,0 +1,56 @@
+body.cp-admin-portal.cp-admin-portal--website-analytics .cp-admin-portal-content {
+	background: #f5f6f8;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-analytics .cp-wa-gets {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 14px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-analytics .cp-wa-gets__item {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	margin: 0;
+	padding: 18px 20px;
+	font-size: 14.5px;
+	font-weight: 600;
+	line-height: 1.4;
+	color: #1f2937;
+	background: #f5f6f8;
+	border-radius: 16px;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-analytics .cp-wa-gets__check {
+	display: grid;
+	flex: 0 0 auto;
+	place-items: center;
+	width: 24px;
+	height: 24px;
+	color: #fff;
+	background: #059669;
+	border-radius: 50%;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-analytics .cp-wa-gets__check svg {
+	width: 13px;
+	height: 13px;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-analytics .cp-wa-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: center;
+	margin-top: 6px;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-analytics .cp-wa-actions__note {
+	margin: 0;
+	font-size: 13px;
+	color: #64748b;
+}

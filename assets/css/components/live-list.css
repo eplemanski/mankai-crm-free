@@ -1,0 +1,12 @@
+.cp-live-loading [data-cp-live-region][aria-busy="true"] {
+	opacity: 0.55;
+	pointer-events: none;
+	transition: opacity 120ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.cp-live-loading [data-cp-live-region][aria-busy="true"] {
+		transition: none;
+	}
+}

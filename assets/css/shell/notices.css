@@ -1,0 +1,86 @@
+.cp-admin-portal-content .updated,
+.cp-admin-portal-content .notice,
+.cp-admin-portal-content .error,
+.cp-admin-portal-content .update-nag,
+body.cp-admin-portal.cp-mankai-in-wp-admin #wpcontent > .updated:not(.cp-portal-notice):not(.cp-sv-notice),
+body.cp-admin-portal.cp-mankai-in-wp-admin #wpcontent > .notice:not(.cp-portal-notice):not(.cp-sv-notice),
+body.cp-admin-portal.cp-mankai-in-wp-admin #wpcontent > .error:not(.cp-portal-notice):not(.cp-sv-notice),
+body.cp-admin-portal.cp-mankai-in-wp-admin #wpcontent > .fs-notice:not(.cp-portal-notice):not(.cp-sv-notice),
+body.cp-admin-portal.cp-mankai-in-wp-admin #wpcontent > .update-nag,
+body.cp-admin-portal.cp-mankai-in-wp-admin #wpbody-content > .updated:not(.cp-portal-notice):not(.cp-sv-notice),
+body.cp-admin-portal.cp-mankai-in-wp-admin #wpbody-content > .notice:not(.cp-portal-notice):not(.cp-sv-notice),
+body.cp-admin-portal.cp-mankai-in-wp-admin #wpbody-content > .error:not(.cp-portal-notice):not(.cp-sv-notice),
+body.cp-admin-portal.cp-mankai-in-wp-admin #wpbody-content > .fs-notice:not(.cp-portal-notice):not(.cp-sv-notice),
+body.cp-admin-portal.cp-mankai-in-wp-admin #wpbody-content > .update-nag {
+	display: none !important;
+}
+
+.cp-admin-portal-content .updated.cp-portal-notice,
+.cp-admin-portal-content .notice.cp-portal-notice,
+.cp-admin-portal-content .error.cp-portal-notice,
+.cp-admin-portal-content .update-nag.cp-portal-notice {
+	display: block !important;
+}
+
+body.cp-admin-portal .cp-admin-portal-content .notice.cp-hub-inline-notice.cp-admin-notice {
+	margin: 0 0 var(--cpa-card-stack-gap, 16px);
+	padding: 12px 16px;
+	border-radius: var(--cpa-card-radius, var(--crm-radius-md));
+	border-width: 1px;
+	border-style: solid;
+	box-sizing: border-box;
+	max-width: 100%;
+}
+
+body.cp-admin-portal .cp-admin-portal-content .notice.cp-hub-inline-notice.cp-admin-notice p {
+	margin: 0;
+	line-height: 1.55;
+	font-size: var(--crm-text-base, 13px);
+}
+
+body.cp-admin-portal .cp-admin-portal-content .notice.cp-hub-inline-notice.cp-admin-notice .cp-hub-inline-notice__link {
+	font-weight: 700;
+	text-decoration: underline;
+	color: inherit;
+}
+
+body.cp-admin-portal .cp-admin-portal-content .notice.cp-ap-plain-permalink-notice.notice-error {
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+	margin: 0 0 var(--cpa-card-stack-gap, 20px);
+	padding: 14px 18px;
+	border-radius: var(--crm-radius-md, 8px);
+	border: 1px solid var(--cpa-danger, #dc2626);
+	border-left-width: 4px;
+	background: #fff5f5;
+	color: var(--cpa-text, #0a0a0a);
+	font-size: var(--crm-text-md, 14px);
+	line-height: 1.55;
+	font-weight: 600;
+}
+
+body.cp-admin-portal .cp-admin-portal-content .notice.cp-ap-plain-permalink-notice.notice-error p {
+	margin: 0;
+}
+
+body.cp-admin-portal .cp-admin-portal-content .notice.cp-ap-plain-permalink-notice.notice-error a {
+	font-weight: 700;
+	color: var(--cpa-danger, #b91c1c);
+	text-decoration: underline;
+}
+
+body.cp-admin-portal .cp-admin-portal-content .notice.cp-hub-inline-notice--stack.cp-admin-notice p + p,
+body.cp-admin-portal .cp-admin-portal-content .notice.cp-hub-inline-notice--stack.cp-admin-notice ul + p {
+	margin-top: 8px;
+}
+
+body.cp-admin-portal .cp-admin-portal-content .notice.cp-hub-inline-notice--stack.cp-admin-notice ul {
+	margin: 8px 0 0;
+	padding-left: 18px;
+	list-style: disc;
+}
+
+body.cp-admin-portal .cp-admin-portal-content .notice.cp-hub-inline-notice--stack.cp-admin-notice li {
+	margin: 0 0 4px;
+}

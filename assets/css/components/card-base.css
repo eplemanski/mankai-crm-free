@@ -1,0 +1,21 @@
+@media (max-width: 1024px) {
+
+	body.cp-admin-portal .crm-card__header {
+		flex-direction: column;
+		align-items: flex-start !important;
+		gap: 10px;
+	}
+
+	body.cp-admin-portal .crm-card__header .crm-btn {
+		width: auto;
+		justify-content: center;
+	}
+
+	body.cp-admin-portal .crm-card__header {
+		border-bottom-color: rgba(0, 0, 0, 0.04) !important;
+	}
+
+	body.cp-admin-portal .crm-card__body {
+		padding: 14px !important;
+	}
+}

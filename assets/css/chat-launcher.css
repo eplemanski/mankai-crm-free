@@ -1,0 +1,271 @@
+.cp-conv-launcher {
+	appearance: none;
+	position: relative;
+	display: block;
+	box-sizing: border-box;
+	padding: 5px;
+	border: 1px solid #e2e8f0;
+	border-radius: 999px;
+	background: #fff;
+	color: #fff;
+	cursor: pointer;
+	box-shadow: 0 10px 28px rgba(15, 23, 42, 0.3);
+	transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.cp-conv-launcher[aria-expanded="true"] {
+	display: none;
+}
+
+.cp-conv-launcher__disc {
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+	height: 56px;
+	padding: 0 17px;
+	border-radius: 999px;
+	background: var(--cp-bubble, #333);
+	color: var(--cp-bubble-ink, #fff);
+	box-shadow: inset 0 0 0 1px var(--cp-bubble-edge, transparent);
+	transition: background-color 0.25s;
+}
+
+.cp-conv-launcher__icon {
+	display: block;
+	flex: none;
+	width: 22px;
+	height: 22px;
+	animation: cpNod 9s ease-in-out 4s infinite;
+	transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.cp-conv-launcher__words {
+	display: grid;
+	grid-template-columns: 0fr;
+	opacity: 0;
+	transition: grid-template-columns 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.35s;
+}
+
+.cp-conv-launcher__words > span {
+	min-width: 0;
+	overflow: hidden;
+	text-indent: 9px;
+	color: inherit;
+	font: 500 14px/22px var(--cp-chat-font);
+	white-space: nowrap;
+}
+
+.cp-conv-launcher__live {
+	position: absolute;
+	top: 5px;
+	right: 5px;
+	display: none;
+	width: 11px;
+	height: 11px;
+	border: 2px solid #fff;
+	border-radius: 50%;
+	background: #34c38f;
+	box-sizing: content-box;
+	animation: cpLive 2.4s ease-in-out infinite;
+}
+
+.cp-conv-launcher.is-live .cp-conv-launcher__live {
+	display: block;
+}
+
+.cp-conv-launcher__count {
+	position: absolute;
+	top: -2px;
+	right: -2px;
+	display: none;
+	min-width: 20px;
+	height: 20px;
+	padding: 0 6px;
+	border-radius: 999px;
+	background: #dc2626;
+	color: #fff;
+	font: 600 12px/20px system-ui;
+	box-shadow: 0 0 0 2px #fff;
+}
+
+.cp-conv-launcher__count.is-on {
+	display: block;
+}
+
+.cp-conv-launcher.is-live:has(.cp-conv-launcher__count.is-on) .cp-conv-launcher__live {
+	display: none;
+}
+
+.cp-conv-launcher:focus-visible {
+	outline: 2px solid #2563eb;
+	outline-offset: 2px;
+}
+
+.cp-conv-launcher:active {
+	transform: scale(0.96);
+}
+
+.cp-conv-launcher:focus-visible .cp-conv-launcher__disc {
+	background: var(--cp-bubble-hover, #505050);
+}
+
+.cp-conv-launcher:focus-visible .cp-conv-launcher__icon {
+	animation: none;
+	transform: rotate(-10deg);
+}
+
+.cp-conv-launcher:focus-visible .cp-conv-launcher__words {
+	grid-template-columns: 1fr;
+	opacity: 1;
+}
+
+@media (hover: hover) {
+
+	.cp-conv-launcher:hover {
+		transform: translateY(-3px) scale(1.05);
+	}
+
+	.cp-conv-launcher:hover:active {
+		transform: translateY(-3px) scale(0.96);
+	}
+
+	.cp-conv-launcher:hover .cp-conv-launcher__disc {
+		background: var(--cp-bubble-hover, #505050);
+	}
+
+	.cp-conv-launcher:hover .cp-conv-launcher__icon {
+		animation: none;
+		transform: rotate(-10deg);
+	}
+
+	.cp-conv-launcher:hover .cp-conv-launcher__words {
+		grid-template-columns: 1fr;
+		opacity: 1;
+	}
+}
+
+@keyframes cpLive {
+
+	50% {
+		transform: scale(1.35);
+	}
+}
+
+@keyframes cpNod {
+
+	0%,
+	94%,
+	100% {
+		transform: rotate(0);
+	}
+
+	96% {
+		transform: rotate(-12deg);
+	}
+
+	98% {
+		transform: rotate(6deg);
+	}
+}
+
+.cp-conv-nudge {
+	position: absolute;
+	right: 78px;
+	bottom: 4px;
+	display: none;
+	width: max-content;
+	max-width: 240px;
+	padding: 11px 32px 11px 14px;
+	border: 1px solid #e2e8f0;
+	border-radius: 18px 18px 6px;
+	background: #fff;
+	box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+	animation: cpNudge 0.35s ease-out;
+}
+
+.cp-conv-nudge.is-on {
+	display: block;
+}
+
+@keyframes cpNudge {
+
+	from {
+		opacity: 0;
+		transform: translateX(18px);
+	}
+}
+
+.cp-conv-nudge button {
+	border: 0;
+	background: none;
+	cursor: pointer;
+}
+
+.cp-conv-nudge button:focus-visible {
+	outline: 2px solid #2563eb;
+	outline-offset: 2px;
+}
+
+.cp-conv-nudge__go {
+	display: block;
+	min-height: 19px;
+	padding: 0;
+	color: #0f172a;
+	font: 500 14px/1.35 system-ui;
+	text-align: left;
+}
+
+.cp-conv-nudge__go:empty::after {
+	content: "\2022\2022\2022";
+	color: #94a3b8;
+	letter-spacing: 3px;
+	animation: cpDots 1s infinite;
+}
+
+@keyframes cpDots {
+
+	50% {
+		opacity: 0.3;
+	}
+}
+
+.cp-conv-nudge__x {
+	position: absolute;
+	top: 5px;
+	right: 5px;
+	width: 22px;
+	height: 22px;
+	border-radius: 999px;
+	color: #64748b;
+	font: 600 15px/1 system-ui;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.cp-conv-launcher,
+	.cp-conv-launcher__disc,
+	.cp-conv-launcher__icon,
+	.cp-conv-launcher__words,
+	.cp-conv-nudge {
+		transition: none;
+		animation: none;
+	}
+
+	.cp-conv-launcher__live {
+		animation: none;
+	}
+
+	.cp-conv-nudge__go:empty::after {
+		animation: none;
+	}
+
+	.cp-conv-launcher:hover,
+	.cp-conv-launcher:hover:active {
+		transform: none;
+	}
+
+	.cp-conv-launcher:hover .cp-conv-launcher__icon,
+	.cp-conv-launcher:focus-visible .cp-conv-launcher__icon {
+		transform: none;
+	}
+}

@@ -1,0 +1,28 @@
+body.cp-admin-portal .cp-ap-row-actions .crm-btn.crm-btn--primary,
+body.cp-admin-portal .cp-ap-row-actions .crm-btn.crm-btn--primary:visited,
+body.cp-admin-portal .cp-ap-row-actions .crm-btn.crm-btn--primary:focus,
+body.cp-admin-portal .cp-ap-row-actions .crm-btn.crm-btn--primary:focus-visible {
+	background: var(--cpa-btn-secondary-bg, #fff) !important;
+	border: 1px solid var(--cpa-btn-secondary-border, #94a3b8) !important;
+	color: #0a0a0a !important;
+	-webkit-text-fill-color: #0a0a0a !important;
+	border-radius: 999px !important;
+	box-shadow: var(--cpa-btn-shadow) !important;
+}
+
+body.cp-admin-portal .cp-ap-row-actions .crm-btn.crm-btn--primary:hover {
+	background: var(--cpa-btn-secondary-hover-bg, #f1f5f9) !important;
+	border-color: var(--cpa-btn-secondary-hover-border, #64748b) !important;
+	color: #0a0a0a !important;
+	-webkit-text-fill-color: #0a0a0a !important;
+	box-shadow: var(--cpa-btn-shadow-hover) !important;
+}
+
+body.cp-admin-portal a.crm-btn:not(.crm-btn--primary):not(.crm-btn--danger):not(.crm-btn--success),
+body.cp-admin-portal a.crm-btn:not(.crm-btn--primary):not(.crm-btn--danger):not(.crm-btn--success):visited,
+body.cp-admin-portal a.crm-btn:not(.crm-btn--primary):not(.crm-btn--danger):not(.crm-btn--success):hover,
+body.cp-admin-portal a.crm-btn:not(.crm-btn--primary):not(.crm-btn--danger):not(.crm-btn--success):focus,
+body.cp-admin-portal a.crm-btn:not(.crm-btn--primary):not(.crm-btn--danger):not(.crm-btn--success):focus-visible {
+	color: #0a0a0a !important;
+	-webkit-text-fill-color: #0a0a0a !important;
+}

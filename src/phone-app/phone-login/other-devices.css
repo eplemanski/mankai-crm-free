@@ -1,0 +1,15 @@
+body.cp-admin-portal--mobile-surface .cpm-more__row > .cpm-form-msg {
+	margin: 0 6px 10px 56px;
+}
+
+.cp-account-panel__others-msg {
+	margin: 10px 0 0;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.45;
+	color: #b91c1c;
+}
+
+.cp-account-panel__others-msg.is-ok {
+	color: #047857;
+}

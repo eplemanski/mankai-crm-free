@@ -1,0 +1,224 @@
+body.cp-admin-portal.cp-admin-portal--website-blog .cp-admin-portal-content .crm-card {
+	border: 1px solid var(--cp-sv-border-strong, #64748b);
+	box-shadow: var(--crm-shadow-card, 0 1px 2px rgba(0, 0, 0, 0.04));
+}
+
+body.cp-admin-portal.cp-admin-portal--website-blog .cp-admin-portal-content .cp-admin-card {
+	border: 1px solid var(--cp-sv-border-strong, #64748b);
+	box-shadow: var(--crm-shadow-card, 0 1px 3px rgba(0, 0, 0, 0.04));
+}
+
+body.cp-admin-portal.cp-admin-portal--website-blog .cp-admin-portal-content {
+	background: var(--cp-sv-page-bg, #e8edf3);
+
+	font-family: var(--cpa-font-body, Montserrat, "Segoe UI", system-ui, sans-serif);
+}
+
+body.cp-admin-portal.cp-admin-portal--website-blog .mk-theme-cpt-wrap--website-blog {
+	font-family: inherit;
+	color: var(--cp-sv-text-1, var(--cpa-text, #0a0a0a));
+	box-sizing: border-box;
+	max-width: 100%;
+	width: 100%;
+	padding: 0 0 var(--cpa-portal-pad-y, 24px);
+}
+
+body.cp-admin-portal.cp-admin-portal--website-blog .mk-theme-cpt-wrap--website-blog *:not(.dashicons):not(.dashicons-before) {
+	font-family: inherit;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-blog .mk-theme-cpt-wrap--website-blog .mk-theme-cpt-card__head .cp-admin-status {
+	flex-shrink: 0;
+	align-self: flex-start;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-blog .mk-theme-cpt-wrap--blog.mk-theme-cpt-edit.cp-sv-form-shell {
+	font-family: inherit;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-blog .mk-theme-cpt-wrap--website-blog .mk-theme-cpt-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	align-items: start;
+	gap: var(--cpa-card-stack-gap, 16px);
+	margin-top: var(--cpa-card-stack-gap, 16px);
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-blog .mk-theme-cpt-wrap--website-blog .mk-theme-cpt-card {
+	border: 1px solid var(--cp-sv-border-strong, #64748b);
+	border-radius: var(--cpa-card-radius, var(--crm-radius-md, 8px));
+	background: var(--cp-sv-surface-card, var(--cpa-card-bg, #fff));
+	box-shadow: var(--crm-shadow-card, none);
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-blog .mk-theme-cpt-wrap--website-blog .mk-theme-cpt-card:hover {
+	box-shadow: var(--crm-shadow-card-hover, 0 4px 16px rgba(15, 23, 42, 0.08));
+}
+
+body.cp-admin-portal.cp-admin-portal--website-blog .mk-theme-cpt-wrap--website-blog .mk-theme-cpt-card__media {
+	border-bottom: 1px solid var(--cp-sv-divider, #aeb8c5);
+	background: var(--cp-sv-surface-inset, var(--cpa-th-bg, #fafafa));
+}
+
+body.cp-admin-portal.cp-admin-portal--website-blog .mk-theme-cpt-wrap--website-blog .mk-theme-cpt-card__footer {
+	border-top: 1px solid var(--cp-sv-divider, #aeb8c5);
+	background: var(--cp-sv-surface-inset, var(--cpa-th-bg, #fafafa));
+}
+
+body.cp-admin-portal.cp-admin-portal--website-blog .mk-theme-cpt-wrap--website-blog .mk-theme-cpt-card__title {
+	color: var(--cp-sv-text-1, var(--cpa-text, #0a0a0a));
+	font-size: var(--crm-text-md, 15px);
+	font-weight: var(--cpa-page-title-weight, 700);
+	letter-spacing: -0.02em;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-blog .mk-theme-cpt-wrap--website-blog .mk-theme-cpt-card__excerpt {
+	color: var(--cp-sv-text-2, var(--cpa-text-body, #404040));
+	font-size: var(--crm-text-sm, 11px);
+	line-height: 1.55;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-blog .mk-theme-cpt-wrap--website-blog .mk-theme-cpt-meta {
+	color: var(--cp-sv-text-3, var(--cpa-text-muted, #525252));
+	font-size: var(--crm-text-xs, 11px);
+}
+
+body.cp-admin-portal.cp-admin-portal--website-blog .mk-theme-cpt-wrap--website-blog .crm-empty.crm-empty--ap-list .crm-empty__title {
+	color: var(--cp-sv-text-1, var(--cpa-text, #0a0a0a));
+	font-weight: var(--cpa-page-title-weight, 700);
+}
+
+body.cp-admin-portal.cp-admin-portal--website-blog .mk-theme-cpt-wrap--website-blog .crm-empty.crm-empty--ap-list .crm-empty__text {
+	color: var(--cp-sv-text-3, var(--cpa-text-muted, #525252));
+}
+
+body.cp-admin-portal.cp-admin-portal--website-blog .mk-theme-cpt-wrap--website-blog .crm-empty.crm-empty--ap-list {
+	margin-top: var(--cpa-card-stack-gap, 16px);
+	border: 1px solid var(--cp-sv-border-strong, #64748b);
+	border-radius: var(--cpa-card-radius, var(--crm-radius-md, 8px));
+	background: var(--cpa-card-bg, var(--cp-sv-surface-card, #fff));
+	box-shadow: var(--crm-shadow-card, none);
+	padding: clamp(16px, 3vw, 28px) var(--cpa-card-body-pad-x, 16px);
+	box-sizing: border-box;
+	max-width: 100%;
+	text-align: center;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-blog .mk-theme-cpt-wrap--blog.mk-theme-cpt-edit.cp-sv-form-shell .mk-blog-edit-slug {
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-blog .mk-theme-cpt-wrap--blog.mk-theme-cpt-edit.cp-sv-form-shell .mk-featured-preview-wrap {
+	margin: 0 0 12px;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-blog .mk-theme-cpt-wrap--blog.mk-theme-cpt-edit.cp-sv-form-shell .mk-featured-preview-img {
+	display: block;
+	max-width: 280px;
+	width: 100%;
+	height: auto;
+	border-radius: var(--cpa-card-radius, var(--crm-radius-md, 8px));
+	border: 1px solid var(--cp-sv-divider, #aeb8c5);
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-blog .mk-theme-cpt-wrap--blog.mk-theme-cpt-edit.cp-sv-form-shell .mk-featured-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+}
+
+@media (max-width: 1024px) {
+
+	body.cp-admin-portal.cp-admin-portal--website-blog .mk-theme-cpt-wrap--blog.mk-theme-cpt-edit.cp-sv-form-shell .mk-featured-actions .crm-btn {
+		min-height: 44px;
+		box-sizing: border-box;
+	}
+}
+
+@media (max-width: 1100px) {
+
+	body.cp-admin-portal.cp-admin-portal--website-blog .mk-theme-cpt-wrap--website-blog .mk-theme-cpt-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 800px) {
+
+	body.cp-admin-portal.cp-admin-portal--website-blog .mk-theme-cpt-wrap--website-blog .mk-theme-cpt-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 600px) {
+
+	body.cp-admin-portal.cp-admin-portal--website-blog .mk-theme-cpt-wrap--website-blog .mk-theme-cpt-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 1024px) {
+
+	body.cp-admin-portal.cp-admin-portal--website-blog .mk-theme-cpt-wrap--website-blog .mk-theme-cpt-card__actions .crm-btn {
+		min-height: 44px;
+		min-width: 44px;
+		box-sizing: border-box;
+	}
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar.cp-ap-context-command-bar--website-blog-hub.cp-ap-context-command-bar--shell-dark .cp-ap-context-command-bar__edit-heading {
+	max-width: min(92vw, 720px);
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar.cp-ap-context-command-bar--website-blog-hub .cp-blog-shell-heading-row {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-width: 0;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar.cp-ap-context-command-bar--website-blog-hub .cp-ap-context-command-bar__edit-heading-text {
+	white-space: nowrap;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar.cp-ap-context-command-bar--website-blog-hub .cp-ap-context-command-bar__col--right,
+body.cp-admin-portal .cp-ap-context-command-bar.cp-ap-context-command-bar--website-blog-hub .cp-blog-shell-actions {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+	column-gap: 8px;
+	row-gap: 8px;
+	min-width: 0;
+	width: auto;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-blog .mk-theme-cpt-wrap--blog.mk-theme-cpt-edit .cp-ap-help-btn,
+body.cp-admin-portal.cp-admin-portal--website-blog .mk-theme-cpt-wrap--blog.mk-theme-cpt-edit .cp-ap-title-with-help .cp-ap-help-btn {
+	display: none;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-blog .mk-theme-cpt-wrap--website-blog .crm-page-head.cp-ap-list-page-head .crm-page-head__title {
+	font-size: var(--cpa-page-title-size, clamp(1.125rem, 2.5vw, 1.375rem));
+	font-weight: var(--cpa-page-title-weight, 700);
+	line-height: var(--cpa-page-title-line-height, 1.25);
+	color: var(--cp-sv-text-1, var(--cpa-text, #0a0a0a));
+	letter-spacing: -0.02em;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-blog .mk-theme-cpt-wrap--website-blog .crm-page-head.cp-ap-list-page-head .crm-page-head__subtitle {
+	font-size: var(--cpa-page-subtitle-size, 13px);
+	color: var(--cp-sv-text-3, var(--cpa-text-muted, #525252));
+	line-height: 1.45;
+	margin: 0;
+}

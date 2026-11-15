@@ -1,0 +1,102 @@
+html:has(body.mk-crm-region),
+body.mk-crm-region {
+	overflow-x: clip;
+}
+
+.mk-scope.mk-main {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	margin-inline: 0;
+	overflow-x: clip;
+	color: var(--mk-on-base);
+	background: transparent;
+}
+
+.mk-scope.mk-main > .mk-main__content {
+	box-sizing: border-box;
+	width: 100%;
+	margin-inline: 0;
+	padding-inline: 0;
+}
+
+.mk-scope.mk-main > .mk-main__content > *:not(.alignfull):not(.alignwide) {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
+	margin-inline: 0;
+	padding-inline: var(--mk-content-gutter, var(--mk-container-pad, 1.5rem));
+}
+
+.mk-scope.mk-main > .mk-main__content > .alignwide {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
+	margin-inline: 0;
+	padding-inline: max(var(--mk-container-pad, 1.5rem), calc((100% - var(--mk-container-wide, 1400px)) / 2));
+}
+
+.mk-scope.mk-main > .mk-main__content > .alignfull,
+.mk-scope.mk-main .mk-band.alignfull,
+.mk-scope.mk-main .mk-journal-letter.alignfull {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
+	margin-inline: 0;
+}
+
+.mk-scope.mk-main .mk-band {
+	padding-block: var(--mk-band-y);
+}
+
+.mk-scope.mk-main .mk-band--tight {
+	padding-block: var(--mk-band-y-tight);
+}
+
+.mk-scope.mk-main .mk-band.mk-booking-hero-band {
+	padding-block: 0;
+}
+
+.mk-scope.mk-main > .mk-main__content > .mk-band.alignfull,
+.mk-scope.mk-main > .mk-main__content > .alignfull.mk-band {
+	width: 100%;
+	max-width: none;
+	margin-inline: 0;
+	padding-inline: 0;
+}
+
+.mk-scope.mk-main .mk-band > [class*="wp-block-mankai-"],
+.mk-scope.mk-main .mk-band > .wp-block-mankai-booking-hero,
+.mk-scope.mk-main .mk-band > .wp-block-mankai-booking-form,
+.mk-scope.mk-main .mk-band > .wp-block-mankai-session-faq {
+	width: 100%;
+	max-width: none;
+	margin-inline: 0;
+	padding-inline: 0;
+	box-sizing: border-box;
+}
+
+.mk-scope.mk-main .mk-booking-hero-band .mk-booking-hero {
+	width: 100%;
+	max-width: none;
+}
+
+.mk-scope.mk-main .mk-booking-form-band--hero-context {
+	padding-block: var(--mk-space-lg, 1.5rem) var(--mk-space-md, 1rem);
+}
+
+.mk-scope.mk-main .mk-booking-faq--hero-context {
+	padding-block: var(--mk-space-lg, 1.5rem) var(--mk-space-xl, 2rem);
+}
+
+.mk-scope.mk-main .mk-form-band .mk-formcard:not(.mk-formcard--flat):not(.mk-form-wrap--bare) {
+	padding-block: clamp(1.15rem, 2vw, 1.65rem);
+}
+
+body.mk-crm-region .entry-header,
+body.mk-crm-region .page-header,
+body.mk-crm-region .post-header,
+body.mk-crm-region .elementor-widget-theme-post-title,
+body.mk-crm-region .elementor-widget-theme-post-content > .elementor-widget-container > .entry-header {
+	display: none !important;
+}

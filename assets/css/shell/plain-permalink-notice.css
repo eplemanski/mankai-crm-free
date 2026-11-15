@@ -1,0 +1,22 @@
+.notice.cp-ap-plain-permalink-notice {
+	border-left-width: 4px;
+	padding: 14px 18px;
+	font-size: 14px;
+	line-height: 1.55;
+	max-width: 100%;
+	box-sizing: border-box;
+	font-weight: 600;
+}
+
+.notice.cp-ap-plain-permalink-notice p {
+	margin: 0.35em 0 0;
+}
+
+.notice.cp-ap-plain-permalink-notice p:first-child {
+	margin-top: 0;
+}
+
+.notice.cp-ap-plain-permalink-notice a {
+	font-weight: 700;
+	text-decoration: underline;
+}

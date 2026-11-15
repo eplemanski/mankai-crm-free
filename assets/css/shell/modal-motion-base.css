@@ -1,0 +1,25 @@
+@media (max-width: 1024px) {
+
+	@media (prefers-reduced-motion: reduce) {
+
+		body.cp-admin-portal .cp-pay-detail-modal.cp-shell-popup,
+		body.cp-admin-portal .cp-add-client-modal.cp-shell-popup,
+		body.cp-admin-portal .cp-cal-modal__content {
+			animation: none !important;
+		}
+	}
+}
+
+@media (min-width: 1025px) {
+
+	body.cp-admin-portal .cp-add-client-modal.cp-shell-popup {
+		animation: none !important;
+	}
+}
+
+@media (min-width: 1025px) and (prefers-reduced-motion: reduce) {
+
+	body.cp-admin-portal .cp-add-client-modal.cp-shell-popup {
+		transition: none !important;
+	}
+}

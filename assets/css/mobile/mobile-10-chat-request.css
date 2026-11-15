@@ -1,0 +1,111 @@
+body.cp-admin-portal--mobile-surface .cpm-chat-request {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding: 4px 0 8px;
+}
+
+body.cp-admin-portal--mobile-surface .cpm-chat-request__who {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	min-width: 0;
+}
+
+body.cp-admin-portal--mobile-surface .cpm-chat-request__avatar {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 52px;
+	height: 52px;
+	border-radius: 50%;
+	background: #2563eb;
+	color: #fff;
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+body.cp-admin-portal--mobile-surface .cpm-chat-request__words {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+
+body.cp-admin-portal--mobile-surface .cpm-chat-request__name {
+	overflow: hidden;
+	font-size: 19px;
+	font-weight: 700;
+	line-height: 1.25;
+	color: #111827;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+body.cp-admin-portal--mobile-surface .cpm-chat-request__summary {
+	font-size: 14px;
+	line-height: 1.4;
+	color: #4b5563;
+	overflow-wrap: anywhere;
+}
+
+body.cp-admin-portal--mobile-surface .cpm-chat-request__clock {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+body.cp-admin-portal--mobile-surface .cpm-chat-request__time {
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.3;
+	color: #111827;
+	font-variant-numeric: tabular-nums;
+}
+
+body.cp-admin-portal--mobile-surface .cpm-chat-request__bar {
+	display: block;
+	height: 6px;
+	overflow: hidden;
+	border-radius: 999px;
+	background: #e5e7eb;
+}
+
+body.cp-admin-portal--mobile-surface .cpm-chat-request__bar i {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border-radius: 999px;
+	background: #2563eb;
+	transition: width 1s linear;
+}
+
+body.cp-admin-portal--mobile-surface .cpm-chat-request__said {
+	margin: 0;
+	padding: 14px 16px;
+	border-radius: 12px;
+	background: #f3f4f6;
+	color: #111827;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+body.cp-admin-portal--mobile-surface .cpm-chat-request .cpm-form-msg {
+	margin: 0;
+}
+
+body.cp-admin-portal--mobile-surface .cpm-chat-request__who[hidden],
+body.cp-admin-portal--mobile-surface .cpm-chat-request__summary[hidden],
+body.cp-admin-portal--mobile-surface .cpm-chat-request__clock[hidden],
+body.cp-admin-portal--mobile-surface .cpm-chat-request__said[hidden] {
+	display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	body.cp-admin-portal--mobile-surface .cpm-chat-request__bar i {
+		transition: none;
+	}
+}

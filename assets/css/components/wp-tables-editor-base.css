@@ -1,0 +1,110 @@
+.cp-admin-portal-content table.widefat {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: var(--crm-text-base);
+	background: var(--cpa-card-bg, #fff);
+	border: 1px solid var(--cpa-card-border, #e5e5e5);
+	border-radius: var(--crm-radius-md);
+	overflow: hidden;
+}
+
+.cp-admin-portal-content table.widefat thead th {
+	background: var(--cpa-th-bg, #fafafa);
+	border-bottom: 1px solid var(--cpa-card-border, #e5e5e5);
+	padding: 10px 16px;
+	font-size: var(--crm-text-base);
+	font-weight: 600;
+	text-transform: none;
+	letter-spacing: normal;
+	color: #737373;
+	text-align: left;
+	white-space: nowrap;
+}
+
+.cp-admin-portal-content table.widefat tbody td {
+	padding: 12px 16px;
+	border-bottom: 1px solid var(--cpa-border-light, #f0f0f0);
+	vertical-align: middle;
+	color: var(--cpa-text, #0a0a0a);
+}
+
+.cp-admin-portal-content table.widefat tbody tr:last-child td {
+	border-bottom: none;
+}
+
+.cp-admin-portal-content table.widefat tbody tr {
+	transition: background .15s ease;
+}
+
+.cp-admin-portal-content table.widefat tbody tr:hover {
+	background: var(--cpa-row-hover, #f7f8fa);
+}
+
+body.cp-admin-portal .wp-editor-wrap i.mce-ico:not(.mce-caret),
+body.cp-admin-portal .mce-floatpanel i.mce-ico:not(.mce-caret) {
+	font: 400 20px/1 dashicons !important;
+	font-family: dashicons !important;
+	font-size: 20px !important;
+	font-weight: 400 !important;
+	font-style: normal !important;
+	line-height: 1 !important;
+	text-transform: none !important;
+	-webkit-font-smoothing: antialiased !important;
+	-moz-osx-font-smoothing: grayscale !important;
+	speak: never;
+}
+
+body.cp-admin-portal .cp-admin-wrap .wp-editor-wrap .mce-toolbar .mce-btn-group .mce-btn:not(.mce-listbox) button {
+	height: auto !important;
+	min-height: 0 !important;
+	max-height: none !important;
+	min-width: 0 !important;
+	padding: 2px 3px !important;
+	margin: 0 !important;
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	background: transparent !important;
+	display: block !important;
+	line-height: normal !important;
+	font-size: inherit !important;
+	font-weight: 400 !important;
+	font-family: inherit !important;
+}
+
+body.cp-admin-portal .cp-admin-wrap .wp-editor-wrap .mce-toolbar .mce-btn.mce-listbox button {
+	height: auto !important;
+	min-height: 0 !important;
+	max-height: none !important;
+	padding: 2px 20px 2px 6px !important;
+	margin: 0 !important;
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	background: transparent !important;
+	display: block !important;
+	font-size: 13px !important;
+	line-height: 1.53846153 !important;
+	font-weight: 400 !important;
+	font-family: inherit !important;
+}
+
+body.cp-admin-portal .cp-admin-wrap .mce-floatpanel .mce-btn button {
+	height: auto !important;
+	min-height: 0 !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	background: transparent !important;
+	font-family: inherit !important;
+}
+
+body.cp-admin-portal .cp-admin-wrap .wp-editor-wrap .mce-toolbar .mce-btn,
+body.cp-admin-portal .cp-admin-wrap .mce-floatpanel .mce-toolbar .mce-btn,
+body.cp-admin-portal .cp-admin-wrap .wp-editor-wrap .mce-toolbar .mce-btn-group .mce-btn {
+	min-height: 0 !important;
+	height: auto !important;
+	max-height: none !important;
+}

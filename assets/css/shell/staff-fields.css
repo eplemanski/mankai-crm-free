@@ -1,0 +1,132 @@
+.cp-admin-portal-content input[type="text"],
+.cp-admin-portal-content input[type="email"],
+.cp-admin-portal-content input[type="url"],
+.cp-admin-portal-content input[type="number"],
+.cp-admin-portal-content input[type="password"],
+.cp-admin-portal-content input[type="search"],
+.cp-admin-portal-content input[type="date"],
+.cp-admin-portal-content input[type="datetime-local"],
+.cp-admin-portal-content input[type="time"],
+.cp-admin-portal-content input[type="tel"],
+.cp-admin-portal-content select {
+	font-family: inherit;
+	font-size: var(--crm-text-base);
+	color: #0a0a0a;
+	background: #fff;
+	border: 1px solid #d4d4d4;
+	border-radius: var(--cpa-input-radius, 8px);
+	padding: 0 12px;
+	height: var(--cpa-input-height);
+	outline: none;
+	box-sizing: border-box;
+	transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.cp-admin-portal-content textarea:not(.composer__input):not(.cp-conv-reply__input) {
+	font-family: inherit;
+	font-size: var(--crm-text-base);
+	color: #0a0a0a;
+	background: #fff;
+	border: 1px solid #d4d4d4;
+	border-radius: var(--cpa-input-radius, 8px);
+	outline: none;
+	box-sizing: border-box;
+	transition: border-color 0.15s, box-shadow 0.15s;
+	height: auto;
+	min-height: 96px;
+	max-height: none;
+	padding: 10px 12px;
+	line-height: 1.55;
+	overflow: auto;
+	resize: vertical;
+}
+
+.cp-admin-portal-content select {
+	appearance: none;
+	-webkit-appearance: none;
+	padding-right: 32px;
+	cursor: pointer;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23404040' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 12px center;
+}
+
+.cp-admin-portal-content input:focus,
+.cp-admin-portal-content select:focus,
+.cp-admin-portal-content textarea:focus:not(.composer__input):not(.cp-conv-reply__input) {
+	border-color: #0a0a0a;
+	box-shadow: var(--crm-shadow-focus);
+}
+
+body.cp-admin-portal .crm-field label,
+body.cp-admin-portal .crm-field .crm-field__label,
+body.cp-admin-portal .cp-pe-field label,
+body.cp-admin-portal .cp-gc-mfield label,
+body.cp-admin-portal .cp-cpn-field label {
+	display: block;
+	font-size: var(--cpa-field-label-font-size);
+	font-weight: var(--cpa-field-label-font-weight);
+	color: var(--cpa-field-label-color, #64748b);
+	margin-bottom: var(--cpa-field-label-margin-bottom);
+	text-transform: none;
+	letter-spacing: var(--cpa-field-label-letter-spacing);
+}
+
+body.cp-admin-portal .crm-field input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+body.cp-admin-portal .crm-field select,
+body.cp-admin-portal .cp-pe-field input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+body.cp-admin-portal .cp-pe-field select,
+body.cp-admin-portal .cp-gc-mfield input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+body.cp-admin-portal .cp-gc-mfield select,
+body.cp-admin-portal .cp-cpn-field input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+body.cp-admin-portal .cp-cpn-field select {
+	width: 100%;
+	height: var(--cpa-input-height);
+	padding: 0 12px;
+	border: 1px solid var(--cpa-input-border, #e2e8f0);
+	border-radius: var(--cpa-input-radius, 8px);
+	font-size: var(--crm-text-md, 14px);
+	font-weight: 500;
+	font-family: inherit;
+	color: var(--cpa-text, #0a0a0a);
+	background: #fff;
+	box-sizing: border-box;
+	transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+body.cp-admin-portal .crm-field input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):hover,
+body.cp-admin-portal .crm-field select:hover,
+body.cp-admin-portal .crm-field textarea:hover,
+body.cp-admin-portal .cp-pe-field input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):hover,
+body.cp-admin-portal .cp-pe-field select:hover,
+body.cp-admin-portal .cp-pe-field textarea:hover {
+	border-color: var(--cpa-input-border-hover, #cbd5e1);
+}
+
+body.cp-admin-portal .crm-field input:focus,
+body.cp-admin-portal .crm-field select:focus,
+body.cp-admin-portal .crm-field textarea:focus,
+body.cp-admin-portal .cp-pe-field input:focus,
+body.cp-admin-portal .cp-pe-field select:focus,
+body.cp-admin-portal .cp-pe-field textarea:focus {
+	border-color: var(--cpa-input-focus-border, #94a3b8);
+	outline: none;
+	box-shadow: var(--cpa-input-focus-ring, var(--crm-shadow-focus));
+}
+
+body.cp-admin-portal .cp-pe-field select,
+body.cp-admin-portal .crm-field select {
+	-webkit-appearance: none;
+	appearance: none;
+	padding-right: 34px;
+	border-radius: var(--cpa-select-radius, var(--cpa-input-radius, 8px));
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23475569' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 12px center;
+	background-size: 10px 6px;
+}
+
+body.cp-admin-portal label {
+	font-family: inherit;
+	cursor: pointer;
+}

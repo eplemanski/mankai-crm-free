@@ -1,0 +1,211 @@
+body.cp-admin-portal.cp-admin-portal--website-session-offerings .cp-admin-portal-content .crm-card {
+	border: 1px solid var(--cp-sv-border-strong, #64748b);
+	box-shadow: var(--crm-shadow-card, 0 1px 2px rgba(0, 0, 0, 0.04));
+}
+
+body.cp-admin-portal.cp-admin-portal--website-session-offerings .cp-admin-portal-content .cp-admin-card {
+	border: 1px solid var(--cp-sv-border-strong, #64748b);
+	box-shadow: var(--crm-shadow-card, 0 1px 3px rgba(0, 0, 0, 0.04));
+}
+
+body.cp-admin-portal.cp-admin-portal--website-session-offerings .cp-admin-portal-content {
+	background: var(--cp-sv-page-bg, #e8edf3);
+
+	font-family: var(--cpa-font-body, Montserrat, "Segoe UI", system-ui, sans-serif);
+}
+
+body.cp-admin-portal.cp-admin-portal--website-session-offerings .mk-theme-cpt-wrap--website-session-offerings {
+	font-family: inherit;
+	color: var(--cp-sv-text-1, var(--cpa-text, #0a0a0a));
+	box-sizing: border-box;
+	max-width: 100%;
+	width: 100%;
+	padding: 0 0 var(--cpa-portal-pad-y, 24px);
+}
+
+body.cp-admin-portal.cp-admin-portal--website-session-offerings .mk-theme-cpt-wrap--website-session-offerings *:not(.dashicons):not(.dashicons-before) {
+	font-family: inherit;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-session-offerings .mk-theme-cpt-wrap--website-session-offerings .mk-theme-cpt-card__head .cp-admin-status {
+	flex-shrink: 0;
+	align-self: flex-start;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-session-offerings .mk-theme-cpt-wrap--website-session-offerings .mk-theme-cpt-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	align-items: start;
+	gap: var(--cpa-card-stack-gap, 16px);
+	margin-top: var(--cpa-card-stack-gap, 16px);
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-session-offerings .mk-theme-cpt-wrap--website-session-offerings .mk-theme-cpt-card {
+	border: 1px solid rgba(15, 23, 42, 0.08);
+	border-radius: var(--cpa-card-radius, var(--crm-radius-md, 8px));
+	background: var(--cp-sv-surface-card, var(--cpa-card-bg, #fff));
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.08);
+	box-sizing: border-box;
+	height: auto;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-session-offerings .mk-theme-cpt-wrap--website-session-offerings .mk-theme-cpt-card:hover {
+	box-shadow: 0 2px 4px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.1);
+}
+
+body.cp-admin-portal.cp-admin-portal--website-session-offerings .mk-theme-cpt-wrap--website-session-offerings .mk-theme-cpt-card__media {
+	border-bottom: 1px solid var(--cp-sv-divider, #aeb8c5);
+	background: var(--cp-sv-surface-inset, var(--cpa-th-bg, #fafafa));
+}
+
+body.cp-admin-portal.cp-admin-portal--website-session-offerings .mk-theme-cpt-wrap--website-session-offerings .mk-theme-cpt-card__footer {
+	border-top: 1px solid var(--cp-sv-divider, #aeb8c5);
+	background: var(--cp-sv-surface-inset, var(--cpa-th-bg, #fafafa));
+}
+
+body.cp-admin-portal.cp-admin-portal--website-session-offerings .mk-theme-cpt-wrap--website-session-offerings .mk-theme-cpt-card__title {
+	color: var(--cp-sv-text-1, var(--cpa-text, #0a0a0a));
+	font-size: var(--crm-text-md, 15px);
+	font-weight: var(--cpa-page-title-weight, 700);
+	letter-spacing: -0.02em;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-session-offerings .mk-theme-cpt-wrap--website-session-offerings .mk-theme-cpt-card__excerpt {
+	color: var(--cp-sv-text-2, var(--cpa-text-body, #404040));
+	font-size: var(--crm-text-sm, 11px);
+	line-height: 1.55;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-session-offerings .mk-theme-cpt-wrap--website-session-offerings .mk-theme-cpt-meta {
+	color: var(--cp-sv-text-3, var(--cpa-text-muted, #525252));
+	font-size: var(--crm-text-xs, 11px);
+}
+
+body.cp-admin-portal.cp-admin-portal--website-session-offerings .mk-theme-cpt-wrap--website-session-offerings .crm-empty.crm-empty--ap-list .crm-empty__title {
+	color: var(--cp-sv-text-1, var(--cpa-text, #0a0a0a));
+	font-weight: var(--cpa-page-title-weight, 700);
+}
+
+body.cp-admin-portal.cp-admin-portal--website-session-offerings .mk-theme-cpt-wrap--website-session-offerings .crm-empty.crm-empty--ap-list .crm-empty__text {
+	color: var(--cp-sv-text-3, var(--cpa-text-muted, #525252));
+}
+
+body.cp-admin-portal.cp-admin-portal--website-session-offerings .mk-theme-cpt-wrap--website-session-offerings .crm-empty.crm-empty--ap-list {
+	margin-top: var(--cpa-card-stack-gap, 16px);
+}
+
+@media (max-width: 1100px) {
+
+	body.cp-admin-portal.cp-admin-portal--website-session-offerings .mk-theme-cpt-wrap--website-session-offerings .mk-theme-cpt-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 800px) {
+
+	body.cp-admin-portal.cp-admin-portal--website-session-offerings .mk-theme-cpt-wrap--website-session-offerings .mk-theme-cpt-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 600px) {
+
+	body.cp-admin-portal.cp-admin-portal--website-session-offerings .mk-theme-cpt-wrap--website-session-offerings .mk-theme-cpt-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 1024px) {
+
+	body.cp-admin-portal.cp-admin-portal--website-session-offerings .mk-theme-cpt-wrap--website-session-offerings .mk-theme-cpt-card__actions .crm-btn {
+		min-height: 44px;
+		min-width: 44px;
+		box-sizing: border-box;
+	}
+}
+
+body.cp-admin-portal.cp-admin-portal--website-session-offerings .mk-theme-cpt-wrap--session-offering.mk-theme-cpt-edit.cp-sv-form-shell {
+	font-family: inherit;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-session-offerings .mk-theme-cpt-wrap--session-offering.mk-theme-cpt-edit.cp-sv-form-shell .description,
+body.cp-admin-portal.cp-admin-portal--website-session-offerings .mk-theme-cpt-wrap--session-offering.mk-theme-cpt-edit.cp-sv-form-shell p.description {
+	margin: 6px 0 0;
+	font-size: var(--crm-text-sm, 12px);
+	color: var(--cp-sv-text-3, var(--cpa-text-muted, #525252));
+	line-height: 1.45;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-session-offerings .mk-theme-cpt-wrap--session-offering.mk-theme-cpt-edit.cp-sv-form-shell .notice,
+body.cp-admin-portal.cp-admin-portal--website-session-offerings .mk-theme-cpt-wrap--session-offering.mk-theme-cpt-edit.cp-sv-form-shell .notice-info,
+body.cp-admin-portal.cp-admin-portal--website-session-offerings .mk-theme-cpt-wrap--session-offering.mk-theme-cpt-edit.cp-sv-form-shell .notice-warning {
+	border-radius: var(--cpa-card-radius, var(--crm-radius-md, 8px));
+	border: 1px solid var(--cp-sv-divider, #aeb8c5);
+	box-sizing: border-box;
+	font-size: var(--crm-text-sm, 11px);
+	line-height: 1.45;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-session-offerings .mk-theme-cpt-wrap--website-session-offerings:not(.mk-theme-cpt-edit) > .crm-card {
+	border: 1px solid var(--cp-sv-border-strong, #64748b);
+	border-radius: var(--cpa-card-radius, var(--crm-radius-md, 8px));
+	background: var(--cp-sv-surface-card, var(--cpa-card-bg, #fff));
+	box-shadow: var(--crm-shadow-card, none);
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-session-offerings .mk-theme-cpt-wrap--website-session-offerings:not(.mk-theme-cpt-edit) > .crm-card .crm-card__body {
+	padding: var(--cpa-card-body-pad-y, 16px) var(--cpa-card-body-pad-x, 18px);
+}
+
+body.cp-admin-portal.cp-admin-portal--website-session-offerings .mk-theme-cpt-wrap--website-session-offerings:not(.mk-theme-cpt-edit) > .crm-card .crm-link-action {
+	font-weight: 600;
+	font-size: var(--crm-text-sm, 11px);
+	color: var(--cp-sv-text-2, var(--cpa-text-body, #404040));
+	text-decoration: none;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-session-offerings .mk-theme-cpt-wrap--website-session-offerings:not(.mk-theme-cpt-edit) > .crm-card .crm-link-action:hover,
+body.cp-admin-portal.cp-admin-portal--website-session-offerings .mk-theme-cpt-wrap--website-session-offerings:not(.mk-theme-cpt-edit) > .crm-card .crm-link-action:focus {
+	color: var(--cp-sv-text-1, var(--cpa-text, #0a0a0a));
+	text-decoration: underline;
+}
+
+@media (max-width: 1024px) {
+
+	body.cp-admin-portal.cp-admin-portal--website-session-offerings .mk-theme-cpt-wrap--session-offering.mk-theme-cpt-edit.cp-sv-form-shell .mk-featured-actions .crm-btn {
+		min-height: 44px;
+		box-sizing: border-box;
+	}
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar.cp-ap-context-command-bar--website-session-offerings-hub.cp-ap-context-command-bar--shell-dark .cp-ap-context-command-bar__edit-heading {
+	max-width: min(92vw, 720px);
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar.cp-ap-context-command-bar--website-session-offerings-hub .cp-session-offerings-shell-heading-row {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-width: 0;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar.cp-ap-context-command-bar--website-session-offerings-hub .cp-ap-context-command-bar__edit-heading-text {
+	white-space: nowrap;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar.cp-ap-context-command-bar--website-session-offerings-hub .cp-ap-context-command-bar__col--right,
+body.cp-admin-portal .cp-ap-context-command-bar.cp-ap-context-command-bar--website-session-offerings-hub .cp-session-offerings-shell-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--cpa-btn-row-gap, 12px);
+	column-gap: var(--cpa-btn-row-gap, 12px);
+	row-gap: 10px;
+	min-width: 0;
+}

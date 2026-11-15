@@ -1,0 +1,403 @@
+.mk-btn,
+.mk-scope .wp-element-button,
+.editor-styles-wrapper .wp-element-button,
+.mk-scope .wp-block-button__link,
+.editor-styles-wrapper .wp-block-button__link {
+	padding: var(--mk-btn-pad-y) var(--mk-btn-pad-x);
+	font-weight: var(--mk-btn-weight);
+	letter-spacing: var(--mk-btn-tracking);
+	text-transform: var(--mk-btn-transform);
+	border-width: var(--mk-btn-border-width);
+	border-radius: var(--mk-btn-radius);
+}
+
+.mk-btn--block {
+	width: 100%;
+}
+
+.mk-btn--primary,
+.mk-scope .wp-block-button:not(.is-style-outline) .wp-block-button__link,
+.editor-styles-wrapper .wp-block-button:not(.is-style-outline) .wp-block-button__link {
+	background: var(--mk-surface-accent);
+	border-color: var(--mk-surface-accent);
+	color: var(--mk-on-accent);
+}
+
+.mk-btn--secondary,
+.mk-btn--outline,
+.mk-btn--ghost,
+.mk-btn--text,
+.mk-btn--quiet,
+.mk-scope .wp-block-button.is-style-outline .wp-block-button__link,
+.editor-styles-wrapper .wp-block-button.is-style-outline .wp-block-button__link,
+.mk-scope .wp-block-button.is-style-outline .wp-element-button,
+.editor-styles-wrapper .wp-block-button.is-style-outline .wp-element-button {
+	background: transparent;
+	background-color: transparent;
+	color: var(--mk-surface-inverse);
+	border-color: transparent;
+	box-shadow: none;
+}
+
+.mk-btn--action {
+	background: var(--mk-status-error);
+	border-color: var(--mk-status-error);
+	color: var(--mk-on-accent);
+}
+
+.mk-btn:hover,
+.mk-btn.is-hover,
+.mk-scope .wp-element-button:hover,
+.editor-styles-wrapper .wp-element-button:hover,
+.mk-scope .wp-block-button__link:hover,
+.editor-styles-wrapper .wp-block-button__link:hover {
+	opacity: 1;
+}
+
+.mk-btn--secondary:hover,
+.mk-btn--secondary.is-hover,
+.mk-btn--outline:hover,
+.mk-btn--ghost:hover,
+.mk-btn--text:hover,
+.mk-btn--quiet:hover,
+.mk-btn--outline:focus,
+.mk-btn--ghost:focus,
+.mk-btn--text:focus,
+.mk-btn--quiet:focus,
+.mk-btn--quiet:focus-visible {
+	background: transparent;
+	color: var(--mk-surface-accent);
+	border-color: transparent;
+	box-shadow: none;
+	transform: none;
+	opacity: 1;
+}
+
+.mk-btn--action:hover,
+.mk-btn--action.is-hover {
+	background: var(--mk-surface-inverse);
+	border-color: var(--mk-surface-inverse);
+	color: var(--mk-on-inverse);
+}
+
+.mk-btn:focus-visible,
+.mk-btn.is-focus,
+.mk-scope .wp-element-button:focus-visible,
+.editor-styles-wrapper .wp-element-button:focus-visible,
+.mk-scope .wp-block-button__link:focus-visible,
+.editor-styles-wrapper .wp-block-button__link:focus-visible {
+	outline: none;
+	box-shadow: var(--mk-focus-ring);
+}
+
+.mk-band--inverse .mk-btn:focus-visible,
+.mk-band--inverse .mk-btn.is-focus,
+.mk-cta--closer .mk-btn:focus-visible,
+.mk-cta--closer .mk-btn.is-focus {
+	box-shadow: 0 0 0 2px var(--mk-on-inverse), 0 0 0 4px var(--mk-surface-accent);
+}
+
+.mk-btn:active,
+.mk-btn.is-active,
+.mk-scope .wp-element-button:active,
+.editor-styles-wrapper .wp-element-button:active,
+.mk-scope .wp-block-button__link:active,
+.editor-styles-wrapper .wp-block-button__link:active {
+	transform: none;
+}
+
+.mk-btn:disabled,
+.mk-btn[aria-disabled="true"],
+.mk-btn.is-disabled,
+.mk-scope .wp-element-button:disabled,
+.editor-styles-wrapper .wp-element-button:disabled,
+.mk-scope .wp-block-button__link.is-disabled,
+.editor-styles-wrapper .wp-block-button__link.is-disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+	pointer-events: none;
+	box-shadow: none;
+	filter: grayscale(0.15);
+}
+
+.mk-btn.is-error,
+.mk-btn[aria-invalid="true"] {
+	box-shadow: 0 0 0 2px var(--mk-status-error);
+}
+
+.mk-btn.is-success {
+	box-shadow: 0 0 0 2px var(--mk-status-ok);
+}
+
+.mk-btn.is-loading,
+.mk-btn[aria-busy="true"] {
+	opacity: 0.7;
+	cursor: wait;
+	pointer-events: none;
+	position: relative;
+}
+
+.mk-btn.is-loading::after,
+.mk-btn[aria-busy="true"]::after {
+	content: "";
+	width: 0.65em;
+	height: 0.65em;
+	margin-left: 0.45em;
+	border: 2px solid currentColor;
+	border-right-color: transparent;
+	border-radius: 50%;
+	animation: mk-btn-spin 0.7s linear infinite;
+}
+
+@keyframes mk-btn-spin {
+
+	to { transform: rotate(360deg); }
+}
+
+:is(body, .mk-scope).mk-buttons--outline-hairline .mk-btn,
+:is(body, .mk-scope).mk-buttons--outline-hairline .wp-element-button,
+:is(body, .mk-scope).mk-buttons--outline-hairline .wp-block-button__link,
+.editor-styles-wrapper.mk-buttons--outline-hairline .mk-btn,
+.editor-styles-wrapper.mk-buttons--outline-hairline .wp-block-button__link {
+	background: transparent;
+	color: var(--mk-on-base);
+	border-style: solid;
+	border-color: var(--mk-border-strong);
+}
+
+:is(body, .mk-scope).mk-buttons--outline-hairline .mk-btn:hover,
+:is(body, .mk-scope).mk-buttons--outline-hairline .mk-btn.is-hover,
+:is(body, .mk-scope).mk-buttons--outline-hairline .wp-block-button__link:hover {
+	background: var(--mk-surface-accent);
+	color: var(--mk-on-accent);
+	border-color: var(--mk-surface-accent);
+}
+
+:is(body, .mk-scope).mk-buttons--outline-hairline .mk-btn--secondary,
+:is(body, .mk-scope).mk-buttons--outline-hairline .mk-btn--outline,
+:is(body, .mk-scope).mk-buttons--outline-hairline .mk-btn--ghost,
+:is(body, .mk-scope).mk-buttons--outline-hairline .mk-btn--quiet {
+	background: transparent;
+	color: var(--mk-muted);
+	border-color: transparent;
+	border-width: 0;
+	padding-inline: 0;
+}
+
+:is(body, .mk-scope).mk-buttons--outline-hairline .mk-btn--secondary:hover,
+:is(body, .mk-scope).mk-buttons--outline-hairline .mk-btn--secondary.is-hover {
+	color: var(--mk-surface-accent);
+	background: transparent;
+	border-color: transparent;
+}
+
+:is(body, .mk-scope).mk-buttons--outline-hairline .mk-btn--action {
+	background: transparent;
+	color: var(--mk-status-error);
+	border-color: var(--mk-status-error);
+}
+
+:is(body, .mk-scope).mk-buttons--outline-hairline .mk-btn--action:hover,
+:is(body, .mk-scope).mk-buttons--outline-hairline .mk-btn--action.is-hover {
+	background: var(--mk-status-error);
+	color: var(--mk-on-accent);
+}
+
+:is(body, .mk-scope).mk-buttons--outline-hairline .mk-band--inverse .mk-btn:not(.mk-btn--secondary):not(.mk-btn--outline):not(.mk-btn--ghost):not(.mk-btn--quiet):not(.mk-btn--action),
+:is(body, .mk-scope).mk-buttons--outline-hairline .mk-cta--closer .mk-btn {
+	color: var(--mk-on-inverse);
+	border-color: var(--mk-on-inverse);
+}
+
+:is(body, .mk-scope).mk-buttons--outline-hairline .mk-cta--closer .mk-btn:hover,
+:is(body, .mk-scope).mk-buttons--outline-hairline .mk-cta--closer .mk-btn.is-hover {
+	background: var(--mk-surface-accent);
+	color: var(--mk-on-accent);
+	border-color: var(--mk-surface-accent);
+}
+
+:is(body, .mk-scope).mk-buttons--underline-link .mk-btn,
+:is(body, .mk-scope).mk-buttons--underline-link .wp-element-button,
+:is(body, .mk-scope).mk-buttons--underline-link .wp-block-button__link {
+	background: transparent;
+	border-color: transparent;
+	border-width: 0;
+	border-radius: 0;
+	box-shadow: none;
+	color: var(--mk-surface-accent);
+	padding-inline: 0;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.28em;
+}
+
+:is(body, .mk-scope).mk-buttons--underline-link .mk-btn:hover,
+:is(body, .mk-scope).mk-buttons--underline-link .mk-btn.is-hover,
+:is(body, .mk-scope).mk-buttons--underline-link .wp-block-button__link:hover {
+	background: transparent;
+	color: var(--mk-on-base);
+	border-color: transparent;
+	text-decoration-thickness: 2px;
+}
+
+:is(body, .mk-scope).mk-buttons--underline-link .mk-btn--secondary,
+:is(body, .mk-scope).mk-buttons--underline-link .mk-btn--outline,
+:is(body, .mk-scope).mk-buttons--underline-link .mk-btn--ghost,
+:is(body, .mk-scope).mk-buttons--underline-link .mk-btn--quiet {
+	color: var(--mk-muted);
+	text-decoration-thickness: 1px;
+}
+
+:is(body, .mk-scope).mk-buttons--underline-link .mk-btn--secondary:hover,
+:is(body, .mk-scope).mk-buttons--underline-link .mk-btn--secondary.is-hover {
+	color: var(--mk-on-base);
+	background: transparent;
+}
+
+:is(body, .mk-scope).mk-buttons--underline-link .mk-btn--action {
+	color: var(--mk-status-error);
+	background: transparent;
+	border-color: transparent;
+}
+
+:is(body, .mk-scope).mk-buttons--underline-link .mk-btn--action:hover,
+:is(body, .mk-scope).mk-buttons--underline-link .mk-btn--action.is-hover {
+	color: var(--mk-on-base);
+	background: transparent;
+	border-color: transparent;
+}
+
+:is(body, .mk-scope).mk-buttons--underline-link .mk-btn:disabled,
+:is(body, .mk-scope).mk-buttons--underline-link .mk-btn.is-disabled {
+	text-decoration: none;
+	box-shadow: none;
+}
+
+:is(body, .mk-scope).mk-buttons--underline-link .mk-cta--closer .mk-btn,
+:is(body, .mk-scope).mk-buttons--underline-link .mk-band--inverse .mk-btn:not(.mk-btn--secondary):not(.mk-btn--action) {
+	color: var(--mk-on-inverse);
+	background: transparent;
+	border-color: transparent;
+}
+
+:is(body, .mk-scope).mk-buttons--underline-link .mk-cta--closer .mk-btn:hover,
+:is(body, .mk-scope).mk-buttons--underline-link .mk-cta--closer .mk-btn.is-hover {
+	color: var(--mk-surface-accent);
+	background: transparent;
+	border-color: transparent;
+}
+
+:is(body, .mk-scope).mk-buttons--underline-link .mk-btn:focus-visible,
+:is(body, .mk-scope).mk-buttons--underline-link .mk-btn.is-focus {
+	text-decoration: none;
+}
+
+:is(body, .mk-scope).mk-buttons--stacked-caps .mk-btn,
+:is(body, .mk-scope).mk-buttons--stacked-caps .wp-element-button,
+:is(body, .mk-scope).mk-buttons--stacked-caps .wp-block-button__link {
+	background: transparent;
+	border-color: transparent;
+	border-width: 0;
+	border-radius: 0;
+	box-shadow: none;
+	color: var(--mk-on-base);
+	font-variant-caps: all-small-caps;
+	flex-direction: column;
+	gap: 0.35rem;
+}
+
+:is(body, .mk-scope).mk-buttons--stacked-caps .mk-btn::after,
+:is(body, .mk-scope).mk-buttons--stacked-caps .wp-block-button__link::after {
+	content: "";
+	display: block;
+	width: 100%;
+	height: 1px;
+	background: var(--mk-surface-accent);
+}
+
+:is(body, .mk-scope).mk-buttons--stacked-caps .mk-btn:hover,
+:is(body, .mk-scope).mk-buttons--stacked-caps .mk-btn.is-hover,
+:is(body, .mk-scope).mk-buttons--stacked-caps .wp-block-button__link:hover {
+	background: transparent;
+	color: var(--mk-surface-accent);
+	border-color: transparent;
+}
+
+:is(body, .mk-scope).mk-buttons--stacked-caps .mk-btn--secondary,
+:is(body, .mk-scope).mk-buttons--stacked-caps .mk-btn--outline,
+:is(body, .mk-scope).mk-buttons--stacked-caps .mk-btn--ghost,
+:is(body, .mk-scope).mk-buttons--stacked-caps .mk-btn--quiet {
+	color: var(--mk-muted);
+}
+
+:is(body, .mk-scope).mk-buttons--stacked-caps .mk-btn--secondary::after,
+:is(body, .mk-scope).mk-buttons--stacked-caps .mk-btn--outline::after,
+:is(body, .mk-scope).mk-buttons--stacked-caps .mk-btn--ghost::after,
+:is(body, .mk-scope).mk-buttons--stacked-caps .mk-btn--quiet::after {
+	background: var(--mk-border-hairline);
+}
+
+:is(body, .mk-scope).mk-buttons--stacked-caps .mk-btn--secondary:hover,
+:is(body, .mk-scope).mk-buttons--stacked-caps .mk-btn--secondary.is-hover {
+	color: var(--mk-on-base);
+	background: transparent;
+}
+
+:is(body, .mk-scope).mk-buttons--stacked-caps .mk-btn--action {
+	color: var(--mk-status-error);
+	background: transparent;
+	border-color: transparent;
+}
+
+:is(body, .mk-scope).mk-buttons--stacked-caps .mk-btn--action::after {
+	background: var(--mk-status-error);
+}
+
+:is(body, .mk-scope).mk-buttons--stacked-caps .mk-btn--action:hover,
+:is(body, .mk-scope).mk-buttons--stacked-caps .mk-btn--action.is-hover {
+	color: var(--mk-on-base);
+	background: transparent;
+	border-color: transparent;
+}
+
+:is(body, .mk-scope).mk-buttons--stacked-caps .mk-btn:disabled::after,
+:is(body, .mk-scope).mk-buttons--stacked-caps .mk-btn.is-disabled::after {
+	opacity: 0;
+}
+
+:is(body, .mk-scope).mk-buttons--stacked-caps .mk-cta--closer .mk-btn,
+:is(body, .mk-scope).mk-buttons--stacked-caps .mk-band--inverse .mk-btn:not(.mk-btn--secondary):not(.mk-btn--action) {
+	color: var(--mk-on-inverse);
+	background: transparent;
+	border-color: transparent;
+}
+
+:is(body, .mk-scope).mk-buttons--stacked-caps .mk-cta--closer .mk-btn:hover,
+:is(body, .mk-scope).mk-buttons--stacked-caps .mk-cta--closer .mk-btn.is-hover {
+	color: var(--mk-surface-accent);
+	background: transparent;
+	border-color: transparent;
+}
+
+:is(body, .mk-scope).mk-buttons--stacked-caps .mk-btn.is-loading::after,
+:is(body, .mk-scope).mk-buttons--stacked-caps .mk-btn[aria-busy="true"]::after {
+	width: 0.65em;
+	height: 0.65em;
+	background: transparent;
+	border: 2px solid currentColor;
+	border-right-color: transparent;
+	border-radius: 50%;
+}
+
+:is(body, .mk-scope).mk-buttons--square-solid .mk-btn--secondary,
+:is(body, .mk-scope).mk-buttons--square-solid .mk-btn--outline,
+:is(body, .mk-scope).mk-buttons--square-solid .mk-btn--ghost,
+:is(body, .mk-scope).mk-buttons--square-solid .mk-btn--quiet {
+	border-radius: 0;
+}
+
+.mk-btn:disabled,
+.mk-btn.is-disabled,
+.mk-btn[aria-disabled="true"] {
+	text-decoration: none;
+}

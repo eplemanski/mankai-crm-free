@@ -1,0 +1,753 @@
+body.cp-admin-portal .cp-admin-portal-content > .cp-ap-context-command-bar,
+body.cp-admin-portal .cp-admin-portal-content > .cp-ap-context-command-bar.cp-ap-context-command-bar--shell-dark,
+body.cp-admin-portal .cp-admin-portal-content > .cp-ap-context-command-bar.cp-ap-context-command-bar--work-mode,
+body.cp-admin-portal .cp-admin-portal-content > .cp-ap-context-command-bar.cp-ap-context-command-bar--shell-dark.cp-ap-context-command-bar--work-mode {
+	background: #ffffff !important;
+	border-bottom: 1px solid rgba(15, 23, 42, 0.14) !important;
+	box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04) !important;
+	color: #0a0a0a !important;
+	backdrop-filter: none !important;
+	-webkit-backdrop-filter: none !important;
+}
+
+body.cp-admin-portal .cp-admin-portal-content > .cp-ap-context-command-bar.cp-ap-context-command-bar--hub-list:not(.cp-ap-context-command-bar--workspace):not([data-cp-shell-context^="workspace-"]):not([data-cp-shell-context="quotes-list"]):not([data-cp-shell-context="invoices-list"]):not([data-cp-shell-context="conversations"]):not([data-cp-shell-context="communications-inbox"]),
+body.cp-admin-portal .cp-admin-portal-content > .cp-ap-context-command-bar.cp-ap-context-command-bar--hub-list.cp-ap-context-command-bar--shell-dark:not(.cp-ap-context-command-bar--workspace):not([data-cp-shell-context^="workspace-"]):not([data-cp-shell-context="quotes-list"]):not([data-cp-shell-context="invoices-list"]):not([data-cp-shell-context="conversations"]):not([data-cp-shell-context="communications-inbox"]) {
+	border-bottom: 0 !important;
+	box-shadow: none !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar .cp-ap-context-command-bar__edit-heading-text,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-ap-context-command-bar__edit-heading-meta,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-ap-context-command-bar__label,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-ap-context-command-bar__entity-view-title,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-cal-portal-shell-title-range,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-cal-portal-shell-title-range .cp-cal-hero__range-text,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-cal-portal-shell-title-range #cp-cal-title {
+	color: #0a0a0a !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar .cp-ap-context-command-bar__edit-heading-meta {
+	color: rgba(15, 23, 42, 0.62) !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar .cp-ap-context-command-bar__item:not(.cp-ap-context-command-bar__item--primary):not(.cp-ap-context-command-bar__item--deliver):not(.cp-ap-ste-shell-delete):not([aria-pressed="true"]),
+body.cp-admin-portal .cp-ap-context-command-bar .cp-ap-context-command-bar__dd-sum,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-projects-shell-filters-btn,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-ap-filters-dropdown__summary,
+body.cp-admin-portal .cp-ap-context-command-bar .crm-btn:not(.crm-btn--primary):not(.crm-btn--danger, .crm-btn--success) {
+	background: #E9E9E8BF !important;
+	border-color: rgba(15, 23, 42, 0.08) !important;
+	color: #0a0a0a !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar .cp-ap-context-command-bar__item[aria-pressed="true"] {
+	border-color: #111827;
+	background: #111827;
+	color: #fff;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar .cp-ap-context-command-bar__item,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-ap-context-command-bar__dd-sum,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-projects-shell-filters-btn,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-ap-filters-dropdown__summary,
+body.cp-admin-portal .cp-ap-context-command-bar .crm-btn,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-cal-shell-side-btn {
+	height: 34px !important;
+	min-height: 34px !important;
+	max-height: 34px !important;
+	box-sizing: border-box !important;
+	-webkit-appearance: none !important;
+	appearance: none !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar .cp-ap-context-command-bar__back:not(.cp-ap-context-command-bar__item) {
+	height: auto !important;
+	min-height: 0 !important;
+	max-height: none !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar .cp-ap-context-command-bar__item:not(.cp-ap-context-command-bar__item--primary):not(.cp-ap-context-command-bar__item--deliver):not(.cp-ap-ste-shell-delete) .dashicons,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-ap-context-command-bar__dd-sum .dashicons,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-projects-shell-filters-btn .dashicons,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-ap-filters-dropdown__summary .dashicons {
+	color: #0a0a0a !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+body.cp-admin-portal .cp-ap-context-command-bar select,
+body.cp-admin-portal .cp-ap-context-command-bar textarea,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-admin-filter-search__input,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-ec-search-input,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-ec-hub-search {
+	background: #E9E9E8BF !important;
+	border-color: rgba(15, 23, 42, 0.08) !important;
+	color: #0a0a0a !important;
+	box-shadow: none;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar .cp-ws-chrome-search__input,
+body.cp-admin-portal .cp-ap-context-command-bar input[type="search"],
+body.cp-admin-portal .cp-ap-context-command-bar .cp-admin-filter-search__input,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-ec-search-input,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-ec-hub-search,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-qem-hub-search,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-qem-search-input,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-gc-hub-search,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-gc-search-input,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-cpn-hub-search,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-cpn-search-input,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-wf-hub-search,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-wf-search-input,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-st-hub-search,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-st-search-input,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-dt-hub-search,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-dt-search-input,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-pr-hub-search,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-pr-search-input,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-ex-hub-search,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-ex-search-input,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-fb-hub-bar-search,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-fb-hub-search__input,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-gal-hub-bar-search,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-gal-search-input {
+	border-radius: 9999px !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar input::placeholder,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-admin-filter-search__input::placeholder,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-ec-search-input::placeholder {
+	color: rgba(15, 23, 42, 0.45) !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar .cp-ap-context-command-bar__item--primary,
+body.cp-admin-portal .cp-ap-context-command-bar .cp-ap-context-command-bar__item--primary .cp-ap-context-command-bar__label,
+body.cp-admin-portal .cp-ap-context-command-bar .crm-btn--success .cp-ap-context-command-bar__label,
+body.cp-admin-portal .cp-ap-context-command-bar a.cp-ap-context-command-bar__item--primary {
+	color: #ffffff !important;
+	-webkit-text-fill-color: #ffffff !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar .cp-conv-unread-badge {
+	color: #ffffff !important;
+	-webkit-text-fill-color: #ffffff !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar--shell-dark .cp-ap-context-command-bar__item.cp-nav-back {
+	border-radius: 999px !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar--shell-dark .cp-ap-context-command-bar__back:not(.cp-ap-context-command-bar__item) {
+	display: inline-flex !important;
+	align-items: center !important;
+	gap: 6px !important;
+	min-height: 0 !important;
+	padding: 4px 2px !important;
+	margin: 0 !important;
+	border: none !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	color: #0f172a !important;
+	font-size: var(--crm-text-sm, 11px) !important;
+	font-weight: 600 !important;
+	line-height: 1.25 !important;
+	text-decoration: none !important;
+	transition: opacity 0.15s ease !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar--shell-dark .cp-ap-context-command-bar__back:not(.cp-ap-context-command-bar__item):hover {
+	opacity: 0.82 !important;
+	background: transparent !important;
+	border: none !important;
+	box-shadow: none !important;
+	color: #0a0a0a !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar--shell-dark .cp-ap-context-command-bar__back:focus-visible {
+	outline: 2px solid #0a0a0a !important;
+	outline-offset: 2px !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar--shell-dark .cp-ap-context-command-bar__back .cp-ap-context-command-bar__back-chevron,
+body.cp-admin-portal .cp-ap-context-command-bar--shell-dark .cp-ap-context-command-bar__back .dashicons,
+body.cp-admin-portal .cp-ap-context-command-bar--shell-dark .cp-ap-context-command-bar__back .cp-ap-context-command-bar__back-icon {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	flex-shrink: 0 !important;
+	width: 18px !important;
+	height: 18px !important;
+	font-size: 18px !important;
+	color: #0f172a !important;
+	opacity: 1 !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar--shell-dark .cp-ap-context-command-bar__back .cp-ap-context-command-bar__back-chevron svg {
+	display: block !important;
+	width: 100% !important;
+	height: 100% !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar--shell-dark .cp-ap-context-command-bar__back .cp-ap-context-command-bar__label {
+	display: inline !important;
+	color: inherit !important;
+	-webkit-text-fill-color: currentColor !important;
+	font-size: inherit !important;
+	font-weight: inherit !important;
+	line-height: inherit !important;
+}
+
+@media (max-width: 900px) {
+
+	body.cp-admin-portal .cp-ap-context-command-bar--shell-dark .cp-ap-hub-back-to-dashboard.cp-ap-context-command-bar__back {
+		min-height: 0 !important;
+		padding: 4px 2px !important;
+		border: none !important;
+		border-radius: 0 !important;
+		background: transparent !important;
+		box-shadow: none !important;
+		color: #0f172a !important;
+		font-size: 13px !important;
+		font-weight: 600 !important;
+		line-height: 1.25 !important;
+		gap: 6px !important;
+	}
+
+	body.cp-admin-portal .cp-ap-context-command-bar--shell-dark .cp-ap-hub-back-to-dashboard.cp-ap-context-command-bar__back:hover {
+		opacity: 0.82 !important;
+		background: transparent !important;
+		border: none !important;
+		box-shadow: none !important;
+		color: #0a0a0a !important;
+	}
+}
+
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal .cp-admin-portal-shell--unified-chrome {
+	--cpa-chrome-height: var(--cpa-header-height, 56px);
+	--cp-ap-cmd-bar-height: var(--cpa-chrome-height);
+}
+
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal .cp-admin-portal-shell--unified-chrome > .cp-admin-portal-header {
+
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: auto;
+	width: 0;
+	height: 0;
+	padding: 0;
+	margin: 0;
+	border: none;
+	overflow: visible;
+	background: transparent;
+	pointer-events: none;
+	z-index: 5000;
+}
+
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal .cp-admin-portal-shell--unified-chrome > .cp-admin-portal-header .cp-admin-portal-header__desktop-tray {
+	display: none !important;
+}
+
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal .cp-admin-portal-shell--unified-chrome .cp-admin-portal-content {
+	padding-top: 0;
+}
+
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal .cp-admin-portal-shell--unified-chrome .cp-admin-portal-content > .cp-ap-context-command-bar__flow-spacer {
+	display: none !important;
+	min-height: 0 !important;
+	height: 0 !important;
+}
+
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal .cp-admin-portal-shell--unified-chrome .cp-admin-portal-content > .cp-ap-context-command-bar,
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal .cp-admin-portal-shell--unified-chrome .cp-admin-portal-content > .cp-ap-context-command-bar.cp-ap-context-command-bar--shell-dark,
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal .cp-admin-portal-shell--unified-chrome .cp-admin-portal-content > .cp-ap-context-command-bar.cp-ap-context-command-bar--work-mode {
+	--cp-ap-cmd-sticky-top: 0;
+	position: fixed !important;
+	top: 0 !important;
+	left: var(--cpa-sidebar-width, 260px);
+	right: 0;
+	width: auto !important;
+	max-width: none !important;
+	height: var(--cpa-chrome-height, 56px) !important;
+	margin: 0 !important;
+	z-index: 4900;
+}
+
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal .cp-admin-portal-shell--unified-chrome .cp-admin-portal-content::before {
+	content: none !important;
+	display: none !important;
+	height: 0 !important;
+}
+
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal .cp-admin-portal-shell--unified-chrome .cp-admin-portal-content > .cp-ap-context-command-bar.cp-ap-context-command-bar--shell-dark + .cp-admin-wrap,
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal .cp-admin-portal-shell--unified-chrome .cp-admin-portal-content > .cp-ap-context-command-bar + .cp-admin-wrap {
+	margin-top: 0 !important;
+}
+
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal .cp-admin-portal-shell--unified-chrome .cp-ap-context-command-bar__inner {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	min-width: 0;
+}
+
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal .cp-admin-portal-shell--unified-chrome .cp-ap-context-command-bar__col--left {
+	justify-self: start;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+}
+
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal .cp-admin-portal-shell--unified-chrome .cp-ap-context-command-bar__col--center {
+	justify-self: center;
+	text-align: center;
+	max-width: min(48vw, 520px);
+	min-width: 0;
+}
+
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal .cp-admin-portal-shell--unified-chrome .cp-ap-context-command-bar__col--right {
+	justify-self: end;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+	min-width: 0;
+}
+
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal .cp-admin-portal-shell--unified-chrome .cp-ap-context-command-bar__edit-heading-text,
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal .cp-admin-portal-shell--unified-chrome .cp-ap-context-command-bar__entity-archive-title-line,
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal .cp-admin-portal-shell--unified-chrome .cp-ap-context-command-bar__entity-view-title,
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal .cp-admin-portal-shell--unified-chrome .cp-projects-shell-title-rail__title {
+	font-size: 16px;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal .cp-admin-portal-shell--unified-chrome .cp-projects-shell-title-rail {
+	display: grid !important;
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+}
+
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal .cp-admin-portal-shell--unified-chrome .cp-projects-shell-title-rail__lead {
+	justify-self: start;
+}
+
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal .cp-admin-portal-shell--unified-chrome .cp-projects-shell-title-rail__title,
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal .cp-admin-portal-shell--unified-chrome .cp-projects-shell-title-rail__center {
+	justify-self: center;
+	text-align: center;
+}
+
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal .cp-admin-portal-shell--unified-chrome .cp-projects-shell-title-rail__end {
+	justify-self: end;
+}
+
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal .cp-admin-portal-shell--unified-chrome.cp-ap-cmd-work-mode .cp-admin-portal-header {
+	transform: none;
+	opacity: 1;
+	visibility: visible;
+}
+
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal .cp-admin-portal-shell--unified-chrome.cp-admin-portal-shell--sidebar-collapsed .cp-admin-portal-content > .cp-ap-context-command-bar,
+html.cp-sidebar-collapsed-init body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal .cp-admin-portal-shell--unified-chrome .cp-admin-portal-content > .cp-ap-context-command-bar {
+	left: var(--cpa-sidebar-width, 72px);
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="form-builder"],
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="workflow-builder"] {
+	border-radius: 0 !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+	margin-bottom: 0 !important;
+	width: 100% !important;
+	max-width: none !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="form-builder"] .cp-ap-context-command-bar__inner,
+body.cp-admin-portal .cp-admin-portal-shell--unified-chrome .cp-ap-context-command-bar[data-cp-shell-context="form-builder"] .cp-ap-context-command-bar__inner,
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="doc-template-editor"] .cp-ap-context-command-bar__inner,
+body.cp-admin-portal .cp-admin-portal-shell--unified-chrome .cp-ap-context-command-bar[data-cp-shell-context="doc-template-editor"] .cp-ap-context-command-bar__inner,
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="workflow-builder"] .cp-ap-context-command-bar__inner,
+body.cp-admin-portal .cp-admin-portal-shell--unified-chrome .cp-ap-context-command-bar[data-cp-shell-context="workflow-builder"] .cp-ap-context-command-bar__inner {
+	display: grid !important;
+	grid-template-columns: auto minmax(0, 1fr) auto !important;
+	align-items: center !important;
+	gap: 12px 16px !important;
+	width: 100% !important;
+	min-width: 0 !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="form-builder"] .cp-ap-context-command-bar__col--left,
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="workflow-builder"] .cp-ap-context-command-bar__col--left {
+	justify-self: start !important;
+	min-width: 0 !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="form-builder"] .cp-ap-context-command-bar__col--center,
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="form-builder"] .cp-fb-shell-title-block,
+body.cp-admin-portal .cp-admin-portal-shell--unified-chrome .cp-ap-context-command-bar[data-cp-shell-context="form-builder"] .cp-ap-context-command-bar__col--center {
+	display: flex !important;
+	flex-direction: row !important;
+	flex-wrap: nowrap !important;
+	align-items: center !important;
+	justify-content: center !important;
+	justify-self: center !important;
+	gap: 0 !important;
+	max-width: min(42vw, 480px) !important;
+	width: auto !important;
+	min-width: 0 !important;
+	text-align: center !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="doc-template-editor"] .cp-ap-context-command-bar__col--center {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	justify-self: center !important;
+	max-width: min(42vw, 480px) !important;
+	width: auto !important;
+	min-width: 0 !important;
+	text-align: center !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="doc-template-editor"] .cp-ap-context-command-bar__edit-heading-text {
+	display: block !important;
+	width: 100% !important;
+	min-width: 0 !important;
+	overflow: hidden !important;
+	text-overflow: ellipsis !important;
+	white-space: nowrap !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="doc-template-editor"] .cp-ap-context-command-bar__save-cta .cp-ap-context-command-bar__label {
+	color: #fff !important;
+	position: static !important;
+	width: auto !important;
+	height: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	overflow: visible !important;
+	clip: auto !important;
+	white-space: nowrap !important;
+	max-width: none !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="form-builder"] .cp-fb-shell-title-block .cp-ap-context-command-bar__edit-heading-text,
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="form-builder"] #cp-fb-shell-title-text {
+	display: block !important;
+	width: 100% !important;
+	min-width: 0 !important;
+	font-size: max(15px, var(--crm-text-base, 14px)) !important;
+	font-weight: 600 !important;
+	line-height: 1.35 !important;
+	color: #0a0a0a !important;
+	overflow: hidden !important;
+	text-overflow: ellipsis !important;
+	white-space: nowrap !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="form-builder"] .cp-ap-context-command-bar__col--right,
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="form-builder"] .cp-fb-shell-actions,
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="doc-template-editor"] .cp-ap-context-command-bar__col--right,
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="doc-template-editor"] .cp-fb-shell-actions,
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="workflow-builder"] .cp-ap-context-command-bar__col--right,
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="workflow-builder"] .cp-wfb-shell-actions {
+	display: flex !important;
+	flex-wrap: nowrap !important;
+	align-items: center !important;
+	justify-content: flex-end !important;
+	justify-self: end !important;
+	gap: 10px 12px !important;
+	min-width: 0 !important;
+	flex-shrink: 0 !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="workflow-builder"] .cp-ap-context-command-bar__col--center,
+body.cp-admin-portal .cp-admin-portal-shell--unified-chrome .cp-ap-context-command-bar[data-cp-shell-context="workflow-builder"] .cp-ap-context-command-bar__col--center {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	justify-self: center !important;
+	max-width: min(42vw, 480px) !important;
+	width: auto !important;
+	min-width: 0 !important;
+	text-align: center !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="workflow-builder"] #cp-wfb-shell-title {
+	display: block !important;
+	width: 100% !important;
+	min-width: 0 !important;
+	overflow: hidden !important;
+	text-overflow: ellipsis !important;
+	white-space: nowrap !important;
+	font-size: max(15px, var(--crm-text-base, 14px)) !important;
+	font-weight: 600 !important;
+	color: #0a0a0a !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="workflow-builder"] .cp-wfb-toggle--shell {
+	flex-shrink: 0 !important;
+	gap: 8px !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="workflow-builder"] .cp-wfb-toggle--shell .cp-wfb-toggle__label {
+	color: rgba(15, 23, 42, 0.72) !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	white-space: nowrap !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="workflow-builder"] .cp-wfb-save-status--shell {
+	max-width: 120px !important;
+	text-align: right !important;
+	color: rgba(15, 23, 42, 0.55) !important;
+	font-size: 11px !important;
+	font-weight: 600 !important;
+	white-space: nowrap !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="workflow-builder"] .cp-wfb-shell-readonly-hint {
+	display: inline-flex !important;
+	align-items: center !important;
+	gap: 6px !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	color: rgba(15, 23, 42, 0.72) !important;
+	white-space: nowrap !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="workflow-builder"] .cp-wfb-save-trigger {
+	flex-shrink: 0 !important;
+	white-space: nowrap !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="doc-template-editor"] .cp-ap-context-command-bar__save-cta {
+	display: inline-flex !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+	flex: 0 0 auto !important;
+	flex-shrink: 0 !important;
+	white-space: nowrap !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="doc-template-editor"] .cp-fb-mode-switch--shell {
+	display: inline-flex !important;
+	align-items: stretch !important;
+	flex-shrink: 0 !important;
+	flex-wrap: nowrap !important;
+	border-radius: 999px !important;
+	border: 1px solid rgba(15, 23, 42, 0.18) !important;
+	background: #f4f4f5 !important;
+	padding: 3px !important;
+	gap: 2px !important;
+	overflow: hidden !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="doc-template-editor"] .cp-fb-mode-switch--shell .cp-fb-mode-tab {
+	margin: 0 !important;
+	border: none !important;
+	border-right: none !important;
+	border-radius: 999px !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	width: 32px !important;
+	min-width: 32px !important;
+	padding: 0 !important;
+	min-height: 28px !important;
+	background: transparent !important;
+	color: rgba(15, 23, 42, 0.62) !important;
+	font-size: 0 !important;
+	line-height: 0 !important;
+	box-shadow: none !important;
+	white-space: nowrap !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="doc-template-editor"] .cp-fb-mode-switch--shell .cp-fb-mode-tab__icon {
+	display: block !important;
+	width: 16px !important;
+	height: 16px !important;
+	flex: 0 0 auto !important;
+	pointer-events: none !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="doc-template-editor"] .cp-fb-mode-switch--shell .cp-fb-mode-tab:hover {
+	color: #0a0a0a !important;
+	background: rgba(15, 23, 42, 0.06) !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="doc-template-editor"] .cp-fb-mode-switch--shell .cp-fb-mode-tab.is-active {
+	background: #ffffff !important;
+	color: #0a0a0a !important;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1) !important;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar[data-cp-shell-context="form-builder"] .cp-fb-save-status--shell {
+	color: rgba(15, 23, 42, 0.55) !important;
+}
+
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal.cp-admin-portal--forms.cp-portal-layout--builder .cp-admin-portal-shell--unified-chrome .cp-admin-portal-content {
+	padding: 0 !important;
+	--cpa-portal-pad-x: 0px;
+	--cp-fb-gutter: var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px));
+	--cp-ap-cmd-pad-x: var(--cp-fb-gutter);
+}
+
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal.cp-admin-portal--forms.cp-portal-layout--builder .cp-admin-portal-shell--unified-chrome .cp-admin-portal-content > .cp-ap-context-command-bar[data-cp-shell-context="form-builder"],
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal.cp-admin-portal--forms.cp-portal-layout--builder .cp-admin-portal-shell--unified-chrome .cp-admin-portal-content > .cp-ap-context-command-bar[data-cp-shell-context="form-builder"].cp-ap-context-command-bar--shell-dark,
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal.cp-admin-portal--forms.cp-portal-layout--builder .cp-admin-portal-shell--unified-chrome .cp-admin-portal-content > .cp-ap-context-command-bar[data-cp-shell-context="form-builder"].cp-ap-context-command-bar--work-mode {
+	position: fixed !important;
+	top: 0 !important;
+	left: var(--cpa-sidebar-width, 260px) !important;
+	right: 0 !important;
+	width: auto !important;
+	max-width: none !important;
+	height: var(--cpa-chrome-height, 56px) !important;
+	margin: 0 !important;
+	border-radius: 0 !important;
+	z-index: 4900 !important;
+	--cp-ap-cmd-pad-x: var(--cp-fb-gutter, var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px))) !important;
+	padding-left: var(--cp-fb-gutter, var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px))) !important;
+	padding-right: var(--cp-fb-gutter, var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px))) !important;
+	box-sizing: border-box !important;
+}
+
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal.cp-admin-portal--forms.cp-portal-layout--builder .cp-admin-portal-shell--unified-chrome.cp-admin-portal-shell--sidebar-collapsed .cp-admin-portal-content > .cp-ap-context-command-bar[data-cp-shell-context="form-builder"],
+html.cp-sidebar-collapsed-init body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal.cp-admin-portal--forms.cp-portal-layout--builder .cp-admin-portal-shell--unified-chrome .cp-admin-portal-content > .cp-ap-context-command-bar[data-cp-shell-context="form-builder"] {
+	left: var(--cpa-sidebar-width, 72px) !important;
+}
+
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal.cp-admin-portal--forms.cp-portal-layout--builder .cp-admin-portal-shell--unified-chrome .cp-admin-portal-content > .cp-ap-context-command-bar[data-cp-shell-context="form-builder"] + .cp-admin-wrap {
+	margin-top: 0 !important;
+}
+
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal.cp-admin-portal--workflows.cp-portal-layout--builder .cp-admin-portal-shell--unified-chrome .cp-admin-portal-content {
+	padding: 0 !important;
+	--cpa-portal-pad-x: 0px;
+	--cp-wfb-gutter: var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px));
+	--cp-ap-cmd-pad-x: var(--cp-wfb-gutter);
+}
+
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal.cp-admin-portal--workflows.cp-portal-layout--builder .cp-admin-portal-shell--unified-chrome .cp-admin-portal-content > .cp-ap-context-command-bar[data-cp-shell-context="workflow-builder"],
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal.cp-admin-portal--workflows.cp-portal-layout--builder .cp-admin-portal-shell--unified-chrome .cp-admin-portal-content > .cp-ap-context-command-bar[data-cp-shell-context="workflow-builder"].cp-ap-context-command-bar--shell-dark,
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal.cp-admin-portal--workflows.cp-portal-layout--builder .cp-admin-portal-shell--unified-chrome .cp-admin-portal-content > .cp-ap-context-command-bar[data-cp-shell-context="workflow-builder"].cp-ap-context-command-bar--work-mode {
+	position: fixed !important;
+	top: 0 !important;
+	left: var(--cpa-sidebar-width, 260px) !important;
+	right: 0 !important;
+	width: auto !important;
+	max-width: none !important;
+	height: var(--cpa-chrome-height, 56px) !important;
+	margin: 0 !important;
+	border-radius: 0 !important;
+	z-index: 4900 !important;
+	--cp-ap-cmd-pad-x: var(--cp-wfb-gutter, var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px))) !important;
+	padding-left: var(--cp-wfb-gutter, var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px))) !important;
+	padding-right: var(--cp-wfb-gutter, var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px))) !important;
+	box-sizing: border-box !important;
+}
+
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal.cp-admin-portal--workflows.cp-portal-layout--builder .cp-admin-portal-shell--unified-chrome.cp-admin-portal-shell--sidebar-collapsed .cp-admin-portal-content > .cp-ap-context-command-bar[data-cp-shell-context="workflow-builder"],
+html.cp-sidebar-collapsed-init body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal.cp-admin-portal--workflows.cp-portal-layout--builder .cp-admin-portal-shell--unified-chrome .cp-admin-portal-content > .cp-ap-context-command-bar[data-cp-shell-context="workflow-builder"] {
+	left: var(--cpa-sidebar-width, 72px) !important;
+}
+
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal.cp-admin-portal--workflows.cp-portal-layout--builder .cp-admin-portal-shell--unified-chrome .cp-admin-portal-content > .cp-ap-context-command-bar[data-cp-shell-context="workflow-builder"] + .cp-admin-wrap {
+	margin-top: 0 !important;
+}
+
+#cp-ap-context-command-bar:is([data-cp-shell-context="portal-settings"],[data-cp-shell-context="website"]) {
+	background: #ffffff !important;
+	border-bottom: 1px solid rgba(15, 23, 42, 0.14) !important;
+	box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04) !important;
+	height: 64px !important;
+	min-height: 64px !important;
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+}
+
+#cp-ap-context-command-bar:is([data-cp-shell-context="portal-settings"],[data-cp-shell-context="website"]) .cp-ap-context-command-bar__inner {
+	height: 100% !important;
+	min-height: 0 !important;
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+}
+
+#cp-ap-context-command-bar:is([data-cp-shell-context="portal-settings"],[data-cp-shell-context="website"]) .cp-hub-shell-row {
+	height: 100% !important;
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+}
+
+#cp-ap-context-command-bar:is([data-cp-shell-context="portal-settings"],[data-cp-shell-context="website"]) .cp-projects-shell-title-rail {
+	display: flex !important;
+	grid-template-columns: none !important;
+	align-items: center !important;
+	justify-content: flex-start !important;
+	gap: 12px !important;
+}
+
+#cp-ap-context-command-bar:is([data-cp-shell-context="portal-settings"],[data-cp-shell-context="website"]) .cp-projects-shell-title-rail__lead {
+	flex: 0 0 auto !important;
+}
+
+#cp-ap-context-command-bar:is([data-cp-shell-context="portal-settings"],[data-cp-shell-context="website"]) .cp-ap-context-command-bar__col--center {
+	order: 0 !important;
+	flex: 0 1 auto !important;
+	justify-self: unset !important;
+	text-align: left !important;
+	max-width: none !important;
+	margin: 0 !important;
+}
+
+#cp-ap-context-command-bar:is([data-cp-shell-context="portal-settings"],[data-cp-shell-context="website"]) .cp-projects-shell-heading-row {
+	display: flex !important;
+	justify-content: flex-start !important;
+}
+
+#cp-ap-context-command-bar:is([data-cp-shell-context="portal-settings"],[data-cp-shell-context="website"]) .cp-projects-shell-title-rail__end {
+	order: 2 !important;
+	flex: 0 0 auto !important;
+	justify-self: unset !important;
+	margin-left: auto !important;
+}
+
+#cp-ap-context-command-bar:is([data-cp-shell-context="portal-settings"],[data-cp-shell-context="website"]) .cp-ap-context-command-bar__edit-heading-text {
+	font-size: 22px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em;
+	text-align: left !important;
+}
+
+@media (max-width: 900px) {
+
+	body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal .cp-ap-context-command-bar--shell-dark.cp-ap-context-command-bar--one-row .cp-ap-context-command-bar__inner {
+		display: flex;
+		flex-direction: row;
+		flex-wrap: nowrap;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal .cp-ap-context-command-bar--shell-dark.cp-ap-context-command-bar--one-row .cp-ap-context-command-bar__col--left,
+	body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal .cp-ap-context-command-bar--shell-dark.cp-ap-context-command-bar--one-row .cp-ap-context-command-bar__col--right {
+		flex: 0 0 auto;
+		flex-wrap: nowrap;
+		align-self: center;
+		width: auto;
+	}
+
+	body:where(:not(.cp-admin-portal--mobile-surface)).cp-admin-portal .cp-ap-context-command-bar--shell-dark.cp-ap-context-command-bar--one-row .cp-ap-context-command-bar__col--right {
+		margin-left: auto;
+	}
+}

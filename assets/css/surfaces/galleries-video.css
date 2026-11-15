@@ -1,0 +1,62 @@
+body.cp-admin-portal.cp-admin-portal--galleries .cp-g-edit-view .cp-g-thumb--video .cp-g-thumb__media {
+	background: #1f2937;
+}
+
+body.cp-admin-portal.cp-admin-portal--galleries .cp-g-edit-view .cp-g-thumb__play {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	background: #fff;
+	color: #0a0a0a;
+	box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.3);
+	pointer-events: none;
+	transform: translate(-50%, -50%);
+}
+
+body.cp-admin-portal.cp-admin-portal--galleries .cp-g-edit-view .cp-g-thumb__play svg {
+	width: 20px;
+	height: 20px;
+	margin-left: 2px;
+}
+
+body.cp-admin-portal.cp-admin-portal--galleries .cp-g-edit-view .cp-g-thumb__time {
+	position: absolute;
+	bottom: 8px;
+	left: 8px;
+	z-index: 2;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: #0a0a0a;
+	color: #fff;
+	font-size: 11px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	line-height: 16px;
+	pointer-events: none;
+}
+
+body.cp-admin-portal.cp-admin-portal--galleries .cp-g-edit-view .cp-g-thumb__time[hidden] {
+	display: none;
+}
+
+body.cp-admin-portal.cp-admin-portal--galleries .cp-g-edit-view .cp-g-thumb--video.is-removing {
+	opacity: 0.4;
+}
+
+body.cp-admin-portal.cp-admin-portal--galleries .cp-g-edit-view .cp-g-thumb__note {
+	margin: 0;
+	padding: 7px 10px;
+	background: #fbbf24;
+	color: #0a0a0a;
+	font-size: 11px;
+	font-weight: 500;
+	line-height: 1.4;
+	cursor: default;
+}

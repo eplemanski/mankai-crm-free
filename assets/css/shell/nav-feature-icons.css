@@ -1,0 +1,11 @@
+body.cp-admin-portal:not(.cp-admin-portal--mobile-surface) .cp-admin-portal-shell--top-nav .cp-admin-portal-nav-link--child[data-ap-route="website-analytics"] .cp-ap-icon {
+	color: #b3802c;
+}
+
+body.cp-admin-portal:not(.cp-admin-portal--mobile-surface) .cp-admin-portal-shell--top-nav .cp-admin-portal-nav-link--child[data-ap-route="money-review"] .cp-ap-icon {
+	color: #1f7a4d;
+}
+
+body.cp-admin-portal:not(.cp-admin-portal--mobile-surface) .cp-admin-portal-shell--top-nav .cp-admin-portal-nav-link--child[data-ap-route="mileage"] .cp-ap-icon {
+	color: #0d9488;
+}

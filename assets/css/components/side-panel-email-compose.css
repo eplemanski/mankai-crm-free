@@ -1,0 +1,29 @@
+body.cp-admin-portal .cp-sv-side-panel__body .cp-sv-compose-iframe {
+	display: block;
+	width: 100%;
+	min-width: 0;
+	border: 0;
+	background: #fff;
+	vertical-align: top;
+}
+
+@media (min-width: 901px) {
+
+	body.cp-admin-portal .cp-sv-side-panel__body .cp-sv-compose-iframe {
+		min-height: min(78vh, 680px);
+	}
+}
+
+@media (max-width: 1024px) {
+
+	body.cp-admin-portal .cp-sv-side-panel .cp-sv-side-panel__body:has(.cp-sv-compose-iframe) .cp-sv-compose-iframe {
+		align-self: stretch;
+	}
+}
+
+@media (min-width: 1025px) {
+
+	body.cp-admin-portal .cp-sv-wrap.cp-sv-view .cp-sv-side-panel__body:has(.cp-sv-compose-iframe) .cp-sv-compose-iframe {
+		align-self: stretch;
+	}
+}

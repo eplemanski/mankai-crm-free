@@ -1,0 +1,563 @@
+body.cp-admin-portal.cp-admin-portal--session-types:has(.cp-session-types-list-page--fullbleed) {
+	--cpa-bg: #ffffff;
+	--cp-sv-page-bg: #ffffff;
+	--cp-sv-text-1: #0a0a0a;
+	--cp-sv-text-2: #3f3f46;
+	--cp-sv-text-3: #5c6673;
+	--cp-sv-surface-card: #ffffff;
+	--cp-sv-surface-inset: #ffffff;
+	--cp-sv-border-strong: rgba(15, 23, 42, 0.08);
+	--cp-sv-divider: rgba(15, 23, 42, 0.06);
+	--cp-stl-gutter: var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px));
+	--cpa-content-max-width: none;
+	background: #ffffff;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types {
+	--cp-sv-page-bg: var(--ds-surface-page, #f5f6f8);
+	--cp-sv-text-1: #0a0a0a;
+	--cp-sv-text-2: #3f3f46;
+	--cp-sv-text-3: #5c6673;
+	--cp-sv-surface-card: #ffffff;
+	--cp-sv-surface-inset: #ffffff;
+	--cp-sv-border-strong: rgba(15, 23, 42, 0.08);
+	--cp-sv-divider: rgba(15, 23, 42, 0.06);
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-admin-portal-content:has(.cp-session-types-list-page--fullbleed) {
+	--cp-sv-page-bg: #ffffff;
+	--cp-stl-gutter: var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px));
+	background: #ffffff !important;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	--cpa-portal-pad-x: 0px;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types:has(.cp-session-types-list-page--fullbleed) .cp-admin-portal-header {
+	padding-left: var(--cp-stl-gutter, clamp(14px, 1.75vw, 28px));
+	padding-right: var(--cp-stl-gutter, clamp(14px, 1.75vw, 28px));
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-admin-portal-content .cp-admin-wrap.cp-session-types-list-page,
+body.cp-admin-portal.cp-admin-portal--session-types .cp-admin-portal-content .cp-admin-wrap.cp-admin-session-types,
+body.cp-admin-portal.cp-admin-portal--session-types .cp-admin-portal-content > .cp-admin-wrap.cp-session-types-list-page {
+	background: #ffffff !important;
+	max-width: none !important;
+	width: 100% !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	box-sizing: border-box;
+	font-family: var(--cpa-font-body, inherit);
+	color: var(--cp-sv-text-1, var(--cpa-text, #0a0a0a));
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-ap-list-page.cp-admin-session-types *:not(.dashicons) {
+	font-family: inherit;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-admin-portal-content > .cp-ap-context-command-bar.cp-ap-context-command-bar--shell-dark + .cp-admin-wrap {
+	margin-top: 0 !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-admin-portal-content > .cp-ap-context-command-bar,
+body.cp-admin-portal.cp-admin-portal--session-types .cp-admin-portal-content > .cp-ap-context-command-bar.cp-ap-context-command-bar--session-types-hub {
+	--cp-ap-cmd-pad-x: var(--cp-stl-gutter);
+	padding-left: var(--cp-stl-gutter) !important;
+	padding-right: var(--cp-stl-gutter) !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-ap-context-command-bar--session-types-hub .cp-hub-shell-row--title {
+	padding-left: var(--cp-stl-gutter);
+	padding-right: var(--cp-stl-gutter);
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-ap-context-command-bar--session-types-hub .cp-projects-shell-title-rail__lead.cp-st-hub-search-lead,
+body.cp-admin-portal.cp-admin-portal--session-types .cp-ap-context-command-bar--session-types-hub .cp-st-hub-search-lead {
+	display: flex !important;
+	align-items: center;
+	justify-content: flex-start;
+	justify-self: start;
+	gap: 8px;
+	min-width: 0;
+	max-width: 300px;
+	width: 100%;
+	visibility: visible;
+	opacity: 1;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-ap-context-command-bar--session-types-hub .cp-st-hub-search {
+	flex: 1 1 auto;
+	width: 100%;
+	max-width: 300px;
+	min-width: 160px;
+	margin: 0;
+	display: flex !important;
+	align-items: center;
+	gap: 0;
+	height: 30px;
+	padding: 0 4px 0 2px;
+	border: 1px solid var(--cpa-input-border, #e2e8f0) !important;
+	border-radius: 9999px;
+	background: #fff !important;
+	box-shadow: none !important;
+	box-sizing: border-box;
+	overflow: hidden;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-ap-context-command-bar--session-types-hub .cp-st-hub-search:focus-within {
+	border-color: var(--cpa-input-focus-border, #94a3b8) !important;
+	background: #fff !important;
+	box-shadow: var(--cpa-input-focus-ring, 0 0 0 3px rgba(15, 23, 42, 0.06)) !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-ap-context-command-bar--session-types-hub .cp-st-hub-search .cp-st-search-icon {
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 26px;
+	height: 26px;
+	margin: 0;
+	padding: 0;
+	border: none !important;
+	border-radius: 8px;
+	background: transparent !important;
+	box-shadow: none !important;
+	color: #64748b;
+	cursor: pointer;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-ap-context-command-bar--session-types-hub .cp-st-hub-search .cp-st-search-icon .dashicons {
+	font-size: 14px;
+	width: 14px;
+	height: 14px;
+	line-height: 1;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-ap-context-command-bar--session-types-hub .cp-st-hub-search .cp-st-search-input,
+body.cp-admin-portal.cp-admin-portal--session-types .cp-ap-context-command-bar--session-types-hub .cp-st-hub-search .cp-admin-filter-search__input {
+	flex: 1 1 auto;
+	min-width: 0;
+	height: 28px;
+	padding: 0 8px 0 0 !important;
+	margin: 0;
+	border: none !important;
+	border-radius: 0;
+	background: transparent !important;
+	box-shadow: none !important;
+	outline: none !important;
+	font: inherit;
+	font-size: 12px;
+	color: #0f172a !important;
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-ap-context-command-bar--session-types-hub .cp-st-hub-search .cp-st-search-input::placeholder,
+body.cp-admin-portal.cp-admin-portal--session-types .cp-ap-context-command-bar--session-types-hub .cp-st-hub-search .cp-admin-filter-search__input::placeholder {
+	color: #94a3b8;
+}
+
+@media (max-width: 900px) {
+
+	body.cp-admin-portal.cp-admin-portal--session-types .cp-ap-context-command-bar--session-types-hub .cp-st-hub-search-lead {
+		max-width: 220px;
+	}
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-ap-context-command-bar--session-types-hub .cp-ap-session-types-new-btn.cp-ap-context-command-bar__item--primary {
+	height: 34px !important;
+	min-height: 34px !important;
+	max-height: 34px !important;
+	padding: 0 12px !important;
+	gap: 6px !important;
+	font-size: 12px !important;
+	background: #2563eb !important;
+	border: 1px solid #1d4ed8 !important;
+	color: #fff !important;
+	-webkit-text-fill-color: #fff !important;
+	box-shadow: var(--cpa-btn-primary-shadow, none) !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-ap-context-command-bar--session-types-hub .cp-ap-session-types-new-btn.cp-ap-context-command-bar__item--primary:hover {
+	background: #1d4ed8 !important;
+	border-color: #1d4ed8 !important;
+	color: #fff !important;
+	-webkit-text-fill-color: #fff !important;
+}
+
+.cp-admin-wrap.cp-session-types-list-page {
+	--cp-stl-divider: rgba(15, 23, 42, 0.06);
+	--cp-stl-text-1: var(--ds-text, #0f172a);
+	--cp-stl-text-2: var(--ds-text-muted, #64748b);
+	--cp-stl-text-3: var(--ds-text-dim, #94a3b8);
+	--cp-stl-text-strong: var(--ds-text-strong, #1f2937);
+	--cp-stl-row-hover: #f8fafc;
+	--cp-stl-gutter: var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px));
+	--cp-stl-cell-pad-x: 16px;
+	--cp-stl-row-pad-y: 16px;
+	--ts-shadow-card: none;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-admin-portal-content .cp-admin-wrap.cp-session-types-list-page--fullbleed,
+body.wp-admin .wrap.cp-session-types-list-page--fullbleed {
+	max-width: none !important;
+	width: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page--fullbleed > .cp-ap-list-page-head,
+body.wp-admin .wrap.cp-session-types-list-page--fullbleed > .cp-ap-list-page-head {
+	margin: 0 !important;
+	padding: 0 !important;
+	min-height: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-head--portal-shell {
+	margin: 0 !important;
+	margin-bottom: 0 !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-head--portal-shell .cp-ap-list-title-line {
+	margin-bottom: 0;
+	min-height: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page--fullbleed > .cp-st-records-surface,
+body.wp-admin .wrap.cp-session-types-list-page--fullbleed > .cp-st-records-surface {
+	margin-top: 0 !important;
+	padding: 0 !important;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	width: 100%;
+	border: none !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	overflow: visible !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page #cp-session-types-table,
+body.wp-admin .wrap.cp-session-types-list-page #cp-session-types-table,
+body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-st-card-table,
+body.wp-admin .wrap.cp-session-types-list-page .cp-st-card-table {
+	border: none !important;
+	border-radius: 0 !important;
+	outline: none !important;
+	box-shadow: none !important;
+	background: transparent !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page #cp-session-types-table thead th,
+body.wp-admin .wrap.cp-session-types-list-page #cp-session-types-table thead th {
+	border-top: none !important;
+	border-left: none !important;
+	border-right: none !important;
+	box-shadow: none !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page #cp-session-types-table tbody td,
+body.wp-admin .wrap.cp-session-types-list-page #cp-session-types-table tbody td {
+	border-left: none !important;
+	border-right: none !important;
+	border-top: none !important;
+	box-shadow: none !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page #cp-session-types-table tbody tr:last-child > td,
+body.wp-admin .wrap.cp-session-types-list-page #cp-session-types-table tbody tr:last-child > td,
+body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-st-card-table tbody tr:last-child > td,
+body.wp-admin .wrap.cp-session-types-list-page .cp-st-card-table tbody tr:last-child > td {
+	border-bottom: none !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-st-records-surface .crm-table-wrap,
+body.wp-admin .wrap.cp-session-types-list-page .cp-st-records-surface .crm-table-wrap,
+body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-st-records-surface .cp-ap-card-list-wrap,
+body.wp-admin .wrap.cp-session-types-list-page .cp-st-records-surface .cp-ap-card-list-wrap {
+	border: none !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	overflow: visible !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+@media (min-width: 769px) {
+
+	body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-st-card-table,
+	body.wp-admin .wrap.cp-session-types-list-page .cp-st-card-table,
+	body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page #cp-session-types-table,
+	body.wp-admin .wrap.cp-session-types-list-page #cp-session-types-table {
+		border-collapse: separate;
+		border-spacing: 0;
+		width: 100%;
+		min-width: 1080px;
+		background: transparent;
+		table-layout: auto;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-st-card-table thead th,
+	body.wp-admin .wrap.cp-session-types-list-page .cp-st-card-table thead th,
+	body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page #cp-session-types-table thead th,
+	body.wp-admin .wrap.cp-session-types-list-page #cp-session-types-table thead th {
+		padding: 10px var(--cp-stl-cell-pad-x) 12px;
+		font-size: 11px;
+		font-weight: 700;
+		color: var(--cp-stl-text-1, #0f172a);
+		background: transparent !important;
+		border-top: none !important;
+		border-bottom: 1px solid var(--cp-stl-divider) !important;
+		vertical-align: bottom;
+		white-space: nowrap;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-st-card-table thead th .dashicons,
+	body.wp-admin .wrap.cp-session-types-list-page .cp-st-card-table thead th .dashicons {
+		display: none !important;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-st-card-table tbody td,
+	body.wp-admin .wrap.cp-session-types-list-page .cp-st-card-table tbody td,
+	body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page #cp-session-types-table tbody td,
+	body.wp-admin .wrap.cp-session-types-list-page #cp-session-types-table tbody td {
+		padding: var(--cp-stl-row-pad-y, 16px) var(--cp-stl-cell-pad-x);
+		vertical-align: middle;
+		border-bottom: 1px solid var(--cp-stl-divider) !important;
+		color: var(--cp-stl-text-1);
+		font-size: 13.5px;
+		line-height: 1.4;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-st-card-table thead th:first-child,
+	body.wp-admin .wrap.cp-session-types-list-page .cp-st-card-table thead th:first-child,
+	body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page #cp-session-types-table thead th:first-child,
+	body.wp-admin .wrap.cp-session-types-list-page #cp-session-types-table thead th:first-child,
+	body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-st-card-table tbody td:first-child,
+	body.wp-admin .wrap.cp-session-types-list-page .cp-st-card-table tbody td:first-child,
+	body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page #cp-session-types-table tbody td:first-child,
+	body.wp-admin .wrap.cp-session-types-list-page #cp-session-types-table tbody td:first-child {
+		padding-left: var(--cp-stl-gutter);
+	}
+
+	body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-st-card-table thead th:last-child,
+	body.wp-admin .wrap.cp-session-types-list-page .cp-st-card-table thead th:last-child,
+	body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page #cp-session-types-table thead th:last-child,
+	body.wp-admin .wrap.cp-session-types-list-page #cp-session-types-table thead th:last-child,
+	body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-st-card-table tbody td:last-child,
+	body.wp-admin .wrap.cp-session-types-list-page .cp-st-card-table tbody td:last-child,
+	body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page #cp-session-types-table tbody td:last-child,
+	body.wp-admin .wrap.cp-session-types-list-page #cp-session-types-table tbody td:last-child {
+		padding-right: var(--cp-stl-gutter);
+	}
+
+	body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-st-card-table tbody tr:last-child td,
+	body.wp-admin .wrap.cp-session-types-list-page .cp-st-card-table tbody tr:last-child td,
+	body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page #cp-session-types-table tbody tr:last-child td,
+	body.wp-admin .wrap.cp-session-types-list-page #cp-session-types-table tbody tr:last-child td {
+		border-bottom: none !important;
+		border-bottom-width: 0 !important;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page #cp-session-types-table tbody tr:not(.is-selected):hover td,
+	body.wp-admin .wrap.cp-session-types-list-page #cp-session-types-table tbody tr:not(.is-selected):hover td {
+		background: var(--cp-stl-row-hover) !important;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-admin-col-offering,
+	body.wp-admin .wrap.cp-session-types-list-page .cp-admin-col-offering {
+		width: 140px;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-admin-col-price,
+	body.wp-admin .wrap.cp-session-types-list-page .cp-admin-col-price {
+		width: 120px;
+		text-align: right;
+		font-variant-numeric: tabular-nums;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-admin-col-duration,
+	body.wp-admin .wrap.cp-session-types-list-page .cp-admin-col-duration {
+		width: 110px;
+		white-space: nowrap;
+		font-variant-numeric: tabular-nums;
+		color: var(--cp-stl-text-2);
+	}
+
+	body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-admin-col-booking,
+	body.wp-admin .wrap.cp-session-types-list-page .cp-admin-col-booking {
+		width: 120px;
+		white-space: nowrap;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-admin-col-status,
+	body.wp-admin .wrap.cp-session-types-list-page .cp-admin-col-status {
+		width: 110px;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-admin-col-actions,
+	body.wp-admin .wrap.cp-session-types-list-page .cp-admin-col-actions {
+		width: 100px;
+		white-space: nowrap;
+	}
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-st-th,
+body.wp-admin .wrap.cp-session-types-list-page .cp-st-th {
+	position: relative;
+	vertical-align: middle !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-st-records-surface > .cp-st-records-empty,
+body.wp-admin .wrap.cp-session-types-list-page .cp-st-records-surface > .cp-st-records-empty {
+	margin: 0 !important;
+	padding: 56px var(--cp-stl-gutter, clamp(14px, 1.75vw, 28px)) !important;
+	border: none !important;
+	border-top: 1px solid var(--cp-stl-divider, rgba(15, 23, 42, 0.06)) !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	text-align: center;
+	box-sizing: border-box;
+	max-width: 100%;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-ap-st-type-wrap,
+body.wp-admin .wrap.cp-session-types-list-page .cp-ap-st-type-wrap {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	min-width: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-st-color-dot,
+body.wp-admin .wrap.cp-session-types-list-page .cp-st-color-dot {
+	display: inline-block;
+	flex: 0 0 auto;
+	width: 12px;
+	height: 12px;
+	margin-top: 4px;
+	border-radius: 50%;
+	box-sizing: border-box;
+	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-st-color-dot--none,
+body.wp-admin .wrap.cp-session-types-list-page .cp-st-color-dot--none {
+	background: transparent !important;
+	border: 1.5px dashed var(--cpa-border, #c4c4c4);
+	box-shadow: none;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-ap-st-type-cell,
+body.wp-admin .wrap.cp-session-types-list-page .cp-ap-st-type-cell {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 2px;
+	min-width: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-ap-st-type-name,
+body.wp-admin .wrap.cp-session-types-list-page .cp-ap-st-type-name {
+	font-weight: 600;
+	color: var(--cp-stl-text-1, #0f172a);
+	line-height: 1.3;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-ap-st-type-tagline,
+body.wp-admin .wrap.cp-session-types-list-page .cp-ap-st-type-tagline {
+	display: block;
+	margin-top: 0;
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--cp-stl-text-2);
+	font-style: italic;
+	letter-spacing: 0.01em;
+	line-height: 1.35;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-ap-st-price-cell,
+body.wp-admin .wrap.cp-session-types-list-page .cp-ap-st-price-cell {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 2px;
+	min-width: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-ap-st-price-cell__main,
+body.wp-admin .wrap.cp-session-types-list-page .cp-ap-st-price-cell__main {
+	font-weight: 600;
+	color: var(--cp-stl-text-1);
+	font-variant-numeric: tabular-nums;
+	font-size: 14px;
+	line-height: 1.2;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-ap-st-price-cell__sub,
+body.wp-admin .wrap.cp-session-types-list-page .cp-ap-st-price-cell__sub {
+	font-size: 11px;
+	font-weight: 500;
+	color: var(--cp-stl-text-3);
+	letter-spacing: 0.01em;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-ap-row-actions,
+body.wp-admin .wrap.cp-session-types-list-page .cp-ap-row-actions,
+body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-st-actions-btns,
+body.wp-admin .wrap.cp-session-types-list-page .cp-st-actions-btns {
+	display: inline-flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 6px;
+	align-items: center;
+	width: 100%;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-st-actions-btns .crm-btn--primary,
+body.wp-admin .wrap.cp-session-types-list-page .cp-st-actions-btns .crm-btn--primary,
+body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-st-actions-btns a.crm-btn.crm-btn--primary,
+body.wp-admin .wrap.cp-session-types-list-page .cp-st-actions-btns a.crm-btn.crm-btn--primary,
+body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-st-actions-btns a.crm-btn.crm-btn--primary:visited,
+body.wp-admin .wrap.cp-session-types-list-page .cp-st-actions-btns a.crm-btn.crm-btn--primary:visited {
+	background: #2563eb !important;
+	border-color: #1d4ed8 !important;
+	color: #fff !important;
+	-webkit-text-fill-color: #fff !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-st-actions-btns .crm-btn--primary:hover,
+body.wp-admin .wrap.cp-session-types-list-page .cp-st-actions-btns .crm-btn--primary:hover,
+body.cp-admin-portal.cp-admin-portal--session-types .cp-session-types-list-page .cp-st-actions-btns a.crm-btn.crm-btn--primary:hover,
+body.wp-admin .wrap.cp-session-types-list-page .cp-st-actions-btns a.crm-btn.crm-btn--primary:hover {
+	background: #1d4ed8 !important;
+	border-color: #1d4ed8 !important;
+	color: #fff !important;
+	-webkit-text-fill-color: #fff !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-ap-list-page.cp-admin-session-types .crm-page-head__title {
+	font-size: var(--cpa-page-title-size, clamp(1.125rem, 2.5vw, 1.375rem));
+	font-weight: var(--cpa-page-title-weight, 700);
+	line-height: var(--cpa-page-title-line-height, 1.25);
+	color: var(--cp-sv-text-1, var(--cpa-text, #0a0a0a));
+	letter-spacing: -0.02em;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-types .cp-ap-list-page.cp-admin-session-types .crm-page-head__subtitle {
+	font-size: var(--cpa-page-subtitle-size, 13px);
+	color: var(--cp-sv-text-3, var(--cpa-text-muted, #525252));
+	line-height: 1.45;
+	margin: 0;
+}

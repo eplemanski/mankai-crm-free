@@ -1,0 +1,992 @@
+html:has(.cp-portal[data-route-key="documents"] .cp-dv),
+body.cp-portal-managed-route--documents:has(.cp-dv) {
+	background: #fff !important;
+}
+
+.cp-portal[data-route-key="documents"],
+.cp-portal[data-route-key="documents"] .cp-app-container,
+.cp-portal[data-route-key="documents"] .cp-app-main,
+.cp-portal[data-route-key="documents"] .cp-app-main__outer,
+.cp-portal[data-route-key="documents"] .cp-app-main__inner,
+.cp-portal[data-route-key="documents"] .cp-container {
+	background: #fff !important;
+}
+
+.cp-portal[data-route-key="documents"] .cp-app-main__inner {
+	padding: 0 !important;
+}
+
+.cp-portal[data-route-key="documents"] .cp-dv,
+.cp-portal[data-route-key="documents"] .cp-dv-sheet,
+.cp-portal[data-route-key="documents"] .cp-dv-panel,
+.cp-portal[data-route-key="documents"] .cp-dv-doc {
+	backdrop-filter: none !important;
+	-webkit-backdrop-filter: none !important;
+}
+
+.cp-portal[data-route-key="documents"] .cp-doc-sign-page-back {
+	display: none;
+}
+
+.cp-portal .cp-dv {
+	width: min(1120px, calc(100% - 48px));
+	margin: 0 auto;
+	padding: 56px 0 90px;
+	color: #191919;
+	background: #fff;
+	font-family: Montserrat, "Segoe UI", system-ui, sans-serif;
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+}
+
+.cp-portal .cp-dv a,
+.cp-portal .cp-dv a:link,
+.cp-portal .cp-dv a:visited,
+.cp-portal .cp-dv a:hover,
+.cp-portal .cp-dv a:active,
+.cp-portal .cp-dv a:focus {
+	color: inherit;
+	font-weight: inherit;
+	text-decoration: none !important;
+	outline: none;
+	box-shadow: none;
+}
+
+.cp-portal .cp-dv p {
+	margin: 0;
+}
+
+.cp-dv-intro,
+.cp-portal .cp-dv.cp-doc-sign-view .cp-dv-intro.cp-doc-sign-header,
+.cp-portal[data-route-key="documents"] .cp-dv .cp-doc-sign-header {
+	display: block;
+	padding: 4px 0 40px;
+	margin-bottom: 0;
+	text-align: left;
+}
+
+.cp-portal .cp-dv .cp-doc-sign-header__info {
+	width: 100%;
+	max-width: none;
+	margin: 0;
+	text-align: left;
+}
+
+.cp-portal .cp-dv-title,
+.cp-portal .cp-dv .cp-page-title,
+.cp-portal[data-route-key="documents"] .cp-dv .cp-doc-sign-header .cp-page-title {
+	margin: 0 !important;
+	font-size: 34px !important;
+	font-weight: 600 !important;
+	letter-spacing: -0.03em;
+	line-height: 1.15;
+	color: #0a0a0a !important;
+	text-align: center !important;
+}
+
+.cp-portal .cp-dv-lead,
+.cp-portal[data-route-key="documents"] .cp-dv .cp-doc-sign-header__meta {
+	margin: 14px 0 0 !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	line-height: 1.5;
+	color: #3d3d3d !important;
+	text-align: center !important;
+}
+
+.cp-dv-sheet {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 36px;
+	background: transparent;
+	border: 0;
+	border-radius: 0;
+	overflow: visible;
+	box-shadow: none;
+}
+
+.cp-dv-doc {
+	position: relative;
+	min-width: 0;
+	padding: 0;
+}
+
+.cp-dv-doc-top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	padding: 0 0 20px;
+	border-bottom: 1px solid #e8eaee;
+}
+
+.cp-dv-from {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-width: 0;
+}
+
+.cp-dv-from b,
+.cp-dv-from img {
+	width: 34px;
+	height: 34px;
+	border-radius: 10px;
+	flex: 0 0 auto;
+	object-fit: cover;
+}
+
+.cp-dv-from b { background: #0a0a0a; }
+
+.cp-dv-from strong {
+	display: block;
+	font-size: 15px;
+	font-weight: 600;
+	letter-spacing: -.02em;
+	color: #0a0a0a;
+}
+
+.cp-dv-from-copy {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-width: 0;
+}
+
+.cp-dv-from small {
+	display: block;
+	font-size: 12px;
+	font-weight: 400;
+	color: #525252;
+}
+
+.cp-dv-meta {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	text-align: right;
+	flex: 0 0 auto;
+}
+
+.cp-dv-meta-copy {
+	min-width: 0;
+}
+
+.cp-dv-meta-kicker,
+.cp-portal .cp-dv .cp-dv-meta-kicker.cp-pill {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	margin: 0 0 8px;
+	padding: 4px 10px;
+	border: 0 !important;
+	border-radius: 999px;
+	background: #0a0a0a;
+	color: #fff !important;
+	font-size: 10px;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.cp-dv-meta-status {
+	display: block;
+	margin: 2px 0 4px;
+	font-size: 16px;
+	font-weight: 600;
+	letter-spacing: -.02em;
+	color: #0a0a0a;
+}
+
+.cp-dv[data-signed="1"] .cp-dv-meta-status {
+	color: #047857;
+}
+
+.cp-dv-meta small {
+	display: block;
+	font-size: 12px;
+	font-weight: 400;
+	color: #525252;
+}
+
+.cp-portal .cp-dv .cp-doc-sign-body {
+	margin: 0;
+	padding: 22px 0 0;
+	background: transparent;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	line-height: 1.7;
+	font-size: 14.5px;
+	color: #191919;
+	overflow-x: clip;
+	overflow-y: visible;
+	overscroll-behavior-x: none;
+	min-width: 0;
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+.cp-portal .cp-dv .cp-doc-sign-body h1,
+.cp-portal .cp-dv .cp-doc-sign-body h2,
+.cp-portal .cp-dv .cp-doc-sign-body h3,
+.cp-portal .cp-dv .cp-doc-sign-body h4 {
+	margin-top: 1.35em;
+	margin-bottom: 0.45em;
+	font-weight: 600;
+	letter-spacing: -.02em;
+	color: #0a0a0a;
+	line-height: 1.25;
+}
+
+.cp-portal .cp-dv .cp-doc-sign-body h1 { font-size: 22px; }
+
+.cp-portal .cp-dv .cp-doc-sign-body h2 { font-size: 18px; }
+
+.cp-portal .cp-dv .cp-doc-sign-body h3,
+.cp-portal .cp-dv .cp-doc-sign-body h4 { font-size: 15px; }
+
+.cp-portal .cp-dv .cp-doc-sign-body h1:first-child,
+.cp-portal .cp-dv .cp-doc-sign-body h2:first-child,
+.cp-portal .cp-dv .cp-doc-sign-body p:first-child {
+	margin-top: 0;
+}
+
+.cp-portal .cp-dv .cp-doc-sign-body p {
+	margin: 0 0 1em 0;
+}
+
+.cp-portal .cp-dv .cp-doc-sign-body ul,
+.cp-portal .cp-dv .cp-doc-sign-body ol {
+	margin: 0 0 1em 1.35em;
+	padding: 0;
+}
+
+.cp-portal .cp-dv .cp-doc-sign-body li + li {
+	margin-top: 0.35em;
+}
+
+.cp-portal .cp-dv .cp-doc-sign-body table {
+	width: 100%;
+	border-collapse: collapse;
+	margin: 1em 0;
+}
+
+.cp-portal .cp-dv .cp-doc-sign-body th,
+.cp-portal .cp-dv .cp-doc-sign-body td {
+	padding: 8px 0;
+	border: 0;
+	border-top: 1px solid #e8eaee;
+	text-align: left;
+	font-size: 13px;
+}
+
+.cp-portal .cp-dv .cp-doc-sign-body th {
+	background: transparent;
+	font-weight: 600;
+	color: #525252;
+}
+
+.cp-portal .cp-dv .cp-dv-panel {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	position: static;
+	width: 100%;
+	box-sizing: border-box;
+	margin: 8px 0 0;
+	padding: 28px 32px 26px;
+	border: 1px solid #e8eaee;
+	border-radius: 16px;
+	background: #fff;
+	color: #0a0a0a;
+	overflow: hidden;
+	box-shadow: none;
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+.cp-dv-panel-head,
+.cp-dv-panel-form {
+	min-width: 0;
+}
+
+.cp-portal .cp-dv .cp-dv-panel--sign {
+	padding: 18px 20px 16px;
+	border: 0;
+	border-radius: 14px;
+	background: #f6f7f8;
+	box-shadow: none;
+}
+
+.cp-portal .cp-dv .cp-dv-panel--sign .cp-dv-panel-head,
+.cp-portal .cp-dv .cp-dv-panel--sign .cp-dv-panel-form {
+	width: 100%;
+	max-width: none;
+	margin-left: 0;
+	margin-right: 0;
+	text-align: left;
+}
+
+.cp-dv-panel-form {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	margin-top: 20px;
+}
+
+.cp-dv-sign-row {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 6px;
+}
+
+.cp-dv-sign-name {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+	padding: 6px 6px 6px 16px;
+	background: #fff;
+	border: 0;
+	border-radius: 12px;
+	box-shadow: none;
+}
+
+.cp-portal .cp-dv .cp-dv-panel--signed {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px 40px;
+	background: #fff;
+	border-color: #e8eaee;
+}
+
+.cp-portal .cp-dv .cp-dv-panel--signed .cp-dv-panel-head {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+
+.cp-dv-signed-mark {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	flex: 0 0 auto;
+	border-radius: 50%;
+	background: #047857;
+	color: #fff;
+}
+
+.cp-portal .cp-dv p.cp-dv-panel-kicker {
+	margin: 0 0 6px !important;
+	font-size: 11px;
+	font-weight: 600;
+	color: #6b7280;
+}
+
+.cp-portal .cp-dv .cp-dv-panel--sign p.cp-dv-panel-kicker {
+	text-align: left;
+	letter-spacing: 0;
+	font-size: 13px;
+	font-weight: 500;
+	text-transform: none;
+}
+
+.cp-portal .cp-dv .cp-dv-panel--signed p.cp-dv-panel-kicker {
+	color: #047857;
+}
+
+.cp-portal .cp-dv .cp-dv-panel .cp-doc-sign-receipt {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: flex-end;
+	gap: 8px 36px;
+	margin: 0;
+	padding: 0;
+	background: transparent;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
+
+.cp-portal .cp-dv .cp-doc-sign-action__title,
+.cp-portal .cp-dv .cp-doc-sign-receipt__title {
+	margin: 0 0 8px 0 !important;
+	font-size: 20px !important;
+	font-weight: 600 !important;
+	letter-spacing: -.03em;
+	line-height: 1.2;
+	color: #0a0a0a !important;
+}
+
+.cp-portal .cp-dv .cp-dv-panel--signed .cp-doc-sign-receipt__title {
+	margin: 0 !important;
+}
+
+.cp-portal .cp-dv .cp-doc-sign-action__sub {
+	margin: 0 !important;
+	max-width: 34em;
+	font-size: 13px !important;
+	font-weight: 400 !important;
+	line-height: 1.55;
+	color: #525252 !important;
+}
+
+.cp-dv-field-label {
+	display: block;
+	margin: 0 0 4px;
+	font-size: 12px;
+	font-weight: 500;
+	color: #6b7280;
+}
+
+.cp-portal .cp-dv .cp-dv-panel--sign .cp-dv-field-label {
+	text-align: left;
+}
+
+.cp-portal .cp-dv .cp-doc-sign-input {
+	display: block;
+	flex: 1 1 auto;
+	width: auto;
+	min-width: 0;
+	min-height: 56px;
+	margin: 0;
+	padding: 10px 4px;
+	font-family: "Segoe Script", "Lucida Handwriting", "Apple Chancery", "Palatino Linotype", Palatino, serif;
+	font-size: 28px;
+	font-weight: 400;
+	font-style: italic;
+	letter-spacing: 0.02em;
+	line-height: 1.3;
+	color: #0a0a0a;
+	background: transparent;
+	border: 0;
+	border-radius: 0;
+	box-sizing: border-box;
+	outline: none;
+	box-shadow: none;
+}
+
+.cp-portal .cp-dv .cp-doc-sign-input:focus,
+.cp-portal .cp-dv .cp-doc-sign-input:focus-visible {
+	border-color: transparent;
+	background: transparent;
+	box-shadow: none;
+	outline: none;
+}
+
+.cp-portal .cp-dv .cp-doc-sign-input:-webkit-autofill,
+.cp-portal .cp-dv .cp-doc-sign-input:-webkit-autofill:hover,
+.cp-portal .cp-dv .cp-doc-sign-input:-webkit-autofill:focus,
+.cp-portal .cp-dv .cp-doc-sign-input:-webkit-autofill:active,
+.cp-portal .cp-dv .cp-doc-sign-input:-internal-autofill-previewed,
+.cp-portal .cp-dv .cp-doc-sign-input:-internal-autofill-selected {
+	-webkit-text-fill-color: #0a0a0a !important;
+	caret-color: #0a0a0a;
+	background-color: #fff !important;
+	background-image: none !important;
+	-webkit-box-shadow: 0 0 0 1000px #fff inset !important;
+	box-shadow: 0 0 0 1000px #fff inset !important;
+	transition: background-color 99999s ease-out 0s;
+	filter: none;
+}
+
+.cp-portal .cp-dv .cp-dv-sign-name:has(:-webkit-autofill),
+.cp-portal .cp-dv .cp-dv-sign-name:has(:-internal-autofill-selected) {
+	background: #fff;
+	box-shadow: none;
+}
+
+.cp-portal .cp-dv .cp-doc-sign-input::placeholder {
+	color: #c5c9d0;
+	font-style: italic;
+	font-weight: 400;
+}
+
+.cp-portal .cp-dv .cp-doc-sign-confirm {
+	margin: 2px 0 0;
+	display: flex;
+	align-items: flex-start;
+	justify-content: flex-start;
+	gap: 10px;
+	min-height: 0;
+	max-width: 36rem;
+	text-align: left;
+}
+
+.cp-portal .cp-dv .cp-doc-sign-confirm input[type="checkbox"] {
+	margin-top: 2px;
+	width: 16px;
+	height: 16px;
+	flex-shrink: 0;
+	accent-color: #2563eb;
+	cursor: pointer;
+}
+
+.cp-portal .cp-dv .cp-doc-sign-confirm label {
+	font-size: 13px;
+	font-weight: 400;
+	color: #3d3d3d;
+	line-height: 1.45;
+	cursor: pointer;
+	user-select: none;
+	flex: 1;
+	min-width: 0;
+}
+
+.cp-portal .cp-dv .cp-doc-sign-submit,
+.cp-portal .cp-dv .cp-doc-sign-submit:hover,
+.cp-portal .cp-dv .cp-doc-sign-submit:focus,
+.cp-portal .cp-dv .cp-doc-sign-submit:focus-visible {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	align-self: center;
+	flex: 0 0 auto;
+	width: auto !important;
+	min-width: 0;
+	min-height: 44px !important;
+	margin: 0 !important;
+	padding: 0 24px !important;
+	border: 0 !important;
+	border-radius: 999px !important;
+	background: #2563eb !important;
+	box-shadow: none !important;
+	color: #fff !important;
+	font: inherit !important;
+	font-size: 14px !important;
+	font-weight: 700 !important;
+	line-height: 1.2 !important;
+	cursor: pointer;
+}
+
+.cp-portal .cp-dv .cp-doc-sign-submit:hover,
+.cp-portal .cp-dv .cp-doc-sign-submit:focus-visible {
+	background: #1d4ed8 !important;
+}
+
+.cp-portal .cp-dv .cp-doc-sign-submit:disabled {
+	opacity: .38;
+	cursor: not-allowed;
+}
+
+.cp-portal .cp-dv .cp-doc-sign-msg {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	font-size: 13px;
+	font-weight: 600;
+	display: none;
+}
+
+.cp-portal .cp-dv .cp-doc-sign-msg--error {
+	display: block;
+	color: #b91c1c;
+}
+
+.cp-portal .cp-dv .cp-doc-sign-msg--success {
+	display: block;
+	color: #047857;
+}
+
+.cp-portal .cp-dv .cp-doc-sign-receipt__detail {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: flex-start;
+	gap: 3px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 12px;
+	color: #6b7280;
+	line-height: 1.4;
+}
+
+.cp-portal .cp-dv .cp-doc-sign-receipt__detail span {
+	font-weight: 500;
+}
+
+.cp-portal .cp-dv .cp-doc-sign-receipt__detail b,
+.cp-portal .cp-dv .cp-doc-sign-receipt__detail strong {
+	font-size: 14px;
+	font-weight: 600;
+	color: #0a0a0a;
+	text-align: left;
+}
+
+.cp-portal .cp-dv p.cp-dv-foot,
+.cp-portal .cp-dv-foot {
+	margin: 28px 0 0 !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	color: #525252 !important;
+	text-align: center;
+}
+
+.cp-portal .cp-dv-foot a,
+.cp-portal .cp-dv-foot a:link,
+.cp-portal .cp-dv-foot a:visited,
+.cp-portal .cp-dv-foot a:active {
+	padding: 2px 6px;
+	margin: 0 -6px;
+	border-radius: 6px;
+	font-weight: 500 !important;
+	color: #0a0a0a !important;
+	text-decoration: none !important;
+}
+
+.cp-portal .cp-dv-foot a:hover,
+.cp-portal .cp-dv-foot a:focus-visible {
+	background: #f4f5f7;
+	outline: 2px solid #1d4ed8;
+	outline-offset: 2px;
+}
+
+.cp-dv-panel-head__copy {
+	min-width: 0;
+}
+
+.cp-portal .cp-dv a.cp-dv-dl {
+	display: none;
+}
+
+@media (max-width: 860px) {
+
+	.cp-portal[data-route-key="documents"] .cp-app-header--exit {
+		grid-template-columns: 1fr auto;
+		align-items: center;
+	}
+
+	.cp-portal[data-route-key="documents"] .cp-app-header__exit-title {
+		display: none;
+	}
+
+	.cp-portal[data-route-key="documents"] .cp-app-header__exit-actions {
+		display: none;
+	}
+
+	.cp-portal .cp-dv .cp-dv-panel--sign,
+	.cp-portal .cp-dv .cp-dv-panel--signed {
+		position: relative;
+	}
+
+	.cp-portal .cp-dv a.cp-dv-dl,
+	.cp-portal .cp-dv a.cp-dv-dl:link,
+	.cp-portal .cp-dv a.cp-dv-dl:visited,
+	.cp-portal .cp-dv a.cp-dv-dl:hover,
+	.cp-portal .cp-dv a.cp-dv-dl:focus-visible {
+		display: inline-grid !important;
+		place-items: center;
+		position: absolute;
+		top: 12px;
+		right: 12px;
+		z-index: 1;
+		width: 32px !important;
+		height: 32px !important;
+		min-width: 32px !important;
+		min-height: 32px !important;
+		margin: 0 !important;
+		padding: 0 !important;
+		border: 0 !important;
+		border-radius: 10px !important;
+		background: #e8eaee !important;
+		box-shadow: none !important;
+		color: #0a0a0a !important;
+		outline: none !important;
+		text-decoration: none !important;
+	}
+
+	.cp-portal .cp-dv a.cp-dv-dl svg {
+		width: 16px;
+		height: 16px;
+	}
+
+	.cp-portal .cp-dv .cp-dv-panel--sign .cp-dv-panel-head {
+		padding-right: 44px;
+	}
+
+	.cp-portal .cp-dv .cp-dv-panel--signed .cp-dv-panel-head {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 8px;
+		padding: 0 44px 0 0;
+		text-align: left;
+	}
+
+	.cp-portal .cp-dv .cp-dv-panel--signed .cp-dv-signed-mark {
+		position: static;
+		width: 28px;
+		height: 28px;
+	}
+
+	.cp-portal .cp-dv .cp-dv-panel--signed .cp-dv-signed-mark svg {
+		width: 14px;
+		height: 14px;
+	}
+
+	.cp-portal .cp-dv .cp-dv-panel--signed p.cp-dv-panel-kicker {
+		display: none;
+	}
+
+	.cp-portal .cp-dv .cp-dv-panel--signed .cp-doc-sign-receipt__title {
+		text-align: left;
+		font-size: 16px !important;
+		font-weight: 600 !important;
+		letter-spacing: -0.02em;
+		line-height: 1.25;
+	}
+
+	.cp-portal .cp-dv .cp-dv-panel--signed .cp-doc-sign-receipt {
+		justify-content: flex-start;
+		width: 100%;
+		margin: 0;
+		padding-top: 12px;
+		border-top: 1px solid #e5e7eb;
+		gap: 10px 28px;
+	}
+
+	.cp-portal .cp-dv .cp-dv-panel--signed .cp-doc-sign-receipt__detail,
+	.cp-portal .cp-dv .cp-dv-panel--signed .cp-doc-sign-receipt__detail b,
+	.cp-portal .cp-dv .cp-dv-panel--signed .cp-doc-sign-receipt__detail strong {
+		align-items: flex-start;
+		text-align: left;
+	}
+
+	.cp-portal .cp-dv {
+		width: 100%;
+		max-width: 100%;
+		padding: 28px 16px 96px;
+		overflow-x: clip;
+		overscroll-behavior-x: none;
+		touch-action: pan-y;
+	}
+
+	.cp-dv-sheet,
+	.cp-dv-doc,
+	.cp-portal .cp-dv .cp-doc-sign-body {
+		max-width: 100%;
+		overflow-x: clip;
+		overscroll-behavior-x: none;
+	}
+
+	.cp-dv-sign-name {
+		flex-direction: column;
+		align-items: stretch;
+		max-width: 100%;
+	}
+
+	.cp-portal .cp-dv .cp-doc-sign-input {
+		width: 100%;
+		max-width: 100%;
+	}
+
+	.cp-dv-intro,
+	.cp-portal .cp-dv.cp-doc-sign-view .cp-dv-intro.cp-doc-sign-header,
+	.cp-portal[data-route-key="documents"] .cp-dv .cp-doc-sign-header {
+		padding: 16px 0 40px;
+	}
+
+	.cp-portal .cp-dv-lead {
+		margin-top: 12px !important;
+	}
+
+	.cp-portal .cp-dv-title,
+	.cp-portal .cp-dv .cp-page-title {
+		font-size: 26px !important;
+	}
+
+	.cp-dv-from {
+		display: none;
+	}
+
+	.cp-dv-meta {
+		flex: 1 1 auto;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		width: 100%;
+		text-align: left;
+	}
+
+	.cp-dv-meta-copy {
+		order: 1;
+	}
+
+	.cp-dv-meta-kicker,
+	.cp-portal .cp-dv .cp-dv-meta-kicker.cp-pill {
+		order: 2;
+		margin: 0;
+		flex: 0 0 auto;
+	}
+
+	.cp-dv-sheet {
+		gap: 22px;
+	}
+
+	.cp-portal .cp-dv .cp-dv-panel {
+		padding: 22px 18px 20px;
+	}
+
+	.cp-portal .cp-dv .cp-dv-panel--sign {
+		padding: 18px 16px 16px;
+	}
+
+	.cp-portal .cp-dv .cp-dv-panel--signed {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 12px;
+		padding: 14px 14px 16px;
+		background: #f6f7f8;
+		border: 0;
+	}
+
+	.cp-portal .cp-dv .cp-dv-panel .cp-doc-sign-receipt {
+		justify-content: flex-start;
+	}
+}
+
+@media print {
+
+	.cp-dv-panel,
+	.cp-dv-foot,
+	.cp-dv-intro,
+	.cp-doc-sign-page-back { display: none !important; }
+
+	.cp-dv-sheet {
+		display: block;
+		border: 0;
+		box-shadow: none;
+	}
+
+	.cp-dv-doc { padding: 0; }
+}
+
+.cp-portal.cp-portal--pwa-surface[data-route-key="documents"] .cp-app-header--exit {
+	grid-template-columns: 1fr auto;
+	align-items: center;
+	padding: env(safe-area-inset-top, 0px) 12px 0;
+}
+
+.cp-portal.cp-portal--pwa-surface[data-route-key="documents"] .cp-app-header__exit-title {
+	display: none;
+}
+
+.cp-portal.cp-portal--pwa-surface[data-route-key="documents"] .cp-app-header__exit-actions {
+	display: none;
+}
+
+.cp-portal.cp-portal--pwa-surface[data-route-key="documents"] .cp-dv .cp-dv-panel--sign,
+.cp-portal.cp-portal--pwa-surface[data-route-key="documents"] .cp-dv .cp-dv-panel--signed {
+	position: relative;
+}
+
+.cp-portal.cp-portal--pwa-surface[data-route-key="documents"] .cp-dv a.cp-dv-dl,
+.cp-portal.cp-portal--pwa-surface[data-route-key="documents"] .cp-dv a.cp-dv-dl:link,
+.cp-portal.cp-portal--pwa-surface[data-route-key="documents"] .cp-dv a.cp-dv-dl:visited,
+.cp-portal.cp-portal--pwa-surface[data-route-key="documents"] .cp-dv a.cp-dv-dl:hover,
+.cp-portal.cp-portal--pwa-surface[data-route-key="documents"] .cp-dv a.cp-dv-dl:focus-visible {
+	display: inline-grid !important;
+	place-items: center;
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	z-index: 1;
+	width: 32px !important;
+	height: 32px !important;
+	min-width: 32px !important;
+	min-height: 32px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: 10px !important;
+	background: #e8eaee !important;
+	box-shadow: none !important;
+	color: #0a0a0a !important;
+	outline: none !important;
+	text-decoration: none !important;
+}
+
+.cp-portal.cp-portal--pwa-surface[data-route-key="documents"] .cp-dv a.cp-dv-dl svg {
+	width: 16px;
+	height: 16px;
+}
+
+.cp-portal.cp-portal--pwa-surface[data-route-key="documents"] .cp-dv .cp-dv-panel--sign .cp-dv-panel-head {
+	padding-right: 44px;
+}
+
+.cp-portal.cp-portal--pwa-surface[data-route-key="documents"] .cp-dv .cp-dv-panel--signed {
+	gap: 12px;
+	padding: 14px 14px 16px;
+	background: #f6f7f8;
+	border: 0;
+}
+
+.cp-portal.cp-portal--pwa-surface[data-route-key="documents"] .cp-dv .cp-dv-panel--signed .cp-dv-panel-head {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 8px;
+	padding: 0 44px 0 0;
+	text-align: left;
+}
+
+.cp-portal.cp-portal--pwa-surface[data-route-key="documents"] .cp-dv .cp-dv-panel--signed .cp-dv-signed-mark {
+	position: static;
+	width: 28px;
+	height: 28px;
+}
+
+.cp-portal.cp-portal--pwa-surface[data-route-key="documents"] .cp-dv .cp-dv-panel--signed .cp-dv-signed-mark svg {
+	width: 14px;
+	height: 14px;
+}
+
+.cp-portal.cp-portal--pwa-surface[data-route-key="documents"] .cp-dv .cp-dv-panel--signed p.cp-dv-panel-kicker {
+	display: none;
+}
+
+.cp-portal.cp-portal--pwa-surface[data-route-key="documents"] .cp-dv .cp-dv-panel--signed .cp-doc-sign-receipt__title {
+	text-align: left;
+	font-size: 16px !important;
+	font-weight: 600 !important;
+	letter-spacing: -0.02em;
+	line-height: 1.25;
+}
+
+.cp-portal.cp-portal--pwa-surface[data-route-key="documents"] .cp-dv .cp-dv-panel--signed .cp-doc-sign-receipt {
+	justify-content: flex-start;
+	width: 100%;
+	margin: 0;
+	padding-top: 12px;
+	border-top: 1px solid #e5e7eb;
+	gap: 10px 28px;
+}
+
+.cp-portal.cp-portal--pwa-surface[data-route-key="documents"] .cp-dv .cp-dv-panel--signed .cp-doc-sign-receipt__detail,
+.cp-portal.cp-portal--pwa-surface[data-route-key="documents"] .cp-dv .cp-dv-panel--signed .cp-doc-sign-receipt__detail b,
+.cp-portal.cp-portal--pwa-surface[data-route-key="documents"] .cp-dv .cp-dv-panel--signed .cp-doc-sign-receipt__detail strong {
+	align-items: flex-start;
+	text-align: left;
+}
+
+.cp-portal.cp-portal--pwa-surface[data-route-key="documents"] .cp-dv {
+	width: 100%;
+	max-width: none;
+	margin: 0;
+	box-sizing: border-box;
+}

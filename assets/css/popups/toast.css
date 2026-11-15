@@ -1,0 +1,298 @@
+.cp-portal-toast-host {
+	position: fixed;
+	top: 44px;
+	right: 24px;
+	left: auto;
+	z-index: 100100;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 8px;
+	pointer-events: none;
+	width: max-content;
+	max-width: min(440px, calc(100vw - 48px));
+}
+
+body.cp-admin-portal .cp-portal-toast-host {
+	top: calc(var(--cpa-header-height, 56px) + 12px);
+	right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.cp-portal-toast {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 12px 16px;
+	border-radius: var(--ds-popup-radius, var(--crm-radius-md, 8px));
+	font-family: 'Montserrat', var(--cpa-font-body), system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+	font-size: var(--crm-text-base, 13px);
+	line-height: 1.45;
+	color: #fff;
+	box-shadow: var(--ds-popup-shadow, var(--crm-shadow-overlay, 0 8px 28px rgba(0, 0, 0, 0.18)));
+	pointer-events: auto;
+	opacity: 0;
+	transform: translateY(-10px);
+	transition: opacity 0.25s ease, transform 0.25s ease;
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+.cp-portal-toast.is-visible {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.cp-portal-toast--success {
+	background: var(--cpa-success, #16a34a);
+}
+
+.cp-portal-toast--destructive {
+	background: var(--cpa-danger, #dc2626);
+}
+
+.cp-portal-toast--error {
+	background: var(--cpa-card-bg, #fff);
+	color: var(--cpa-text, #0a0a0a);
+	border: 1px solid var(--cpa-danger, #dc2626);
+	box-shadow: var(--crm-shadow-panel, 0 4px 12px rgba(0, 0, 0, 0.08));
+}
+
+.cp-portal-toast--error .cp-portal-toast__icon {
+	color: var(--cpa-danger, #dc2626);
+}
+
+.cp-portal-toast--info {
+	background: #2563eb;
+}
+
+.cp-portal-toast--warning {
+	background: #d97706;
+}
+
+.cp-portal-toast__icon {
+	flex-shrink: 0;
+	font-size: 16px;
+	line-height: 1;
+	margin-top: 1px;
+}
+
+.cp-portal-toast__body {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.cp-portal-toast__title {
+	font-weight: 700;
+	font-size: var(--crm-text-base, 13px);
+}
+
+.cp-portal-toast__message {
+	font-weight: 500;
+	font-size: var(--crm-text-base, 13px);
+	opacity: 0.92;
+}
+
+.cp-portal-toast--error .cp-portal-toast__message {
+	opacity: 1;
+	color: var(--cpa-text-body, #404040);
+}
+
+.cp-portal-toast__suggestion {
+	font-size: var(--crm-text-md, 14px);
+	font-weight: 600;
+	margin-top: 2px;
+	opacity: 0.85;
+}
+
+.cp-portal-toast--error .cp-portal-toast__suggestion {
+	opacity: 1;
+	color: var(--cpa-text-muted, #525252);
+}
+
+.cp-portal-toast__close {
+	flex-shrink: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 32px;
+	min-height: 32px;
+	margin: -6px -4px -6px 0;
+	padding: 0;
+	background: none;
+	border: none;
+	color: inherit;
+	font-size: 20px;
+	line-height: 1;
+	cursor: pointer;
+	border-radius: var(--cpa-btn-radius, 8px);
+	opacity: 0.75;
+	transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.cp-portal-toast__close:hover {
+	opacity: 1;
+}
+
+.cp-portal-toast__close:focus {
+	outline: none;
+}
+
+.cp-portal-toast__close:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+	opacity: 1;
+}
+
+.cp-portal-toast--error .cp-portal-toast__close {
+	color: var(--cpa-text-muted, #525252);
+}
+
+.cp-portal-toast--has-action {
+	position: relative;
+	overflow: hidden;
+	padding-bottom: 16px;
+}
+
+.cp-portal-toast__actions {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	margin-top: 4px;
+}
+
+.cp-portal-toast__action {
+	min-height: 32px;
+	padding: 0 18px;
+	border: 0;
+	border-radius: 999px;
+	background: #fff;
+	color: #0a0a0a;
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.cp-portal-toast__action:hover {
+	background: #f5f5f5;
+}
+
+.cp-portal-toast__action:focus-visible {
+	outline: 2px solid #0a0a0a;
+	outline-offset: 2px;
+}
+
+.cp-portal-toast__action:disabled {
+	opacity: 0.6;
+	cursor: default;
+}
+
+.cp-portal-toast__count {
+	min-width: 1ch;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+.cp-portal-toast__bar {
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	width: 100%;
+	height: 4px;
+	background: #fff;
+	transform-origin: left center;
+	animation: cp-toast-countdown linear forwards;
+}
+
+.cp-portal-toast.is-paused .cp-portal-toast__bar {
+	animation-play-state: paused;
+}
+
+@keyframes cp-toast-countdown {
+
+	from {
+		transform: scaleX(1);
+	}
+
+	to {
+		transform: scaleX(0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.cp-portal-toast__bar {
+		animation: none;
+	}
+}
+
+.cp-portal-toast-host--bottom,
+body.cp-admin-portal .cp-portal-toast-host--bottom {
+	top: auto;
+	right: auto;
+	bottom: 24px;
+	left: 24px;
+	align-items: flex-start;
+}
+
+.cp-portal-toast-host--bottom .cp-portal-toast {
+	transform: translateY(10px);
+}
+
+.cp-portal-toast-host--bottom .cp-portal-toast.is-visible {
+	transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+
+	.cp-portal-toast-host--bottom,
+	body.cp-admin-portal .cp-portal-toast-host--bottom {
+		right: max(12px, env(safe-area-inset-right, 0px));
+		bottom: var(--cpa-dock-clearance, max(12px, env(safe-area-inset-bottom, 0px)));
+		left: max(12px, env(safe-area-inset-left, 0px));
+		width: auto;
+		max-width: none;
+	}
+
+	.cp-portal-toast-host--bottom .cp-portal-toast {
+		width: 100%;
+	}
+}
+
+@media (max-width: 1024px) {
+
+	.cp-portal-toast__close {
+		min-width: 44px;
+		min-height: 44px;
+	}
+
+	:where(body.cp-admin-portal) .cp-portal-toast-host {
+		z-index: 10500;
+	}
+}
+
+@media (max-width: 600px) {
+
+	.cp-portal-toast-host {
+		left: max(12px, env(safe-area-inset-left, 0px));
+		right: max(12px, env(safe-area-inset-right, 0px));
+		max-width: none;
+		width: auto;
+	}
+}
+
+html.cp-has-toast .updated.cp-pe-notice,
+html.cp-has-toast .updated.cp-se-notice,
+html.cp-has-toast .cp-appt-types-notice,
+html.cp-has-toast .cp-pf-notice,
+html.cp-has-toast .cp-doc-toast,
+html.cp-has-toast .cp-ls-toast,
+html.cp-has-toast .cp-wf-notice,
+html.cp-has-toast .cp-wfb-notice,
+html.cp-has-toast .cps-save-notice,
+html.cp-has-toast .cp-ec-save-notice,
+html.cp-has-toast .cp-admin-portal-content .notice.notice-success:not(.cp-keep-notice) {
+	display: none !important;
+}

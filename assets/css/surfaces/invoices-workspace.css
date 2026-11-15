@@ -1,0 +1,83 @@
+.cp-ws-row--invoice .cp-ws-row__amount {
+	flex-shrink: 0;
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 1.35;
+	color: var(--cpa-text, #0f172a);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.cp-ws-row--invoice .cp-ws-row__datecol--year {
+	gap: 0;
+	line-height: 1;
+}
+
+.cp-ws-row--invoice .cp-ws-row__year {
+	margin-top: 1px;
+	font-size: 10px;
+	font-weight: 600;
+	color: #5f6774;
+	letter-spacing: 0.03em;
+}
+
+.cp-ws-row--invoice .cp-ws-row__datecol--nodate .cp-ws-row__dom {
+	font-weight: 500;
+	color: #5f6774;
+}
+
+.cp-ws-row--invoice .cp-ws-row__time--danger {
+	font-weight: 600;
+	color: #b91c1c;
+}
+
+.cp-ws-row--invoice .cp-ws-row__time--ok {
+	color: #166534;
+}
+
+body.cp-admin-portal.cp-admin-portal--invoices .cp-ws-main__scroll:has(.cp-ws-invd) {
+	background: #e8eaed;
+}
+
+.cp-ws-invd {
+	padding: 24px 24px 48px;
+	box-sizing: border-box;
+}
+
+.cp-ws-invd__missing {
+	margin: 24px;
+	font-size: 14px;
+	color: #111827;
+}
+
+.cp-ws-invd__stage {
+	overflow: hidden;
+}
+
+.cp-ws-invd__paper {
+	--cp-inv-sheet-scale: 1;
+	--cp-inv-sheet-h: 1056px;
+	width: calc(816px * var(--cp-inv-sheet-scale));
+	height: calc(var(--cp-inv-sheet-h) * var(--cp-inv-sheet-scale));
+	margin: 0 auto;
+	overflow: hidden;
+	border-radius: calc(16px * var(--cp-inv-sheet-scale));
+}
+
+.cp-ws-invd__frame {
+	display: block;
+	width: 816px;
+	height: var(--cp-inv-sheet-h);
+	margin: 0;
+	background: transparent;
+	border: 0;
+	transform: scale(var(--cp-inv-sheet-scale));
+	transform-origin: 0 0;
+}
+
+@media (max-width: 640px) {
+
+	.cp-ws-invd {
+		padding: 12px 12px 32px;
+	}
+}

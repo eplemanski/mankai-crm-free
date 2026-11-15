@@ -1,0 +1,90 @@
+.cp-doc-manage-page,
+.cp-session-delete-confirm-page,
+.cp-inv-detail,
+.cp-ap-action-request-add-page,
+.cp-qv-admin-page,
+.cp-up-profile {
+	--cp-sp-box-max: 1440px;
+	--cp-sp-box-inner-pad: var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px));
+	--cp-sp-section-gap: clamp(14px, 1vw, 20px);
+}
+
+body.cp-admin-portal .cp-admin-portal-content .cp-admin-wrap.cp-doc-manage-page,
+body.cp-admin-portal .cp-admin-portal-content .cp-admin-wrap.cp-session-delete-confirm-page,
+body.cp-admin-portal .cp-admin-portal-content .cp-admin-wrap.cp-inv-detail,
+body.cp-admin-portal .cp-admin-portal-content .cp-admin-wrap.cp-ap-action-request-add-page,
+body.cp-admin-portal .cp-admin-portal-content .cp-admin-wrap.cp-qv-admin-page,
+body.cp-admin-portal .cp-admin-portal-content .cp-admin-wrap.cp-up-profile,
+body.cp-admin-portal .cp-admin-portal-content .cp-doc-manage-page,
+body.cp-admin-portal .cp-admin-portal-content .cp-session-delete-confirm-page,
+body.cp-admin-portal .cp-admin-portal-content .cp-inv-detail,
+body.cp-admin-portal .cp-admin-portal-content .cp-ap-action-request-add-page,
+body.cp-admin-portal .cp-admin-portal-content .cp-qv-admin-page,
+body.cp-admin-portal .cp-admin-portal-content .cp-up-profile {
+	max-width: var(--cp-sp-box-max) !important;
+	width: 100% !important;
+	margin: 0 auto !important;
+	padding: clamp(14px, 1.2vw, 22px) var(--cp-sp-box-inner-pad) clamp(18px, 1.4vw, 28px) !important;
+	box-sizing: border-box;
+	background: transparent !important;
+	color: var(--ds-text, #0f172a);
+	font-family: 'Montserrat', var(--cpa-font-body), system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+body.wp-admin .wrap.cp-doc-manage-page,
+body.wp-admin .wrap.cp-session-delete-confirm-page,
+body.wp-admin .wrap.cp-inv-detail,
+body.wp-admin .wrap.cp-ap-action-request-add-page,
+body.wp-admin .wrap.cp-qv-admin-page,
+body.wp-admin .wrap.cp-up-profile {
+	max-width: var(--cp-sp-box-max);
+	width: 100%;
+	margin: 0 auto;
+	padding: 20px var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px)) 32px;
+	background: var(--ds-surface-page, #f5f6f8);
+	color: var(--ds-text, #0f172a);
+	box-sizing: border-box;
+	font-family: 'Montserrat', var(--cpa-font-body), system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+body .cp-doc-manage-page > * + *,
+body .cp-session-delete-confirm-page > * + *,
+body .cp-inv-detail > * + *,
+body .cp-ap-action-request-add-page > * + *,
+body .cp-qv-admin-page > * + *,
+body .cp-up-profile > * + * {
+	margin-top: var(--cp-sp-section-gap);
+}
+
+body.cp-admin-portal.cp-admin-portal--users .cp-admin-portal-content .cp-sv-wrap.cp-sv-view.cp-lead-profile,
+body.wp-admin .wrap.cp-sv-wrap.cp-sv-view.cp-lead-profile {
+	--cp-sp-box-max: 1440px;
+	--cp-sp-box-inner-pad: var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px));
+	--cp-sp-section-gap: clamp(14px, 1vw, 20px);
+}
+
+body.cp-admin-portal.cp-admin-portal--users .cp-admin-portal-content .cp-sv-wrap.cp-sv-view.cp-lead-profile {
+	max-width: var(--cp-sp-box-max) !important;
+	width: 100% !important;
+	margin: 0 auto !important;
+	padding: clamp(14px, 1.2vw, 22px) var(--cp-sp-box-inner-pad) clamp(18px, 1.4vw, 28px) !important;
+	box-sizing: border-box;
+	background: transparent !important;
+	color: var(--ds-text, #0f172a);
+	font-family: 'Montserrat', var(--cpa-font-body), system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+body.wp-admin .wrap.cp-sv-wrap.cp-sv-view.cp-lead-profile {
+	max-width: var(--cp-sp-box-max);
+	width: 100%;
+	margin: 0 auto;
+	padding: 20px var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px)) 32px;
+	background: var(--ds-surface-page, #f5f6f8);
+	color: var(--ds-text, #0f172a);
+	box-sizing: border-box;
+	font-family: 'Montserrat', var(--cpa-font-body), system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+body .cp-sv-wrap.cp-sv-view.cp-lead-profile > * + * {
+	margin-top: var(--cp-sp-section-gap);
+}

@@ -1,0 +1,1 @@
+import{a as d}from"./chunk-4ZR7AOYI.js";import{b as o}from"./chunk-2DVFZMH7.js";function p(r){return!!r&&!r.ok&&!!r.error&&r.error.code==="forbidden"}function a(r,i,n){let e=i.error.message,t=n==="die"?o("div",{class:"wp-die-message"},e):o("div",{class:"cp-admin-card"},o("p",null,e));return d(r.root).append(t),t}export{p as a,a as b};

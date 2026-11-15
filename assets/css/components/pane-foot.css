@@ -1,0 +1,71 @@
+.cp-pane-foot-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+.cp-pane-foot-left {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+}
+
+.cp-pane-iconbtn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border: 1px solid #e2e8f0;
+	border-radius: 9999px;
+	background: #fff;
+	color: #334155;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cp-pane-iconbtn:hover {
+	background: #f1f5f9;
+	border-color: #cbd5e1;
+	color: #0f172a;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+.cp-pane-iconbtn:focus-visible {
+	outline: 2px solid #2563eb;
+	outline-offset: 2px;
+}
+
+.cp-pane-iconbtn.is-on {
+	background: #eff6ff;
+	border-color: #93c5fd;
+	color: #1d4ed8;
+}
+
+.cp-pane-iconbtn.is-busy,
+.cp-pane-iconbtn.is-sent,
+.cp-pane-iconbtn:disabled {
+	opacity: 0.72;
+	cursor: default;
+	box-shadow: none;
+}
+
+.cp-pane-iconbtn svg {
+	display: block;
+}
+
+.cp-pane-iconbtn--danger {
+	border-color: #fca5a5;
+	color: #b91c1c;
+}
+
+.cp-pane-iconbtn--danger:hover {
+	border-color: #f87171;
+	background: #f3f4f6;
+	color: #991b1b;
+}

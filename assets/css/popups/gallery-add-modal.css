@@ -1,0 +1,85 @@
+.cp-gal-new-steps {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	margin: 4px 0 20px;
+	padding: 0;
+	list-style: none;
+}
+
+.cp-gal-new-steps__item {
+	display: flex;
+	gap: 14px;
+	align-items: flex-start;
+	margin: 0;
+}
+
+.cp-gal-new-steps__num {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	font-size: 0.9375rem;
+	font-weight: 700;
+	line-height: 1;
+	color: #fff;
+	background: #3b82f6;
+	border-radius: 50%;
+}
+
+.cp-gal-new-steps__text {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+	padding-top: 1px;
+}
+
+.cp-gal-new-steps__title {
+	font-size: 0.9375rem;
+	font-weight: 650;
+	line-height: 1.35;
+	color: #0a0a0a;
+}
+
+.cp-gal-new-steps__hint {
+	font-size: 0.875rem;
+	line-height: 1.45;
+	color: #525252;
+}
+
+.cp-gal-new-form {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: 18px;
+	min-height: 0;
+}
+
+.cp-gal-new-form__title {
+	flex: 0 0 auto;
+}
+
+.cp-gal-new-form__client {
+	--cpk-min: auto;
+	--cpk-results-min: 7.5rem;
+
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+}
+
+.cp-gal-new-form__client > .crm-field__hint {
+	flex: 0 0 auto;
+	margin-top: 8px;
+}
+
+.cp-gal-new-form__error {
+	margin: 2px 0 0;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.4;
+	color: #b91c1c;
+}

@@ -1,0 +1,49 @@
+body.cp-admin-portal.cp-admin-portal--website-testimonials .cp-admin-portal-content {
+	background: var(--cp-sv-page-bg, #e8edf3);
+	font-family: var(--cpa-font-body, Montserrat, "Segoe UI", system-ui, sans-serif);
+}
+
+body.cp-admin-portal.cp-admin-portal--website-testimonials .mk-theme-cpt-wrap--website-testimonials *:not(.dashicons):not(.dashicons-before) {
+	font-family: inherit;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-testimonials .mk-theme-cpt-wrap--website-testimonials .crm-empty.crm-empty--ap-list {
+	margin-top: var(--cpa-card-stack-gap, 16px);
+	border: 1px solid var(--cp-sv-border-strong, #64748b);
+	border-radius: var(--cpa-card-radius, var(--crm-radius-md, 8px));
+	background: var(--cpa-card-bg, var(--cp-sv-surface-card, #fff));
+	box-shadow: var(--crm-shadow-card, none);
+	padding: clamp(16px, 3vw, 28px) var(--cpa-card-body-pad-x, 16px);
+	box-sizing: border-box;
+	max-width: 100%;
+	text-align: center;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-testimonials .mk-theme-cpt-wrap--website-testimonials .crm-empty.crm-empty--ap-list .crm-empty__title {
+	color: var(--cp-sv-text-1, var(--cpa-text, #0a0a0a));
+}
+
+body.cp-admin-portal.cp-admin-portal--website-testimonials .mk-theme-cpt-wrap--website-testimonials .crm-empty.crm-empty--ap-list .crm-empty__text {
+	color: var(--cp-sv-text-3, var(--cpa-text-muted, #525252));
+}
+
+body.cp-admin-portal.cp-admin-portal--website-testimonials .mk-theme-cpt-wrap--website-testimonials .crm-page-head.cp-ap-list-page-head .crm-page-head__title {
+	color: var(--cp-sv-text-1, var(--cpa-text, #0a0a0a));
+	letter-spacing: -0.02em;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-testimonials .mk-theme-cpt-wrap--website-testimonials .crm-page-head.cp-ap-list-page-head .crm-page-head__subtitle {
+	color: var(--cp-sv-text-3, var(--cpa-text-muted, #525252));
+	margin: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--website-testimonials .cp-testimonials-list-head--portal-shell .cp-ap-list-title-line {
+	min-height: 0;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar.cp-ap-context-command-bar--website-testimonials-hub .cp-testimonials-shell-heading-row {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+}

@@ -1,0 +1,1 @@
+import{b as o}from"./chunk-2DVFZMH7.js";function a(l,...n){return o("td",{class:l.cls||null,"data-label":l.label||null,colspan:l.colspan||null},n)}function c(l,...n){return o("th",{scope:"col",class:l||null},n)}export{a,c as b};

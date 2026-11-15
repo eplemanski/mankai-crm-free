@@ -1,0 +1,251 @@
+:root {
+
+	--cp-cal-ov-panel-width: min(100%, 380px);
+	--cp-cal-ov-panel-z: 100058;
+	--cp-cal-ov-panel-z-portal: 500016;
+	--cp-cal-ov-panel-shadow: var(--cp-shell-slide-edge-shadow, -4px 0 20px rgba(0, 0, 0, 0.1));
+
+	--cp-cal-ov-modal-z: 100060;
+	--cp-cal-ov-modal-z-portal: 500020;
+	--cp-cal-ov-modal-radius: var(--ds-popup-radius, 14px);
+	--cp-cal-ov-modal-max-width: min(96vw, 480px);
+
+	--cp-cal-ov-layer-z: 100059;
+	--cp-cal-ov-layer-z-portal: 500017;
+
+	--cp-cal-ov-backdrop-color: rgba(15, 23, 42, 0.45);
+}
+
+body.cp-admin-portal:not(.cp-admin-portal--mobile-surface) .cp-cal-panel__body,
+body.cp-admin-portal:not(.cp-admin-portal--mobile-surface) .cp-cal-panel__body--detail {
+	font-family: 'Montserrat', var(--cpa-font-body), system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+body.cp-admin-portal:not(.cp-admin-portal--mobile-surface) .cp-cal-modal__body {
+	font-family: 'Montserrat', var(--cpa-font-body), system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+body.cp-admin-portal .cp-cal-modal__content {
+	justify-content: flex-start !important;
+}
+
+body.cp-admin-portal .cp-cal-panel--avail .cp-cal-panel__body.cp-shell-popup__body {
+	padding: 16px 20px 20px !important;
+}
+
+body.cp-admin-portal .cp-cal-panel--avail .cp-cal-panel__header.cp-shell-popup__header {
+	padding: 14px 20px !important;
+}
+
+body.cp-admin-portal .cp-cal-panel--avail .cp-cal-panel__footer.cp-shell-popup__footer {
+	display: flex !important;
+	flex-wrap: wrap !important;
+	justify-content: flex-end !important;
+	align-items: center !important;
+	gap: 10px !important;
+	margin: 0 !important;
+	padding: 16px 20px !important;
+	padding-bottom: max(16px, env(safe-area-inset-bottom, 0px)) !important;
+	border-top: 1px solid #e8ecf1 !important;
+	background: var(--cpa-card-bg, #fff) !important;
+}
+
+body.cp-admin-portal .cp-cal-modal__footer.cp-shell-popup__footer,
+body.cp-admin-portal .cp-cal-modal__footer--dual.cp-shell-popup__footer {
+	padding-bottom: max(16px, env(safe-area-inset-bottom, 0px)) !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar .cp-cal-modal__footer .crm-btn,
+body.cp-admin-portal.cp-admin-portal--calendar .cp-cal-modal__footer .crm-link-action,
+body.cp-admin-portal.cp-admin-portal--calendar .cp-cal-panel__footer .crm-btn,
+body.cp-admin-portal.cp-admin-portal--calendar .cp-ap-context-command-bar[data-cp-shell-context="calendar"] .cp-ap-projects-view-actions-trigger {
+	border-radius: var(--ds-btn-radius, 999px) !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar .cp-ap-context-command-bar[data-cp-shell-context="calendar"] .cp-cal-shell-side-btn {
+	border-radius: 999px !important;
+}
+
+body.cp-admin-portal .cp-cal-modal .cp-cal-form-row:not(.cp-cal-form-row--2) {
+	display: flex !important;
+	flex-direction: column !important;
+	gap: 7px !important;
+	margin: 0 0 14px !important;
+	min-width: 0;
+}
+
+body.cp-admin-portal .cp-cal-modal .cp-cal-form-row--2 {
+	display: grid !important;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+	gap: 10px !important;
+	margin: 0 0 14px !important;
+	min-width: 0;
+	align-items: start;
+}
+
+body.cp-admin-portal .cp-cal-modal .cp-cal-form-row--2 > .cp-cal-form-field,
+body.cp-admin-portal .cp-cal-modal .cp-cal-form-row--2 > div {
+	display: flex !important;
+	flex-direction: column !important;
+	gap: 7px !important;
+	min-width: 0 !important;
+	margin: 0 !important;
+}
+
+body.cp-admin-portal .cp-cal-modal .cp-cal-form-row:last-child {
+	margin-bottom: 0 !important;
+}
+
+body.cp-admin-portal .cp-cal-modal .cp-cal-form-row > label,
+body.cp-admin-portal .cp-cal-modal .cp-cal-form-field > label {
+	display: block !important;
+	margin: 0 0 var(--cpa-field-label-margin-bottom, 5px) !important;
+	font-size: var(--cpa-field-label-font-size, 11px) !important;
+	font-weight: var(--cpa-field-label-font-weight, 600) !important;
+	letter-spacing: var(--cpa-field-label-letter-spacing, 0.01em) !important;
+	text-transform: none !important;
+	color: var(--cpa-field-label-color, #64748b) !important;
+	line-height: 1.35 !important;
+}
+
+body.cp-admin-portal .cp-cal-modal .cp-cal-form-row:has(input[type="checkbox"]) {
+	flex-direction: row !important;
+	align-items: center !important;
+	gap: 8px !important;
+}
+
+body.cp-admin-portal .cp-cal-modal .cp-cal-form-row:has(input[type="checkbox"]) > label {
+	display: inline-flex !important;
+	align-items: center !important;
+	gap: 8px !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+	color: var(--cpa-text, #0a0a0a) !important;
+	margin: 0 !important;
+}
+
+body.cp-admin-portal .cp-cal-modal .cp-cal-form-row input[type="text"],
+body.cp-admin-portal .cp-cal-modal .cp-cal-form-row input[type="email"],
+body.cp-admin-portal .cp-cal-modal .cp-cal-form-row input[type="number"],
+body.cp-admin-portal .cp-cal-modal .cp-cal-form-row input[type="time"],
+body.cp-admin-portal .cp-cal-modal .cp-cal-form-row select {
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+	box-sizing: border-box !important;
+	min-height: 40px !important;
+	padding: 0 12px !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	line-height: 1.35 !important;
+	color: var(--cpa-text, #0a0a0a) !important;
+	background: #fff !important;
+	border: 1px solid var(--cpa-input-border, #e2e8f0) !important;
+	border-radius: var(--cpa-input-radius, 8px) !important;
+	box-shadow: none !important;
+	transition:
+		border-color 0.15s ease,
+		box-shadow 0.15s ease !important;
+}
+
+body.cp-admin-portal .cp-cal-modal .cp-cal-form-row select {
+	border-radius: var(--cpa-select-radius, 8px) !important;
+}
+
+body.cp-admin-portal .cp-cal-modal .cp-cal-form-row textarea {
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+	box-sizing: border-box !important;
+	min-height: 96px !important;
+	height: auto;
+	max-height: none;
+	padding: 10px 12px !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	line-height: 1.5 !important;
+	color: var(--cpa-text, #0a0a0a) !important;
+	background: #fff !important;
+	border: 1px solid var(--cpa-input-border, #e2e8f0) !important;
+	border-radius: var(--cpa-input-radius, 8px) !important;
+	box-shadow: none !important;
+	overflow: auto;
+	resize: vertical !important;
+}
+
+body.cp-admin-portal .cp-cal-modal .cp-cal-form-row input:hover,
+body.cp-admin-portal .cp-cal-modal .cp-cal-form-row textarea:hover,
+body.cp-admin-portal .cp-cal-modal .cp-cal-form-row select:hover {
+	border-color: var(--cpa-input-border-hover, #cbd5e1) !important;
+}
+
+body.cp-admin-portal .cp-cal-modal .cp-cal-form-row input:focus,
+body.cp-admin-portal .cp-cal-modal .cp-cal-form-row textarea:focus,
+body.cp-admin-portal .cp-cal-modal .cp-cal-form-row select:focus {
+	outline: 0 !important;
+	border-color: var(--cpa-input-focus-border, #94a3b8) !important;
+	background: #fff !important;
+	box-shadow: var(--cpa-input-focus-ring, 0 0 0 3px rgba(15, 23, 42, 0.06)) !important;
+}
+
+body.cp-admin-portal .cp-cal-modal .cp-cal-form-row input::placeholder,
+body.cp-admin-portal .cp-cal-modal .cp-cal-form-row textarea::placeholder {
+	color: #a8b4c4 !important;
+	font-weight: 500 !important;
+	opacity: 1 !important;
+}
+
+body.cp-admin-portal .cp-cal-date-shell,
+body.cp-admin-portal .cp-cal-time-shell {
+	border: 1px solid var(--cpa-input-border, #e2e8f0) !important;
+	border-radius: var(--cpa-input-radius, 8px) !important;
+	background: #fff !important;
+	box-shadow: none !important;
+	overflow: hidden !important;
+}
+
+body.cp-admin-portal .cp-cal-date-shell:hover,
+body.cp-admin-portal .cp-cal-time-shell:hover {
+	border-color: var(--cpa-input-border-hover, #cbd5e1) !important;
+}
+
+body.cp-admin-portal .cp-cal-date-shell:focus-within,
+body.cp-admin-portal .cp-cal-time-shell:focus-within {
+	border-color: var(--cpa-input-focus-border, #94a3b8) !important;
+	background: #fff !important;
+	box-shadow: var(--cpa-input-focus-ring, 0 0 0 3px rgba(15, 23, 42, 0.06)) !important;
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-date-shell input[type="date"] {
+	border: none !important;
+	box-shadow: none !important;
+	background: transparent !important;
+}
+
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-form-row--block-dates,
+body.cp-admin-portal #cp-cal-block-modal .cp-cal-form-row--block-times {
+	display: grid !important;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+	gap: 10px !important;
+}
+
+body.cp-admin-portal:not(.cp-admin-portal--mobile-surface) .cp-cal-layer__title {
+	font-family: 'Montserrat', var(--cpa-font-body), system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+body.cp-admin-portal:not(.cp-admin-portal--mobile-surface) .cp-cal-layer__body {
+	font-family: 'Montserrat', var(--cpa-font-body), system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+body.cp-admin-portal.cp-admin-portal--calendar .cp-cal-panel__close,
+body.cp-admin-portal.cp-admin-portal--calendar .cp-cal-layer__close {
+	width: 36px !important;
+	min-width: 36px !important;
+	max-width: 36px !important;
+	height: 36px !important;
+	min-height: 36px !important;
+	max-height: 36px !important;
+	font-size: 1.375rem !important;
+}

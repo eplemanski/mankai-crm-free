@@ -1,0 +1,331 @@
+body.cp-admin-portal.cp-admin-portal--email-customizer {
+	--cp-sv-page-bg: var(--ds-surface-page, #f5f6f8);
+	--cp-sv-text-1: #0a0a0a;
+	--cp-sv-text-2: #3f3f46;
+	--cp-sv-text-3: #5c6673;
+	--cp-sv-surface-card: #fff;
+	--cp-sv-surface-inset: #fff;
+	--cp-sv-border-strong: rgba(15, 23, 42, 0.08);
+	--cp-sv-divider: rgba(15, 23, 42, 0.06);
+}
+
+body.cp-admin-portal.cp-admin-portal--email-customizer:has(.cp-ec-list-page) {
+	--cpa-bg: #fff;
+	--cp-sv-page-bg: #fff;
+	--cp-ec-gutter: var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px));
+	--cpa-content-max-width: none;
+	background: #fff;
+}
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-admin-portal-content:has(.cp-ec-list-page) {
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	--cpa-portal-pad-x: 0px;
+}
+
+body.cp-admin-portal.cp-admin-portal--email-customizer:has(.cp-ec-list-page) .cp-admin-portal-header {
+	padding-left: var(--cp-ec-gutter, clamp(14px, 1.75vw, 28px));
+	padding-right: var(--cp-ec-gutter, clamp(14px, 1.75vw, 28px));
+}
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-admin-portal-content .cp-admin-wrap.cp-ec-list-page {
+	--cp-ec-divider: rgba(15, 23, 42, 0.06);
+	--cp-ec-text-1: var(--ds-text, #0f172a);
+	--cp-ec-text-2: var(--ds-text-muted, #64748b);
+	--cp-ec-row-hover: #f8fafc;
+	--cp-ec-gutter: var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px));
+	--cp-ec-cell-pad-x: 16px;
+	--cp-ec-row-pad-y: 12px;
+	padding: 0 !important;
+	background: #fff !important;
+	font-family: var(--cpa-font-body) !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-admin-portal-content > .cp-ap-context-command-bar,
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-admin-portal-content > .cp-ap-context-command-bar.cp-ap-context-command-bar--email-customizer-hub {
+	--cp-ap-cmd-pad-x: var(--cp-ec-gutter);
+	padding-left: var(--cp-ec-gutter) !important;
+	padding-right: var(--cp-ec-gutter) !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ap-context-command-bar--email-customizer-hub .cp-hub-shell-row--title {
+	padding-left: var(--cp-ec-gutter);
+	padding-right: var(--cp-ec-gutter);
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ap-context-command-bar--email-customizer-hub .cp-ec-list-new-btn.cp-ap-context-command-bar__item--primary {
+	padding: 0 12px;
+	gap: 6px;
+	font-size: 12px;
+	box-shadow: none;
+}
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page--fullbleed > .cp-ap-list-page-head {
+	margin-bottom: 0 !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-head--portal-shell .cp-ap-list-title-line {
+	min-height: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page--fullbleed > .cp-ec-records-surface {
+	--cp-ap-pagination-pad-x: var(--cp-ec-gutter);
+	display: flex;
+	flex-direction: column;
+	margin-top: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page .cp-ec-tabs {
+	padding: 0 var(--cp-ec-gutter);
+}
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page #cp-ec-list-table {
+	border: none !important;
+	border-radius: 0 !important;
+	outline: none !important;
+	box-shadow: none !important;
+	background: transparent !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page #cp-ec-list-table thead th {
+	position: relative;
+	vertical-align: middle;
+	border-top: none !important;
+	border-left: none !important;
+	border-right: none !important;
+	box-shadow: none !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page #cp-ec-list-table tbody td {
+	border-left: none !important;
+	border-right: none !important;
+	border-top: none !important;
+	box-shadow: none !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page #cp-ec-list-table tbody tr:last-child > td {
+	border-bottom: none !important;
+}
+
+@media (min-width: 769px) {
+
+	body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page #cp-ec-list-table {
+		border-collapse: separate;
+		border-spacing: 0;
+		width: 100%;
+		min-width: 960px;
+		table-layout: auto;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page #cp-ec-list-table thead th {
+		padding: 10px var(--cp-ec-cell-pad-x) 12px;
+		font-size: 12.5px;
+		font-weight: 700;
+		letter-spacing: 0;
+		text-transform: none;
+		color: var(--cpa-text, #0a0a0a);
+		background: transparent !important;
+		border-bottom: 1px solid var(--cp-ec-divider) !important;
+		white-space: nowrap;
+		overflow: visible;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page #cp-ec-list-table tbody td {
+		padding: var(--cp-ec-row-pad-y) var(--cp-ec-cell-pad-x);
+		vertical-align: middle;
+		border-bottom: 1px solid var(--cp-ec-divider) !important;
+		background: transparent;
+		color: var(--cp-ec-text-1);
+		font-size: 13.5px;
+		line-height: 1.4;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page #cp-ec-list-table thead th:first-child,
+	body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page #cp-ec-list-table tbody td:first-child {
+		padding-left: var(--cp-ec-gutter);
+	}
+
+	body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page #cp-ec-list-table thead th:last-child,
+	body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page #cp-ec-list-table tbody td:last-child {
+		padding-right: var(--cp-ec-gutter);
+	}
+
+	body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page #cp-ec-list-table tbody tr:hover td {
+		background: var(--cp-ec-row-hover) !important;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page .cp-ec-col-template {
+		width: 32%;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page .cp-ec-col-enabled {
+		width: 160px;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page .cp-ec-col-actions {
+		white-space: nowrap;
+		width: 200px;
+		min-width: 200px;
+	}
+}
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page .cp-ec-name-cell {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+	max-width: 100%;
+}
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page .cp-ec-name-icon {
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	background: #64748b;
+	color: #fff;
+}
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page .cp-ec-name-icon--blue { background: #3b82f6; }
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page .cp-ec-name-icon--sky { background: #0284c7; }
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page .cp-ec-name-icon--indigo { background: #6366f1; }
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page .cp-ec-name-icon--violet { background: #8b5cf6; }
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page .cp-ec-name-icon--fuchsia { background: #d946ef; }
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page .cp-ec-name-icon--pink { background: #ec4899; }
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page .cp-ec-name-icon--rose { background: #f43f5e; }
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page .cp-ec-name-icon--red { background: #ef4444; }
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page .cp-ec-name-icon--orange { background: #ea580c; }
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page .cp-ec-name-icon--amber { background: #d97706; }
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page .cp-ec-name-icon--green { background: #059669; }
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page .cp-ec-name-icon--teal { background: #0d9488; }
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page .cp-ec-name-icon--cyan { background: #0891b2; }
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page .cp-ec-name-icon .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+}
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page .cp-ec-name {
+	font-weight: 600;
+	color: var(--cp-ec-text-1, #0f172a);
+	min-width: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page .cp-ec-subject {
+	color: #374151;
+	font-size: 13px;
+	line-height: 1.4;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page .cp-ec-subject__tag {
+	display: inline-block;
+	padding: 0 6px;
+	border-radius: 6px;
+	background: #f3f4f6;
+	color: #111827;
+	font-size: 12px;
+	line-height: 18px;
+	white-space: nowrap;
+}
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-records-surface .cp-ec-records-empty {
+	margin: 0 !important;
+	padding: 56px var(--cp-ec-gutter, clamp(14px, 1.75vw, 28px)) !important;
+	border: none !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	text-align: center;
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page .cp-ec-actions-btns {
+	display: inline-flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	justify-content: flex-end;
+}
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page .cp-ec-actions-btns a.crm-btn.crm-btn--primary {
+	background: var(--ds-btn-primary-bg, #1d4ed8) !important;
+	border: 1px solid transparent !important;
+	color: #fff !important;
+	-webkit-text-fill-color: #fff !important;
+	box-shadow: none !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page .cp-ec-actions-btns a.crm-btn.crm-btn--primary:hover {
+	background: var(--ds-btn-primary-bg-hover, #1e40af) !important;
+}
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page .cp-ec-switch {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+body.cp-admin-portal.cp-admin-portal--email-customizer .cp-ec-list-page .cp-ec-switch__note {
+	color: #4b5563;
+	font-size: 12px;
+	white-space: nowrap;
+}
+
+body.cp-admin-portal .cp-ap-context-command-bar.cp-ap-context-command-bar--email-customizer-hub .cp-ec-shell-heading-row {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+}
+
+body.cp-portal-layout--builder.cp-admin-portal--email-customizer .cp-admin-portal-content {
+	background: #fff;
+
+	padding: 0 !important;
+	--cpa-portal-pad-x: var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px));
+	--cpa-portal-pad-extra-top: 0;
+	--cp-sv-page-bg: var(--ds-surface-page, #f5f6f8);
+	--cp-ap-cmd-pad-x: var(--cp-elb-gutter);
+	--cp-elb-gutter: var(--cpa-portal-gutter, clamp(14px, 1.75vw, 28px));
+}
+
+body.cp-portal-layout--builder.cp-admin-portal--email-customizer .cp-admin-portal-content > .cp-ap-context-command-bar {
+	margin: 0;
+	width: auto;
+	max-width: none;
+	--cp-ap-cmd-pad-x: 0px;
+	padding-left: 0;
+	padding-right: 0;
+}
+
+body.cp-portal-layout--builder.cp-admin-portal--email-customizer .cp-admin-portal-content > .cp-admin-wrap {
+	max-width: none;
+	width: 100%;
+	margin-left: 0;
+	margin-right: 0;
+}
+
+body.cp-portal-layout--builder.cp-admin-portal--email-customizer .cp-admin-portal-content > .cp-ap-context-command-bar.cp-ap-context-command-bar--shell-dark + .cp-admin-wrap {
+	margin-top: 0;
+}

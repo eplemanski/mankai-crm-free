@@ -1,0 +1,467 @@
+body.cp-mankai-fullscreen {
+	--cp-mwa-fullscreen: 1;
+}
+
+html.wp-toolbar:has(body.cp-mankai-fullscreen),
+html.wp-toolbar.cp-mankai-fullscreen {
+	padding-top: 0 !important;
+}
+
+@media screen and (max-width: 782px) {
+
+	html.wp-toolbar:has(body.cp-mankai-fullscreen),
+	html.wp-toolbar.cp-mankai-fullscreen {
+		padding-top: 0 !important;
+	}
+}
+
+body.cp-mankai-fullscreen.cp-mankai-in-wp-admin #wpadminbar,
+body.cp-mankai-fullscreen.cp-mankai-in-wp-admin #adminmenumain,
+body.cp-mankai-fullscreen.cp-mankai-in-wp-admin #adminmenuback,
+body.cp-mankai-fullscreen.cp-mankai-in-wp-admin #adminmenuwrap,
+body.cp-mankai-fullscreen.cp-mankai-in-wp-admin #collapse-button,
+body.cp-mankai-fullscreen.cp-mankai-in-wp-admin #wpfooter,
+body.cp-mankai-fullscreen.cp-mankai-in-wp-admin #screen-meta,
+body.cp-mankai-fullscreen.cp-mankai-in-wp-admin #screen-meta-links,
+body.cp-mankai-fullscreen.cp-mankai-in-wp-admin #screen-options-link-wrap,
+body.cp-mankai-fullscreen.cp-mankai-in-wp-admin #contextual-help-link-wrap,
+body.cp-mankai-fullscreen.cp-mankai-in-wp-admin #wpbody-content > .notice,
+body.cp-mankai-fullscreen.cp-mankai-in-wp-admin #wpbody-content > .updated,
+body.cp-mankai-fullscreen.cp-mankai-in-wp-admin #wpbody-content > .error,
+body.cp-mankai-fullscreen.cp-mankai-in-wp-admin #wpbody-content > .update-nag {
+	display: none !important;
+}
+
+body.cp-mankai-fullscreen.cp-mankai-in-wp-admin #wpcontent,
+body.cp-mankai-fullscreen.cp-mankai-in-wp-admin #wpfooter,
+body.cp-mankai-fullscreen.cp-mankai-in-wp-admin.folded #wpcontent,
+body.cp-mankai-fullscreen.cp-mankai-in-wp-admin.folded #wpfooter,
+body.cp-mankai-fullscreen.cp-mankai-in-wp-admin.auto-fold #wpcontent,
+body.cp-mankai-fullscreen.cp-mankai-in-wp-admin.auto-fold #wpfooter,
+body.cp-mankai-fullscreen.cp-mankai-in-wp-admin.rtl #wpcontent,
+body.cp-mankai-fullscreen.cp-mankai-in-wp-admin.rtl #wpfooter,
+body.cp-mankai-fullscreen.cp-mankai-in-wp-admin.rtl.folded #wpcontent,
+body.cp-mankai-fullscreen.cp-mankai-in-wp-admin.rtl.auto-fold #wpcontent {
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+}
+
+body.cp-mankai-fullscreen.cp-mankai-in-wp-admin #wpcontent,
+body.cp-mankai-fullscreen.cp-mankai-in-wp-admin.folded #wpcontent,
+body.cp-mankai-fullscreen.cp-mankai-in-wp-admin.auto-fold #wpcontent {
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	padding-bottom: 0 !important;
+}
+
+body.cp-mankai-fullscreen.cp-mankai-in-wp-admin #wpbody,
+body.cp-mankai-fullscreen.cp-mankai-in-wp-admin #wpbody-content {
+	margin: 0 !important;
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+}
+
+body.cp-mankai-fullscreen.cp-mankai-in-wp-admin #wpbody-content > .wrap {
+	margin: 0;
+	padding: 0;
+	max-width: none;
+}
+
+body.cp-mankai-fullscreen.cp-mankai-in-wp-admin #wpwrap,
+body.cp-mankai-fullscreen.cp-mankai-in-wp-admin #wpcontent {
+	overflow: visible;
+}
+
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin {
+	--cp-mwa-wp-rail: 1;
+	--cp-mwa-wp-rail-flush: 1;
+	--cp-mwa-rail-bar-height: 40px;
+	--cpa-sidebar-width: 0px;
+
+	--cp-mwa-top: 32px;
+	--cp-mwa-left: 160px;
+}
+
+body.folded.cp-mankai-wp-rail.cp-mankai-in-wp-admin {
+	--cp-mwa-left: 36px;
+}
+
+@media only screen and (max-width: 960px) {
+
+	body.auto-fold.cp-mankai-wp-rail.cp-mankai-in-wp-admin {
+		--cp-mwa-left: 36px;
+	}
+}
+
+@media screen and (max-width: 782px) {
+
+	body.cp-mankai-wp-rail.cp-mankai-in-wp-admin,
+	body.folded.cp-mankai-wp-rail.cp-mankai-in-wp-admin,
+	body.auto-fold.cp-mankai-wp-rail.cp-mankai-in-wp-admin {
+		--cp-mwa-top: 46px;
+		--cp-mwa-left: 0px;
+	}
+}
+
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin .cp-admin-portal-shell,
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin .cp-admin-portal-shell--sidebar-collapsed,
+html.cp-sidebar-collapsed-init body.cp-mankai-wp-rail.cp-mankai-in-wp-admin .cp-admin-portal-shell {
+	--cpa-sidebar-width: 0px;
+}
+
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin #wpadminbar {
+	display: block !important;
+}
+
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin #wpbody-content > .notice,
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin #wpbody-content > .updated,
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin #wpbody-content > .error,
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin #wpbody-content > .update-nag {
+	display: none !important;
+}
+
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin #wpfooter,
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin #footer-left,
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin #footer-upgrade {
+	display: none !important;
+}
+
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin,
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin #wpwrap,
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin #wpcontent,
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin #wpbody {
+	background: #fff;
+}
+
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin #wpcontent,
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin.folded #wpcontent,
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin.auto-fold #wpcontent,
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin.rtl #wpcontent,
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin.rtl.folded #wpcontent {
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	padding-bottom: 0 !important;
+}
+
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin #wpbody,
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin #wpbody-content {
+	padding-bottom: 0 !important;
+	margin-bottom: 0 !important;
+}
+
+.cp-mwa-wp-rail-bar {
+	display: none;
+}
+
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin .cp-mwa-wp-rail-bar {
+	display: flex;
+	flex: 0 0 var(--cp-mwa-rail-bar-height, 40px);
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	height: var(--cp-mwa-rail-bar-height, 40px);
+	padding: 0 12px;
+	box-sizing: border-box;
+	background: #0a0a0a;
+	color: #fff;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+	z-index: 10010;
+}
+
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin .cp-admin-portal-header,
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin .cp-ap-context-command-bar {
+	top: calc(32px + var(--cp-mwa-rail-bar-height, 40px)) !important;
+	left: 160px !important;
+}
+
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-mankai-wp-rail.cp-mankai-in-wp-admin.cp-admin-portal .cp-admin-portal-shell--unified-chrome .cp-admin-portal-content > .cp-ap-context-command-bar,
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-mankai-wp-rail.cp-mankai-in-wp-admin.cp-admin-portal .cp-admin-portal-shell--unified-chrome .cp-admin-portal-content > .cp-ap-context-command-bar.cp-ap-context-command-bar--shell-dark,
+body:where(:not(.cp-admin-portal--mobile-surface)).cp-mankai-wp-rail.cp-mankai-in-wp-admin.cp-admin-portal .cp-admin-portal-shell--unified-chrome .cp-admin-portal-content > .cp-ap-context-command-bar.cp-ap-context-command-bar--work-mode {
+	top: calc(32px + var(--cp-mwa-rail-bar-height, 40px)) !important;
+	left: 160px !important;
+}
+
+body:where(:not(.cp-admin-portal--mobile-surface)).folded.cp-mankai-wp-rail.cp-mankai-in-wp-admin.cp-admin-portal .cp-admin-portal-shell--unified-chrome .cp-admin-portal-content > .cp-ap-context-command-bar {
+	left: 36px !important;
+}
+
+body.folded.cp-mankai-wp-rail.cp-mankai-in-wp-admin .cp-admin-portal-header,
+body.folded.cp-mankai-wp-rail.cp-mankai-in-wp-admin .cp-ap-context-command-bar {
+	left: 36px !important;
+}
+
+@media only screen and (max-width: 960px) {
+
+	body.auto-fold.cp-mankai-wp-rail.cp-mankai-in-wp-admin .cp-admin-portal-header,
+	body.auto-fold.cp-mankai-wp-rail.cp-mankai-in-wp-admin .cp-ap-context-command-bar {
+		left: 36px !important;
+	}
+}
+
+@media screen and (max-width: 782px) {
+
+	body.cp-mankai-wp-rail.cp-mankai-in-wp-admin .cp-admin-portal-header,
+	body.cp-mankai-wp-rail.cp-mankai-in-wp-admin .cp-ap-context-command-bar {
+		top: calc(46px + var(--cp-mwa-rail-bar-height, 40px)) !important;
+		left: 0 !important;
+	}
+}
+
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin .cp-admin-portal-content,
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin #cp-admin-main,
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin .cp-admin-portal-shell--no-page-chrome .cp-admin-portal-content {
+	margin-left: 0 !important;
+}
+
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin .cp-admin-portal-sidebar {
+	position: fixed !important;
+	left: 0;
+	width: 260px !important;
+	max-width: min(260px, 86vw);
+	top: 32px;
+	height: calc(100vh - 32px);
+	height: calc(100dvh - 32px);
+	transform: translateX(-120%);
+	visibility: hidden;
+	pointer-events: none;
+	z-index: 100050;
+	box-shadow: none;
+}
+
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin .cp-admin-portal-sidebar.cp-admin-portal-sidebar--open {
+	transform: none;
+	visibility: visible;
+	pointer-events: auto;
+	box-shadow: 8px 0 28px rgba(0, 0, 0, 0.28);
+}
+
+@media screen and (max-width: 782px) {
+
+	body.cp-mankai-wp-rail.cp-mankai-in-wp-admin .cp-admin-portal-sidebar {
+		top: 46px;
+		height: calc(100vh - 46px);
+		height: calc(100dvh - 46px);
+	}
+}
+
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin .cp-admin-portal-backdrop {
+	z-index: 100040;
+}
+
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin.cp-admin-portal--sessions .cp-admin-portal-shell--no-page-chrome .cp-admin-portal-content,
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin.cp-admin-portal--users .cp-admin-portal-shell--no-page-chrome .cp-admin-portal-content,
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin.cp-admin-portal--quotes .cp-admin-portal-shell--no-page-chrome .cp-admin-portal-content,
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin.cp-admin-portal--invoices .cp-admin-portal-shell--no-page-chrome .cp-admin-portal-content,
+body.cp-mankai-wp-rail.cp-mankai-in-wp-admin.cp-admin-portal--print-orders .cp-admin-portal-shell--no-page-chrome .cp-admin-portal-content {
+	padding-top: 0 !important;
+}
+
+.cp-mwa-nav-toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	height: 28px;
+	padding: 0 10px 0 8px;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: #fff;
+	font: inherit;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.cp-mwa-nav-toggle:hover,
+.cp-mwa-nav-toggle:focus-visible {
+	background: rgba(255, 255, 255, 0.1);
+	outline: none;
+}
+
+.cp-mwa-chrome-form {
+	margin: 0;
+}
+
+.cp-mwa-chrome-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	height: 28px;
+	padding: 0 10px;
+	border: none;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.12);
+	box-shadow: none;
+	color: #fff;
+	font: inherit;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1;
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+.cp-mwa-chrome-toggle__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	line-height: 0;
+}
+
+.cp-mwa-chrome-toggle__icon--expand {
+	display: none;
+}
+
+body.cp-mankai-wp-rail .cp-mwa-chrome-toggle__icon--expand {
+	display: inline-flex;
+}
+
+body.cp-mankai-wp-rail .cp-mwa-chrome-toggle__icon--shrink {
+	display: none;
+}
+
+.cp-mwa-chrome-toggle__icon svg {
+	display: block;
+	width: 16px;
+	height: 16px;
+}
+
+.cp-mwa-chrome-toggle__label {
+	line-height: 1;
+}
+
+.cp-mwa-chrome-toggle:hover,
+.cp-mwa-chrome-toggle:focus-visible {
+	background: rgba(255, 255, 255, 0.1);
+	outline: none;
+}
+
+.cp-mwa-chrome-form--dock {
+	padding: 8px 12px 4px;
+}
+
+.cp-mwa-chrome-toggle--dock {
+	width: 100%;
+	height: 32px;
+	border: none;
+}
+
+.cp-mwa-chrome-form--sheet {
+	margin: 8px 0 0;
+}
+
+.cp-mwa-chrome-toggle--sheet {
+	width: 100%;
+	height: 40px;
+	border: none;
+	background: #E9E9E8BF;
+	color: #171717;
+}
+
+.cp-mwa-chrome-toggle--sheet:hover,
+.cp-mwa-chrome-toggle--sheet:focus-visible {
+	background: #f5f5f5;
+}
+
+body.cp-mankai-in-wp-admin {
+	--cp-mwa-overlay-stack: 1;
+}
+
+body.cp-mankai-in-wp-admin #wpwrap,
+body.cp-mankai-in-wp-admin #wpcontent {
+	overflow: visible !important;
+}
+
+body.cp-mankai-in-wp-admin .cp-settings-panel--rail,
+body.cp-mankai-in-wp-admin #cp-settings-panel.cp-settings-panel--rail,
+body.cp-mankai-in-wp-admin #cp-website-settings-panel.cp-settings-panel--rail {
+	z-index: 1 !important;
+}
+
+body.cp-mankai-in-wp-admin .cp-account-panel,
+body.cp-mankai-in-wp-admin #cp-account-panel {
+	z-index: 100090 !important;
+}
+
+body.cp-mankai-in-wp-admin .cp-account-panel__scrim {
+	z-index: 100080 !important;
+}
+
+body.cp-mankai-in-wp-admin #cp-cmd-palette,
+body.cp-mankai-in-wp-admin .cp-cmd-palette {
+	z-index: 200000 !important;
+}
+
+body.cp-mankai-in-wp-admin.cp-mwa-editor-fullscreen {
+	--cp-mwa-editor-fullscreen: 1;
+}
+
+body.cp-mankai-in-wp-admin.cp-mwa-editor-fullscreen .cp-mwa-chrome-form {
+	display: none !important;
+}
+
+body.cp-mankai-in-wp-admin.cp-admin-portal--mobile-surface {
+	--cp-mwa-mobile-fullscreen: 1;
+}
+
+body.cp-mankai-in-wp-admin.cp-admin-portal--mobile-surface .cp-mwa-chrome-form,
+body.cp-mankai-in-wp-admin.cp-admin-portal--mobile-surface .cp-mwa-rail-bar {
+	display: none !important;
+}
+
+body.cp-mankai-in-wp-admin.cp-admin-portal--mobile-surface .cp-admin-portal-sidebar {
+	display: none !important;
+}
+
+body.cp-mankai-in-wp-admin.cp-admin-portal--mobile-surface:not(:has(.cpm-tasks, .cpm-thread-page--immersive)) .cp-admin-portal-dock {
+	display: block !important;
+}
+
+body.cp-mankai-fullscreen.cp-mankai-in-wp-admin #wp-admin-bar-menu-toggle,
+body.cp-admin-portal--mobile-surface.cp-mankai-in-wp-admin #wp-admin-bar-menu-toggle,
+body.cp-admin-portal--mobile-surface.cp-mankai-in-wp-admin #wpadminbar,
+body.cp-admin-portal--mobile-surface.cp-mankai-in-wp-admin #adminmenumain,
+body.cp-admin-portal--mobile-surface.cp-mankai-in-wp-admin #adminmenuback,
+body.cp-admin-portal--mobile-surface.cp-mankai-in-wp-admin #adminmenuwrap,
+body.cp-admin-portal--mobile-surface.cp-mankai-in-wp-admin #collapse-button,
+body.cp-admin-portal--mobile-surface.cp-mankai-in-wp-admin #wpfooter {
+	display: none !important;
+}
+
+@media screen and (max-width: 782px) {
+
+	body.cp-mankai-fullscreen.cp-mankai-in-wp-admin.wp-responsive-open #adminmenuwrap,
+	body.cp-admin-portal--mobile-surface.cp-mankai-in-wp-admin.wp-responsive-open #adminmenuwrap,
+	body.cp-mankai-pwa.cp-mankai-in-wp-admin.wp-responsive-open #adminmenuwrap,
+	body.cp-mankai-fullscreen.cp-mankai-in-wp-admin #wp-admin-bar-menu-toggle {
+		display: none !important;
+	}
+}
+
+body.cp-mankai-in-wp-admin.cp-mankai-pwa {
+	--cp-mwa-pwa-lock: 1;
+}
+
+body.cp-mankai-in-wp-admin.cp-mankai-pwa .cp-mwa-chrome-form,
+body.cp-mankai-in-wp-admin.cp-mankai-pwa .cp-mwa-rail-bar {
+	display: none !important;
+}
+
+body.cp-mankai-pwa.cp-mankai-in-wp-admin #wpadminbar,
+body.cp-mankai-pwa.cp-mankai-in-wp-admin #adminmenumain,
+body.cp-mankai-pwa.cp-mankai-in-wp-admin #adminmenuback,
+body.cp-mankai-pwa.cp-mankai-in-wp-admin #adminmenuwrap,
+body.cp-mankai-pwa.cp-mankai-in-wp-admin #collapse-button,
+body.cp-mankai-pwa.cp-mankai-in-wp-admin #wp-admin-bar-menu-toggle,
+body.cp-mankai-pwa.cp-mankai-in-wp-admin #wpfooter {
+	display: none !important;
+}
+
+html.wp-toolbar:has(body.cp-mankai-pwa),
+html.wp-toolbar.cp-mankai-pwa {
+	padding-top: 0 !important;
+}

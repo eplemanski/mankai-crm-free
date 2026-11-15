@@ -1,0 +1,160 @@
+@media (min-width: 1024px) {
+
+	.cp-admin-portal-sidebar__brand--desktop-only {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+		flex-shrink: 0;
+
+		height: var(--cpa-header-height, 56px);
+		min-height: 0;
+		padding: 0 8px 0 12px;
+		box-sizing: border-box;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+
+	.cp-admin-portal-sidebar__collapse {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 36px;
+		height: 36px;
+		border: none;
+		border-radius: 50%;
+		background: rgba(255, 255, 255, 0.07);
+		color: rgba(255, 255, 255, 0.65);
+		cursor: pointer;
+		transition: background 0.15s, color 0.15s;
+	}
+
+	.cp-admin-portal-sidebar__collapse:hover {
+		background: rgba(255, 255, 255, 0.12);
+		color: #fff;
+	}
+
+	.cp-admin-portal-sidebar__collapse:focus-visible {
+		outline: 2px solid rgba(255, 255, 255, 0.45);
+		outline-offset: 2px;
+	}
+
+	.cp-admin-portal-shell--sidebar-collapsed .cp-admin-portal-sidebar__collapse-icon {
+		transform: rotate(180deg);
+	}
+
+	.cp-admin-portal-sidebar__collapse-icon {
+		display: flex;
+		transition: transform 0.2s ease;
+	}
+
+	.cp-admin-portal-sidebar__desktop-nav {
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+		min-height: 0;
+	}
+
+	.cp-admin-portal-sidebar__footer--help {
+		flex-shrink: 0;
+		padding: 10px 12px max(12px, env(safe-area-inset-bottom, 0px));
+		border-top: 1px solid rgba(255, 255, 255, 0.08);
+		background: rgba(0, 0, 0, 0.35);
+	}
+
+	.cp-admin-portal-sidebar__footer--help .cp-admin-portal-sidebar__help-link.cp-admin-portal-nav-link--help-docs {
+		opacity: 0.85;
+		font-size: var(--crm-text-base);
+		font-weight: 500;
+		letter-spacing: 0.01em;
+		padding: 10px 12px;
+		margin: 0;
+		width: 100%;
+		box-sizing: border-box;
+		border-radius: var(--crm-radius-md);
+		background: rgba(255, 255, 255, 0.05);
+		border: 1px solid rgba(255, 255, 255, 0.06);
+		justify-content: flex-start;
+		gap: 10px;
+	}
+
+	.cp-admin-portal-sidebar__footer--help .cp-admin-portal-nav-link--help-docs:hover {
+		opacity: 1;
+		background: rgba(255, 255, 255, 0.1);
+		border-color: rgba(255, 255, 255, 0.1);
+		color: rgba(255, 255, 255, 0.92);
+	}
+}
+
+.cp-admin-portal-shell--sidebar-collapsed {
+	--cpa-sidebar-width: 68px;
+}
+
+.cp-admin-portal-shell--sidebar-collapsed .cp-admin-portal-nav-label {
+	display: none;
+}
+
+.cp-admin-portal-shell--sidebar-collapsed .cp-admin-portal-nav-link {
+	justify-content: center;
+	padding-left: 10px;
+	padding-right: 10px;
+}
+
+.cp-admin-portal-shell--sidebar-collapsed .cp-admin-portal-nav-link > span:not(.cp-ap-icon):not(.dashicons) {
+	display: none !important;
+}
+
+.cp-admin-portal-shell--sidebar-collapsed .cp-admin-portal-nav-toggle {
+	display: none;
+}
+
+.cp-admin-portal-shell--sidebar-collapsed .cp-admin-portal-subnav {
+	display: none;
+}
+
+.cp-admin-portal-shell--sidebar-collapsed .cp-admin-portal-nav-link--help-docs__txt,
+.cp-admin-portal-shell--sidebar-collapsed .cp-admin-portal-nav-link--help-docs__ext {
+	display: none;
+}
+
+.cp-admin-portal-shell--sidebar-collapsed .cp-admin-portal-nav-link--help-docs {
+	justify-content: center;
+}
+
+.cp-admin-portal-shell--sidebar-collapsed .cp-admin-portal-sidebar__brand--desktop-only .cp-admin-portal-brand__text {
+	display: none;
+}
+
+.cp-admin-portal-shell--sidebar-collapsed .cp-admin-portal-sidebar__brand--desktop-only .cp-admin-portal-brand--sidebar {
+	display: none;
+}
+
+.cp-admin-portal-shell--sidebar-collapsed .cp-admin-portal-sidebar__brand--desktop-only:not(.cp-admin-portal-sidebar__brand--switcher-top) {
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+	gap: 0;
+	height: var(--cpa-header-height, 56px);
+	padding: 0 6px;
+	box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+
+	.cp-admin-portal-sidebar {
+		width: min(260px, 85vw);
+	}
+}
+
+@media (max-width: 768px) {
+
+	body:not(.cp-admin-portal--mobile-surface) .cp-admin-portal-sidebar__desktop-nav {
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+		min-height: 0;
+	}
+
+	body:not(.cp-admin-portal--mobile-surface) .cp-admin-portal-sidebar__mobile-nav {
+		display: none;
+	}
+}

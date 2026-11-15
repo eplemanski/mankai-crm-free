@@ -1,0 +1,64 @@
+@media (max-width: 1024px) {
+
+	body.cp-admin-portal .cp-ap-list-page.cp-clients-list-page .crm-page-head.cp-ap-list-page-head {
+		--cpa-page-head-back-margin-bottom: 0;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-rows: auto auto;
+		column-gap: 10px;
+		row-gap: 12px;
+		align-items: center;
+	}
+}
+
+body.cp-admin-portal .cp-admin-portal-content:has(.cp-up-profile.cp-sv-wrap.cp-sv-view) {
+	--cp-sv-page-bg: #e8edf3;
+	--cp-sv-text-1: #0a0a0a;
+	--cp-sv-text-2: #3f3f46;
+	--cp-sv-text-3: #5c6673;
+	--cp-sv-surface-card: #fff;
+	--cp-sv-surface-inset: #fff;
+	--cp-sv-border-strong: #64748b;
+	--cp-sv-divider: #aeb8c5;
+}
+
+body.cp-admin-portal #cp-users-table .cp-users-name-cell {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+body.cp-admin-portal #cp-users-table .cp-users-name-cell__link {
+	font-weight: 600;
+	color: var(--cpa-text, #0a0a0a);
+	text-decoration: none;
+	min-width: 0;
+	line-height: 1.35;
+	overflow-wrap: anywhere;
+}
+
+body.cp-admin-portal #cp-users-table .cp-users-name-cell__link:hover {
+	text-decoration: underline;
+	color: var(--cpa-text, #0a0a0a);
+}
+
+body.cp-admin-portal #cp-users-table thead th.cp-users-col-num,
+body.cp-admin-portal #cp-users-table tbody td.cp-users-col-num {
+	text-align: left;
+}
+
+body.cp-admin-portal #cp-users-table tbody td.cp-users-col-num .cp-money,
+body.cp-admin-portal #cp-users-table tbody td.cp-users-col-num .cp-users-money {
+	font-weight: 700;
+}
+
+body.cp-admin-portal #cp-users-table .cp-ap-row-actions {
+	display: flex;
+	gap: 8px;
+}
+
+body.cp-admin-portal #cp-users-table tbody td.cp-users-col-last-activity {
+	max-width: 14rem;
+	overflow-wrap: anywhere;
+	line-height: 1.35;
+}

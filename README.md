@@ -1,9 +1,19 @@
-# Mankai CRM (free version)
+# Mankai CRM
 
-This repository holds the source code of the free version of Mankai CRM, a WordPress plugin for photographers: bookings, clients, invoices, galleries and a client portal.
+A client-management plugin for photography studios and other small creative businesses. The staff app, the client portal and the public booking page run on your own WordPress site.
 
-The plugin's zip ships built script files for its staff screens. Their readable source and the build script are published here, as the WordPress.org plugin guidelines ask.
+What the plugin includes, what is part of the separate paid Mankai Pro, the outside services it talks to and its privacy notes are in `readme.txt`, which is what WordPress.org shows. Release notes are in `CHANGELOG.md`, and the documentation is at https://mankaicrm.com/docs/.
 
-The code for each release is published here when that release ships. Version 1.1.8 is the first.
+## Requirements
 
-License: GPLv2 or later.
+- WordPress 6.4 or newer, with pretty permalinks (any setting except Plain)
+- PHP 8.1 or newer
+- A single site (multisite is not supported)
+
+## Development
+
+The source repository holds the development notes in its `docs/` folder, which is not part of the distribution zip.
+
+## License
+
+GPLv2 or later.

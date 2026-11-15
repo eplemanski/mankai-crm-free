@@ -1,0 +1,90 @@
+body.cp-admin-portal.cp-admin-portal--session-type-categories .mk-tax-manage,
+body.cp-admin-portal.cp-admin-portal--session-type-categories .mk-tax-list-surface {
+	font-family: var(--cpa-font-body, Montserrat, "Segoe UI", system-ui, sans-serif);
+}
+
+body.cp-admin-portal.cp-admin-portal--session-type-categories .cp-admin-portal-content > .cp-admin-wrap {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
+	margin: 0;
+	padding: 0;
+	background: #fff;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-type-categories .mk-tax-manage--portal-shell {
+	width: 100%;
+	max-width: none;
+	margin: 0;
+	padding: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-type-categories .mk-tax-manage-table {
+	overflow: hidden;
+	box-sizing: border-box;
+	width: 100%;
+	border: 1px solid var(--cp-sv-border-strong, var(--cpa-card-border, #e5e5e5));
+	border-radius: var(--cpa-card-radius, 8px);
+	border-spacing: 0;
+	border-collapse: separate;
+	background: var(--cpa-card-bg, #fff);
+	font-size: var(--crm-text-base, 13px);
+}
+
+body.cp-admin-portal.cp-admin-portal--session-type-categories .mk-tax-manage-table thead th {
+	box-sizing: border-box;
+	padding: 10px 16px;
+	border: none;
+	border-bottom: 1px solid var(--cp-sv-border-strong, var(--cpa-card-border, #e5e5e5));
+	background: var(--cpa-table-header-bg, var(--cpa-th-bg, #fafafa));
+	color: var(--cp-sv-text-2, var(--cpa-text-muted, #525252));
+	font-size: var(--crm-text-base, 13px);
+	font-weight: 600;
+	letter-spacing: normal;
+	text-align: left;
+	vertical-align: bottom;
+	white-space: nowrap;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-type-categories .mk-tax-manage-table tbody td {
+	box-sizing: border-box;
+	padding: 12px 16px;
+	border: none;
+	border-bottom: 1px solid var(--cp-sv-border-strong, var(--cpa-card-border, #e5e5e5));
+	color: var(--cp-sv-text-1, var(--cpa-text, #0a0a0a));
+	line-height: 1.5;
+	text-align: left;
+	vertical-align: middle;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-type-categories .mk-tax-manage-table tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-type-categories .mk-tax-manage-table tbody tr {
+	transition: background 0.15s ease;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-type-categories .mk-tax-manage-table tbody tr:hover {
+	background: var(--cpa-row-hover, #f7f8fa);
+}
+
+body.cp-admin-portal.cp-admin-portal--session-type-categories .mk-tax-manage-table td.mk-tax-actions {
+	white-space: nowrap;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-type-categories .mk-tax-actions .crm-btn.crm-btn--icon {
+	box-sizing: border-box;
+	width: var(--cpa-btn-height-sm, 32px);
+	min-width: var(--cpa-btn-height-sm, 32px);
+	height: var(--cpa-btn-height-sm, 32px);
+	min-height: var(--cpa-btn-height-sm, 32px);
+	padding: 0;
+}
+
+body.cp-admin-portal.cp-admin-portal--session-type-categories .mk-tax-actions .crm-btn.crm-btn--icon .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	line-height: 1;
+}

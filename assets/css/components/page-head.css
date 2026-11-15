@@ -1,0 +1,89 @@
+body.cp-admin-portal .crm-page-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: var(--cpa-page-head-margin-bottom, 28px);
+	flex-wrap: wrap;
+}
+
+body.cp-admin-portal .crm-page-head__title {
+	font-size: var(--cpa-page-title-size);
+	font-weight: var(--cpa-page-title-weight);
+	line-height: var(--cpa-page-title-line-height);
+	color: #0a0a0a;
+	margin: 0;
+}
+
+body.cp-admin-portal .crm-page-head__subtitle {
+	font-size: var(--cpa-page-subtitle-size);
+	font-weight: 400;
+	color: var(--cpa-text-muted, #525252);
+	margin: var(--cpa-page-head-title-sub-gap, 6px) 0 0;
+	line-height: 1.45;
+}
+
+body.cp-admin-portal .crm-page-head--stack {
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: flex-start;
+	gap: 0;
+}
+
+body.cp-admin-portal .cp-admin-filter-search {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+}
+
+body.cp-admin-portal .cp-admin-filter-search__input {
+	height: 34px;
+	padding: 0 14px;
+	border: 1px solid var(--cpa-input-border, #d4d4d4);
+	border-radius: var(--cpa-input-radius, 8px);
+	font-size: var(--crm-text-base);
+	font-family: inherit;
+	min-width: 200px;
+	outline: none;
+	transition: border-color .15s;
+	box-sizing: border-box;
+}
+
+body.cp-admin-portal .cp-admin-filter-search__input:focus {
+	border-color: var(--cpa-text, #0a0a0a);
+	box-shadow: var(--crm-shadow-focus);
+}
+
+body.cp-admin-portal .cp-admin-filter-search .crm-btn,
+body.cp-admin-portal .cp-admin-filter-search .crm-btn--sm {
+	height: 34px;
+	font-size: var(--crm-text-base);
+}
+
+@media (max-width: 680px) {
+
+	body.cp-admin-portal .cp-admin-filter-search__input {
+		min-width: 0;
+		flex: 1;
+	}
+}
+
+@media (max-width: 1024px) {
+
+	body.cp-admin-portal .crm-page-head {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 10px;
+	}
+
+	body.cp-admin-portal .cp-admin-filter-search .crm-btn,
+	body.cp-admin-portal .cp-admin-filter-search .crm-btn--sm {
+		height: var(--cpa-btn-height);
+		min-height: var(--cpa-btn-height);
+	}
+
+	body.cp-admin-portal .crm-page-head__subtitle {
+		font-size: var(--crm-text-base);
+		color: rgba(0, 0, 0, 0.4);
+	}
+}

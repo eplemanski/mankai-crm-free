@@ -1,0 +1,74 @@
+.cp-ug-zip-parts {
+	position: relative;
+}
+
+.cp-ug-zip-parts > summary {
+	list-style: none;
+	cursor: pointer;
+}
+
+.cp-ug-zip-parts > summary::-webkit-details-marker {
+	display: none;
+}
+
+.cp-ug-zip-parts > summary .cp-gv-ico {
+	width: 14px;
+	height: 14px;
+	transform: rotate(90deg);
+	transition: transform 0.15s ease;
+}
+
+.cp-ug-zip-parts[open] > summary .cp-gv-ico {
+	transform: rotate(-90deg);
+}
+
+.cp-ug-zip-parts__menu {
+	position: absolute;
+	top: calc(100% + 8px);
+	right: 0;
+	z-index: 30;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	width: 280px;
+	max-width: calc(100vw - 32px);
+	padding: 12px;
+	background: #fff;
+	border: 1px solid #e5e5e5;
+	border-radius: 12px;
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+	box-sizing: border-box;
+}
+
+.cp-ug-zip-parts__note {
+	margin: 0 0 4px;
+	font-size: 12px;
+	line-height: 1.45;
+	color: #525252;
+}
+
+.cp-ug-zip-parts__item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	min-height: 44px;
+	padding: 0 16px;
+	background: #0a0a0a;
+	color: #fff;
+	border-radius: 999px;
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.cp-ug-zip-parts__item:hover,
+.cp-ug-zip-parts__item:focus-visible {
+	background: #262626;
+	color: #fff;
+}
+
+.cp-ug-zip-parts__size {
+	font-weight: 500;
+	color: #d4d4d4;
+}
