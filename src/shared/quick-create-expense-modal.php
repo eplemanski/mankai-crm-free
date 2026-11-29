@@ -112,7 +112,7 @@ function mankai_render_quick_create_expense_modal() {
 		'mankai-quick-create-expense',
 		'assets/js/quick-create-expense.js',
 		array(
-			'cpQcExpense' => array(
+			'mankaiQcExpense' => array(
 				'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
 				'nonce'       => $nonce,
 				'today'       => $today,

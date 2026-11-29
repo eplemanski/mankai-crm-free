@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * The hours a session type is open on one date and how they divide into start times: the studio's hours that
- * weekday (the type's own weekly hours or limited dates when the paid availability module is loaded), the length
+ * weekday (the type's own weekly hours or limited dates when the availability add-on is loaded), the length
  * of a slot (the type's, or the minutes a longer session occupies) and the step from one start to the next (a
  * slot and both buffers).
  *

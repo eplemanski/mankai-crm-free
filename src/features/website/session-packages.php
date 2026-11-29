@@ -131,9 +131,17 @@ function mankai_website_offering_is_publicly_listed( $post_id ) {
  * @return array<int,int>
  */
 function mankai_website_public_hidden_offering_ids() {
-	static $lock = false;
+	static $lock  = false;
+	static $found = array();
 	if ( $lock ) {
 		return array();
+	}
+	// Asked on every query for offerings (ten on one public page); worked out again when a post or a session type changed.
+	$types = function_exists( 'mankai_website_get_portal_session_types' ) ? mankai_website_get_portal_session_types() : array();
+	$key   = ( function_exists( 'wp_cache_get_last_changed' ) ? wp_cache_get_last_changed( 'posts' ) : '' )
+		. '|' . md5( function_exists( 'wp_json_encode' ) ? (string) wp_json_encode( $types ) : (string) count( $types ) );
+	if ( isset( $found[ $key ] ) ) {
+		return $found[ $key ];
 	}
 	$lock = true;
 	$ids  = array();
@@ -156,7 +164,8 @@ function mankai_website_public_hidden_offering_ids() {
 			}
 		}
 	}
-	$lock = false;
+	$lock  = false;
+	$found = array( $key => $ids );
 	return $ids;
 }
 
@@ -333,7 +342,7 @@ function mankai_website_persist_st_packages( $post_id, array $in ) {
 		return;
 	}
 	if ( isset( $in['_mankai_st_packages'] ) && is_array( $in['_mankai_st_packages'] ) ) {
-		$clean = mankai_website_sanitize_st_package_rows( $in['_mankai_st_packages'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- rows sanitized field by field (sanitize_key, 0/1) in mankai_website_sanitize_st_package_rows().
+		$clean = mankai_website_sanitize_st_package_rows( $in['_mankai_st_packages'] );
 		update_post_meta( $post_id, '_mankai_st_packages', serialize( $clean ) );
 	} else {
 		delete_post_meta( $post_id, '_mankai_st_packages' );
@@ -467,7 +476,7 @@ function mankai_website_print_package_gallery_scripts( $post_id ) {
 		'mankai-website-session-packages',
 		'assets/js/website-session-packages.js',
 		array(
-			'cpSessionPackages' => array(
+			'mankaiSessionPackages' => array(
 				'rowCount' => (int) $row_count,
 				'options'  => $crm_opts,
 				'max'      => (int) $mk_st_max,

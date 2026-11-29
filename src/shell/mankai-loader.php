@@ -113,7 +113,7 @@ function mankai_portal_render_mankai_loader_html() {
 	$html .= $mark;
 	$html .= '</div></div>';
 	// The time the overlay was parsed, for the loader script's minimum-visible timing.
-	$html .= wp_get_inline_script_tag( 'window.cpMankaiLoaderBootAt=Date.now();' );
+	$html .= wp_get_inline_script_tag( 'window.mankaiLoaderBootAt=Date.now();' );
 
 	return $html;
 }

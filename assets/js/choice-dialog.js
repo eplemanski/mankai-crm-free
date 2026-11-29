@@ -1,8 +1,8 @@
 (function() {
-  if (window.cpChoiceDialogReady) {
+  if (window.mankaiChoiceDialogReady) {
     return;
   }
-  window.cpChoiceDialogReady = true;
+  window.mankaiChoiceDialogReady = true;
   const FOCUSABLE = 'input:not([type="hidden"]):not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), a[href]';
   let opener = null;
   const panes = (dialog) => Array.prototype.slice.call(
@@ -122,7 +122,7 @@
       close(dialog);
     }
   });
-  window.cpChoiceDialog = {
+  window.mankaiChoiceDialog = {
     open: (id, from) => {
       const dialog = document.getElementById(id);
       if (dialog) {

@@ -328,7 +328,7 @@ function mankai_portal_get_invoice_entity_payment_history_rows( $entity_id, $vie
 		$paid_at  = sanitize_text_field( (string) get_post_meta( $payment_id, 'mankai_paid_at', true ) );
 		$fa       = isset( $alloc_map[ $payment_id ] ) ? (float) $alloc_map[ $payment_id ]['finance_applied'] : 0.0;
 
-		$date_display = $paid_at ? mysql2date( get_option( 'date_format' ), $paid_at ) : get_the_date( get_option( 'date_format' ), $payment_id );
+		$date_display = $paid_at ? mankai_portal_client_date_wall( 'long', (int) mysql2date( 'U', $paid_at ) ) : mankai_portal_client_date( 'long', (int) get_post_timestamp( $payment_id ) );
 		$meta_line    = mankai_portal_invoice_history_payment_meta_line( $payment_id, $method, $type );
 
 		$rows[]       = array(
@@ -472,9 +472,9 @@ function mankai_portal_invoice_document_get_model( $entity_id, $viewer_id = 0 ) 
 	$to       = mankai_portal_invoice_document_get_recipient( $entity_id );
 
 	$inv_title = get_the_title( $entity_id );
-	$inv_no    = '#' . $entity_id;
+	$inv_no    = (string) $entity_id;
 
-	$issued = get_the_date( get_option( 'date_format' ), $entity_id );
+	$issued = mankai_portal_client_date( 'long', (int) get_post_timestamp( $entity_id ) );
 	$due    = mankai_portal_invoice_document_format_due( $entity_id );
 	$mode_l = mankai_portal_invoice_document_payment_mode_label( $entity_id );
 

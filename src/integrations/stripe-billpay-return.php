@@ -29,7 +29,7 @@ function mankai_portal_stripe_billpay_return_already_on_file( $dedup_key, $proje
 	}
 	return array(
 		'success'    => true,
-		'message'    => 'Payment already on file.',
+		'message'    => __( 'Payment already on file.', 'mankai-crm' ),
 		'project_id' => $project_id,
 	);
 }
@@ -140,12 +140,12 @@ function mankai_portal_stripe_billpay_return_record( $checkout, array $ctx ) {
 
 	$recorded = mankai_portal_stripe_record_billpay( $checkout, 'return', $ctx );
 	if ( is_wp_error( $recorded ) ) {
-		return array( 'error' => 'Payment verified but could not be saved.' );
+		return array( 'error' => __( 'Payment verified but could not be saved.', 'mankai-crm' ) );
 	}
 
 	return array(
 		'success'    => true,
-		'message'    => 'tip' === mankai_portal_stripe_checkout_kind( $checkout ) ? __( 'Thank you for the tip.', 'mankai-crm' ) : 'Payment received.',
+		'message'    => 'tip' === mankai_portal_stripe_checkout_kind( $checkout ) ? __( 'Thank you for the tip.', 'mankai-crm' ) : __( 'Payment received.', 'mankai-crm' ),
 		'txn_id'     => $pi_id,
 		'project_id' => $project_id,
 	);

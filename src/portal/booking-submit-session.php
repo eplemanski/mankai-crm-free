@@ -87,7 +87,7 @@ function mankai_bf_submit_session_register_record_replay( $session_id, $session_
 				'currency' => (string) $bf_expected_currency,
 				'note'     => 'Booking session #' . $session_id . ' committed; payment record pending',
 				'recipe'   => array(
-					'post_title' => sanitize_text_field( (string) ( $settings['payment_label'] ?? 'Retainer' ) ) . ' - ' . $session_title,
+					'post_title' => sanitize_text_field( (string) ( $settings['payment_label'] ?? mankai_i18n_booking_payment_label( 'retainer' ) ) ) . ' - ' . $session_title,
 					'meta'       => array(
 						'client_user_id'             => $user_id,
 						'amount'                     => (float) $effective_payment,
@@ -98,7 +98,7 @@ function mankai_bf_submit_session_register_record_replay( $session_id, $session_
 						'payment_method'             => $is_stripe_txn ? 'stripe' : 'paypal',
 						'gateway_provider'           => $is_stripe_txn ? 'stripe' : 'paypal',
 						'gateway_transaction_id'     => $payment_txn,
-						'payment_note'               => sanitize_text_field( (string) ( $settings['payment_label'] ?? 'Retainer' ) ),
+						'payment_note'               => sanitize_text_field( (string) ( $settings['payment_label'] ?? mankai_i18n_booking_payment_label( 'retainer' ) ) ),
 						'session_id'                 => $session_id,
 						'project_id'                 => $session_id,
 						'payment_category'           => ( 'pay_in_full' === ( $settings['booking_payment_mode'] ?? '' ) ) ? 'session_payment' : 'retainer',
@@ -547,7 +547,7 @@ function mankai_bf_submit_session_gift_card_carry( $session_id, $user_id, $gc_id
 function mankai_bf_submit_session_gift_card_payment( $session_id, $user_id, $settings, $gc_card, $gc_id_str, $gc_retainer_deducted, $gc_carry_deducted ) {
 	$gc_total_applied = round( $gc_retainer_deducted + $gc_carry_deducted, 2 );
 	if ( $gc_total_applied > 0.009 ) {
-		$title_gc  = 'Gift Card Payment - ' . get_the_title( $session_id );
+		$title_gc  = mankai_i18n_payment_title( 'gift_card', get_the_title( $session_id ) );
 		$gc_pay_id = wp_insert_post(
 			array(
 				'post_type'   => MANKAI_PORTAL_PAYMENT_CPT,
@@ -557,13 +557,7 @@ function mankai_bf_submit_session_gift_card_payment( $session_id, $user_id, $set
 			true
 		);
 		if ( ! is_wp_error( $gc_pay_id ) ) {
-			$note_parts = array();
-			if ( $gc_retainer_deducted > 0 ) {
-				$note_parts[] = 'Deposit ' . number_format( $gc_retainer_deducted, 2, '.', '' ) . ' (' . ( mankai_gc_mask_code( (string) ( $gc_card['code'] ?? '' ) ) ) . ')';
-			}
-			if ( $gc_carry_deducted > 0 ) {
-				$note_parts[] = 'Balance ' . number_format( $gc_carry_deducted, 2, '.', '' );
-			}
+			$note_parts = mankai_i18n_gift_card_note_parts( $gc_retainer_deducted, mankai_gc_mask_code( (string) ( $gc_card['code'] ?? '' ) ), $gc_carry_deducted );
 			$gc_currency = $settings['payment_currency'] ?? mankai_portal_get_default_currency();
 			update_post_meta( $gc_pay_id, 'mankai_project_id', $session_id );
 			update_post_meta( $gc_pay_id, 'mankai_session_id', $session_id );
@@ -632,6 +626,11 @@ function mankai_bf_submit_session_finish( $session_id, $user_id, $values, $setti
 	mankai_bf_compensation_commit_all();
 	if ( $bf_checkout_token ) {
 		mankai_pi_stripe_done_set( 'booking', $bf_checkout_token, (int) $session_id );
+	}
+
+	// The marketing box, now, while the request (or the paid replay's stored fields) still holds it.
+	if ( function_exists( 'mankai_bf_submit_record_consent' ) ) {
+		mankai_bf_submit_record_consent( 0, (int) $user_id );
 	}
 
 	// Follow-up work: notifications, workflows and emails. Each task runs on

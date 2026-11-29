@@ -57,7 +57,8 @@ function mankai_quote_approve_unlock( $quote_id ) {
  * @param int                 $quote_id Quote post ID.
  * @param array<string,mixed> $args     `actor` (mankai_quote_actor(), default client) and
  *                                      `ignore_expiry` (staff recording a yes: also takes a quote
- *                                      with changes requested).
+ *                                      with changes requested) and `version` (the client's page's
+ *                                      mankai_quote_client_version(), checked again under the lock).
  * @return array{ok:bool,entity_id?:int,error?:string}
  */
 function mankai_quote_approve( $quote_id, array $args = array() ) {
@@ -107,6 +108,14 @@ function mankai_quote_approve_locked( $quote_id, array $args ) {
 		update_post_meta( $quote_id, 'mankai_quote_status', 'sent' );
 		delete_post_meta( $quote_id, 'mankai_approved_at' );
 		$quote = mankai_quote_get( $quote_id );
+	}
+
+	// The client's page checked its version before the lock; staff may have saved since, so check it again here.
+	if ( isset( $args['version'] ) && ! hash_equals( mankai_quote_client_version( (array) $quote ), (string) $args['version'] ) ) {
+		return array(
+			'ok'    => false,
+			'error' => __( 'This quote was updated after you opened it. Please reload the page to see the current quote before you accept it.', 'mankai-crm' ),
+		);
 	}
 
 	$allowed = $staff ? array( 'sent', 'changes_requested' ) : array( 'sent' );
@@ -244,6 +253,30 @@ function mankai_quote_set_client_choices( $quote_id, $ids ) {
 		mankai_workspace_invalidate_counts( 'quote' );
 	}
 	return mankai_quote_totals( (array) mankai_quote_get( (int) $quote['id'] ) );
+}
+
+/**
+ * The version of the terms a client is shown on their quote page: it changes whenever staff change what
+ * accepting would book (the lines and add-ons on offer, prices, discount, tax, deposit, currency, the
+ * session's details, the title and notes) and never when the client ticks an add-on, so their own ticks
+ * can't make their page look out of date. The page carries it and Accept sends it back
+ * (portal/quote-view-ajax.php), so a client only ever accepts the quote they saw.
+ *
+ * @param array<string,mixed> $quote mankai_quote_get() row.
+ * @return string
+ */
+function mankai_quote_client_version( array $quote ) {
+	// Priced as if nothing were ticked: the same figures whatever the client picks.
+	$money = mankai_quote_totals( array( 'client_choices' => array() ) + $quote );
+	unset( $money['tax_label'], $money['discount_label'] );
+	$terms = array(
+		'money'    => $money,
+		'currency' => mankai_quote_currency( $quote ),
+	);
+	foreach ( array( 'title', 'notes', 'session_type', 'session_date', 'session_time', 'session_duration', 'session_location' ) as $key ) {
+		$terms[ $key ] = trim( (string) ( $quote[ $key ] ?? '' ) );
+	}
+	return md5( (string) wp_json_encode( $terms ) );
 }
 
 /**

@@ -460,7 +460,7 @@ function mankai_undo_enqueue_script() {
 	wp_enqueue_script( 'mankai-undo', trailingslashit( MANKAI_PORTAL_URL ) . $js, array( 'mankai-portal-toast' ), mankai_portal_get_asset_version( $js ), true );
 	wp_localize_script(
 		'mankai-undo',
-		'cpUndoData',
+		'mankaiUndoData',
 		array(
 			'ajaxUrl'  => admin_url( 'admin-ajax.php' ),
 			'nonce'    => wp_create_nonce( 'mankai_undo' ),

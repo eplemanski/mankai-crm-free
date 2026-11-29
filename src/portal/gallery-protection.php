@@ -123,7 +123,7 @@ function mankai_portal_gallery_protect_enqueue( $mode, $download = false, $keys 
 		'download' => (bool) $download,
 		'i18n'     => mankai_portal_gallery_protect_i18n(),
 	);
-	wp_add_inline_script( 'mankai-portal-gallery-protect', 'window.cpGalleryProtect = ' . wp_json_encode( $config ) . ';', 'before' );
+	wp_add_inline_script( 'mankai-portal-gallery-protect', 'window.mankaiGalleryProtect = ' . wp_json_encode( $config ) . ';', 'before' );
 }
 
 /**

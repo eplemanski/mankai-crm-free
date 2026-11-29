@@ -154,7 +154,7 @@ function mankai_dashboard_overview_coming_up( array $week, $use_portal ) {
 	return array(
 		/* translators: %d: sessions in the next seven days */
 		'desc'     => $week['count'] > 0 ? sprintf( _n( '%d session in the next 7 days', '%d sessions in the next 7 days', $week['count'], 'mankai-crm' ), $week['count'] ) : __( 'Nothing booked in the next 7 days', 'mankai-crm' ),
-		'cal_url'  => $use_portal ? mankai_admin_portal_url( 'calendar' ) : admin_url( 'admin.php?page=cp-ledger-portal-calendar' ),
+		'cal_url'  => $use_portal ? mankai_admin_portal_url( 'calendar' ) : admin_url( 'admin.php?page=mankai-crm-menu-calendar' ),
 		'limit'    => $limit,
 		'default'  => $default,
 		'days'     => $days,
@@ -220,7 +220,9 @@ function mankai_dashboard_overview_render_session_row( array $row ) {
  */
 function mankai_dashboard_overview_session_row_parts( array $item ) {
 	$sid   = (int) ( $item['event_id'] ?? 0 );
-	$parts = preg_split( '/\s+/', trim( (string) ( $item['time_label'] ?? '' ) ), 2 );
+	// "10:00 AM" shows the marker small under the clock; a 24-hour time or one whose marker comes first ("오전 10:00") stays whole.
+	$label = trim( (string) ( $item['time_label'] ?? '' ) );
+	$parts = preg_match( '/^(\d{1,2}[:.]\d{2})\s+(\S+)$/u', $label, $split ) ? array( $split[1], $split[2] ) : array( $label, '' );
 	$ready = array(
 		'items' => array(),
 		'todo'  => 0,
@@ -402,13 +404,13 @@ function mankai_dashboard_overview_money_lines( $use_portal ) {
 		$late    = $owed['late'] > 0 ? sprintf( __( '%s past due', 'mankai-crm' ), mankai_dashboard_overview_money( $owed['late'], $owed['currency'] ) ) : __( 'nothing past due', 'mankai-crm' );
 		$others  = $owed['other'] && function_exists( 'mankai_portal_enhanced_other_currency_note' ) ? mankai_portal_enhanced_other_currency_note( $owed['other'], $owed['currency'] ) : '';
 		$lines[] = array(
-			'url'   => (string) $url( 'invoices', 'cp-ledger-portal-invoices', array( 'cp_view' => 'outstanding' ) ),
+			'url'   => (string) $url( 'invoices', 'mankai-crm-menu-invoices', array( 'cp_view' => 'outstanding' ) ),
 			'label' => __( 'Outstanding', 'mankai-crm' ),
 			'value' => mankai_dashboard_overview_money( $owed['owed'], $owed['currency'] ) . ' · ' . $late . ( '' !== $others ? ' · ' . $others : '' ),
 		);
 	}
 	$lines[] = array(
-		'url'   => (string) $url( 'sessions', 'cp-ledger-portal-sessions' ),
+		'url'   => (string) $url( 'sessions', 'mankai-crm-menu-sessions' ),
 		'label' => __( 'Booked this month', 'mankai-crm' ),
 		'value' => mankai_dashboard_overview_money( $booked['value'], $booked['currency'] ) . ' · ' . $sessions . $change,
 	);
@@ -498,7 +500,7 @@ function mankai_dashboard_overview_print_script() {
 		'mankai-dashboard-board',
 		'assets/js/dashboard-board.js',
 		array(
-			'cpDashboardBoard' => array(
+			'mankaiDashboardBoard' => array(
 				'i18n' => array(
 					/* translators: %d: how many more sessions that day (one) */
 					'moreOne'  => __( '%d more session this day', 'mankai-crm' ),

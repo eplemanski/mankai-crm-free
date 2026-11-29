@@ -244,7 +244,7 @@ function mankai_portal_session_gallery_meta_text( $gallery_id, $status, $deliver
 	$count = function_exists( 'mankai_gallery_media_count_text' ) ? mankai_gallery_media_count_text( $images ) : ''; // "12 photos and 2 videos".
 	if ( $delivered_at ) {
 		/* translators: 1: what the gallery holds, e.g. "12 photos and 2 videos", 2: delivered date */
-		return sprintf( __( '%1$s · Delivered %2$s', 'mankai-crm' ), $count, date_i18n( 'M j, Y', strtotime( $delivered_at ) ) );
+		return sprintf( __( '%1$s · Delivered %2$s', 'mankai-crm' ), $count, mankai_portal_client_date_wall( 'short_year', strtotime( $delivered_at ) ) );
 	}
 	$published_at = (string) get_post_meta( $gallery_id, 'mankai_published_at', true );
 	$published    = ( '' !== $published_at && function_exists( 'mankai_portal_format_relative_time' ) ) ? mankai_portal_format_relative_time( $published_at ) : '';

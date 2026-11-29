@@ -36,7 +36,7 @@ function mankai_app_sessions_action_words() {
 		'deliver_btn'   => __( 'Deliver gallery', 'mankai-crm' ),
 		'delivering'    => __( 'Delivering…', 'mankai-crm' ),
 		'delivered'     => __( 'Gallery delivered', 'mankai-crm' ),
-		'deliver_fail'  => __( 'Delivery failed.', 'mankai-crm' ),
+		'deliver_fail'  => _x( 'Delivery failed.', 'a gallery could not be delivered to the client', 'mankai-crm' ),
 		'status_error'  => __( 'Could not update status', 'mankai-crm' ),
 		'status_done'   => __( 'Status updated', 'mankai-crm' ),
 		'remind_sent'   => __( 'Sent', 'mankai-crm' ),

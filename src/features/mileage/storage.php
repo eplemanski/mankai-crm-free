@@ -1,9 +1,9 @@
 <?php
 /**
  * Mileage log: the trips a studio drove for work, the rates it claims them at
- * and the deduction they add up to. Free code, so a studio whose Pro licence
- * lapses keeps its log, its rates and the deduction in the Money review; the
- * Mileage page, its forms and the phone pages are Pro (src/pro/mileage/).
+ * and the deduction they add up to. Free code, so a studio keeps its log, its
+ * rates and the deduction in the Money review whatever add-ons are active; the
+ * Mileage page, its forms and the phone pages are an add-on's.
  *
  * A trip is a private mankai_crm_trip post (no screens, no REST):
  *   trip_date      Y-m-d, the studio's own day
@@ -22,12 +22,13 @@
  * (the distance, twice for a round trip, times the rate for the trip's date),
  * so fixing a rate fixes every trip it covers. It is a deduction, never money
  * out: money out, Kept, the monthly figures and the Overview's Money card don't
- * change. Settings (option mankai_portal_mileage_settings): the unit, locked once a trip
+ * change. Settings (option mankai_portal_mileage_settings): the unit, kept once a trip
  * exists, and the rates, each from a day on.
  *
  * Loaded from src/bootstrap.php (staff requests, admin-post, AJAX, cron, REST
- * and the CLI). Saving and deleting a trip: trip-input.php. The Money review's
- * use of it: reporting.php. The trip log as a CSV: trip-log-csv.php.
+ * and the CLI). Reading it is all that is here: the Mileage page that writes a trip, a deletion and the
+ * rates writes through the add-on. The Money review's use of it: reporting.php. The
+ * trip log as a CSV: trip-log-csv.php.
  *
  * @package Mankai
  */
@@ -49,15 +50,13 @@ if ( ! defined( 'MANKAI_PORTAL_MILEAGE_KM_PER_MILE' ) ) {
 	define( 'MANKAI_PORTAL_MILEAGE_KM_PER_MILE', 1.609344 );
 }
 
-require_once __DIR__ . '/trip-input.php';
-require_once __DIR__ . '/delete-undo.php';
 require_once __DIR__ . '/reporting.php';
 require_once __DIR__ . '/trip-log-csv.php';
 
 /**
  * What changing trips through WordPress itself takes: its primitive caps all
  * resolve to manage_options. The meta caps (edit_post, read_post,
- * delete_post) keep names of their own (edit_cp_portal_trip...): WordPress
+ * delete_post) keep names of their own (edit_mankai_trip...): WordPress
  * remembers each meta cap's name as a meta capability, so naming one
  * manage_options would turn every manage_options check into "which post?"
  * and deny it.
@@ -103,7 +102,7 @@ function mankai_portal_mileage_register_post_type() {
 			'hierarchical'        => false,
 			'supports'            => array( 'title' ),
 			'map_meta_cap'        => true,
-			'capability_type'     => array( 'cp_portal_trip', 'cp_portal_trips' ),
+			'capability_type'     => array( 'mankai_trip', 'mankai_trips' ),
 			'capabilities'        => mankai_portal_mileage_post_type_caps(),
 			'can_export'          => true,
 			'delete_with_user'    => false,
@@ -202,28 +201,6 @@ function mankai_portal_mileage_settings() {
 }
 
 /**
- * With the first trip, keep the unit (and the currency its rates are in), so
- * a later change of the site's currency can't switch the unit the log is kept
- * in. Settings the studio saved are left as they are.
- *
- * @return void
- */
-function mankai_portal_mileage_keep_unit() {
-	if ( null !== get_option( MANKAI_PORTAL_MILEAGE_OPTION, null ) ) {
-		return;
-	}
-	$now = mankai_portal_mileage_settings();
-	update_option(
-		MANKAI_PORTAL_MILEAGE_OPTION,
-		array(
-			'unit'     => $now['unit'],
-			'currency' => $now['currency'],
-		),
-		false
-	);
-}
-
-/**
  * Settings in their one shape: unit mi|km, a currency code, and the rates in
  * the order of the day each starts (one per day, the later row wins; rates
  * from 0 to 100; rows with no day or no rate dropped).
@@ -261,48 +238,6 @@ function mankai_portal_mileage_clean_settings( array $settings, $currency ) {
 		'currency' => $cur,
 		'rates'    => $rates,
 	);
-}
-
-/**
- * Settings from the Rates and units form: the unit (kept as it is while any
- * trip exists) and the rate rows (rate_from[] and rate_value[], in pairs).
- *
- * @param array<string,mixed> $raw     Posted fields, unslashed.
- * @param array<string,mixed> $current The settings now (mankai_portal_mileage_settings()).
- * @param bool                $locked  Whether a trip exists (the unit can't change).
- * @return array{unit:string,currency:string,rates:array<int,array{from:string,rate:float}>}
- */
-function mankai_portal_mileage_sanitize_settings( array $raw, array $current, $locked ) {
-	$unit = is_string( $raw['unit'] ?? null ) ? (string) $raw['unit'] : '';
-	if ( $locked || ! in_array( $unit, array( 'mi', 'km' ), true ) ) {
-		$unit = (string) $current['unit'];
-	}
-	$values = is_array( $raw['rate_value'] ?? null ) ? array_values( $raw['rate_value'] ) : array();
-	$rates  = array();
-	foreach ( ( is_array( $raw['rate_from'] ?? null ) ? array_values( $raw['rate_from'] ) : array() ) as $i => $from ) {
-		$rates[] = array(
-			'from' => is_scalar( $from ) ? (string) $from : '',
-			'rate' => isset( $values[ $i ] ) && is_scalar( $values[ $i ] ) ? (string) $values[ $i ] : '',
-		);
-	}
-	return mankai_portal_mileage_clean_settings(
-		array(
-			'unit'     => $unit,
-			'currency' => (string) $current['currency'],
-			'rates'    => $rates,
-		),
-		(string) $current['currency']
-	);
-}
-
-/**
- * Keep the studio's unit and rates.
- *
- * @param array<string,mixed> $settings From mankai_portal_mileage_sanitize_settings().
- * @return void
- */
-function mankai_portal_mileage_save_settings( array $settings ) {
-	update_option( MANKAI_PORTAL_MILEAGE_OPTION, mankai_portal_mileage_clean_settings( $settings, mankai_portal_mileage_site_currency() ), false );
 }
 
 /**
@@ -542,15 +477,6 @@ function mankai_portal_mileage_all_trips( $fresh = false ) {
 }
 
 /**
- * Whether the studio has logged any trip (the unit is locked from then on).
- *
- * @return bool
- */
-function mankai_portal_mileage_has_trips() {
-	return array() !== mankai_portal_mileage_all_trips();
-}
-
-/**
  * The trips on the days from $start to $end (both included), with what each
  * is worth, oldest first.
  *
@@ -576,20 +502,3 @@ function mankai_portal_mileage_trips_between( $start, $end ) {
 	return $out;
 }
 
-/**
- * How many trips each year holds, newest year first; a year without trips
- * isn't in it.
- *
- * @return array<int,int> Year => trips.
- */
-function mankai_portal_mileage_year_counts() {
-	$counts = array();
-	foreach ( mankai_portal_mileage_all_trips() as $trip ) {
-		if ( '' !== $trip['date'] ) {
-			$year            = (int) substr( (string) $trip['date'], 0, 4 );
-			$counts[ $year ] = ( $counts[ $year ] ?? 0 ) + 1;
-		}
-	}
-	krsort( $counts );
-	return $counts;
-}

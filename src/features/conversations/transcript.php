@@ -81,7 +81,7 @@ function mankai_conv_transcript_local_time( $gmt_datetime ) {
 	if ( ! $ts ) {
 		return $gmt_datetime;
 	}
-	return wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $ts );
+	return mankai_portal_client_date( 'long', $ts ) . ' ' . mankai_portal_client_date( 'time', $ts );
 }
 
 /**
@@ -140,7 +140,7 @@ function mankai_conv_transcript_build_html( array $conv, array $messages ) {
 
 	$site = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
 
-	$html  = '<html><head><meta charset="utf-8" /></head><body style="font-family:DejaVu Sans,sans-serif;font-size:11pt;color:#1a1a1a;">';
+	$html  = '<html><head><meta charset="utf-8" /></head><body style="font-family:' . mankai_pdf_font_stack( 'sans' ) . ';font-size:11pt;color:#1a1a1a;">';
 	$html .= '<h1 style="font-size:16pt;margin:0 0 4pt 0;">' . esc_html( $subject ) . '</h1>';
 	$html .= '<p style="font-size:9pt;color:#666;margin:0 0 14pt 0;">' . esc_html( $site ) . '</p>';
 
@@ -211,8 +211,10 @@ function mankai_conv_transcript_build_text( array $conv, array $messages ) {
 	$lines   = array();
 	$lines[] = $subject;
 	$lines[] = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
-	$lines[] = __( 'Started', 'mankai-crm' ) . ': ' . mankai_conv_transcript_local_time( (string) ( $conv['created_at'] ?? '' ) );
-	$lines[] = __( 'Status', 'mankai-crm' ) . ': ' . (string) ( $conv['status'] ?? '' );
+	/* translators: %s: the date and time the conversation started */
+	$lines[] = sprintf( __( 'Started: %s', 'mankai-crm' ), mankai_conv_transcript_local_time( (string) ( $conv['created_at'] ?? '' ) ) );
+	/* translators: %s: the conversation's status, e.g. open or archived */
+	$lines[] = sprintf( __( 'Status: %s', 'mankai-crm' ), (string) ( $conv['status'] ?? '' ) );
 	$lines[] = str_repeat( '-', 60 );
 	$lines[] = '';
 
@@ -277,15 +279,17 @@ function mankai_conv_transcript_generate( $conversation_id, $format = 'pdf' ) {
 		);
 	}
 
-	$html = mankai_conv_transcript_build_html( $conv, $messages );
-
 	if ( defined( 'MANKAI_PORTAL_DIR' ) ) {
 		require_once trailingslashit( MANKAI_PORTAL_DIR ) . 'src/features/private-media/pdf-security.php';
 	}
 
+	$html = mankai_conv_transcript_build_html( $conv, $messages );
+
 	try {
 		$opts   = function_exists( 'mankai_pdf_safe_dompdf_options' ) ? mankai_pdf_safe_dompdf_options() : array();
 		$dompdf = new \Dompdf\Dompdf( $opts );
+		$html = mankai_pdf_prepare_html( $html );
+		mankai_pdf_register_fonts( $dompdf );
 		$dompdf->loadHtml( $html );
 		$dompdf->setPaper( 'letter', 'portrait' );
 		$dompdf->render();

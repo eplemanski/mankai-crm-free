@@ -42,7 +42,7 @@ function mankai_portal_document_title( $title ) {
 		return $title;
 	}
 	$studio = function_exists( 'mankai_mail_studio_name' ) ? (string) mankai_mail_studio_name() : (string) get_bloginfo( 'name', 'display' );
-	return '' !== $studio ? $name . ' - ' . $studio : $name;
+	return esc_html( '' !== $studio ? $name . ' - ' . $studio : $name ); // Short-circuits wp_get_document_title(), which prints this as it is.
 }
 
 /**
@@ -55,7 +55,7 @@ function mankai_portal_document_title( $title ) {
 function mankai_portal_document_title_parts( $parts ) {
 	$name = is_array( $parts ) ? mankai_portal_document_title_page_name() : '';
 	if ( '' !== $name ) {
-		$parts['title'] = $name;
+		$parts['title'] = wp_strip_all_tags( $name ); // wp_get_document_title() escapes the parts, so plain text.
 	}
 	return $parts;
 }

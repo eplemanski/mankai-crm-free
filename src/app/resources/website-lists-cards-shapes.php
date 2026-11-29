@@ -58,7 +58,7 @@ function mankai_app_shape_website_card( WP_Post $post, $route, array $query, $hu
 }
 
 /**
- * What a paid module adds to a card's buttons, as data: the filter's answers, each { label, href } with the address
+ * What an add-on adds to a card's buttons, as data: the filter's answers, each { label, href } with the address
  * made absolute. Free code names no module; a module answers `mankai_app_website_card_actions` with the same buttons
  * its `mankai_website_cpt_list_card_actions` action prints on the PHP card. Nothing answering leaves the card as it is.
  *

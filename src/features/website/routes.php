@@ -239,10 +239,7 @@ function mankai_website_is_engine_hub_request() {
 
 	$page = '';
 	if ( isset( $_GET['page'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- screen identity.
-		$raw  = wp_unslash( $_GET['page'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- screen identity; sanitize_key() (or its non-WP fallback) runs on it just below.
-		$page = function_exists( 'sanitize_key' )
-			? sanitize_key( $raw )
-			: strtolower( (string) preg_replace( '/[^a-z0-9_\-]/', '', (string) $raw ) );
+		$page = sanitize_key( wp_unslash( $_GET['page'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- screen identity.
 	}
 	if ( 'mankai-crm-website' === $page ) {
 		return true;

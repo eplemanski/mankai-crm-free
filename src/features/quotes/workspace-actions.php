@@ -148,7 +148,7 @@ function mankai_quote_action_extend( array $quote ) {
 	$message = '' === $until
 		? __( 'The quote no longer expires.', 'mankai-crm' )
 		/* translators: %s: new valid-until date. */
-		: sprintf( __( 'The quote is now valid until %s. Resend it to let the client know.', 'mankai-crm' ), (string) wp_date( (string) get_option( 'date_format' ), (int) mankai_quote_valid_until_end_timestamp( $until ) ) );
+		: sprintf( __( 'The quote is now valid until %s. Resend it to let the client know.', 'mankai-crm' ), mankai_portal_client_date( 'long', (int) mankai_quote_valid_until_end_timestamp( $until ) ) );
 	return mankai_quote_action_outcome( true, $message );
 }
 

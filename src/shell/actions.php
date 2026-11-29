@@ -4,25 +4,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! function_exists( 'mankai_portal_flush_output_buffers' ) ) {
-	/**
-	 * Drop buffered output so redirects / JSON responses can send headers (fixes stray notices/BOM breaking saves & AJAX).
-	 */
-	function mankai_portal_flush_output_buffers() {
-		while ( ob_get_level() > 0 ) {
-			ob_end_clean();
-		}
-	}
-}
-
 if ( ! function_exists( 'mankai_portal_safe_redirect_nocache' ) ) {
 	/**
-	 * Redirect after clearing buffers and sending no-cache headers (avoids stale shell/settings after POST).
+	 * Redirect with no-cache headers (avoids stale shell/settings after POST). Output buffers other code opened are left
+	 * as they are: buffered output does not stop the headers, and the request ends here.
 	 *
 	 * @param string $location URL from wp_safe_redirect-compatible sources.
 	 */
 	function mankai_portal_safe_redirect_nocache( $location ) {
-		mankai_portal_flush_output_buffers();
 		if ( function_exists( 'nocache_headers' ) ) {
 			nocache_headers();
 		}
@@ -244,7 +233,6 @@ function mankai_portal_ajax_send_contract_reminder() {
  * portal_mode. Operators change job areas in Settings → Modules.
  */
 function mankai_portal_ajax_toggle_mode() {
-	mankai_portal_flush_output_buffers();
 	wp_send_json_error(
 		array(
 			'code'    => 'mode_switch_retired',
@@ -314,7 +302,7 @@ function mankai_portal_get_admin_invoice_account_detail_url( $entity_id ) {
 	$args = array( 'cp_invoice_account' => (string) $entity_id );
 	return add_query_arg(
 		array_merge(
-			array( 'page' => 'cp-ledger-portal-invoices' ),
+			array( 'page' => 'mankai-crm-menu-invoices' ),
 			$args
 		),
 		admin_url( 'admin.php' )
@@ -341,7 +329,7 @@ function mankai_portal_get_admin_invoices_page_url( $args = array() ) {
 	}
 	return add_query_arg(
 		array_merge(
-			array( 'page' => 'cp-ledger-portal-invoices' ),
+			array( 'page' => 'mankai-crm-menu-invoices' ),
 			$clean
 		),
 		admin_url( 'admin.php' )
@@ -386,7 +374,7 @@ function mankai_portal_save_general_invoice_core( $post_id, $is_new = false, $in
 		return new WP_Error( 'invalid_invoice', __( 'Invalid invoice.', 'mankai-crm' ) );
 	}
 
-	$input         = is_array( $input ) ? $input : $_POST; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- the caller verifies the nonce first (mankai_portal_ajax_invoice_editor_save(), or the app's door).
+	$input         = is_array( $input ) ? $input : wp_slash( mankai_request_post_all() ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- the caller verifies the nonce first (mankai_portal_ajax_invoice_editor_save(), or the app's door).
 	$save_as_draft = ! empty( $input['cp_general_invoice_save_as_draft'] );
 
 	$title = isset( $input['cp_general_invoice_title'] ) ? sanitize_text_field( wp_unslash( $input['cp_general_invoice_title'] ) ) : '';
@@ -514,7 +502,6 @@ function mankai_portal_save_general_invoice_core( $post_id, $is_new = false, $in
 	}
 
 	// The posted rows, matched to the stored lines by id so the keys the form doesn't edit (a print order's group, a booking line's source) stay.
-	// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each field is unslashed and sanitized in mankai_portal_invoice_line_items_from_request().
 	$rows_raw = isset( $input['cp_general_invoice_rows'] ) ? $input['cp_general_invoice_rows'] : array();
 	$norm = mankai_portal_invoice_line_items_from_request( $rows_raw, mankai_portal_invoice_line_items_stored( $post_id ) );
 	update_post_meta( $post_id, 'mankai_invoice_line_items', wp_slash( $norm ) ); // Meta writes unslash; keep typed backslashes.
@@ -633,7 +620,7 @@ function mankai_portal_get_admin_payment_records_page_url( $args = array() ) {
 	}
 	return add_query_arg(
 		array_merge(
-			array( 'page' => 'cp-ledger-portal-payment-records' ),
+			array( 'page' => 'mankai-crm-menu-payment-records' ),
 			$clean
 		),
 		admin_url( 'admin.php' )
@@ -660,7 +647,7 @@ function mankai_portal_get_admin_expenses_page_url( $args = array() ) {
 	}
 	return add_query_arg(
 		array_merge(
-			array( 'page' => 'cp-ledger-portal-expenses' ),
+			array( 'page' => 'mankai-crm-menu-expenses' ),
 			$clean
 		),
 		admin_url( 'admin.php' )
@@ -687,7 +674,7 @@ function mankai_portal_get_admin_appointment_types_url( $args = array() ) {
 	}
 	return add_query_arg(
 		array_merge(
-			array( 'page' => 'cp-ledger-portal-appointment-types' ),
+			array( 'page' => 'mankai-crm-menu-appointment-types' ),
 			$clean
 		),
 		admin_url( 'admin.php' )
@@ -724,10 +711,10 @@ function mankai_portal_handle_add_session() {
 
 	$title = isset( $_POST['post_title'] ) ? sanitize_text_field( wp_unslash( $_POST['post_title'] ) ) : '';
 	if ( ! $title ) {
-		$title = 'Untitled Session';
+		$title = __( 'Untitled Session', 'mankai-crm' );
 	}
 
-	$raw = isset( $_POST['cp_portal_session_meta'] ) && is_array( $_POST['cp_portal_session_meta'] ) ? wp_unslash( $_POST['cp_portal_session_meta'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each field goes through mankai_portal_sanitize_admin_meta_field() below.
+	$raw = mankai_request_post_form( 'cp_portal_session_meta' ); // Cleaned as it is read, then field by field in mankai_portal_session_new_changes().
 
 	// Written under its day's lock, and only when its time collides with no other session (sessions/schedule-guard-saves.php).
 	$slot_held = mankai_portal_session_slot_begin_new( mankai_portal_session_new_changes( $raw ) );
@@ -840,7 +827,7 @@ function mankai_portal_handle_add_session() {
 				'cp_session_saved' => '1',
 			)
 		)
-		: admin_url( 'admin.php?page=cp-ledger-portal-sessions&cp_edit_session=' . $post_id . '&cp_session_saved=1' );
+		: admin_url( 'admin.php?page=mankai-crm-menu-sessions&cp_edit_session=' . $post_id . '&cp_session_saved=1' );
 	wp_safe_redirect( $redir );
 	exit;
 }
@@ -866,8 +853,8 @@ function mankai_portal_persist_session_edit_from_post( $post_id ) {
 		);
 	}
 
-	$raw = isset( $_POST['cp_portal_session_meta'] ) ? wp_unslash( $_POST['cp_portal_session_meta'] ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- the callers verify the nonce; each field goes through mankai_portal_sanitize_admin_meta_field() below.
-	$raw = mankai_portal_session_keep_newer( $post_id, is_array( $raw ) ? $raw : array(), $stale_dropped ); // A date, time or status changed since the form opened stays, and staff are told (sessions/stale-forms.php).
+	$raw = mankai_request_post_form( 'cp_portal_session_meta' ); // Cleaned as it is read, then field by field below.
+	$raw = mankai_portal_session_keep_newer( $post_id, $raw, $stale_dropped ); // A date, time or status changed since the form opened stays, and staff are told (sessions/stale-forms.php).
 
 	if ( function_exists( 'mankai_portal_launch_usd_only' ) && mankai_portal_launch_usd_only() ) {
 		$raw['currency'] = 'USD';
@@ -998,7 +985,7 @@ function mankai_portal_user_edit_redirect_url( $user_id, array $query_args = arr
 		return mankai_admin_portal_url( 'users', $args );
 	}
 
-	return add_query_arg( $args, admin_url( 'admin.php?page=cp-ledger-portal-users' ) );
+	return add_query_arg( $args, admin_url( 'admin.php?page=mankai-crm-menu-users' ) );
 }
 
 /**
@@ -1125,8 +1112,7 @@ function mankai_portal_save_user_edit_core( $user_id ) {
 		}
 	}
 	// phpcs:enable WordPress.Security.NonceVerification.Missing
-
-	return true;
+	return mankai_i18n_save_client_language_from_post( $user_id ); // The client's language (language/client-language.php); true.
 }
 
 /**
@@ -1221,7 +1207,7 @@ function mankai_portal_handle_save_single_session_type() {
 	}
 	check_admin_referer( 'mankai_portal_save_session_type', 'cp_portal_session_type_nonce' );
 
-	$posted = wp_unslash( $_POST ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- the nonce is checked above; mankai_portal_session_type_save() sanitises each field where it reads it.
+	$posted = mankai_request_post_all( array( 'html' => array( 'description' ) ) ); // The nonce is checked above; mankai_portal_session_type_save() cleans each field again where it reads it.
 	$result = mankai_portal_session_type_save( is_array( $posted ) ? $posted : array(), get_current_user_id() );
 	if ( empty( $result['ok'] ) ) {
 		wp_die( esc_html( (string) ( $result['message'] ?? '' ) ) );
@@ -1238,7 +1224,7 @@ function mankai_portal_handle_save_single_session_type() {
 					'cp_st_saved' => '1',
 				)
 			)
-			: admin_url( 'admin.php?page=cp-ledger-portal-session-types&cp_edit_st=' . rawurlencode( $new_key ) . '&cp_st_saved=1' ) );
+			: admin_url( 'admin.php?page=mankai-crm-menu-session-types&cp_edit_st=' . rawurlencode( $new_key ) . '&cp_st_saved=1' ) );
 	if ( function_exists( 'mankai_portal_safe_redirect_nocache' ) ) {
 		mankai_portal_safe_redirect_nocache( $redir );
 	}
@@ -1267,7 +1253,7 @@ function mankai_portal_handle_delete_session_type() {
 			? mankai_session_type_archive_admin_url()
 			: ( ( defined( 'MANKAI_ADMIN_PORTAL_ACTIVE' ) && MANKAI_ADMIN_PORTAL_ACTIVE && function_exists( 'mankai_admin_portal_url' ) )
 				? mankai_admin_portal_url( 'session-types' )
-				: admin_url( 'admin.php?page=cp-ledger-portal-session-types' ) );
+				: admin_url( 'admin.php?page=mankai-crm-menu-session-types' ) );
 		wp_safe_redirect( $redir );
 		exit;
 	}
@@ -1276,7 +1262,7 @@ function mankai_portal_handle_delete_session_type() {
 		? mankai_session_type_archive_admin_url( array( 'cp_st_arch' => 'purged' ) )
 		: ( function_exists( 'mankai_admin_portal_url' )
 			? mankai_admin_portal_url( 'session-types', array( 'cp_st_saved' => 'deleted' ) )
-			: admin_url( 'admin.php?page=cp-ledger-portal-session-types&cp_st_saved=deleted' ) );
+			: admin_url( 'admin.php?page=mankai-crm-menu-session-types&cp_st_saved=deleted' ) );
 	if ( function_exists( 'mankai_portal_safe_redirect_nocache' ) ) {
 		mankai_portal_safe_redirect_nocache( $redir );
 	}
@@ -1308,7 +1294,7 @@ function mankai_portal_handle_admin_record_session_payment() {
 	$session_id = absint( (string) wp_unslash( $_POST['session_id'] ?? '0' ) );
 	$back_url   = ( defined( 'MANKAI_ADMIN_PORTAL_ACTIVE' ) && MANKAI_ADMIN_PORTAL_ACTIVE && function_exists( 'mankai_admin_portal_url' ) )
 		? mankai_admin_portal_url( 'sessions', array( 'cp_session_id' => $session_id ) )
-		: admin_url( 'admin.php?page=cp-ledger-portal-sessions&cp_edit_session=' . $session_id );
+		: admin_url( 'admin.php?page=mankai-crm-menu-sessions&cp_edit_session=' . $session_id );
 
 	$idem_token = sanitize_text_field( (string) wp_unslash( $_POST['cp_idempotency_token'] ?? '' ) );
 	if ( '' !== $idem_token ) {
@@ -1374,7 +1360,7 @@ function mankai_portal_handle_admin_record_session_payment() {
 		array(
 			'post_type'   => MANKAI_PORTAL_PAYMENT_CPT,
 			'post_status' => 'publish',
-			'post_title'  => 'Manual payment - ' . get_the_title( $session_id ),
+			'post_title'  => /* translators: %s: the session's title */ sprintf( __( 'Manual payment - %s', 'mankai-crm' ), get_the_title( $session_id ) ),
 		),
 		true
 	);
@@ -1415,7 +1401,7 @@ function mankai_portal_handle_admin_record_session_payment() {
 				'cp_payment_added' => '1',
 			)
 		)
-		: admin_url( 'admin.php?page=cp-ledger-portal-sessions&cp_edit_session=' . $session_id . '&cp_payment_added=1' );
+		: admin_url( 'admin.php?page=mankai-crm-menu-sessions&cp_edit_session=' . $session_id . '&cp_payment_added=1' );
 	wp_safe_redirect( $redir_ok );
 	exit;
 }
@@ -1476,7 +1462,7 @@ function mankai_portal_handle_mobile_quick_session() {
 		: add_query_arg(
 			array_merge(
 				array(
-					'page'          => 'cp-ledger-portal-sessions',
+					'page'          => 'mankai-crm-menu-sessions',
 					'cp_session_id' => $session_id,
 				),
 				$redirect_args
@@ -1536,7 +1522,7 @@ function mankai_portal_handle_mobile_session_addons() {
 			array_merge(
 				$query,
 				array(
-					'page'          => 'cp-ledger-portal-sessions',
+					'page'          => 'mankai-crm-menu-sessions',
 					'cp_session_id' => $session_id,
 					'cp_surface'    => 'mobile',
 				)
@@ -1560,7 +1546,7 @@ function mankai_portal_handle_mobile_account_save() {
 	if ( $uid && ( isset( $_POST['cp_mobile_first_name'] ) || isset( $_POST['cp_mobile_last_name'] ) ) ) {
 		$first   = isset( $_POST['cp_mobile_first_name'] ) ? sanitize_text_field( wp_unslash( $_POST['cp_mobile_first_name'] ) ) : '';
 		$last    = isset( $_POST['cp_mobile_last_name'] ) ? sanitize_text_field( wp_unslash( $_POST['cp_mobile_last_name'] ) ) : '';
-		$dn      = trim( $first . ' ' . $last );
+		$dn      = mankai_i18n_full_name( $first, $last );
 		$payload = array(
 			'ID'         => $uid,
 			'first_name' => $first,
@@ -1653,7 +1639,7 @@ function mankai_portal_handle_mobile_avatar_upload() {
 	}
 
 	$allowed_avatar = array( 'image/jpeg', 'image/png', 'image/gif', 'image/webp' );
-	$finfo          = wp_check_filetype( (string) $_FILES['cp_mobile_avatar_file']['name'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only checked here, the same way media_handle_upload() checks it; sanitize_file_name() first could turn a refused name into an allowed one.
+	$finfo          = wp_check_filetype( sanitize_file_name( $_FILES['cp_mobile_avatar_file']['name'] ) );
 	if ( empty( $finfo['type'] ) || ! in_array( $finfo['type'], $allowed_avatar, true ) ) {
 		if ( function_exists( 'mankai_portal_maybe_redirect_mkportal' ) && mankai_portal_maybe_redirect_mkportal( $err_query ) ) {
 			return;
@@ -1665,9 +1651,7 @@ function mankai_portal_handle_mobile_avatar_upload() {
 		exit;
 	}
 
-	require_once ABSPATH . 'wp-admin/includes/file.php';
-	require_once ABSPATH . 'wp-admin/includes/media.php';
-	require_once ABSPATH . 'wp-admin/includes/image.php';
+	mankai_portal_require_media_upload_api(); // media_handle_upload(), called next (src/shared/media-upload-api.php).
 
 	$attachment_id = media_handle_upload( 'cp_mobile_avatar_file', 0 );
 	if ( is_wp_error( $attachment_id ) ) {

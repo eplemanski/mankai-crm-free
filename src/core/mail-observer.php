@@ -502,7 +502,7 @@ function mankai_mail_observer_path_owner( $file ) {
 		);
 	}
 	$roots = array(
-		'plugin' => array( defined( 'WP_PLUGIN_DIR' ) ? WP_PLUGIN_DIR : '', defined( 'WPMU_PLUGIN_DIR' ) ? WPMU_PLUGIN_DIR : '' ),
+		'plugin' => mankai_mail_observer_plugin_dirs(),
 		'theme'  => array( function_exists( 'get_theme_root' ) ? get_theme_root() : '' ),
 	);
 	foreach ( $roots as $type => $dirs ) {
@@ -516,11 +516,37 @@ function mankai_mail_observer_path_owner( $file ) {
 			}
 		}
 	}
-	$includes = $norm( ABSPATH ) . ( defined( 'WPINC' ) ? WPINC : 'wp-includes' ) . '/';
-	if ( defined( 'ABSPATH' ) && ( 0 === strpos( $file, $includes ) || 0 === strpos( $file, $norm( ABSPATH ) . 'wp-admin/' ) ) ) {
+	$includes = mankai_mail_observer_core_dir();
+	if ( '' !== $includes && ( 0 === strpos( $file, $norm( $includes ) ) || 0 === strpos( $file, $norm( dirname( $includes ) ) . 'wp-admin/' ) ) ) {
 		$out['type'] = 'core';
 	}
 	return $out;
+}
+
+/**
+ * The folders plugins are in, from where WordPress says they are: the one this plugin is in (plugin_dir_path()) and
+ * the must-use plugins' folder (wp_get_mu_plugins()).
+ *
+ * @return string[] Absolute folders.
+ */
+function mankai_mail_observer_plugin_dirs() {
+	$dirs = array();
+	if ( defined( 'MANKAI_PORTAL_FILE' ) && function_exists( 'plugin_dir_path' ) ) {
+		$dirs[] = dirname( plugin_dir_path( MANKAI_PORTAL_FILE ) );
+	}
+	foreach ( function_exists( 'wp_get_mu_plugins' ) ? (array) wp_get_mu_plugins() : array() as $mu ) {
+		$dirs[] = dirname( (string) $mu );
+	}
+	return array_values( array_unique( $dirs ) );
+}
+
+/**
+ * WordPress's own wp-includes folder: where its options API was loaded from (wp-admin sits beside it).
+ *
+ * @return string Absolute folder, '' before WordPress loads.
+ */
+function mankai_mail_observer_core_dir() {
+	return function_exists( 'wp_load_alloptions' ) ? dirname( (string) ( new ReflectionFunction( 'wp_load_alloptions' ) )->getFileName() ) : '';
 }
 
 /**

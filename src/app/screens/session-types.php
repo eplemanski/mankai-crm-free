@@ -30,7 +30,7 @@ add_filter( 'mankai_app_resources', 'mankai_app_resource_session_types' );
  * renderer in the address (`mankai_app=1`, a checking tool) is told none: they get the editor as it is.
  *
  * Nothing holds the editor back on this any more (the route is retired, src/app/retired.php, and the PHP editor page is
- * gone); it stays because the four paid modules still answer through the filter and the tests read it
+ * gone); it stays because the four add-ons still answer through the filter and the tests read it
  * (tests/AppSessionTypeEditorGateTest.php). Retire it together with those four answers.
  *
  * @return string[] Hook names.

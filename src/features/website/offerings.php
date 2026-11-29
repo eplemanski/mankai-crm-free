@@ -19,7 +19,7 @@ require_once __DIR__ . '/offering-edit-sections.php';
 require_once __DIR__ . '/offering-save.php';
 
 /**
- * Normalize a starting-price string to include a leading dollar sign.
+ * Normalize a starting-price string to include a leading currency symbol (the site currency's).
  *
  * @param mixed $value Raw price value.
  * @return string
@@ -29,12 +29,14 @@ function mankai_website_session_format_price_from( $value ) {
 	if ( '' === $value ) {
 		return '';
 	}
-	$core = trim( str_replace( array( '$', ' ' ), '', $value ) );
+	$symbol = function_exists( 'mankai_portal_get_currency_symbol' ) ? (string) mankai_portal_get_currency_symbol() : '$';
+	$core   = trim( str_replace( array( '$', $symbol, ' ' ), '', $value ) );
 	if ( '' === $core ) {
 		return '';
 	}
 	if ( preg_match( '/^[\d.,]+$/', $core ) ) {
-		return '$' . $core;
+		$gap = function_exists( 'mankai_portal_currency_symbol_needs_space' ) && mankai_portal_currency_symbol_needs_space( $symbol ) ? ' ' : '';
+		return $symbol . $gap . $core;
 	}
 	return $value;
 }
@@ -304,7 +306,11 @@ function mankai_website_session_render_portfolio_gallery_field( $post_id, $input
  * @return true|\WP_Error
  */
 function mankai_website_persist_offering_from_request( $post_id ) {
-	return mankai_website_save_offering( $post_id, wp_unslash( $_POST ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified in mankai_website_handle_save_offering() / mankai_website_ajax_save_offering() before this runs.
+	$kinds = array(
+		'html' => array( 'post_content', '_mankai_session_story', '_mankai_gallery_description' ),
+		'url'  => array( '_mankai_nudge_cta_url', '_mankai_gallery_cta_url' ),
+	);
+	return mankai_website_save_offering( $post_id, mankai_request_post_all( $kinds ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified in mankai_website_handle_save_offering().
 }
 
 /**

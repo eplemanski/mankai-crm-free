@@ -1,9 +1,9 @@
 (function() {
-  const cfg = window.cpColFilterSearch;
-  if (!cfg || window.cpColFilterSearchReady) {
+  const cfg = window.mankaiColFilterSearch;
+  if (!cfg || window.mankaiColFilterSearchReady) {
     return;
   }
-  window.cpColFilterSearchReady = true;
+  window.mankaiColFilterSearchReady = true;
   const BOX = ".cp-colf-search";
   const PICKER = "[data-cp-client-picker]";
   const i18n = cfg.i18n || {};
@@ -54,7 +54,7 @@
     if (!rows.length) {
       note = "search" === data.mode ? { text: fmt(i18n.noMatch, term) } : { text: i18n.nobody };
     }
-    window.CpClientPicker.setRows(root, rows, {
+    window.MankaiClientPicker.setRows(root, rows, {
       label: data.label || "",
       note
     });
@@ -63,8 +63,8 @@
   function load(root, term) {
     const state = stateOf(root);
     const mine = ++state.count;
-    window.CpClientPicker.wait(root, true);
-    window.CpClientPicker.setState(root, {
+    window.MankaiClientPicker.wait(root, true);
+    window.MankaiClientPicker.setState(root, {
       text: i18n.searching,
       loading: true
     });
@@ -76,8 +76,8 @@
       if (mine !== state.count) {
         return;
       }
-      window.CpClientPicker.wait(root, false);
-      window.CpClientPicker.setState(root, {
+      window.MankaiClientPicker.wait(root, false);
+      window.MankaiClientPicker.setState(root, {
         text: i18n.failed,
         retry: i18n.tryAgain
       });

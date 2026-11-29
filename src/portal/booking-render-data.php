@@ -37,7 +37,11 @@ function mankai_fb_render_form_state( $form, array $context ) {
 	$state['bf_upload_fields'] = mankai_fb_render_form_upload_fields( $state['steps'] );
 
 	$state['bf_js_session_type'] = $state['is_ph'] ? ( $context['session_type_data'] ?? null ) : null;
-	$state['bf_js_addon_items']  = ( $state['bf_addon_catalog'] && is_array( $state['session_type_data']['addon_items'] ?? null ) ) ? array_values( $state['session_type_data']['addon_items'] ) : array();
+	$state['bf_js_addon_items']  = $state['bf_addon_catalog'] ? mankai_portal_booking_offered_addon_items( $state['session_type_data'] ) : array();
+	if ( is_array( $state['bf_js_session_type'] ) && ! $state['bf_js_addon_items'] ) {
+		// A catalog the page cannot offer stays out of the page's data too.
+		unset( $state['bf_js_session_type']['addon_items'] );
+	}
 
 	return $state;
 }
@@ -125,8 +129,8 @@ function mankai_fb_render_form_styles() {
 function mankai_fb_render_form_checkout( $form, array $context, array $settings, $is_ph, $appointment_step_active ) {
 	$steps                     = $form['steps'] ?? array();
 	$session_type_data         = $context['session_type_data'] ?? null;
-	$bf_addon_catalog          = $is_ph && $session_type_data && ! empty( $session_type_data['addon_items'] ) && is_array( $session_type_data['addon_items'] );
-	$bf_addon_payment_eligible = $is_ph && $session_type_data && mankai_portal_session_type_has_priced_addons( $session_type_data );
+	$bf_addon_catalog          = $is_ph && $session_type_data && array() !== mankai_portal_booking_offered_addon_items( $session_type_data );
+	$bf_addon_payment_eligible = $is_ph && $session_type_data && mankai_portal_booking_offers_priced_addons( $session_type_data );
 
 	$logged_in               = is_user_logged_in();
 	$current_user            = $logged_in ? wp_get_current_user() : null;
@@ -270,7 +274,7 @@ function mankai_fb_render_form_js_config( $form, array $context, array $state ) 
 			// studio's time zone, exactly like the server check at submit.
 			'uploadNonce'                => wp_create_nonce( 'mankai_form_upload' ),
 			'uploadFields'               => (object) $state['bf_upload_fields'],
-			'knownFieldTypes'            => function_exists( 'mankai_fb_get_field_types' ) ? array_keys( mankai_fb_get_field_types() ) : array(),
+			'knownFieldTypes'            => function_exists( 'mankai_fb_get_field_types' ) ? array_merge( array_keys( mankai_fb_get_field_types() ), array( 'hidden' ) ) : array(),
 			'siteToday'                  => wp_date( 'Y-m-d' ),
 			'siteNowMinutes'             => (int) wp_date( 'G' ) * 60 + (int) wp_date( 'i' ),
 			'horizonEnd'                 => (string) ( mankai_bf_booking_horizon_ymd()[1] ?? '' ),
@@ -284,6 +288,14 @@ function mankai_fb_render_form_js_config( $form, array $context, array $state ) 
 				'ttlDays' => 7,
 			),
 			'i18n'                       => mankai_fb_render_form_i18n_strings(),
+			// The language the page is written in (month and weekday names, the date above the times) and the
+			// first day of its week: Settings > General in WordPress says 0 (Sunday) to 6.
+			'lang'                       => mankai_i18n_language_tag( mankai_i18n_wanted_locale() ),
+			'weekStart'                  => mankai_portal_week_start(),
+			// The site's time format, so the times of a day read as the site writes them (24 hours or AM/PM).
+			'timeFormat'                 => mankai_portal_script_time_format(),
+			// How amounts are written in the page's language (src/shared/money-locale.php); empty when it writes them as English does.
+			'money'                      => mankai_portal_money_rule_for_script(),
 		),
 		JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
 	);
@@ -308,31 +320,81 @@ function mankai_fb_render_form_golden_hour_strings() {
  */
 function mankai_fb_render_form_i18n_strings() {
 	return array(
-		'network'        => __( 'We couldn’t reach the website. Check your internet connection and try again - your answers are saved on this device.', 'mankai-crm' ),
-		'server'         => __( 'The website didn’t respond properly. Please try again in a moment - your answers are saved on this device.', 'mankai-crm' ),
-		'submitUnsure'   => __( 'If you receive a confirmation email, your booking already went through.', 'mankai-crm' ),
-		'stale'          => __( 'This page was open for a while. Please try again.', 'mankai-crm' ),
-		'busy'           => __( 'Still finishing your booking…', 'mankai-crm' ),
-		'fixFields'      => __( 'Please check the highlighted answers.', 'mankai-crm' ),
-		'draftRestored'  => __( 'We restored the answers you started earlier on this device.', 'mankai-crm' ),
-		'startOver'      => __( 'Start over', 'mankai-crm' ),
-		'slotGone'       => __( 'The time you picked earlier is no longer available. Please choose another time.', 'mankai-crm' ),
-		'fileNote'       => __( 'You can share files with the studio after you book.', 'mankai-crm' ),
-		'paypalLoad'     => __( 'PayPal couldn’t load. Check your connection or turn off content blockers, then refresh the page - your answers are saved on this device.', 'mankai-crm' ),
-		'tryAgain'       => __( 'Try again', 'mankai-crm' ),
-		'contractLoading' => __( 'Loading the agreement…', 'mankai-crm' ),
-		'contractFailed' => __( 'We couldn’t load the agreement. Please try again.', 'mankai-crm' ),
-		'payCancelled'   => __( 'Payment was cancelled. Your booking has not been submitted yet.', 'mankai-crm' ),
-		'payFailed'      => __( 'The payment didn’t go through. Please try again or use a different payment method.', 'mankai-crm' ),
-		'uploadWait'     => __( 'Please wait for your files to finish uploading.', 'mankai-crm' ),
-		'uploadRequired' => __( 'Please add a file.', 'mankai-crm' ),
-		'invalidEmail'   => __( 'Please enter a valid email address.', 'mankai-crm' ),
-		'invalidUrl'     => __( 'Please enter a full web address, starting with https://', 'mankai-crm' ),
-		'invalidNumber'  => __( 'Please enter a number.', 'mankai-crm' ),
+		'network'           => __( 'We couldn’t reach the website. Check your internet connection and try again - your answers are saved on this device.', 'mankai-crm' ),
+		'server'            => __( 'The website didn’t respond properly. Please try again in a moment - your answers are saved on this device.', 'mankai-crm' ),
+		'submitUnsure'      => __( 'If you receive a confirmation email, your booking already went through.', 'mankai-crm' ),
+		'stale'             => __( 'This page was open for a while. Please try again.', 'mankai-crm' ),
+		'busy'              => __( 'Still finishing your booking…', 'mankai-crm' ),
+		'fixFields'         => __( 'Please check the highlighted answers.', 'mankai-crm' ),
+		'draftRestored'     => __( 'We restored the answers you started earlier on this device.', 'mankai-crm' ),
+		'startOver'         => __( 'Start over', 'mankai-crm' ),
+		'slotGone'          => __( 'The time you picked earlier is no longer available. Please choose another time.', 'mankai-crm' ),
+		'fileNote'          => __( 'You can share files with the studio after you book.', 'mankai-crm' ),
+		'paypalLoad'        => __( 'PayPal couldn’t load. Check your connection or turn off content blockers, then refresh the page - your answers are saved on this device.', 'mankai-crm' ),
+		'tryAgain'          => __( 'Try again', 'mankai-crm' ),
+		'contractLoading'   => __( 'Loading the agreement…', 'mankai-crm' ),
+		'contractFailed'    => __( 'We couldn’t load the agreement. Please try again.', 'mankai-crm' ),
+		'payCancelled'      => __( 'Payment was cancelled. Your booking has not been submitted yet.', 'mankai-crm' ),
+		'payFailed'         => __( 'The payment didn’t go through. Please try again or use a different payment method.', 'mankai-crm' ),
+		'uploadWait'        => __( 'Please wait for your files to finish uploading.', 'mankai-crm' ),
+		'uploadRequired'    => __( 'Please add a file.', 'mankai-crm' ),
+		'invalidEmail'      => __( 'Please enter a valid email address.', 'mankai-crm' ),
+		'invalidUrl'        => __( 'Please enter a full web address, starting with https://', 'mankai-crm' ),
+		'invalidNumber'     => __( 'Please enter a number.', 'mankai-crm' ),
 		/* translators: %s: minimum number. */
-		'numberMin'      => __( 'Please enter %s or more.', 'mankai-crm' ),
+		'numberMin'         => __( 'Please enter %s or more.', 'mankai-crm' ),
 		/* translators: %s: maximum number. */
-		'numberMax'      => __( 'Please enter %s or less.', 'mankai-crm' ),
+		'numberMax'         => __( 'Please enter %s or less.', 'mankai-crm' ),
+		'stepInfo'          => __( 'Your Info', 'mankai-crm' ),
+		'stepDate'          => __( 'Date & Time', 'mankai-crm' ),
+		'stepsLabel'        => __( 'Booking steps', 'mankai-crm' ),
+		'stepDetails'       => __( 'Details', 'mankai-crm' ),
+		'stepAddons'        => __( 'Add-ons', 'mankai-crm' ),
+		'stepSchedule'      => __( 'Schedule', 'mankai-crm' ),
+		'stepContract'      => __( 'Contract', 'mankai-crm' ),
+		'stepPayment'       => __( 'Payment', 'mankai-crm' ),
+		'continue'          => __( 'Continue', 'mankai-crm' ),
+		'back'              => __( 'Back', 'mankai-crm' ),
+		/* translators: {amount} is the price to pay, kept as written. */
+		'payWithCard'       => __( 'Pay {amount} with Card', 'mankai-crm' ),
+		/* translators: {gateway} is the payment service's name (Stripe or PayPal), kept as written. */
+		'notConfigured'     => __( '{gateway} is not configured. Please contact the site administrator.', 'mankai-crm' ),
+		'required'          => __( 'This field is required.', 'mankai-crm' ),
+		/* translators: {field} is the name of the question, kept as written. */
+		'fieldRequired'     => __( '{field} is required.', 'mankai-crm' ),
+		'thisField'         => __( 'This field', 'mankai-crm' ),
+		'addonsLonger'      => __( 'Your add-ons changed the session length', 'mankai-crm' ),
+		'groupGone'         => __( 'This session group is no longer available.', 'mankai-crm' ),
+		'noDatesMonth'      => __( 'No dates are available this month.', 'mankai-crm' ),
+		'noSlots'           => __( 'No time slots available for this date.', 'mankai-crm' ),
+		'pickDate'          => __( 'Select a date to see available times', 'mankai-crm' ),
+		'noTimes'           => __( 'No available times for this date', 'mankai-crm' ),
+		'goldenHour'        => __( 'Golden hour', 'mankai-crm' ),
+		/* translators: {percent} is the discount, kept as written. */
+		'couponLabel'       => __( 'Coupon ({percent}% off)', 'mankai-crm' ),
+		/* translators: {code} is the gift card code, kept as written. */
+		'giftLabel'         => __( 'Gift card ({code})', 'mankai-crm' ),
+		'giftWord'          => __( 'Gift card', 'mankai-crm' ),
+		'couponEnter'       => __( 'Please enter a coupon code.', 'mankai-crm' ),
+		'couponInvalid'     => __( 'Invalid coupon.', 'mankai-crm' ),
+		'giftEnter'         => __( 'Please enter a gift card code.', 'mankai-crm' ),
+		'giftInvalid'       => __( 'Invalid gift card.', 'mankai-crm' ),
+		'checking'          => __( 'Checking...', 'mankai-crm' ),
+		'apply'             => __( 'Apply', 'mankai-crm' ),
+		'paymentLabel'      => __( 'Booking Payment', 'mankai-crm' ),
+		'checkoutFailed'    => __( 'Could not create checkout. Please try again.', 'mankai-crm' ),
+		'payStartFailed'    => __( 'Could not start the payment. Please try again.', 'mankai-crm' ),
+		'redirectStripe'    => __( 'Redirecting to Stripe…', 'mankai-crm' ),
+		'submitFree'        => __( 'Submit (No Payment Required)', 'mankai-crm' ),
+		'bookingConfirmed'  => __( 'Booking confirmed', 'mankai-crm' ),
+		'paymentWent'       => __( 'Your payment went through', 'mankai-crm' ),
+		'paymentSuccess'    => __( 'Your payment was successful and your booking has been submitted.', 'mankai-crm' ),
+		/* translators: {ref} is the payment reference, kept as written. */
+		'reference'         => __( 'Reference: {ref}', 'mankai-crm' ),
+		'bookingIncomplete' => __( 'The booking could not be completed.', 'mankai-crm' ),
+		/* translators: {message} is the reason, kept as written. */
+		'finalizeFailed'    => __( 'We could not finalize your booking yet: {message} Please contact the studio with the reference below. You will not be charged twice.', 'mankai-crm' ),
+		'submitFailed'      => __( 'Submission failed. Please try again.', 'mankai-crm' ),
 	);
 }
 
@@ -356,7 +418,7 @@ function mankai_fb_render_form_fallback_js_config( $nonce, $ajax_url, $mode, $lo
 			'sessionTypeKey'  => '',
 			'formPostId'      => 0,
 			'steps'           => array(),
-			'knownFieldTypes' => function_exists( 'mankai_fb_get_field_types' ) ? array_keys( mankai_fb_get_field_types() ) : array(),
+			'knownFieldTypes' => function_exists( 'mankai_fb_get_field_types' ) ? array_merge( array_keys( mankai_fb_get_field_types() ), array( 'hidden' ) ) : array(),
 			'settings'        => mankai_fb_default_form_settings(),
 			'loggedIn'        => $logged_in,
 			'userEmail'       => '',
@@ -385,49 +447,48 @@ function mankai_fb_render_form_fallback_js_config( $nonce, $ajax_url, $mode, $lo
  */
 function mankai_fb_render_form_steps_meta( $bf_js_addon_items, $bf_js_session_type, $steps, $appointment_step_active, $bf_contract_at_checkout, $bf_payment_step ) {
 	// Mirrors the client script's stepOrder + bfStepLabel() so a shell can draw
-	// its own stepper. Those labels are hardcoded English in the script, so these
-	// stay untranslated too rather than drifting from the pills beside them.
+	// its own stepper. The script reads the same words from the i18n list below.
 	$bf_steps_meta = array(
 		array(
 			'id'    => 'ident',
-			'label' => 'Your Info',
+			'label' => __( 'Your Info', 'mankai-crm' ),
 		),
 	);
 	if ( ! empty( $bf_js_addon_items ) ) {
 		$bf_steps_meta[] = array(
 			'id'    => 'addons',
-			'label' => 'Add-ons',
+			'label' => __( 'Add-ons', 'mankai-crm' ),
 		);
 	}
 	if ( $bf_js_session_type ) {
 		$bf_steps_meta[] = array(
 			'id'    => 'booking',
-			'label' => 'Date & Time',
+			'label' => __( 'Date & Time', 'mankai-crm' ),
 		);
 	}
 	foreach ( array_values( $steps ) as $bf_si => $bf_qstep ) {
 		$bf_qlabel       = is_array( $bf_qstep ) ? trim( (string) ( $bf_qstep['label'] ?? '' ) ) : '';
 		$bf_steps_meta[] = array(
 			'id'    => 'q_' . $bf_si,
-			'label' => '' !== $bf_qlabel ? $bf_qlabel : 'Details',
+			'label' => '' !== $bf_qlabel ? $bf_qlabel : __( 'Details', 'mankai-crm' ),
 		);
 	}
 	if ( ! empty( $appointment_step_active ) ) {
 		$bf_steps_meta[] = array(
 			'id'    => 'appointment',
-			'label' => 'Schedule',
+			'label' => __( 'Schedule', 'mankai-crm' ),
 		);
 	}
 	if ( $bf_contract_at_checkout ) {
 		$bf_steps_meta[] = array(
 			'id'    => 'contract',
-			'label' => 'Contract',
+			'label' => __( 'Contract', 'mankai-crm' ),
 		);
 	}
 	if ( ! empty( $bf_payment_step ) ) {
 		$bf_steps_meta[] = array(
 			'id'    => 'payment',
-			'label' => 'Payment',
+			'label' => __( 'Payment', 'mankai-crm' ),
 		);
 	}
 

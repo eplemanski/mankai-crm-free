@@ -47,14 +47,14 @@ function mankai_cal_echo_command_bar( $with_script ) {
 	echo '<button type="button" class="cp-ap-context-command-bar__item cp-cal-shell-side-btn" id="cp-cal-btn-avail">';
 	echo '<span class="cp-cal-shell-side-btn__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.75"/><path stroke="currentColor" stroke-width="1.75" stroke-linecap="round" d="M12 8v4.4l2.8 1.6"/></svg></span>';
 	echo '<span class="cp-ap-context-command-bar__label cp-ap-context-command-bar__label--long">' . esc_html__( 'Edit availability', 'mankai-crm' ) . '</span>';
-	echo '<span class="cp-ap-context-command-bar__label cp-ap-context-command-bar__label--short" aria-hidden="true">' . esc_html__( 'Hours', 'mankai-crm' ) . '</span></button>';
+	echo '<span class="cp-ap-context-command-bar__label cp-ap-context-command-bar__label--short" aria-hidden="true">' . esc_html_x( 'Hours', 'button: edit the opening hours', 'mankai-crm' ) . '</span></button>';
 	echo '<button type="button" class="cp-ap-context-command-bar__item cp-cal-shell-side-btn" id="cp-cal-fab-block">';
 	echo '<span class="cp-cal-shell-side-btn__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" focusable="false"><rect x="4" y="6" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.75"/><path stroke="currentColor" stroke-width="1.75" stroke-linecap="round" d="M8 4v3M16 4v3M4 11h16M9 16h6"/></svg></span>';
 	echo '<span class="cp-ap-context-command-bar__label cp-ap-context-command-bar__label--long">' . esc_html__( 'Block off time', 'mankai-crm' ) . '</span>';
 	echo '<span class="cp-ap-context-command-bar__label cp-ap-context-command-bar__label--short" aria-hidden="true">' . esc_html__( 'Block', 'mankai-crm' ) . '</span></button>';
 	echo '<button type="button" class="cp-ap-context-command-bar__item cp-ap-context-command-bar__item--primary cp-cal-shell-side-btn cp-cal-shell-side-btn--primary" id="cp-cal-btn-print" title="' . esc_attr__( 'Download a PDF of this month', 'mankai-crm' ) . '">';
 	echo '<span class="cp-cal-shell-side-btn__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" focusable="false"><path stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" d="M7 9V3.8A.8.8 0 0 1 7.8 3h8.4a.8.8 0 0 1 .8.8V9"/><path stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" d="M7 17H5.2A2.2 2.2 0 0 1 3 14.8v-3.6A2.2 2.2 0 0 1 5.2 9h13.6A2.2 2.2 0 0 1 21 11.2v3.6A2.2 2.2 0 0 1 18.8 17H17"/><rect x="7" y="13" width="10" height="8" rx="1" stroke="currentColor" stroke-width="1.75"/></svg></span>';
-	echo '<span class="cp-ap-context-command-bar__label">' . esc_html__( 'Print', 'mankai-crm' ) . '</span></button>';
+	echo '<span class="cp-ap-context-command-bar__label">' . esc_html_x( 'Print', 'button: print the calendar', 'mankai-crm' ) . '</span></button>';
 	echo '</div>';
 	echo '</div>';
 	echo '</div>';

@@ -190,10 +190,40 @@ function mankai_portal_email_events_run_quote_follow_ups() {
 			),
 		),
 		static function ( $quote_id ) use ( $now ) {
+			mankai_portal_email_events_announce_quote_expiry( $quote_id, $now );
 			return mankai_portal_email_events_follow_up_quote( $quote_id, $now );
 		},
 		mankai_portal_email_reminder_run_cap( 'quote' )
 	);
+}
+
+/**
+ * Announces, once, that a sent quote's last valid day (mankai_quote_valid_until()) has passed:
+ * do_action( 'mankai_quote_expired', $quote_id ), then quote meta _mankai_quote_expired_announced so it never fires
+ * again for that quote. Nothing else about the quote changes: it stays sent, and the client sees it as expired as
+ * before. The Mankai API bridges the hook to the event quote.expired.
+ *
+ * @param int $quote_id Quote post ID.
+ * @param int $now      Unix time.
+ * @return bool Whether it was announced now.
+ */
+function mankai_portal_email_events_announce_quote_expiry( $quote_id, $now ) {
+	$quote_id = absint( $quote_id );
+	if ( ! $quote_id || ! function_exists( 'mankai_quote_get' ) || ! function_exists( 'mankai_quote_is_expired' ) || get_post_meta( $quote_id, '_mankai_quote_expired_announced', true ) ) {
+		return false;
+	}
+	$quote = mankai_quote_get( $quote_id );
+	if ( ! is_array( $quote ) || ! mankai_quote_is_expired( $quote, (int) $now ) ) {
+		return false;
+	}
+	update_post_meta( $quote_id, '_mankai_quote_expired_announced', gmdate( 'Y-m-d H:i:s', (int) $now ) );
+	/**
+	 * A sent quote's last valid day has passed (once per quote).
+	 *
+	 * @param int $quote_id Quote post ID.
+	 */
+	do_action( 'mankai_quote_expired', $quote_id );
+	return true;
 }
 
 /**

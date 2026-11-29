@@ -19,6 +19,32 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return array<int,int>
  */
 function mankai_portal_theme_hidden_page_ids() {
+	static $found = array();
+	// Read about 180 times on one public page (every read of the front page setting asks). The pages and their parents
+	// are worked out again only when the portal pages, the base slug or any post changed since.
+	$managed = function_exists( 'mankai_portal_get_managed_page_ids' ) ? (array) mankai_portal_get_managed_page_ids() : array();
+	$key     = implode( ',', array_keys( $managed ) ) . '=' . implode( ',', $managed )
+		. '|' . ( function_exists( 'mankai_portal_get_portal_base_slug' ) ? mankai_portal_get_portal_base_slug() : '' )
+		. '|' . ( function_exists( 'wp_cache_get_last_changed' ) ? wp_cache_get_last_changed( 'posts' ) : '' );
+	if ( ! isset( $found[ $key ] ) ) {
+		$found = array( $key => mankai_portal_theme_hidden_page_tree() );
+	}
+	$ids = $found[ $key ];
+	if ( function_exists( 'apply_filters' ) ) {
+		$filtered = apply_filters( 'mankai_portal_theme_hidden_page_ids', $ids );
+		if ( is_array( $filtered ) ) {
+			$ids = array_values( array_unique( array_filter( array_map( 'absint', $filtered ) ) ) );
+		}
+	}
+	return $ids;
+}
+
+/**
+ * The portal's pages and every parent of them (before the mankai_portal_theme_hidden_page_ids filter).
+ *
+ * @return int[]
+ */
+function mankai_portal_theme_hidden_page_tree() {
 	$ids   = array();
 	$seeds = array();
 
@@ -43,15 +69,7 @@ function mankai_portal_theme_hidden_page_ids() {
 		}
 	}
 
-	$ids = array_values( array_unique( array_filter( array_map( 'absint', $ids ) ) ) );
-	if ( function_exists( 'apply_filters' ) ) {
-		$filtered = apply_filters( 'mankai_portal_theme_hidden_page_ids', $ids );
-		if ( is_array( $filtered ) ) {
-			$ids = array_values( array_unique( array_filter( array_map( 'absint', $filtered ) ) ) );
-		}
-	}
-
-	return $ids;
+	return array_values( array_unique( array_filter( array_map( 'absint', $ids ) ) ) );
 }
 
 /**

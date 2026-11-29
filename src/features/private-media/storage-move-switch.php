@@ -51,6 +51,7 @@ function mankai_private_media_move_switch_batch( array &$job, $deadline ) {
  */
 function mankai_private_media_move_point_root( array $job ) {
 	update_option( MANKAI_PRIVATE_MEDIA_PREVIOUS_OPTION, (string) $job['source'], true );
+	delete_option( MANKAI_PRIVATE_MEDIA_LEGACY_OPTION ); // Every old file is in uploads now: nothing is read from the old folder again.
 	update_option( MANKAI_PRIVATE_MEDIA_ROOT_OPTION, (string) $job['target'], true );
 	$rel = mankai_private_media_uploads_relative( (string) $job['target'] );
 	if ( '' !== $rel ) {

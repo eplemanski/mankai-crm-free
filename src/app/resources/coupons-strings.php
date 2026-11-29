@@ -1,7 +1,7 @@
 <?php
 /**
  * Resource `coupons`, its words: everything the Coupons page, its dialog and its script (assets/js/coupons.js, whose
- * words came from window.cpCoupons) print that is not in the data, each the same call the page makes. The unsaved
+ * words came from window.mankaiCoupons) print that is not in the data, each the same call the page makes. The unsaved
  * question is the shared guard's (src/shared/unsaved-guard.php, mankai_portal_unsaved_guard_labels()).
  *
  * @package Mankai_CRM

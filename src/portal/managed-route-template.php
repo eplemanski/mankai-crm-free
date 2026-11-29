@@ -87,7 +87,7 @@ if ( '' !== $mankai_portal_document_title && function_exists( 'remove_action' ) 
 <?php wp_body_open(); ?>
 <!-- cp-portal-render-owner plugin-shell -->
 <!-- cp-portal-build <?php echo esc_html( $mankai_build_marker ); ?> -->
-<?php echo $mankai_route_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+<?php echo $mankai_route_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the route renderer (mankai_portal_render_managed_route_content()) escapes every value where it builds the page. ?>
 <?php wp_footer(); ?>
 </body>
 </html>

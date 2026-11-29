@@ -469,11 +469,14 @@ a.cp-ug-cmdbar__btn {
 	color: #525252;
 }
 
-.cp-gv-sel-bar__of,
 .cp-gv-sel-bar__label {
 	font-weight: 400;
 	color: #737373;
 	font-size: 13px;
+}
+
+.cp-gv-sel-bar__num {
+	color: #525252;
 }
 
 .cp-gv-sel-bar__extras {

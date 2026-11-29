@@ -27,9 +27,9 @@
     return function stop() {
     };
   }
-  (window.cpPageScripts = window.cpPageScripts || {}).testimonialReward = start;
-  if (!window.cpTestimonialRewardBooted) {
-    window.cpTestimonialRewardBooted = true;
+  (window.mankaiPageScripts = window.mankaiPageScripts || {}).testimonialReward = start;
+  if (!window.mankaiTestimonialRewardBooted) {
+    window.mankaiTestimonialRewardBooted = true;
     start();
   }
 })();

@@ -71,7 +71,7 @@ function mankai_app_kit_strings() {
 		'kit_dates_quick'    => __( 'Quick choices', 'mankai-crm' ),
 		'kit_dates_apply'    => __( 'Apply', 'mankai-crm' ),
 		'kit_dates_from'     => __( 'From', 'mankai-crm' ),
-		'kit_dates_to'       => __( 'To', 'mankai-crm' ),
+		'kit_dates_to'       => _x( 'To', 'end of a date range', 'mankai-crm' ),
 		'kit_dates_start'    => __( 'Start date', 'mankai-crm' ),
 		'kit_dates_end'      => __( 'End date', 'mankai-crm' ),
 		'kit_dates_hint'     => __( 'Use a date like Oct 1, 2026.', 'mankai-crm' ),
@@ -81,7 +81,7 @@ function mankai_app_kit_strings() {
 		'kit_pager_next'     => __( 'Next', 'mankai-crm' ),
 		'kit_pager_label'    => __( 'List pagination', 'mankai-crm' ),
 		'kit_notice_dismiss' => __( 'Dismiss this notice.', 'mankai-crm' ),
-		// The workspace list and its record pane (cp-workspace.js's words, cpWorkspaceBoot.i18n).
+		// The workspace list and its record pane (cp-workspace.js's words, mankaiWorkspaceBoot.i18n).
 		'kit_ws_load_more'   => __( 'Load more', 'mankai-crm' ),
 		'kit_ws_loading'     => __( 'Loading…', 'mankai-crm' ),
 		/* translators: %s: title of the record being loaded. */

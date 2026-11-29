@@ -8,6 +8,7 @@ require_once __DIR__ . '/dashboard-bill-photo.php';
 require_once __DIR__ . '/dashboard-home-session-card.php';
 require_once __DIR__ . '/dashboard-home-hub-rows.php';
 require_once __DIR__ . '/dashboard-home-gallery-slides.php';
+require_once __DIR__ . '/dashboard-home-session-files.php';
 
 /**
  * URL of a file bundled with the plugin. (Live client-portal Home dashboard, not a mock, not behind a flag.)
@@ -149,8 +150,6 @@ function mankai_portal_home_greeting_subtitle( $route_key, $here_label = '' ) {
 			return __( 'Your activity.', 'mankai-crm' );
 		case 'documents':
 			return __( 'Your documents.', 'mankai-crm' );
-		case 'galleries':
-			return __( 'Your galleries.', 'mankai-crm' );
 		case 'gallery_view':
 			return __( 'Your gallery.', 'mankai-crm' );
 		case 'quotes':
@@ -180,26 +179,23 @@ function mankai_portal_home_greeting_parts( $user, $route_key = 'dashboard', $he
 			$first = sanitize_text_field( (string) $user->display_name );
 		}
 	}
-	if ( '' === $first ) {
-		$first = __( 'there', 'mankai-crm' );
-	}
 
 	$hour = (int) current_time( 'G' );
 	$pwa  = function_exists( 'mankai_portal_pwa_is_surface' ) && mankai_portal_pwa_is_surface();
 	if ( $pwa ) {
 		if ( $hour < 12 ) {
-			$hello = __( 'Morning', 'mankai-crm' );
+			$hello = _x( 'Morning', 'client greeting on the phone app', 'mankai-crm' );
 		} elseif ( $hour < 17 ) {
-			$hello = __( 'Afternoon', 'mankai-crm' );
+			$hello = _x( 'Afternoon', 'client greeting on the phone app', 'mankai-crm' );
 		} else {
-			$hello = __( 'Evening', 'mankai-crm' );
+			$hello = _x( 'Evening', 'client greeting on the phone app', 'mankai-crm' );
 		}
 	} elseif ( $hour < 12 ) {
-		$hello = __( 'Good morning', 'mankai-crm' );
+		$hello = _x( 'Good morning', 'greeting shown to a client', 'mankai-crm' );
 	} elseif ( $hour < 17 ) {
-		$hello = __( 'Good afternoon', 'mankai-crm' );
+		$hello = _x( 'Good afternoon', 'greeting shown to a client', 'mankai-crm' );
 	} else {
-		$hello = __( 'Good evening', 'mankai-crm' );
+		$hello = _x( 'Good evening', 'greeting shown to a client', 'mankai-crm' );
 	}
 
 	$subtitle = mankai_portal_home_greeting_subtitle( $route_key, $here_label );
@@ -207,13 +203,11 @@ function mankai_portal_home_greeting_parts( $user, $route_key = 'dashboard', $he
 		$subtitle = mankai_portal_home_studio_short_name();
 	}
 
+	/* translators: 1: time-of-day greeting such as "Good morning", 2: the client's first name; the first form has only the greeting, for a client whose first name is not known */
+	$title = '' === $first ? sprintf( _x( '%s.', 'client portal greeting without a name', 'mankai-crm' ), $hello ) : sprintf( _x( '%1$s, %2$s.', 'client portal greeting with the client first name', 'mankai-crm' ), $hello, $first );
+
 	return array(
-		'title'    => sprintf(
-			/* translators: 1: time-of-day greeting, 2: first name */
-			__( '%1$s, %2$s.', 'mankai-crm' ),
-			$hello,
-			$first
-		),
+		'title'    => $title,
 		'subtitle' => $subtitle,
 	);
 }
@@ -277,7 +271,7 @@ function mankai_portal_home_format_when_line( $raw_date, $raw_time, $duration_mi
 	} elseif ( $raw_date ) {
 		$date_ts = (int) strtotime( (string) $raw_date );
 	}
-	$date_display = $date_ts ? wp_date( get_option( 'date_format' ), $date_ts ) : '';
+	$date_display = $date_ts ? mankai_portal_client_date( 'long', $date_ts ) : '';
 	$time_display = '';
 	if ( function_exists( 'mankai_portal_format_session_time_range' ) ) {
 		$time_display = (string) mankai_portal_format_session_time_range( (string) $raw_time, absint( $duration_min ) );
@@ -1015,7 +1009,7 @@ function mankai_portal_home_render_session_hub_action_rows( $session_id, $ctx ) 
 	$html .= $sign['html'];
 	$quest = mankai_portal_home_hub_questionnaire_rows( $session_id, $ctx, $title, $mark );
 	$html .= $quest['html'];
-	$html .= mankai_portal_home_hub_gallery_row( $gallery, $mark );
+	$html .= mankai_portal_home_hub_gallery_row( $gallery, $mark ) . mankai_portal_home_hub_file_rows( $session_id, $mark );
 	$html .= mankai_portal_home_hub_print_order_rows( $session_id, $mark );
 	$html .= mankai_portal_home_hub_leftover_rows( $session_id, $ctx, $title, $mark, $quest['shown'], $sign['shown'] );
 
@@ -1514,9 +1508,9 @@ function mankai_portal_home_render_bill_slide( $kind, $data, $index ) {
 		$cover = mankai_portal_home_bill_fallback_cover_url();
 	}
 	if ( '' === $title ) {
-		$title = ( 'quote' === $kind ) ? __( 'Quote', 'mankai-crm' ) : __( 'Invoice', 'mankai-crm' );
+		$title = ( 'quote' === $kind ) ? _x( 'Quote', 'price quote document', 'mankai-crm' ) : __( 'Invoice', 'mankai-crm' );
 	}
-	$kicker = (string) ( $data['kicker'] ?? ( ( 'quote' === $kind ) ? __( 'Quote', 'mankai-crm' ) : __( 'Invoice', 'mankai-crm' ) ) );
+	$kicker = (string) ( $data['kicker'] ?? ( ( 'quote' === $kind ) ? _x( 'Quote', 'price quote document', 'mankai-crm' ) : __( 'Invoice', 'mankai-crm' ) ) );
 	$cta    = (string) ( $data['cta'] ?? ( ( 'quote' === $kind ) ? __( 'Open quote', 'mankai-crm' ) : __( 'Open invoice', 'mankai-crm' ) ) );
 	$icon   = (string) ( $data['icon'] ?? ( ( 'quote' === $kind ) ? 'doc' : 'receipt' ) );
 	$facts  = array_filter( array( $fact_a, $fact_b ) );
@@ -1618,7 +1612,7 @@ function mankai_portal_home_collect_leftover_quote_slides( $user_id, $slide_sids
 			$fact_b = sprintf(
 				/* translators: %s: sent date */
 				__( 'Sent %s', 'mankai-crm' ),
-				date_i18n( 'F j, Y', $sent_ts )
+				mankai_portal_client_date_wall( 'long', $sent_ts )
 			);
 		}
 
@@ -1693,25 +1687,25 @@ function mankai_portal_home_collect_leftover_invoice_slides( $user_id, $slide_si
 		$remaining = function_exists( 'mankai_portal_calc_remaining' ) ? (float) mankai_portal_calc_remaining( $iid ) : 0.0;
 		$total     = function_exists( 'mankai_portal_get_billable_total_amount' ) ? (float) mankai_portal_get_billable_total_amount( $iid ) : 0.0;
 		$amount    = mankai_portal_home_money( $remaining > 0.01 ? $remaining : $total, $currency );
-		$inv_no    = '#' . $iid;
+		$inv_no    = (string) $iid;
 		$due_ymd   = function_exists( 'mankai_portal_inv_list_due_ymd' ) ? (string) mankai_portal_inv_list_due_ymd( $iid ) : '';
 		$due_lbl   = '';
 		if ( $due_ymd ) {
 			$due_ts = strtotime( $due_ymd . ' 12:00:00' );
 			if ( $due_ts ) {
-				$due_lbl = date_i18n( 'F j, Y', $due_ts );
+				$due_lbl = mankai_portal_client_date_wall( 'long', $due_ts );
 			}
 		}
 		$fact_a = $due_lbl
 			? sprintf(
 				/* translators: 1: invoice number, 2: due date */
-				__( 'Invoice %1$s · Due %2$s', 'mankai-crm' ),
+				__( 'Invoice #%1$s · Due %2$s', 'mankai-crm' ),
 				$inv_no,
 				$due_lbl
 			)
 			: sprintf(
 				/* translators: %s: invoice number */
-				__( 'Invoice %s', 'mankai-crm' ),
+				__( 'Invoice #%s', 'mankai-crm' ),
 				$inv_no
 			);
 		$fact_b = $sid ? sanitize_text_field( (string) get_the_title( $sid ) ) : __( 'Not tied to a session', 'mankai-crm' );
@@ -2112,7 +2106,7 @@ function mankai_portal_home_sessions_document_title( $title ) {
 	$name = function_exists( 'mankai_mail_studio_name' ) ? (string) mankai_mail_studio_name() : (string) get_bloginfo( 'name', 'display' );
 	$hub  = __( 'Overview', 'mankai-crm' );
 
-	return ( '' === $name ) ? $hub : $hub . ' - ' . $name;
+	return esc_html( ( '' === $name ) ? $hub : $hub . ' - ' . $name );
 }
 
 /**

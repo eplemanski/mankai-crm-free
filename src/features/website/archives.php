@@ -273,19 +273,17 @@ function mankai_website_archives_query_posts( $post_type ) {
  */
 function mankai_website_archives_row_date( WP_Post $post, $trashed_at = 0, $format = '' ) {
 	$trashed_at = (int) $trashed_at;
-	$format     = '' !== (string) $format ? (string) $format : (string) get_option( 'date_format' );
-	if ( '' === $format ) {
-		$format = 'Y-m-d';
-	}
+	$format     = (string) $format;
 	if ( $trashed_at > 0 ) {
-		$label = function_exists( 'wp_date' )
-			? wp_date( $format, $trashed_at )
-			: date_i18n( $format, $trashed_at );
+		$label = '' === $format ? mankai_portal_client_date( 'long', $trashed_at ) : wp_date( $format, $trashed_at );
 		if ( $label ) {
 			return (string) $label;
 		}
 	}
+	if ( '' === $format ) {
+		$modified_ts = (int) get_post_timestamp( $post, 'modified' );
+		return $modified_ts > 0 ? mankai_portal_client_date( 'long', $modified_ts ) : '-';
+	}
 	$modified = get_the_modified_date( $format, $post );
 	return $modified ? (string) $modified : '-';
 }
-

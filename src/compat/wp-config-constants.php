@@ -13,7 +13,7 @@
  * define first: one the plugin never defines, or defines only `if ( ! defined() )` as a default (switches, keys,
  * limits, lifetimes, route paths, the appointments mapping). Not in it: names of stored data (options, meta, post
  * types, capabilities, tables, hooks), schema versions, and the plugin's own location.
- * The Pro modules' own constants are adopted by src/pro/wp-config-constants.php, so this file names no Pro code.
+ * An add-on adopts its own constants itself, so this file names none of them.
  * tests/LegacyWpConfigConstantsTest.php keeps both lists complete.
  *
  * Loaded from mankai-crm.php before the Freemius bootstrap and the module bootstrap, so no file reads a constant
@@ -41,7 +41,6 @@ function mankai_portal_wp_config_switch_names() {
 		'MANKAI_PORTAL_QUOTE_CPT',
 		'MANKAI_PORTAL_EXPENSE_META_LEGACY_MIGRATION_BATCH',
 		'MANKAI_PORTAL_EXPENSE_META_LEGACY_MIGRATION_SOURCE',
-		'MANKAI_PORTAL_UPDATER_BACKEND',
 		'MANKAI_PORTAL_DOCS_URL',
 		'MANKAI_PORTAL_HOME_BILL_PHOTO',
 		// Off switch for the phone app's expired-nonce recovery (src/phone-app/phone-nonces/).
@@ -158,7 +157,6 @@ function mankai_portal_wp_config_limit_names() {
 		'MANKAI_PORTAL_TOLERANCE',
 		'MANKAI_PORTAL_USE_FIXED_MONTHLY_AMOUNT',
 		'MANKAI_PORTAL_WF_QUEUE_CONTEXT_MAX_BYTES',
-		'MANKAI_PORTAL_WORKSPACE_SWITCHER_UI',
 		'MANKAI_PRINT_CARD_EDGE',
 		'MANKAI_PRINT_CARD_QUALITY',
 		'MANKAI_PRINT_FULFILL_EDGE',

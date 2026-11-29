@@ -1,6 +1,6 @@
 /**
  * What the two editors share around the save: the Close bar with its Save button, the label while saving, the
- * alert above the fields, the unsaved-changes guard (the same cpPortalUnsavedGuard the PHP pages start, with the
+ * alert above the fields, the unsaved-changes guard (the same mankaiPortalUnsavedGuard the PHP pages start, with the
  * same options and words), the address and the bar after a save, and the notice for an editor that cannot open.
  * As the PHP pages' scripts do it (assets/js/invoice-editor.js, quote-editor.js).
  */

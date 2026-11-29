@@ -78,7 +78,7 @@ function mankai_portal_session_activity_panel_day_label( $ts ) {
 	if ( wp_date( 'Y-m-d', $now - DAY_IN_SECONDS ) === $day ) {
 		return __( 'Yesterday', 'mankai-crm' );
 	}
-	return wp_date( 'l, F j', $ts );
+	return mankai_portal_client_date( 'weekday_month_day', $ts );
 }
 
 /**
@@ -129,7 +129,7 @@ function mankai_portal_admin_render_session_activity_panel( $session_id ) {
 		$icon   = function_exists( 'mankai_portal_activity_type_dashicon' ) ? mankai_portal_activity_type_dashicon( $type ) : 'dashicons-marker';
 		$title  = (string) ( $row['title'] ?? '' );
 		$desc   = trim( wp_strip_all_tags( (string) ( $row['description'] ?? '' ) ) );
-		$time   = $ts > 0 ? wp_date( get_option( 'time_format' ), $ts ) : '';
+		$time   = $ts > 0 ? mankai_portal_client_date( 'time', $ts ) : '';
 
 		echo '<li class="cp-ep-activity-timeline__row">';
 		echo '<span class="cp-ep-activity-timeline__icon cp-ep-activity-timeline__icon--' . esc_attr( $family ) . '" aria-hidden="true"><span class="dashicons ' . esc_attr( $icon ) . '"></span></span>';

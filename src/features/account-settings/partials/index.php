@@ -37,7 +37,7 @@ if ( '' === $mankai_portal_acct_first && '' !== $mankai_portal_acct_display ) {
 		$mankai_portal_acct_last = (string) ( $mankai_portal_acct_parts[1] ?? '' );
 	}
 }
-$mankai_portal_acct_hero = trim( $mankai_portal_acct_first . ' ' . $mankai_portal_acct_last );
+$mankai_portal_acct_hero = mankai_i18n_full_name( $mankai_portal_acct_first, $mankai_portal_acct_last );
 if ( '' === $mankai_portal_acct_hero ) {
 	$mankai_portal_acct_hero = '' !== $mankai_portal_acct_display ? $mankai_portal_acct_display : (string) $mankai_portal_acct_user->user_login;
 }
@@ -52,7 +52,7 @@ $mankai_portal_acct_since = '';
 if ( ! empty( $mankai_portal_acct_user->user_registered ) ) {
 	$mankai_portal_acct_registered = strtotime( (string) $mankai_portal_acct_user->user_registered );
 	if ( $mankai_portal_acct_registered ) {
-		$mankai_portal_acct_since = date_i18n( 'F Y', $mankai_portal_acct_registered );
+		$mankai_portal_acct_since = mankai_portal_client_date_wall( 'month_year', $mankai_portal_acct_registered );
 	}
 }
 

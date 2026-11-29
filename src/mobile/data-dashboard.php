@@ -36,7 +36,7 @@ function mankai_mobile_dashboard_coming_up_row( $sid, $status_raw, $today, $use_
 	if ( $sdate === $today ) {
 		$dl = __( 'Today', 'mankai-crm' );
 	} else {
-		$dl = $dt_ts ? wp_date( 'D, M j', $dt_ts ) : '';
+		$dl = $dt_ts ? mankai_portal_client_date( 'weekday_short', $dt_ts ) : '';
 	}
 
 	$client_id   = (int) get_post_meta( $sid, 'mankai_client_user_id', true );

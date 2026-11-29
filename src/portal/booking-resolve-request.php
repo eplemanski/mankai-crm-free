@@ -115,7 +115,7 @@ function mankai_fb_resolve_request_payment_settings( $form, array $st, $type ) {
 	$base_pf           = (float) ( $st['base_price'] ?? 0 );
 	$dep_at_booking    = mankai_portal_session_type_get_deposit_at_booking( $st );
 	$ret_amt           = $dep_at_booking < 0 ? 0.0 : max( 0.0, $dep_at_booking );
-	$has_priced_addons = mankai_portal_session_type_has_priced_addons( $st );
+	$has_priced_addons = mankai_portal_booking_offers_priced_addons( $st );
 
 	if ( $form ) {
 		$form['settings']['booking_payment_mode'] = $bpm;
@@ -151,7 +151,7 @@ function mankai_fb_resolve_request_payment_settings( $form, array $st, $type ) {
 /**
  * Returns the form, label and row for a session type key.
  *
- * Finds the session type in the catalog, collapses the paid features the way booking reads it, and fills the
+ * Finds the session type in the catalog, collapses the add-on settings the way booking reads it, and fills the
  * form's payment settings from it. The label and row stay empty when the key is not in the catalog.
  *
  * @param string $type Session type key.
@@ -167,7 +167,7 @@ function mankai_fb_resolve_request_session_type( $type ) {
 		if ( ( $st['key'] ?? '' ) === $type ) {
 			// Everything downstream - the add-on step, the JS payload, the
 			// calendar and the checkout math - reads this row, so collapse
-			// the paid features here once rather than at each consumer.
+			// the add-on settings here once rather than at each consumer.
 			$st = mankai_bf_session_type_for_booking( $st );
 			$session_type_data = $st;
 			$context_label     = $st['label'] ?? $type;

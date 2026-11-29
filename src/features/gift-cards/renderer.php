@@ -219,8 +219,9 @@ function mankai_portal_admin_gift_cards_created_text( $created_at ) {
 	if ( '' === $raw ) {
 		return '';
 	}
-	$text = mysql2date( (string) get_option( 'date_format' ), $raw );
-	return is_string( $text ) && '' !== $text ? $text : $raw;
+	$stamp = (int) mysql2date( 'U', $raw );
+	$text  = $stamp > 0 ? mankai_portal_client_date_wall( 'long', $stamp ) : '';
+	return '' !== $text ? $text : $raw;
 }
 
 /**

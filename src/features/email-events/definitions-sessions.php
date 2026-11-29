@@ -31,66 +31,72 @@ function mankai_portal_email_events_document_definitions() {
 		// 'session_status_change'. See docs/implementation/email-vocabulary-audit/NOTES.md.
 
 		'new_document_available' => array(
-			'label'              => 'New Document Available',
-			'subject_default'    => 'A new document is available for {{session_name}}',
-			'greeting_default'   => 'Hey {{client_name}},',
-			'body_default'       => 'A new document is now available for <strong>{{session_name}}</strong>. Please review it at your earliest convenience.',
+			'label'              => __( 'New Document Available', 'mankai-crm' ),
+			/* translators: {{session_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'subject_default'    => __( 'A new document is available for {{session_name}}', 'mankai-crm' ),
+			/* translators: {{client_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'greeting_default'   => __( 'Hey {{client_name}},', 'mankai-crm' ),
+			/* translators: {{session_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'body_default'       => __( 'A new document is now available for <strong>{{session_name}}</strong>. Please review it at your earliest convenience.', 'mankai-crm' ),
 			'data_rows_default'  => mankai_portal_ee_rows(
 				array(
 					array(
-						'label' => 'Document',
+						'label' => __( 'Document', 'mankai-crm' ),
 						'value' => '{{document_name}}',
 					),
 					array(
-						'label' => 'Type',
+						'label' => __( 'Type', 'mankai-crm' ),
 						'value' => '{{document_type}}',
 					),
 					array(
-						'label' => 'Status',
+						'label' => __( 'Status', 'mankai-crm' ),
 						'value' => '{{document_status}}',
 					),
 				)
 			),
 			'next_steps_default' => '',
-			'cta_label_default'  => 'Review document',
+			'cta_label_default'  => __( 'Review document', 'mankai-crm' ),
 			'cta_url_default'    => '{{document_url}}',
-			'closing_default'    => 'Reply to this email if you have any questions.',
+			'closing_default'    => __( 'Reply to this email if you have any questions.', 'mankai-crm' ),
 			'merge_tags'         => array( 'site_name', 'client_name', 'client_email', 'session_name', 'document_name', 'document_type', 'document_status', 'document_url', 'portal_url', 'session_url', 'support_url' ),
 		),
 
 		'document_signed'        => array(
-			'label'              => 'Document Signed',
-			'subject_default'    => 'Thank you for signing - {{document_name}}',
-			'greeting_default'   => 'Hey {{client_name}},',
-			'body_default'       => 'Thank you for signing <strong>{{document_name}}</strong> for <strong>{{session_name}}</strong>.',
+			'label'              => __( 'Document Signed', 'mankai-crm' ),
+			/* translators: {{document_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'subject_default'    => __( 'Thank you for signing - {{document_name}}', 'mankai-crm' ),
+			/* translators: {{client_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'greeting_default'   => __( 'Hey {{client_name}},', 'mankai-crm' ),
+			/* translators: {{document_name}}, {{session_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'body_default'       => __( 'Thank you for signing <strong>{{document_name}}</strong> for <strong>{{session_name}}</strong>.', 'mankai-crm' ),
 			'data_rows_default'  => mankai_portal_ee_rows(
 				array(
 					array(
-						'label' => 'Document',
+						'label' => __( 'Document', 'mankai-crm' ),
 						'value' => '{{document_name}}',
 					),
 					array(
-						'label' => 'Type',
+						'label' => __( 'Type', 'mankai-crm' ),
 						'value' => '{{document_type}}',
 					),
 					array(
-						'label' => 'Signed by',
+						'label' => __( 'Signed by', 'mankai-crm' ),
 						'value' => '{{signer_name}}',
 					),
 					array(
-						'label' => 'Date signed',
+						'label' => __( 'Date signed', 'mankai-crm' ),
 						'value' => '{{signed_date}}',
 					),
 					array(
-						'label' => 'Status',
+						'label' => __( 'Status', 'mankai-crm' ),
 						'value' => '{{document_status}}',
 					),
 				)
 			),
 			'next_steps_default' => '',
-			'cta_label_default'  => 'View signed document',
+			'cta_label_default'  => __( 'View signed document', 'mankai-crm' ),
 			'cta_url_default'    => '{{document_url}}',
-			'closing_default'    => 'Reply to this email if you have any questions.',
+			'closing_default'    => __( 'Reply to this email if you have any questions.', 'mankai-crm' ),
 			'merge_tags'         => array( 'site_name', 'client_name', 'client_email', 'session_name', 'document_name', 'document_type', 'document_status', 'document_url', 'signer_name', 'signed_date', 'portal_url', 'session_url', 'support_url' ),
 		),
 
@@ -112,37 +118,40 @@ function mankai_portal_email_events_booking_confirmation_definitions() {
 	return array(
 		'booking_confirmed' => array(
 			'mode'               => 'photographer',
-			'label'              => 'Booking Confirmed',
-			'subject_default'    => 'Your {{session_type}} booking is confirmed',
-			'greeting_default'   => 'Hey {{client_name}},',
-			'body_default'       => 'Thank you! Your <strong>{{session_type}}</strong> booking is confirmed.',
+			'label'              => __( 'Booking Confirmed', 'mankai-crm' ),
+			/* translators: {{session_type}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'subject_default'    => __( 'Your {{session_type}} booking is confirmed', 'mankai-crm' ),
+			/* translators: {{client_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'greeting_default'   => __( 'Hey {{client_name}},', 'mankai-crm' ),
+			/* translators: {{session_type}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'body_default'       => __( 'Thank you! Your <strong>{{session_type}}</strong> booking is confirmed.', 'mankai-crm' ),
 			'data_rows_default'  => mankai_portal_ee_rows(
 				array(
 					array(
-						'label' => 'Type',
+						'label' => __( 'Type', 'mankai-crm' ),
 						'value' => '{{session_type}}',
 					),
 					array(
-						'label' => 'Date',
+						'label' => __( 'Date', 'mankai-crm' ),
 						'value' => '{{session_date}}',
 					),
 					array(
-						'label' => 'Time',
+						'label' => __( 'Time', 'mankai-crm' ),
 						'value' => '{{session_time}}',
 					),
 					// Only for a booking with something still to pay. A row with an empty value is left out.
 					array(
-						'label' => 'Amount due',
+						'label' => __( 'Amount due', 'mankai-crm' ),
 						'value' => '{{booking_balance}}',
 					),
 					array(
-						'label' => 'Due by',
+						'label' => __( 'Due by', 'mankai-crm' ),
 						'value' => '{{booking_due_date}}',
 					),
 				)
 			),
 			'next_steps_default' => '',
-			'cta_label_default'  => 'View your account',
+			'cta_label_default'  => __( 'View your account', 'mankai-crm' ),
 			'cta_url_default'    => '{{account_url}}',
 			// The footer of every email already says "Questions? Reply to this email."
 			'closing_default'    => '',
@@ -160,67 +169,73 @@ function mankai_portal_email_events_booking_change_definitions() {
 	return array(
 		'booking_canceled'    => array(
 			'mode'               => 'photographer',
-			'label'              => 'Booking Canceled',
-			'subject_default'    => 'Your {{session_type}} booking has been canceled',
-			'greeting_default'   => 'Hey {{client_name}},',
-			'body_default'       => 'Your <strong>{{session_type}}</strong> booking has been canceled.',
+			'label'              => __( 'Booking Canceled', 'mankai-crm' ),
+			/* translators: {{session_type}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'subject_default'    => __( 'Your {{session_type}} booking has been canceled', 'mankai-crm' ),
+			/* translators: {{client_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'greeting_default'   => __( 'Hey {{client_name}},', 'mankai-crm' ),
+			/* translators: {{session_type}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'body_default'       => __( 'Your <strong>{{session_type}}</strong> booking has been canceled.', 'mankai-crm' ),
 			'data_rows_default'  => mankai_portal_ee_rows(
 				array(
 					array(
-						'label' => 'Session',
+						'label' => __( 'Session', 'mankai-crm' ),
 						'value' => '{{session_name}}',
 					),
 					array(
-						'label' => 'Date',
+						'label' => __( 'Date', 'mankai-crm' ),
 						'value' => '{{session_date}}',
 					),
 					array(
-						'label' => 'Time',
+						'label' => __( 'Time', 'mankai-crm' ),
 						'value' => '{{session_time}}',
 					),
 				)
 			),
-			'next_steps_default' => 'If this was unexpected or you would like to rebook, reply to this email and we will help you find a new time.',
-			'cta_label_default'  => 'View your account',
+			'next_steps_default' => __( 'If this was unexpected or you would like to rebook, reply to this email and we will help you find a new time.', 'mankai-crm' ),
+			'cta_label_default'  => __( 'View your account', 'mankai-crm' ),
 			'cta_url_default'    => '{{account_url}}',
-			'closing_default'    => 'We hope to see you another time.',
+			'closing_default'    => __( 'We hope to see you another time.', 'mankai-crm' ),
 			'merge_tags'         => array( 'site_name', 'client_name', 'client_email', 'session_name', 'session_type', 'session_date', 'session_time', 'account_url', 'portal_url', 'support_url' ),
 		),
 
 		'booking_rescheduled' => array(
 			'mode'               => 'photographer',
-			'label'              => 'Booking Rescheduled',
-			'subject_default'    => 'Your {{session_type}} booking has a new date',
-			'greeting_default'   => 'Hey {{client_name}},',
-			'body_default'       => 'Your <strong>{{session_type}}</strong> booking has moved to a new date and time.',
+			'label'              => __( 'Booking Rescheduled', 'mankai-crm' ),
+			/* translators: {{session_type}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'subject_default'    => __( 'Your {{session_type}} booking has a new date', 'mankai-crm' ),
+			/* translators: {{client_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'greeting_default'   => __( 'Hey {{client_name}},', 'mankai-crm' ),
+			/* translators: {{session_type}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'body_default'       => __( 'Your <strong>{{session_type}}</strong> booking has moved to a new date and time.', 'mankai-crm' ),
 			'data_rows_default'  => mankai_portal_ee_rows(
 				array(
 					array(
-						'label' => 'Session',
+						'label' => __( 'Session', 'mankai-crm' ),
 						'value' => '{{session_name}}',
 					),
 					array(
-						'label' => 'Previous date',
+						'label' => __( 'Previous date', 'mankai-crm' ),
 						'value' => '{{previous_session_date}}',
 					),
 					array(
-						'label' => 'Previous time',
+						'label' => __( 'Previous time', 'mankai-crm' ),
 						'value' => '{{previous_session_time}}',
 					),
 					array(
-						'label' => 'New date',
+						'label' => __( 'New date', 'mankai-crm' ),
 						'value' => '{{session_date}}',
 					),
 					array(
-						'label' => 'New time',
+						'label' => __( 'New time', 'mankai-crm' ),
 						'value' => '{{session_time}}',
 					),
 				)
 			),
-			'next_steps_default' => 'Please update your calendar. If the new time does not work, reply to this email as soon as you can.',
-			'cta_label_default'  => 'View your account',
+			'next_steps_default' => __( 'Please update your calendar. If the new time does not work, reply to this email as soon as you can.', 'mankai-crm' ),
+			'cta_label_default'  => __( 'View your account', 'mankai-crm' ),
 			'cta_url_default'    => '{{account_url}}',
-			'closing_default'    => 'We look forward to seeing you.',
+			'closing_default'    => __( 'We look forward to seeing you.', 'mankai-crm' ),
 			'merge_tags'         => array( 'site_name', 'client_name', 'client_email', 'session_name', 'session_type', 'session_date', 'session_time', 'previous_session_date', 'previous_session_time', 'account_url', 'portal_url', 'support_url' ),
 		),
 	);
@@ -236,29 +251,35 @@ function mankai_portal_email_events_gallery_delivery_definitions() {
 	return array(
 		'gallery_proofs_ready' => array(
 			'mode'               => 'photographer',
-			'label'              => 'Photos Ready to Pick',
-			'subject_default'    => 'Your gallery is ready to pick from: {{gallery_title}}',
-			'greeting_default'   => 'Hey {{client_name}},',
-			'body_default'       => 'Your gallery from <strong>{{session_name}}</strong> is ready, with {{gallery_media}}. Open it and heart the ones you love.',
+			'label'              => __( 'Photos Ready to Pick', 'mankai-crm' ),
+			/* translators: {{gallery_title}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'subject_default'    => __( 'Your gallery is ready to pick from: {{gallery_title}}', 'mankai-crm' ),
+			/* translators: {{client_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'greeting_default'   => __( 'Hey {{client_name}},', 'mankai-crm' ),
+			/* translators: {{session_name}}, {{gallery_media}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'body_default'       => __( 'Your gallery from <strong>{{session_name}}</strong> is ready, with {{gallery_media}}. Open it and heart the ones you love.', 'mankai-crm' ),
 			'data_rows_default'  => '',
-			'next_steps_default' => 'When you have picked your favorites, press Submit selections so we can start editing them.',
-			'cta_label_default'  => 'Pick your favorites',
+			'next_steps_default' => __( 'When you have picked your favorites, press Submit selections so we can start editing them.', 'mankai-crm' ),
+			'cta_label_default'  => __( 'Pick your favorites', 'mankai-crm' ),
 			'cta_url_default'    => '{{galleries_url}}',
-			'closing_default'    => 'Reply to this email if you have any questions.',
+			'closing_default'    => __( 'Reply to this email if you have any questions.', 'mankai-crm' ),
 			'merge_tags'         => array( 'site_name', 'client_name', 'client_email', 'gallery_title', 'gallery_media', 'session_name', 'galleries_url', 'portal_url', 'support_url' ),
 		),
 
 		'gallery_delivered'    => array(
 			'mode'               => 'photographer',
-			'label'              => 'Gallery Delivered',
-			'subject_default'    => 'Your photos are ready - {{gallery_title}}',
-			'greeting_default'   => 'Hey {{client_name}},',
-			'body_default'       => 'Great news! Your edited photos for <strong>{{gallery_title}}</strong> have been delivered and are ready to download.',
+			'label'              => __( 'Gallery Delivered', 'mankai-crm' ),
+			/* translators: {{gallery_title}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'subject_default'    => __( 'Your photos are ready - {{gallery_title}}', 'mankai-crm' ),
+			/* translators: {{client_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'greeting_default'   => __( 'Hey {{client_name}},', 'mankai-crm' ),
+			/* translators: {{gallery_title}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'body_default'       => __( 'Great news! Your edited photos for <strong>{{gallery_title}}</strong> have been delivered and are ready to download.', 'mankai-crm' ),
 			'data_rows_default'  => '',
 			'next_steps_default' => '',
-			'cta_label_default'  => 'View your photos', // The button opens the gallery (galleries/client-email.php).
+			'cta_label_default'  => __( 'View your photos', 'mankai-crm' ), // The button opens the gallery (galleries/client-email.php).
 			'cta_url_default'    => '{{galleries_url}}',
-			'closing_default'    => 'You can also order prints from the print shop. Reply to this email with any questions.',
+			'closing_default'    => __( 'You can also order prints from the print shop. Reply to this email with any questions.', 'mankai-crm' ),
 			'merge_tags'         => array( 'site_name', 'client_name', 'client_email', 'gallery_title', 'session_name', 'galleries_url', 'print_shop_url', 'portal_url', 'support_url' ),
 		),
 	);
@@ -270,99 +291,118 @@ function mankai_portal_email_events_gallery_delivery_definitions() {
  * @return array<string, array<string, mixed>> Event definitions keyed by event key.
  */
 function mankai_portal_email_events_print_order_definitions() {
-	return array(
-		'print_order_confirmation'     => array(
+	$defs = array(
+		'print_order_confirmation'   => array(
 			'mode'               => 'photographer',
-			'label'              => 'Print Order Confirmation',
-			'subject_default'    => 'We received your print order {{print_order_number}}',
-			'greeting_default'   => 'Hey {{client_name}},',
-			'body_default'       => 'Thank you - we received your print order for <strong>{{gallery_title}}</strong>. We will keep you updated as it moves through fulfillment.',
+			'label'              => __( 'Print Order Confirmation', 'mankai-crm' ),
+			/* translators: {{print_order_number}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'subject_default'    => __( 'We received your print order {{print_order_number}}', 'mankai-crm' ),
+			/* translators: {{client_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'greeting_default'   => __( 'Hey {{client_name}},', 'mankai-crm' ),
+			/* translators: {{gallery_title}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'body_default'       => __( 'Thank you - we received your print order for <strong>{{gallery_title}}</strong>. We will keep you updated as it moves through fulfillment.', 'mankai-crm' ),
 			'data_rows_default'  => mankai_portal_ee_rows(
 				array(
 					array(
-						'label' => 'Order',
+						'label' => _x( 'Order', 'print order', 'mankai-crm' ),
 						'value' => '{{print_order_number}}',
 					),
 					array(
-						'label' => 'Gallery',
+						'label' => __( 'Gallery', 'mankai-crm' ),
 						'value' => '{{gallery_title}}',
 					),
 					array(
-						'label' => 'Session',
+						'label' => __( 'Session', 'mankai-crm' ),
 						'value' => '{{session_name}}',
 					),
 					array(
-						'label' => 'Paid',
+						'label' => __( 'Paid', 'mankai-crm' ),
 						'value' => '{{amount_paid}}',
 					),
 				)
 			),
 			'next_steps_default' => '',
-			'cta_label_default'  => 'View print orders',
+			'cta_label_default'  => __( 'View print orders', 'mankai-crm' ),
 			'cta_url_default'    => '{{print_shop_url}}',
-			'closing_default'    => 'Reply to this email if you have any questions.',
+			'closing_default'    => __( 'Reply to this email if you have any questions.', 'mankai-crm' ),
 			'merge_tags'         => array( 'site_name', 'client_name', 'client_email', 'print_order_number', 'gallery_title', 'session_name', 'amount_paid', 'transaction_id', 'print_shop_url', 'portal_url', 'support_url' ),
 		),
 
-		'print_order_status_updated'   => array(
+		'print_order_status_updated' => array(
 			'mode'               => 'photographer',
-			'label'              => 'Print Order Status Updated',
-			'subject_default'    => 'Update on your print order {{print_order_number}}',
-			'greeting_default'   => 'Hey {{client_name}},',
-			'body_default'       => 'The fulfillment status for your print order <strong>{{print_order_number}}</strong> ({{gallery_title}}) has been updated.',
+			'label'              => __( 'Print Order Status Updated', 'mankai-crm' ),
+			/* translators: {{print_order_number}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'subject_default'    => __( 'Update on your print order {{print_order_number}}', 'mankai-crm' ),
+			/* translators: {{client_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'greeting_default'   => __( 'Hey {{client_name}},', 'mankai-crm' ),
+			/* translators: {{print_order_number}}, {{gallery_title}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'body_default'       => __( 'The fulfillment status for your print order <strong>{{print_order_number}}</strong> ({{gallery_title}}) has been updated.', 'mankai-crm' ),
 			'data_rows_default'  => mankai_portal_ee_rows(
 				array(
 					array(
-						'label' => 'Order',
+						'label' => _x( 'Order', 'print order', 'mankai-crm' ),
 						'value' => '{{print_order_number}}',
 					),
 					array(
-						'label' => 'Gallery',
+						'label' => __( 'Gallery', 'mankai-crm' ),
 						'value' => '{{gallery_title}}',
 					),
 					array(
-						'label' => 'Previous status',
+						'label' => __( 'Previous status', 'mankai-crm' ),
 						'value' => '{{print_order_previous_status_label}}',
 					),
 					array(
-						'label' => 'Current status',
+						'label' => __( 'Current status', 'mankai-crm' ),
 						'value' => '{{print_order_status_label}}',
 					),
 				)
 			),
 			'next_steps_default' => '',
-			'cta_label_default'  => 'View print orders',
+			'cta_label_default'  => __( 'View print orders', 'mankai-crm' ),
 			'cta_url_default'    => '{{print_shop_url}}',
-			'closing_default'    => 'Reply to this email if you need anything.',
+			'closing_default'    => __( 'Reply to this email if you need anything.', 'mankai-crm' ),
 			'merge_tags'         => array( 'site_name', 'client_name', 'client_email', 'print_order_number', 'gallery_title', 'session_name', 'print_order_status_label', 'print_order_previous_status_label', 'print_tracking_url', 'print_shop_url', 'portal_url', 'support_url' ),
 		),
+	);
+	return array_merge( $defs, mankai_portal_email_events_print_order_tracking_definition() );
+}
 
+/**
+ * The print order tracking link email.
+ *
+ * @return array<string, array<string, mixed>> Event definitions keyed by event key.
+ */
+function mankai_portal_email_events_print_order_tracking_definition() {
+	return array(
 		'print_order_tracking_updated' => array(
 			'mode'               => 'photographer',
-			'label'              => 'Print Order Tracking Updated',
-			'subject_default'    => 'Tracking link for {{print_order_number}}',
-			'greeting_default'   => 'Hey {{client_name}},',
-			'body_default'       => 'Tracking is available for your print order <strong>{{print_order_number}}</strong> ({{gallery_title}}).<br><br>{{print_tracking_url}}',
+			'label'              => __( 'Print Order Tracking Updated', 'mankai-crm' ),
+			/* translators: {{print_order_number}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'subject_default'    => __( 'Tracking link for {{print_order_number}}', 'mankai-crm' ),
+			/* translators: {{client_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'greeting_default'   => __( 'Hey {{client_name}},', 'mankai-crm' ),
+			/* translators: {{print_order_number}}, {{gallery_title}}, {{print_tracking_url}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'body_default'       => __( 'Tracking is available for your print order <strong>{{print_order_number}}</strong> ({{gallery_title}}).<br><br>{{print_tracking_url}}', 'mankai-crm' ),
 			'data_rows_default'  => mankai_portal_ee_rows(
 				array(
 					array(
-						'label' => 'Order',
+						'label' => _x( 'Order', 'print order', 'mankai-crm' ),
 						'value' => '{{print_order_number}}',
 					),
 					array(
-						'label' => 'Gallery',
+						'label' => __( 'Gallery', 'mankai-crm' ),
 						'value' => '{{gallery_title}}',
 					),
 					array(
-						'label' => 'Note',
+						'label' => __( 'Note', 'mankai-crm' ),
 						'value' => '{{print_tracking_note}}',
 					),
 				)
 			),
 			'next_steps_default' => '',
-			'cta_label_default'  => 'Open tracking link',
+			'cta_label_default'  => __( 'Open tracking link', 'mankai-crm' ),
 			'cta_url_default'    => '{{print_tracking_url}}',
-			'closing_default'    => 'You can open the link above without signing in. Reply to this email if you have questions.',
+			'closing_default'    => __( 'You can open the link above without signing in. Reply to this email if you have questions.', 'mankai-crm' ),
 			'merge_tags'         => array( 'site_name', 'client_name', 'client_email', 'print_order_number', 'gallery_title', 'session_name', 'print_tracking_url', 'print_tracking_note', 'print_shop_url', 'portal_url', 'support_url' ),
 		),
 	);
@@ -377,59 +417,63 @@ function mankai_portal_email_events_session_definitions() {
 	return array(
 		'session_reminder'      => array(
 			'mode'               => 'photographer',
-			'label'              => 'Session Reminder',
-			'subject_default'    => 'Reminder: {{session_name}} is coming up!',
-			'greeting_default'   => 'Hey {{client_name}},',
-			'body_default'       => 'Just a friendly reminder that your session is coming up soon. We are looking forward to seeing you!',
+			'label'              => __( 'Session Reminder', 'mankai-crm' ),
+			/* translators: {{session_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'subject_default'    => __( 'Reminder: {{session_name}} is coming up!', 'mankai-crm' ),
+			/* translators: {{client_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'greeting_default'   => __( 'Hey {{client_name}},', 'mankai-crm' ),
+			'body_default'       => __( 'Just a friendly reminder that your session is coming up soon. We are looking forward to seeing you!', 'mankai-crm' ),
 			'data_rows_default'  => mankai_portal_ee_rows(
 				array(
 					array(
-						'label' => 'Session',
+						'label' => __( 'Session', 'mankai-crm' ),
 						'value' => '{{session_name}}',
 					),
 					array(
-						'label' => 'Date',
+						'label' => __( 'Date', 'mankai-crm' ),
 						'value' => '{{session_date}}',
 					),
 					array(
-						'label' => 'Time',
+						'label' => __( 'Time', 'mankai-crm' ),
 						'value' => '{{session_time}}',
 					),
 					array(
-						'label' => 'Type',
+						'label' => __( 'Type', 'mankai-crm' ),
 						'value' => '{{session_type}}',
 					),
 				)
 			),
-			'next_steps_default' => 'Please make sure you have everything ready. If you need to reschedule, reach out as soon as possible.',
-			'cta_label_default'  => 'View Your Session',
+			'next_steps_default' => __( 'Please make sure you have everything ready. If you need to reschedule, reach out as soon as possible.', 'mankai-crm' ),
+			'cta_label_default'  => __( 'View Your Session', 'mankai-crm' ),
 			'cta_url_default'    => '{{account_url}}',
-			'closing_default'    => 'See you soon!',
+			'closing_default'    => __( 'See you soon!', 'mankai-crm' ),
 			'merge_tags'         => array( 'site_name', 'client_name', 'session_name', 'session_date', 'session_time', 'session_type', 'account_url' ),
 		),
 
 		'session_status_change' => array(
 			'mode'               => 'photographer',
-			'label'              => 'Session Status Change',
-			'subject_default'    => 'Update on your session: {{session_name}}',
-			'greeting_default'   => 'Hey {{client_name}},',
-			'body_default'       => 'Your session status has been updated.',
+			'label'              => __( 'Session Status Change', 'mankai-crm' ),
+			/* translators: {{session_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'subject_default'    => __( 'Update on your session: {{session_name}}', 'mankai-crm' ),
+			/* translators: {{client_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'greeting_default'   => __( 'Hey {{client_name}},', 'mankai-crm' ),
+			'body_default'       => __( 'Your session status has been updated.', 'mankai-crm' ),
 			'data_rows_default'  => mankai_portal_ee_rows(
 				array(
 					array(
-						'label' => 'Session',
+						'label' => __( 'Session', 'mankai-crm' ),
 						'value' => '{{session_name}}',
 					),
 					array(
-						'label' => 'Status',
+						'label' => __( 'Status', 'mankai-crm' ),
 						'value' => '{{status_label}}',
 					),
 				)
 			),
 			'next_steps_default' => '',
-			'cta_label_default'  => 'View Your Session',
+			'cta_label_default'  => __( 'View Your Session', 'mankai-crm' ),
 			'cta_url_default'    => '{{account_url}}',
-			'closing_default'    => 'Reply to this email if you have any questions.',
+			'closing_default'    => __( 'Reply to this email if you have any questions.', 'mankai-crm' ),
 			'merge_tags'         => array( 'site_name', 'client_name', 'session_name', 'status_label', 'account_url' ),
 		),
 	);
@@ -443,26 +487,28 @@ function mankai_portal_email_events_session_definitions() {
 function mankai_portal_email_events_document_reminder_definitions() {
 	return array(
 		'document_sign_reminder' => array(
-			'label'              => 'Document Signing Reminder',
-			'subject_default'    => 'Reminder: Please sign {{document_name}}',
-			'greeting_default'   => 'Hey {{client_name}},',
-			'body_default'       => 'We sent you a document to review and sign. Just a friendly reminder to take a look when you get a chance.',
+			'label'              => __( 'Document Signing Reminder', 'mankai-crm' ),
+			/* translators: {{document_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'subject_default'    => __( 'Reminder: Please sign {{document_name}}', 'mankai-crm' ),
+			/* translators: {{client_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'greeting_default'   => __( 'Hey {{client_name}},', 'mankai-crm' ),
+			'body_default'       => __( 'We sent you a document to review and sign. Just a friendly reminder to take a look when you get a chance.', 'mankai-crm' ),
 			'data_rows_default'  => mankai_portal_ee_rows(
 				array(
 					array(
-						'label' => 'Document',
+						'label' => __( 'Document', 'mankai-crm' ),
 						'value' => '{{document_name}}',
 					),
 					array(
-						'label' => 'For',
+						'label' => __( 'For', 'mankai-crm' ),
 						'value' => '{{session_name}}',
 					),
 				)
 			),
-			'next_steps_default' => 'Click below to review and sign the document.',
-			'cta_label_default'  => 'Sign Document',
+			'next_steps_default' => __( 'Click below to review and sign the document.', 'mankai-crm' ),
+			'cta_label_default'  => __( 'Sign Document', 'mankai-crm' ),
 			'cta_url_default'    => '{{document_url}}',
-			'closing_default'    => 'If you have any questions, just reply to this email.',
+			'closing_default'    => __( 'If you have any questions, just reply to this email.', 'mankai-crm' ),
 			'merge_tags'         => array( 'site_name', 'client_name', 'document_name', 'document_url', 'session_name', 'user_name' ),
 		),
 
@@ -483,51 +529,56 @@ function mankai_portal_email_events_gallery_follow_up_definitions() {
 	return array(
 		'gallery_selection_reminder' => array(
 			'mode'               => 'photographer',
-			'label'              => 'Gallery Selection Reminder',
-			'subject_default'    => 'Your gallery is ready for selections: {{gallery_title}}',
-			'greeting_default'   => 'Hey {{client_name}},',
-			'body_default'       => 'Your gallery has been ready for a few days. Don\'t forget to make your selections!',
+			'label'              => __( 'Gallery Selection Reminder', 'mankai-crm' ),
+			/* translators: {{gallery_title}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'subject_default'    => __( 'Your gallery is ready for selections: {{gallery_title}}', 'mankai-crm' ),
+			/* translators: {{client_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'greeting_default'   => __( 'Hey {{client_name}},', 'mankai-crm' ),
+			'body_default'       => __( 'Your gallery has been ready for a few days. Don\'t forget to make your selections!', 'mankai-crm' ),
 			'data_rows_default'  => mankai_portal_ee_rows(
 				array(
 					array(
-						'label' => 'Gallery',
+						'label' => __( 'Gallery', 'mankai-crm' ),
 						'value' => '{{gallery_title}}',
 					),
 					array(
-						'label' => 'Session',
+						'label' => __( 'Session', 'mankai-crm' ),
 						'value' => '{{session_name}}',
 					),
 				)
 			),
-			'next_steps_default' => 'Browse your photos and pick your favorites from the link below.',
-			'cta_label_default'  => 'View Your Gallery',
+			'next_steps_default' => __( 'Browse your photos and pick your favorites from the link below.', 'mankai-crm' ),
+			'cta_label_default'  => __( 'View Your Gallery', 'mankai-crm' ),
 			'cta_url_default'    => '{{galleries_url}}',
-			'closing_default'    => 'Let us know if you need more time or have any questions.',
+			'closing_default'    => __( 'Let us know if you need more time or have any questions.', 'mankai-crm' ),
 			'merge_tags'         => array( 'site_name', 'client_name', 'gallery_title', 'session_name', 'galleries_url' ),
 		),
 
 		'review_request'             => array(
 			'mode'               => 'photographer',
-			'label'              => 'Review Request',
-			'subject_default'    => 'How was your experience with {{site_name}}?',
-			'greeting_default'   => 'Hey {{client_name}},',
-			'body_default'       => 'Thank you for trusting us with <strong>{{session_name}}</strong>. If you have a moment, we would love a review of your experience.',
+			'label'              => __( 'Review Request', 'mankai-crm' ),
+			/* translators: {{site_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'subject_default'    => __( 'How was your experience with {{site_name}}?', 'mankai-crm' ),
+			/* translators: {{client_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'greeting_default'   => __( 'Hey {{client_name}},', 'mankai-crm' ),
+			/* translators: {{session_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'body_default'       => __( 'Thank you for trusting us with <strong>{{session_name}}</strong>. If you have a moment, we would love a review of your experience.', 'mankai-crm' ),
 			'data_rows_default'  => mankai_portal_ee_rows(
 				array(
 					array(
-						'label' => 'Session',
+						'label' => __( 'Session', 'mankai-crm' ),
 						'value' => '{{session_name}}',
 					),
 					array(
-						'label' => 'Gallery',
+						'label' => __( 'Gallery', 'mankai-crm' ),
 						'value' => '{{gallery_title}}',
 					),
 				)
 			),
-			'next_steps_default' => 'A short review helps other families find us and means a great deal to the studio.',
-			'cta_label_default'  => 'Leave a review',
+			'next_steps_default' => __( 'A short review helps other families find us and means a great deal to the studio.', 'mankai-crm' ),
+			'cta_label_default'  => __( 'Leave a review', 'mankai-crm' ),
 			'cta_url_default'    => '{{review_url}}',
-			'closing_default'    => 'Thank you again. We hope to see you soon.',
+			'closing_default'    => __( 'Thank you again. We hope to see you soon.', 'mankai-crm' ),
 			'merge_tags'         => array( 'site_name', 'client_name', 'client_email', 'session_name', 'gallery_title', 'review_url', 'portal_url', 'support_url' ),
 		),
 	) + mankai_portal_email_events_gallery_expiry_definitions();
@@ -544,51 +595,57 @@ function mankai_portal_email_events_gallery_expiry_definitions() {
 	return array(
 		'gallery_expiry_reminder' => array(
 			'mode'               => 'photographer',
-			'label'              => 'Gallery Closing Reminder',
-			'subject_default'    => 'Your gallery closes on {{expiry_date}}: {{gallery_title}}',
-			'greeting_default'   => 'Hey {{client_name}},',
-			'body_default'       => 'A quick reminder that <strong>{{gallery_title}}</strong> closes on {{expiry_date}}. After that you won\'t be able to download your photos.',
+			'label'              => __( 'Gallery Closing Reminder', 'mankai-crm' ),
+			/* translators: {{expiry_date}}, {{gallery_title}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'subject_default'    => __( 'Your gallery closes on {{expiry_date}}: {{gallery_title}}', 'mankai-crm' ),
+			/* translators: {{client_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'greeting_default'   => __( 'Hey {{client_name}},', 'mankai-crm' ),
+			/* translators: {{gallery_title}}, {{expiry_date}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'body_default'       => __( 'A quick reminder that <strong>{{gallery_title}}</strong> closes on {{expiry_date}}. After that you won\'t be able to download your photos.', 'mankai-crm' ),
 			'data_rows_default'  => mankai_portal_ee_rows(
 				array(
 					array(
-						'label' => 'Gallery',
+						'label' => __( 'Gallery', 'mankai-crm' ),
 						'value' => '{{gallery_title}}',
 					),
 					array(
-						'label' => 'Open until',
+						'label' => __( 'Open until', 'mankai-crm' ),
 						'value' => '{{expiry_date}}',
 					),
 				)
 			),
-			'next_steps_default' => 'Download the photos you want to keep before then. Need more time? Reply to this email.',
-			'cta_label_default'  => 'Open your gallery',
+			'next_steps_default' => __( 'Download the photos you want to keep before then. Need more time? Reply to this email.', 'mankai-crm' ),
+			'cta_label_default'  => __( 'Open your gallery', 'mankai-crm' ),
 			'cta_url_default'    => '{{galleries_url}}',
-			'closing_default'    => 'Thank you for letting us photograph you.',
+			'closing_default'    => __( 'Thank you for letting us photograph you.', 'mankai-crm' ),
 			'merge_tags'         => array( 'site_name', 'client_name', 'client_email', 'gallery_title', 'session_name', 'expiry_date', 'galleries_url', 'portal_url', 'support_url' ),
 		),
 
 		'gallery_access_extended' => array(
 			'mode'               => 'photographer',
-			'label'              => 'Gallery Access Extended',
-			'subject_default'    => 'More time with your gallery: {{gallery_title}}',
-			'greeting_default'   => 'Hey {{client_name}},',
-			'body_default'       => 'Good news: you have more time with <strong>{{gallery_title}}</strong>.',
+			'label'              => __( 'Gallery Access Extended', 'mankai-crm' ),
+			/* translators: {{gallery_title}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'subject_default'    => __( 'More time with your gallery: {{gallery_title}}', 'mankai-crm' ),
+			/* translators: {{client_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'greeting_default'   => __( 'Hey {{client_name}},', 'mankai-crm' ),
+			/* translators: {{gallery_title}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'body_default'       => __( 'Good news: you have more time with <strong>{{gallery_title}}</strong>.', 'mankai-crm' ),
 			'data_rows_default'  => mankai_portal_ee_rows(
 				array(
 					array(
-						'label' => 'Gallery',
+						'label' => __( 'Gallery', 'mankai-crm' ),
 						'value' => '{{gallery_title}}',
 					),
 					array(
-						'label' => 'Open until',
+						'label' => __( 'Open until', 'mankai-crm' ),
 						'value' => '{{expiry_date}}',
 					),
 				)
 			),
-			'next_steps_default' => 'Download your photos whenever you are ready.',
-			'cta_label_default'  => 'Open your gallery',
+			'next_steps_default' => __( 'Download your photos whenever you are ready.', 'mankai-crm' ),
+			'cta_label_default'  => __( 'Open your gallery', 'mankai-crm' ),
 			'cta_url_default'    => '{{galleries_url}}',
-			'closing_default'    => 'Reply to this email if you have any questions.',
+			'closing_default'    => __( 'Reply to this email if you have any questions.', 'mankai-crm' ),
 			'merge_tags'         => array( 'site_name', 'client_name', 'client_email', 'gallery_title', 'session_name', 'expiry_date', 'galleries_url', 'portal_url', 'support_url' ),
 		),
 	);
@@ -602,42 +659,48 @@ function mankai_portal_email_events_gallery_expiry_definitions() {
 function mankai_portal_email_events_questionnaire_definitions() {
 	return array(
 		'questionnaire_sent'     => array(
-			'label'              => 'Questionnaire Sent',
-			'subject_default'    => 'Please complete your questionnaire for {{session_name}}',
-			'greeting_default'   => 'Hey {{client_name}},',
-			'body_default'       => 'We\'ve sent you a questionnaire for <strong>{{session_name}}</strong>. Please take a few minutes to fill it out - it helps us prepare everything for you.',
+			'label'              => __( 'Questionnaire Sent', 'mankai-crm' ),
+			/* translators: {{session_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'subject_default'    => __( 'Please complete your questionnaire for {{session_name}}', 'mankai-crm' ),
+			/* translators: {{client_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'greeting_default'   => __( 'Hey {{client_name}},', 'mankai-crm' ),
+			/* translators: {{session_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'body_default'       => __( 'We\'ve sent you a questionnaire for <strong>{{session_name}}</strong>. Please take a few minutes to fill it out - it helps us prepare everything for you.', 'mankai-crm' ),
 			'data_rows_default'  => mankai_portal_ee_rows(
 				array(
 					array(
-						'label' => 'Session',
+						'label' => __( 'Session', 'mankai-crm' ),
 						'value' => '{{session_name}}',
 					),
 				)
 			),
-			'next_steps_default' => 'Click the button below to open and complete the questionnaire.',
-			'cta_label_default'  => 'Open Questionnaire',
+			'next_steps_default' => __( 'Click the button below to open and complete the questionnaire.', 'mankai-crm' ),
+			'cta_label_default'  => __( 'Open Questionnaire', 'mankai-crm' ),
 			'cta_url_default'    => '{{questionnaire_url}}',
-			'closing_default'    => 'If you have any questions, reply to this email.',
+			'closing_default'    => __( 'If you have any questions, reply to this email.', 'mankai-crm' ),
 			'merge_tags'         => array( 'site_name', 'client_name', 'client_email', 'session_name', 'questionnaire_url', 'portal_url' ),
 		),
 
 		'questionnaire_reminder' => array(
-			'label'              => 'Questionnaire Reminder',
-			'subject_default'    => 'Reminder: please complete your questionnaire for {{session_name}}',
-			'greeting_default'   => 'Hey {{client_name}},',
-			'body_default'       => 'Just a friendly reminder to complete the questionnaire for <strong>{{session_name}}</strong>. It only takes a few minutes and helps us prepare everything for you.',
+			'label'              => __( 'Questionnaire Reminder', 'mankai-crm' ),
+			/* translators: {{session_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'subject_default'    => __( 'Reminder: please complete your questionnaire for {{session_name}}', 'mankai-crm' ),
+			/* translators: {{client_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'greeting_default'   => __( 'Hey {{client_name}},', 'mankai-crm' ),
+			/* translators: {{session_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'body_default'       => __( 'Just a friendly reminder to complete the questionnaire for <strong>{{session_name}}</strong>. It only takes a few minutes and helps us prepare everything for you.', 'mankai-crm' ),
 			'data_rows_default'  => mankai_portal_ee_rows(
 				array(
 					array(
-						'label' => 'Session',
+						'label' => __( 'Session', 'mankai-crm' ),
 						'value' => '{{session_name}}',
 					),
 				)
 			),
-			'next_steps_default' => 'Click the button below to open and complete the questionnaire.',
-			'cta_label_default'  => 'Open Questionnaire',
+			'next_steps_default' => __( 'Click the button below to open and complete the questionnaire.', 'mankai-crm' ),
+			'cta_label_default'  => __( 'Open Questionnaire', 'mankai-crm' ),
 			'cta_url_default'    => '{{questionnaire_url}}',
-			'closing_default'    => 'If you have any questions, reply to this email.',
+			'closing_default'    => __( 'If you have any questions, reply to this email.', 'mankai-crm' ),
 			'merge_tags'         => array( 'site_name', 'client_name', 'client_email', 'session_name', 'questionnaire_url', 'portal_url' ),
 		),
 	);

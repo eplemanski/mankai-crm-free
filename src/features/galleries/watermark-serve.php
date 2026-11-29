@@ -329,12 +329,25 @@ function mankai_gallery_wm_stamped_copy( $clean, $size, array $mark ) {
 	if ( 'ok' !== ( $mark['state'] ?? '' ) || ! is_file( $clean ) ) {
 		return '';
 	}
-	$dir  = dirname( $clean );
-	$copy = $dir . '/' . $size . '-wm-' . mankai_gallery_wm_fingerprint( $mark, $clean ) . '.jpg';
-	if ( is_file( $copy ) ) {
+	$dir   = dirname( $clean );
+	$copy  = $dir . '/' . $size . '-wm-' . mankai_gallery_wm_fingerprint( $mark, $clean ) . '.jpg';
+	$ready = static function () use ( $copy ) {
+		clearstatcache( true, $copy );
+		return is_file( $copy );
+	};
+	if ( $ready() ) {
 		return $copy;
 	}
-	if ( ! mankai_gallery_wm_stamp_file( $clean, $copy, $mark ) ) {
+	$stamp = static function () use ( $clean, $copy, $mark ) {
+		mankai_gallery_wm_stamp_file( $clean, $copy, $mark );
+	};
+	// One request per photo makes it; one that comes meanwhile waits and uses it (preview-sizes.php).
+	if ( function_exists( 'mankai_gallery_build_once' ) ) {
+		mankai_gallery_build_once( $dir, $ready, $stamp );
+	} else {
+		$stamp();
+	}
+	if ( ! $ready() ) {
 		return '';
 	}
 	foreach ( (array) glob( $dir . '/' . $size . '-wm-*.jpg' ) as $old ) {
@@ -545,7 +558,7 @@ function mankai_gallery_wm_take_refusal() {
 	if ( ! is_string( $fault ) || '' === $fault ) {
 		return '';
 	}
-	if ( empty( $GLOBALS['mankai_app_settings_reading'] ) ) { // The drawn Settings page reads it and leaves it (it lapses).
+	if ( empty( $GLOBALS['mankai_app_settings_reading'] ) ) { // The drawn Settings page reads it and leaves it (it expires).
 		delete_transient( $key );
 	}
 	/* translators: %s: why the image can't be used, e.g. "this server can't read that file as an image" */

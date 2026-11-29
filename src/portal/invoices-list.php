@@ -131,14 +131,14 @@ function mankai_portal_proj_list_due_face( $ymd, $today_start, $status ) {
 	$date_ts = $dt->getTimestamp();
 	$day_len = defined( 'DAY_IN_SECONDS' ) ? (int) DAY_IN_SECONDS : 86400;
 	$diff    = (int) floor( ( $date_ts - $today_start ) / $day_len );
-	$day     = function_exists( 'date_i18n' ) ? date_i18n( 'j', $date_ts ) : gmdate( 'j', $date_ts );
+	$day     = mankai_portal_client_date_wall( 'day_number', $date_ts );
 	$iso     = $ymd;
 	$done    = in_array( $status, array( 'completed', 'paid', 'canceled', 'cancelled' ), true );
 
 	if ( $diff < 0 && $done ) {
 		return array(
 			'tone'  => 'past',
-			'month' => function_exists( 'date_i18n' ) ? date_i18n( 'M', $date_ts ) : gmdate( 'M', $date_ts ),
+			'month' => mankai_portal_client_date_wall( 'month_abbr', $date_ts ),
 			'day'   => $day,
 			'iso'   => $iso,
 		);
@@ -162,7 +162,7 @@ function mankai_portal_proj_list_due_face( $ymd, $today_start, $status ) {
 	if ( $diff >= 1 && $diff <= 6 ) {
 		return array(
 			'tone'  => 'soon',
-			'month' => function_exists( 'date_i18n' ) ? date_i18n( 'D', $date_ts ) : gmdate( 'D', $date_ts ),
+			'month' => mankai_portal_client_date_wall( 'weekday_abbr', $date_ts ),
 			'day'   => $day,
 			'iso'   => $iso,
 		);
@@ -170,7 +170,7 @@ function mankai_portal_proj_list_due_face( $ymd, $today_start, $status ) {
 
 	return array(
 		'tone'  => '',
-		'month' => function_exists( 'date_i18n' ) ? date_i18n( 'M', $date_ts ) : gmdate( 'M', $date_ts ),
+		'month' => mankai_portal_client_date_wall( 'month_abbr', $date_ts ),
 		'day'   => $day,
 		'iso'   => $iso,
 	);
@@ -333,7 +333,7 @@ function mankai_portal_inv_list_row_from_entity( $entity_id, $kind, $today_start
 	$due_ts     = $due_ymd ? (int) strtotime( $due_ymd . ' 12:00:00' ) : 0;
 	$month_chip = '';
 	if ( $due_ts ) {
-		$month_chip = function_exists( 'date_i18n' ) ? date_i18n( 'M', $due_ts ) : gmdate( 'M', $due_ts );
+		$month_chip = mankai_portal_client_date_wall( 'month_abbr', $due_ts );
 	}
 
 	return array(

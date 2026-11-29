@@ -104,11 +104,16 @@ function mankai_app_date( $stamp, $format = '' ) {
 		);
 	}
 	if ( '' === (string) $format ) {
-		$format = (string) get_option( 'date_format', 'F j, Y' ) . ' ' . (string) get_option( 'time_format', 'g:i a' );
+		// The site's own date and time settings in the site's language; in another language, its own order, names and clock.
+		$text = mankai_portal_client_language_is_site_language()
+			? mankai_portal_client_date( 'long', $stamp ) . ' ' . mankai_portal_client_date( 'time', $stamp )
+			: mankai_portal_client_date( 'datetime', $stamp );
+	} else {
+		$text = (string) wp_date( (string) $format, $stamp );
 	}
 	return array(
 		'raw'  => (string) wp_date( 'c', $stamp ),
-		'text' => (string) wp_date( (string) $format, $stamp ),
+		'text' => $text,
 	);
 }
 
@@ -146,7 +151,7 @@ function mankai_app_day( $ymd, $format = '' ) {
 	}
 	return array(
 		'raw'  => $ymd,
-		'text' => (string) wp_date( '' !== (string) $format ? (string) $format : (string) get_option( 'date_format', 'F j, Y' ), $day->getTimestamp() ),
+		'text' => '' !== (string) $format ? (string) wp_date( (string) $format, $day->getTimestamp() ) : mankai_portal_client_date( 'long', $day->getTimestamp() ),
 	);
 }
 
@@ -179,35 +184,51 @@ function mankai_app_money( $amount, $currency = '' ) {
  *
  * @param string $single Singular, as in _n().
  * @param string $plural Plural, as in _n().
+ * @param string $domain The text domain the string is in: Mankai's, or an add-on's (mankai_i18n_register_domain()).
  * @return string[]
  */
-function mankai_app_forms( $single, $plural ) {
+function mankai_app_forms( $single, $plural, $domain = 'mankai-crm' ) {
 	$forms = array( (string) $single, (string) $plural );
-	if ( function_exists( 'get_translations_for_domain' ) && class_exists( 'Translation_Entry' ) ) {
-		$entry = new Translation_Entry(
-			array(
-				'singular' => (string) $single,
-				'plural'   => (string) $plural,
-			)
-		);
-		$found = get_translations_for_domain( 'mankai-crm' )->translate_entry( $entry );
-		if ( $found && ! empty( $found->translations ) ) {
-			$forms = array_map( 'strval', $found->translations );
+	if ( ! function_exists( 'get_translations_for_domain' ) || ! class_exists( 'Plural_Forms' ) ) {
+		return $forms;
+	}
+	// Only translate_plural(): WordPress 6.5's WP_Translations has no translate_entry(), the older classes have both.
+	if ( ! preg_match( '/^\s*nplurals\s*=\s*(\d+)\s*;\s*plural\s*=\s*(.+?)\s*;?\s*$/', mankai_app_plural_rule( $domain ), $m ) ) {
+		return $forms;
+	}
+	try {
+		$rule = new Plural_Forms( $m[2] );
+	} catch ( Exception $e ) {
+		return $forms;
+	}
+	$translations = get_translations_for_domain( (string) $domain );
+	$wanted       = max( 1, (int) $m[1] );
+	$found        = array();
+	// The smallest count that picks each form, asked for in the language: 1 gives "one", 0 or 2 "other", 5 Polish "many".
+	$have = 0;
+	for ( $n = 0; $n < 200 && $have < $wanted; $n++ ) {
+		$form = (int) $rule->get( $n );
+		if ( ! isset( $found[ $form ] ) ) {
+			$found[ $form ] = (string) $translations->translate_plural( (string) $single, (string) $plural, $n );
+			++$have;
 		}
 	}
-	return $forms;
+	ksort( $found );
+	return count( $found ) === $wanted ? array_values( $found ) : $forms;
 }
 
 /**
  * The site language's plural rule, as its Plural-Forms header writes it (English's when none is loaded).
  *
+ * @param string $domain The text domain whose loaded file says it: Mankai's, or an add-on's.
  * @return string
  */
-function mankai_app_plural_rule() {
+function mankai_app_plural_rule( $domain = 'mankai-crm' ) {
 	$rule = '';
 	if ( function_exists( 'get_translations_for_domain' ) ) {
-		$translations = get_translations_for_domain( 'mankai-crm' );
-		$rule         = method_exists( $translations, 'get_header' ) ? (string) $translations->get_header( 'Plural-Forms' ) : '';
+		// NOOP_Translations and Translations keep a public headers array; WP_Translations (6.5+) answers it, keys in lower case.
+		$headers = (array) get_translations_for_domain( (string) $domain )->headers;
+		$rule    = (string) ( $headers['Plural-Forms'] ?? $headers['plural-forms'] ?? '' );
 	}
 	return '' !== $rule ? $rule : 'nplurals=2; plural=(n != 1);';
 }

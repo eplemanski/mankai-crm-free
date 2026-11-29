@@ -50,30 +50,29 @@ function input( id, attrs ) {
  */
 function personSection( pre, p, t ) {
 	const value = ( key ) => ( p ? p[ key ] : undefined );
+	const given = field(
+		t( 'first' ),
+		input( pre + '-first', {
+			value: value( 'first' ),
+			placeholder: t( 'ph_first' ),
+			autocomplete: 'given-name',
+		} )
+	);
+	const family = field(
+		t( 'last' ),
+		input( pre + '-last', {
+			value: value( 'last' ),
+			placeholder: t( 'ph_last' ),
+			autocomplete: 'family-name',
+		} )
+	);
+	// Japanese, Korean and Chinese write the family name first (PHP says so in 'family_first').
+	const names = t( 'family_first' ) ? [ family, given ] : [ given, family ];
 	return h(
 		'section',
 		{ class: 'cp-cl-sec' },
 		h( 'h3', null, t( 'person' ) ),
-		h(
-			'div',
-			{ class: 'cp-cl-row2' },
-			field(
-				t( 'first' ),
-				input( pre + '-first', {
-					value: value( 'first' ),
-					placeholder: t( 'ph_first' ),
-					autocomplete: 'given-name',
-				} )
-			),
-			field(
-				t( 'last' ),
-				input( pre + '-last', {
-					value: value( 'last' ),
-					placeholder: t( 'ph_last' ),
-					autocomplete: 'family-name',
-				} )
-			)
-		),
+		h( 'div', { class: 'cp-cl-row2' }, names[ 0 ], names[ 1 ] ),
 		field(
 			t( 'email' ),
 			input( pre + '-email', {
@@ -115,6 +114,50 @@ function notesSection( pre, notes, t ) {
 				{ id: pre + '-notes', placeholder: t( 'ph_notes' ) },
 				notes || null // No empty text node in an empty box, as the PHP script leaves it.
 			)
+		)
+	);
+}
+
+/**
+ * A lead's Language section: the client language picker's options, the stored one chosen (none for an account,
+ * whose language is set on its own edit screen).
+ *
+ * @param {string}   pre The ids' prefix.
+ * @param {Object}   p   The person.
+ * @param {Function} t   Words.
+ * @return {HTMLElement|null} The section.
+ */
+function languageSection( pre, p, t ) {
+	if ( 'lead' !== p.kind || ! ( p.languages || [] ).length ) {
+		return null;
+	}
+	const now = p.language || '';
+	// A language saved from a form that the list does not offer stays offered, so a save keeps it.
+	const pairs = p.languages.some( ( pair ) => pair[ 0 ] === now )
+		? p.languages
+		: p.languages.concat( [ [ now, now ] ] );
+	return h(
+		'section',
+		{ class: 'cp-cl-sec' },
+		h( 'h3', null, t( 'language' ) ),
+		h(
+			'div',
+			{ class: 'cp-cl-field' },
+			h(
+				'select',
+				{ id: pre + '-language', 'aria-label': t( 'language' ) },
+				pairs.map( ( pair ) =>
+					h(
+						'option',
+						Object.assign(
+							{ value: pair[ 0 ] },
+							pair[ 0 ] === now ? { selected: true } : {}
+						),
+						pair[ 1 ]
+					)
+				)
+			),
+			h( 'p', { class: 'cp-cl-empty' }, t( 'language_hint' ) )
 		)
 	);
 }
@@ -175,6 +218,7 @@ export function drawEdit( edit, p, t ) {
 	replaceKids(
 		edit.body,
 		personSection( 'cp-cl-edit', p, t ),
+		languageSection( 'cp-cl-edit', p, t ),
 		notesSection( 'cp-cl-edit', p.notes, t ),
 		h(
 			'section',
@@ -187,7 +231,7 @@ export function drawEdit( edit, p, t ) {
 
 /**
  * What a form holds, by field: first, last, email, phone, notes, and the type (New client) or the
- * password (Edit), as the PHP script sends them.
+ * password and a lead's language (Edit), as the PHP script sends them.
  *
  * @param {HTMLElement} body The pane's body.
  * @param {string}      pre  The ids' prefix.
@@ -195,13 +239,20 @@ export function drawEdit( edit, p, t ) {
  */
 export function formValues( body, pre ) {
 	const out = {};
-	[ 'first', 'last', 'email', 'phone', 'notes', 'type', 'password' ].forEach(
-		( name ) => {
-			const el = body.querySelector( '#' + pre + '-' + name );
-			if ( el ) {
-				out[ name ] = el.value || '';
-			}
+	[
+		'first',
+		'last',
+		'email',
+		'phone',
+		'notes',
+		'type',
+		'password',
+		'language',
+	].forEach( ( name ) => {
+		const el = body.querySelector( '#' + pre + '-' + name );
+		if ( el ) {
+			out[ name ] = el.value || '';
 		}
-	);
+	} );
 	return out;
 }

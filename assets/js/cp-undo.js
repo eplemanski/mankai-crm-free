@@ -1,9 +1,9 @@
 (function() {
-  if (window.cpUndoReady) {
+  if (window.mankaiUndoReady) {
     return;
   }
-  window.cpUndoReady = true;
-  const data = window.cpUndoData || {};
+  window.mankaiUndoReady = true;
+  const data = window.mankaiUndoData || {};
   const NOTE_KEY = "cpUndoNote";
   const NEXT_KEY = "cpUndoNext";
   function toast(opts) {
@@ -162,7 +162,7 @@
     },
     true
   );
-  window.cpUndo = { offer, offerAfterReload };
+  window.mankaiUndo = { offer, offerAfterReload };
   function start() {
     showRemembered();
     showNext();

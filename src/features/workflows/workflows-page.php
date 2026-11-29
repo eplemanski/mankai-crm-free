@@ -134,33 +134,15 @@ function mankai_portal_workflows_shell_actions_allowed_html() {
  * The bar's right-hand column for a workflow shown read-only: a hint saying what it is.
  *
  * @param string $hint The hint; the system workflow's when empty.
+ * @param bool   $lock Whether the hint wears a padlock (a system workflow's does).
  * @return string HTML, escaped.
  */
-function mankai_portal_workflows_readonly_shell_actions_html( $hint = '' ) {
+function mankai_portal_workflows_readonly_shell_actions_html( $hint = '', $lock = true ) {
 	$hint = '' !== (string) $hint ? (string) $hint : __( 'System workflow (view only)', 'mankai-crm' );
+	$icon = $lock ? '<span class="dashicons dashicons-lock" aria-hidden="true"></span> ' : '';
 	return '<div class="cp-ap-context-command-bar__col cp-ap-context-command-bar__col--right cp-wfb-shell-actions cp-wfb-shell-actions--readonly">'
-		. '<span class="cp-wfb-shell-readonly-hint"><span class="dashicons dashicons-lock" aria-hidden="true"></span> ' . esc_html( $hint ) . '</span>'
+		. '<span class="cp-wfb-shell-readonly-hint">' . $icon . esc_html( $hint ) . '</span>'
 		. '</div>';
-}
-
-// ====== LIST VIEW ======
-
-/**
- * The one line that says a feature is part of the separate Pro plugin. The free build says it as is; the Pro
- * plugin answers the filter when its files are installed but do not run.
- *
- * @param string $feature What is asked about: `workflows`.
- * @return string Plain text.
- */
-function mankai_portal_separate_pro_notice( $feature ) {
-	$text = __( 'Writing and editing workflows is part of the separate Mankai Pro plugin.', 'mankai-crm' );
-	/**
-	 * Filters the line saying a feature is part of the separate Pro plugin.
-	 *
-	 * @param string $text    The line.
-	 * @param string $feature What it is about.
-	 */
-	return (string) apply_filters( 'mankai_portal_separate_pro_notice', $text, (string) $feature );
 }
 
 // ====== DETAIL VIEW (a workflow opened from the list, or New) ======

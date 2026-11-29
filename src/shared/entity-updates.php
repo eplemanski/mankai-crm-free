@@ -72,7 +72,7 @@ function mankai_portal_append_project_update_row( $project_id, $data = array(), 
 	}
 
 	$default_titles = array( 'project update', 'session update' );
-	if ( '' === trim( wp_strip_all_tags( $message ) ) && '' === $progress && in_array( strtolower( $title ), $default_titles, true ) ) {
+	if ( '' === trim( wp_strip_all_tags( $message ) ) && '' === $progress && ( in_array( strtolower( $title ), $default_titles, true ) || __( 'Session Update', 'mankai-crm' ) === $title ) ) {
 		return array(
 			'ok'         => false,
 			'error'      => 'empty_update',

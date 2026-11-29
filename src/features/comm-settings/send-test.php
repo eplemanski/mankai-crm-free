@@ -63,7 +63,7 @@ function mankai_comm_send_test_email( $to ) {
 		)
 	);
 	$delivery = mankai_mail_observer_last_delivery();
-	$retired  = mankai_mail_move_after_test( $sent, $delivery, $before );
+	$retired  = function_exists( 'mankai_mail_move_after_test' ) && mankai_mail_move_after_test( $sent, $delivery, $before );
 	$report   = mankai_comm_send_test_report( $sent, $to, $delivery, mankai_mail_delivery_status() );
 	$note     = mankai_comm_send_test_move_note( $sent, $retired, $before );
 	if ( '' !== $note ) {
@@ -82,7 +82,7 @@ function mankai_comm_send_test_email( $to ) {
  */
 function mankai_comm_send_test_move_note( $sent, $retired, array $status ) {
 	if ( $retired ) {
-		return __( 'The CRM’s old sending account is now switched off: FluentSMTP sends your email. Its details stay saved on this page.', 'mankai-crm' );
+		return __( 'The CRM’s old sending account is now switched off: FluentSMTP sends your email, and the account’s details are removed from the CRM.', 'mankai-crm' );
 	}
 	$fluent = 'plugin' === $status['mode'] && 'fluent-smtp' === ( $status['plugin']['slug'] ?? '' );
 	if ( ! $sent && $fluent && mankai_mail_account_in_use() ) {

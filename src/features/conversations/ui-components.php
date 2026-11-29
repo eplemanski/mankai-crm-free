@@ -51,17 +51,14 @@ function mankai_conv_ui_cards_css_rel() {
 }
 
 /**
- * File contents for Shadow DOM injection. Same bytes the other surfaces enqueue.
+ * The shared stylesheets, in the order they load: the component sheet, then the task-card sheet. The other surfaces
+ * enqueue them; the website chat panel links the same files inside its Shadow DOM when it opens
+ * (mankai_conv_widget_asset_data()), so a visitor who never opens the chat downloads neither.
  *
- * @return string
+ * @return string[] Plugin-relative paths.
  */
-function mankai_conv_ui_css_contents() {
-	$out = '';
-	foreach ( array( mankai_conv_ui_css_path(), mankai_conv_ui_css_path( mankai_conv_ui_cards_css_rel() ) ) as $path ) {
-		$css  = is_readable( $path ) ? file_get_contents( $path ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- the plugin's own stylesheet on disk.
-		$out .= is_string( $css ) ? $css . "\n" : '';
-	}
-	return $out;
+function mankai_conv_ui_css_rels() {
+	return array( mankai_conv_ui_css_rel(), mankai_conv_ui_cards_css_rel() );
 }
 
 /**
@@ -180,11 +177,7 @@ function mankai_conv_ui_day_label( $utc ) {
 	if ( gmdate( 'Y-m-d', $now - 86400 ) === $day ) {
 		return function_exists( '__' ) ? __( 'Yesterday', 'mankai-crm' ) : 'Yesterday';
 	}
-	$format = function_exists( 'get_option' ) ? (string) get_option( 'date_format', 'M j, Y' ) : 'M j, Y';
-	if ( function_exists( 'date_i18n' ) ) {
-		return date_i18n( $format, $local );
-	}
-	return gmdate( 'M j, Y', $local );
+	return mankai_portal_client_date_wall( 'long', $local );
 }
 
 /**
@@ -229,7 +222,7 @@ function mankai_conv_ui_state_markup( $state, $message = '' ) {
 		'closed-conversation' => function_exists( '__' ) ? __( 'This conversation is closed.', 'mankai-crm' ) : '',
 		'permission-denied'   => function_exists( '__' ) ? __( 'You do not have access to this conversation.', 'mankai-crm' ) : '',
 		'expired-link'        => function_exists( '__' ) ? __( 'This link has expired. Send a new message to continue.', 'mankai-crm' ) : '',
-		'delivery-warning'    => function_exists( '__' ) ? __( 'Delivery failed.', 'mankai-crm' ) : '',
+		'delivery-warning'    => function_exists( '_x' ) ? _x( 'Delivery failed.', 'a message could not be delivered', 'mankai-crm' ) : '',
 		'identity-prompt'     => function_exists( '__' ) ? __( 'Add your name and email so we can reply if you leave.', 'mankai-crm' ) : '',
 		'ambiguous-identity'  => function_exists( '__' ) ? __( 'More than one contact matches this address.', 'mankai-crm' ) : '',
 	);

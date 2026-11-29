@@ -248,7 +248,7 @@ function mankai_workspace_porders_detail_log_events( $pid ) {
 			'tracking' => __( 'Tracking updated', 'mankai-crm' ),
 			'problem'  => __( 'Problem flag', 'mankai-crm' ),
 			'rush'     => __( 'Rush flag', 'mankai-crm' ),
-			'archived' => __( 'Archive', 'mankai-crm' ),
+			'archived' => _x( 'Archive', 'name of the archive area, tab or badge', 'mankai-crm' ),
 			'note'     => __( 'Notes updated', 'mankai-crm' ),
 		);
 		$type_map = array(
@@ -262,7 +262,7 @@ function mankai_workspace_porders_detail_log_events( $pid ) {
 		$events[] = array(
 			't'      => (int) $ev['t'],
 			'label'  => $labels[ $k ] ?? ucwords( str_replace( '_', ' ', $k ) ),
-			'detail' => sanitize_text_field( (string) ( $ev['d'] ?? '' ) ),
+			'detail' => mankai_workspace_porders_history_text( $k, sanitize_text_field( (string) ( $ev['d'] ?? '' ) ) ), // Stored in English: shown in the reader's language.
 			'type'   => $type_map[ $k ] ?? 'default',
 		);
 	}
@@ -333,7 +333,7 @@ function mankai_workspace_porders_detail_order_card( $pid, array $view ) {
 
 	$item_count = is_array( $items ) ? count( $items ) : 0;
 	echo '<div class="crm-card cp-ws-pod__card cp-ws-pod__card--order">';
-	echo '<div class="crm-card__header"><h3 class="crm-card__title">' . esc_html__( 'Order', 'mankai-crm' );
+	echo '<div class="crm-card__header"><h3 class="crm-card__title">' . esc_html_x( 'Order', 'print order', 'mankai-crm' );
 	if ( $item_count > 0 ) {
 		echo ' <span class="cp-ws-pod__order-count">' . esc_html( (string) $item_count ) . '</span>';
 	}

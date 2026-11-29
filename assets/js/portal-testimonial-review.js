@@ -1,8 +1,8 @@
 (function() {
-  if (window.cpTmReviewBound) {
+  if (window.mankaiTmReviewBound) {
     return;
   }
-  window.cpTmReviewBound = true;
+  window.mankaiTmReviewBound = true;
   const BODY_OPEN = "cp-tm-module-open";
   let lastFocus = null;
   let parked = null;
@@ -69,13 +69,13 @@
       const go = btn.querySelector(".cp-hub-go");
       const mark = btn.querySelector(".cp-hub-mark");
       if (strong) {
-        strong.textContent = window.cpTmReview.i18n.reviewed;
+        strong.textContent = window.mankaiTmReview.i18n.reviewed;
       }
       if (small) {
-        small.textContent = window.cpTmReview.i18n.thanksForSharing;
+        small.textContent = window.mankaiTmReview.i18n.thanksForSharing;
       }
       if (go) {
-        go.textContent = window.cpTmReview.i18n.view;
+        go.textContent = window.mankaiTmReview.i18n.view;
       }
       if (mark) {
         mark.className = mark.className.replace(
@@ -85,8 +85,8 @@
       }
       const spans = btn.classList.contains("cp-svp-tm-open") ? btn.querySelectorAll("span") : [];
       if (spans.length > 1) {
-        spans[0].textContent = window.cpTmReview.i18n.reviewed;
-        spans[1].textContent = window.cpTmReview.i18n.view;
+        spans[0].textContent = window.mankaiTmReview.i18n.reviewed;
+        spans[1].textContent = window.mankaiTmReview.i18n.view;
       }
     });
   }
@@ -104,7 +104,7 @@
     mod.classList.add("is-thanks");
     const h2 = mod.querySelector(".cp-tm-module__head h2");
     if (h2) {
-      h2.textContent = window.cpTmReview.i18n.thankYou;
+      h2.textContent = window.mankaiTmReview.i18n.thankYou;
     }
     markHubReviewed(mod.id);
     const done = mod.querySelector(".cp-tm-thanks [data-cp-tm-close]");
@@ -183,7 +183,7 @@
     const label = btn ? btn.textContent : "";
     if (btn) {
       btn.disabled = true;
-      btn.textContent = window.cpTmReview.i18n.sending;
+      btn.textContent = window.mankaiTmReview.i18n.sending;
     }
     if (err) {
       err.hidden = true;
@@ -194,19 +194,19 @@
       return r.json();
     }).then(function(json) {
       if (!json || !json.success) {
-        const msg = json && json.data && json.data.message ? json.data.message : window.cpTmReview.i18n.failed;
+        const msg = json && json.data && json.data.message ? json.data.message : window.mankaiTmReview.i18n.failed;
         if (err) {
           err.hidden = false;
           err.textContent = msg;
         }
         if (btn) {
           btn.disabled = false;
-          btn.textContent = label || window.cpTmReview.i18n.submit;
+          btn.textContent = label || window.mankaiTmReview.i18n.submit;
         }
         return;
       }
-      if (window.cpPortalUnsavedGuard) {
-        window.cpPortalUnsavedGuard.saved(form);
+      if (window.mankaiPortalUnsavedGuard) {
+        window.mankaiPortalUnsavedGuard.saved(form);
       }
       showThanks(
         moduleOf(form),
@@ -215,11 +215,11 @@
     }).catch(function() {
       if (err) {
         err.hidden = false;
-        err.textContent = window.cpTmReview.i18n.failed;
+        err.textContent = window.mankaiTmReview.i18n.failed;
       }
       if (btn) {
         btn.disabled = false;
-        btn.textContent = label || window.cpTmReview.i18n.submit;
+        btn.textContent = label || window.mankaiTmReview.i18n.submit;
       }
     });
   });

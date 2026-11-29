@@ -1,8 +1,8 @@
 (function() {
-  if (window.cpLiveListReady) {
+  if (window.mankaiLiveListReady) {
     return;
   }
-  window.cpLiveListReady = true;
+  window.mankaiLiveListReady = true;
   let pending = null;
   function map(root, attr) {
     const out = {};

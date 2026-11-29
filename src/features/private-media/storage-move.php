@@ -73,17 +73,15 @@ function mankai_private_media_move_blocker( $mode ) {
 		return 'running';
 	}
 	$root = mankai_private_media_storage_root();
-	if ( '' === $root || ! is_dir( $root ) ) {
-		return 'source_missing';
-	}
 	if ( 'undo' === $mode ) {
 		$previous = mankai_private_media_move_previous_root();
-		return ( '' === $previous || ! is_dir( $previous ) || ! mankai_private_media_root_in_uploads( $root ) ) ? 'no_undo' : '';
+		// Undo copies into the folder the last move left; one outside uploads is never written to again.
+		return ( '' === $root || '' === $previous || ! is_dir( $previous ) || ! mankai_private_media_root_in_uploads( $previous ) ) ? 'no_undo' : '';
 	}
-	if ( mankai_private_media_root_in_uploads( $root ) ) {
-		return 'already';
+	if ( '' === mankai_private_media_legacy_root() ) {
+		return 'already'; // Every file is in the folder in uploads.
 	}
-	return '' !== mankai_private_media_uploads_problem() || '' === mankai_private_media_uploads_home() ? 'uploads' : '';
+	return '' === $root || '' !== mankai_private_media_uploads_problem() || '' === mankai_private_media_uploads_home() ? 'uploads' : '';
 }
 
 /**
@@ -97,10 +95,10 @@ function mankai_private_media_move_previous_root() {
 }
 
 /**
- * The uploads folder a move copies into: the one an earlier stopped, cancelled or undone move used
+ * The uploads folder a site leaving an old folder outside uploads writes to: the one an earlier stopped, cancelled or undone move used
  * (so a retry never makes a second copy), else a new one.
  *
- * @param string $source The folder in use.
+ * @param string $source The old folder (never picked).
  * @return string
  */
 function mankai_private_media_move_pick_target( $source ) {
@@ -131,8 +129,9 @@ function mankai_private_media_move_start( $mode = 'move' ) {
 	if ( '' !== $blocker ) {
 		return array( 'error' => $blocker );
 	}
-	$source = mankai_private_media_storage_root();
-	$target = 'undo' === $mode ? mankai_private_media_move_previous_root() : mankai_private_media_move_pick_target( $source );
+	// A move copies the old folder outside uploads into the folder in use, whose own files (written since) win.
+	$source = 'undo' === $mode ? mankai_private_media_storage_root() : mankai_private_media_legacy_root();
+	$target = 'undo' === $mode ? mankai_private_media_move_previous_root() : mankai_private_media_storage_root();
 	if ( '' === $target || ! mankai_private_media_protect_layout( $target ) ) {
 		return array( 'error' => 'target_unwritable' );
 	}
@@ -140,6 +139,7 @@ function mankai_private_media_move_start( $mode = 'move' ) {
 	$job = array(
 		'id'       => $id,
 		'mode'     => $mode,
+		'merge'    => 'move' === $mode,
 		'status'   => 'scanning',
 		'source'   => $source,
 		'target'   => $target,
@@ -186,7 +186,8 @@ function mankai_private_media_move_retry() {
  * @return array<string,mixed>
  */
 function mankai_private_media_move_resume_stopped( array $job ) {
-	$in = (string) ( $job['stopped_in'] ?? 'scanning' );
+	$in           = (string) ( $job['stopped_in'] ?? 'scanning' );
+	$job['merge'] = 'move' === ( $job['mode'] ?? '' ); // A move stopped by an earlier version: the site writes to its target now.
 	if ( ! empty( $job['retry'] ) && mankai_private_media_move_manifest_append( $job, (array) $job['retry'] ) ) {
 		$job['lines'] += count( $job['retry'] ); // Files that failed after the switch: never a full check then.
 		$in            = 'copying';
@@ -469,8 +470,10 @@ function mankai_private_media_move_check( array &$job, $deadline ) {
 		if ( ! is_file( $src ) ) {
 			continue; // Counted as gone when its copy was attempted, or removed after its copy was made.
 		}
-		// Same size, and the same SHA-256 up to 64 MB (bigger files were checked piece by piece).
-		if ( ! is_file( $job['target'] . '/' . $rel ) || ! mankai_private_media_move_files_match( $src, $job['target'] . '/' . $rel ) ) {
+		// Same size, and the same SHA-256 up to 64 MB (bigger files were checked piece by piece). In a merge the
+		// site's own file in the folder in use is newer than the old one and stays.
+		$there = is_file( $job['target'] . '/' . $rel );
+		if ( ! $there || ( empty( $job['merge'] ) && ! mankai_private_media_move_files_match( $src, $job['target'] . '/' . $rel ) ) ) {
 			$redo[ $rel ] = (int) filesize( $src );
 		}
 	}

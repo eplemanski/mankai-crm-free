@@ -51,7 +51,13 @@ function mankai_portal_get_sales_tax_label() {
 	if ( '' === $lbl ) {
 		return __( 'Sales tax', 'mankai-crm' );
 	}
-	return $lbl;
+	// The stock label a studio saved without changing it reads in the client's language.
+	return (string) mankai_i18n_stock_text(
+		$lbl,
+		static function () {
+			return __( 'Sales tax', 'mankai-crm' );
+		}
+	);
 }
 
 /**

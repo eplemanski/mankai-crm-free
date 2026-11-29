@@ -370,7 +370,7 @@ function mankai_portal_session_slot_guard( $session_id, array $changes, callable
 
 /**
  * Take the lock one session's changes run under: the row a client's own online move or cancellation
- * takes (Pro self-service), so a staff save and a client change of the same session wait for each other.
+ * takes (an add-on's self-service), so a staff save and a client change of the same session wait for each other.
  *
  * @param int $session_id Session post ID.
  * @return array{name:string,row:array<string,mixed>}|null Null while another change still holds it.

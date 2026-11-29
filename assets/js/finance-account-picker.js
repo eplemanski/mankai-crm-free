@@ -75,7 +75,7 @@
       setAccountsForUser(0);
       return;
     }
-    if (!window.CpClientPicker) {
+    if (!window.MankaiClientPicker) {
       return;
     }
     const owner = Object.keys(data.accounts).find(function(uid) {
@@ -89,7 +89,7 @@
     if (!user) {
       return;
     }
-    window.CpClientPicker.pick(
+    window.MankaiClientPicker.pick(
       picker,
       {
         id: String(user.id),
@@ -105,8 +105,8 @@
   function boot() {
     document.querySelectorAll("[data-cp-finance-uap]").forEach(initRoot);
   }
-  if (!window.cpFinanceUapInitRegistered) {
-    window.cpFinanceUapInitRegistered = true;
+  if (!window.mankaiFinanceUapInitRegistered) {
+    window.mankaiFinanceUapInitRegistered = true;
     document.addEventListener("cp-finance-uap-init", boot);
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", boot);

@@ -97,7 +97,7 @@ function mankai_quote_ajax_editor_preview() {
 		mankai_quote_editor_send_json( new WP_Error( 'bad_nonce', __( 'This page has expired. Reload it and try again.', 'mankai-crm' ) ) );
 	}
 	// Slashed; mankai_quote_input_fields() unslashes and sanitizes each field.
-	mankai_quote_editor_send_json( mankai_quote_editor_preview( mankai_quote_editor_posted_id(), $_POST ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- sanitized field by field downstream.
+	mankai_quote_editor_send_json( mankai_quote_editor_preview( mankai_quote_editor_posted_id(), wp_slash( mankai_request_post_all() ) ) );
 }
 
 /**
@@ -157,7 +157,7 @@ function mankai_quote_ajax_editor_save() {
 	}
 	$send = ! empty( $_POST['send'] );
 	// Slashed; unslashed and sanitized field by field.
-	mankai_quote_editor_send_json( mankai_quote_editor_save( mankai_quote_editor_posted_id(), $_POST, $send ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- sanitized field by field downstream.
+	mankai_quote_editor_send_json( mankai_quote_editor_save( mankai_quote_editor_posted_id(), wp_slash( mankai_request_post_all() ), $send ) );
 }
 
 /**
@@ -203,7 +203,7 @@ function mankai_quote_editor_saved_reply( $quote_id, $send ) {
 }
 
 /**
- * Data for assets/js/quote-editor.js (window.cpQuoteEditor).
+ * Data for assets/js/quote-editor.js (window.mankaiQuoteEditor).
  *
  * @param array<string,mixed> $ctx mankai_quote_editor_context().
  * @return array<string,mixed>

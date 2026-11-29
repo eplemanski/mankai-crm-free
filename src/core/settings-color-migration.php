@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @return void
  */
-function mankai_portal_upgrade_migrate_stale_colors() {
+function mankai_portal_migrate_stale_colors() {
 	$defaults = function_exists( 'mankai_portal_get_portal_foundation_defaults' )
 		? mankai_portal_get_portal_foundation_defaults()
 		: array();
@@ -45,7 +45,7 @@ function mankai_portal_upgrade_migrate_stale_colors() {
 		update_option( MANKAI_PORTAL_OPT_PORTAL_FOUNDATION, $migrated, false );
 	}
 
-	mankai_portal_upgrade_migrate_stale_login_colors();
+	mankai_portal_migrate_stale_login_colors();
 }
 
 /**
@@ -104,7 +104,7 @@ function mankai_portal_custom_colors( array $stored, array $shipped ) {
  *
  * @return void
  */
-function mankai_portal_upgrade_migrate_stale_login_colors() {
+function mankai_portal_migrate_stale_login_colors() {
 	$ls_raw = get_option( 'mankai_portal_login_settings', array() );
 	if ( is_array( $ls_raw ) && ! empty( $ls_raw ) ) {
 		$ls_changed = false;

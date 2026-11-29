@@ -341,7 +341,7 @@ function mankai_portal_finance_render_user_account_picker( $args ) {
 	mankai_portal_finance_user_account_picker_print_bootstrap_script();
 	?>
 	<div class="<?php echo esc_attr( $cls ); ?>" data-cp-finance-uap data-prefill-account="<?php echo esc_attr( (string) $prefill ); ?>">
-		<script type="application/json" class="cp-finance-uap__payload"><?php echo wp_json_encode( $payload, JSON_UNESCAPED_UNICODE ); ?></script>
+		<script type="application/json" class="cp-finance-uap__payload"><?php echo wp_json_encode( $payload, JSON_HEX_TAG | JSON_HEX_AMP ); ?></script>
 		<div class="crm-field cp-finance-uap__field cp-finance-uap__field--client">
 			<label class="crm-field__label" for="<?php echo esc_attr( $args['id'] . '-search' ); ?>"><?php echo esc_html__( 'Client', 'mankai-crm' ); ?><?php echo ! empty( $args['client_optional'] ) ? ' <span class="crm-field__hint-inline">' . esc_html__( '(optional)', 'mankai-crm' ) . '</span>' : ''; ?></label>
 			<?php if ( ! empty( $args['client_hint'] ) ) : ?>

@@ -10,6 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once __DIR__ . '/context-assets.php';
+require_once __DIR__ . '/context-places.php';
 
 /**
  * Allowlisted object types from the wire envelope.
@@ -414,18 +415,18 @@ function mankai_conv_context_fetch_object( $type, $id ) {
 		case 'quote':
 			return mankai_conv_context_fetch_quote( $id );
 		case 'contract':
-			return mankai_conv_context_fetch_meta_object( $id, 'Contract', array( 'project_id', 'session_id' ) );
+			return mankai_conv_context_fetch_meta_object( $id, __( 'Contract', 'mankai-crm' ), array( 'project_id', 'session_id' ) );
 		case 'questionnaire':
 			return mankai_conv_context_fetch_questionnaire( $id );
 		case 'gallery':
 			return mankai_conv_context_fetch_gallery( $id );
 		case 'session':
 		case 'booking':
-			return mankai_conv_context_fetch_session( $id, 'booking' === $type ? 'Booking' : 'Session' );
+			return mankai_conv_context_fetch_session( $id, 'booking' === $type ? __( 'Booking', 'mankai-crm' ) : __( 'Session', 'mankai-crm' ) );
 		case 'package':
-			return mankai_conv_context_fetch_meta_object( $id, 'Package', array( 'project_id', 'session_id' ) );
+			return mankai_conv_context_fetch_meta_object( $id, __( 'Package', 'mankai-crm' ), array( 'project_id', 'session_id' ) );
 		case 'product':
-			return mankai_conv_context_fetch_meta_object( $id, 'Product', array() );
+			return mankai_conv_context_fetch_meta_object( $id, __( 'Product', 'mankai-crm' ), array() );
 		case 'print_order':
 			return mankai_conv_context_fetch_print_order( $id );
 		case 'lead':
@@ -453,11 +454,11 @@ function mankai_conv_context_fetch_invoice( $id ) {
 		$title = (string) $post->post_title;
 	}
 	if ( '' === $title ) {
-		$title = 'Invoice #' . $id;
+		$title = sprintf( /* translators: %d: the invoice number */ __( 'Invoice #%d', 'mankai-crm' ), $id );
 	} elseif ( 0 !== strpos( $title, 'Invoice' ) && '#' !== substr( $title, 0, 1 ) ) {
-		$title = 'Invoice #' . $title;
+		$title = sprintf( /* translators: %s: the invoice number */ __( 'Invoice #%s', 'mankai-crm' ), $title );
 	} elseif ( '#' === substr( $title, 0, 1 ) ) {
-		$title = 'Invoice ' . $title;
+		$title = sprintf( /* translators: %s: the invoice number */ __( 'Invoice #%s', 'mankai-crm' ), substr( $title, 1 ) );
 	}
 
 	$project_id = 0;
@@ -494,7 +495,7 @@ function mankai_conv_context_fetch_quote( $id ) {
 		}
 		$title = (string) ( $quote['title'] ?? '' );
 		if ( '' === $title ) {
-			$title = 'Quote #' . $id;
+			$title = sprintf( /* translators: %d: the quote number */ __( 'Quote #%d', 'mankai-crm' ), $id );
 		}
 		return array(
 			'title'            => $title,
@@ -504,7 +505,7 @@ function mankai_conv_context_fetch_quote( $id ) {
 			'owner_contact_id' => absint( $quote['contact_id'] ?? 0 ),
 		);
 	}
-	return mankai_conv_context_fetch_meta_object( $id, 'Quote', array( 'project_id', 'session_id' ) );
+	return mankai_conv_context_fetch_meta_object( $id, _x( 'Quote', 'price quote document', 'mankai-crm' ), array( 'project_id', 'session_id' ) );
 }
 
 /**
@@ -531,7 +532,7 @@ function mankai_conv_context_fetch_questionnaire( $id ) {
 	}
 	$title = (string) $post->post_title;
 	if ( '' === $title ) {
-		$title = 'Questionnaire #' . $id;
+		$title = sprintf( /* translators: %d: the questionnaire number */ __( 'Questionnaire #%d', 'mankai-crm' ), $id );
 	}
 	return array(
 		'title'            => $title,
@@ -556,7 +557,7 @@ function mankai_conv_context_fetch_gallery( $id ) {
 		}
 		$title = (string) ( $gallery['title'] ?? $gallery['name'] ?? '' );
 		if ( '' === $title ) {
-			$title = 'Gallery #' . $id;
+			$title = sprintf( /* translators: %d: the gallery number */ __( 'Gallery #%d', 'mankai-crm' ), $id );
 		}
 		return array(
 			'title'            => $title,
@@ -566,7 +567,7 @@ function mankai_conv_context_fetch_gallery( $id ) {
 			'owner_contact_id' => absint( $gallery['contact_id'] ?? 0 ),
 		);
 	}
-	return mankai_conv_context_fetch_meta_object( $id, 'Gallery', array( 'project_id', 'session_id' ) );
+	return mankai_conv_context_fetch_meta_object( $id, __( 'Gallery', 'mankai-crm' ), array( 'project_id', 'session_id' ) );
 }
 
 /**
@@ -576,7 +577,7 @@ function mankai_conv_context_fetch_gallery( $id ) {
  * @param string $noun  Display noun.
  * @return array<string, mixed>|null
  */
-function mankai_conv_context_fetch_session( $id, $noun = 'Session' ) {
+function mankai_conv_context_fetch_session( $id, $noun = '' ) {
 	$post = get_post( $id );
 	if ( ! $post ) {
 		return null;
@@ -586,7 +587,7 @@ function mankai_conv_context_fetch_session( $id, $noun = 'Session' ) {
 	}
 	$title = (string) $post->post_title;
 	if ( '' === $title ) {
-		$title = $noun . ' #' . $id;
+		$title = ( '' !== $noun ? $noun : __( 'Session', 'mankai-crm' ) ) . ' #' . $id;
 	}
 	return array(
 		'title'            => $title,
@@ -610,7 +611,7 @@ function mankai_conv_context_fetch_print_order( $id ) {
 	}
 	$title = (string) $post->post_title;
 	if ( '' === $title ) {
-		$title = 'Print order #' . $id;
+		$title = sprintf( /* translators: %d: the print order number */ __( 'Print order #%d', 'mankai-crm' ), $id );
 	}
 	return array(
 		'title'            => $title,
@@ -866,73 +867,6 @@ function mankai_conv_context_activity_key( $row ) {
 }
 
 /**
- * Human place-name for a stored context (galleries, an invoice, …).
- *
- * @param array<string, mixed> $row Message.
- * @return string
- */
-function mankai_conv_context_activity_place( array $row ) {
-	$type    = sanitize_key( (string) ( $row['ctx_object_type'] ?? '' ) );
-	$route   = sanitize_key( (string) ( $row['ctx_route'] ?? '' ) );
-	$surface = sanitize_key( (string) ( $row['ctx_surface'] ?? '' ) );
-	$title   = sanitize_text_field( (string) ( $row['ctx_title'] ?? '' ) );
-	$key     = '' !== $type ? $type : $route;
-
-	$places = array(
-		'gallery'            => 'their galleries',
-		'galleries'          => 'their galleries',
-		'gallery_view'       => 'a gallery',
-		'invoice'            => 'an invoice',
-		'invoice_view'       => 'an invoice',
-		'billing'            => 'their invoices',
-		'quote'              => 'a quote',
-		'quotes'             => 'their quotes',
-		'quote_view'         => 'a quote',
-		'session'            => 'a session',
-		'sessions'           => 'their sessions',
-		'session_view'       => 'a session',
-		'print_order'        => 'a print order',
-		'print_orders'       => 'their print orders',
-		'print_shop'         => 'the print shop',
-		'questionnaire'      => 'a questionnaire',
-		'questionnaire_view' => 'a questionnaire',
-		'questionnaire_fill' => 'a questionnaire',
-		'contract'           => 'a contract',
-		'documents'          => 'their documents',
-		'package'            => 'a package',
-		'product'            => 'a product',
-		'booking'            => 'a booking',
-		'lead'               => 'a lead',
-		'home'               => 'their portal home',
-		'dashboard'          => 'their portal home',
-		'messages'           => 'messages',
-		'account'            => 'account settings',
-		'settings'           => 'account settings',
-		'transactions'       => 'their transactions',
-	);
-
-	if ( 'page' === $key ) {
-		return '' !== $title ? $title : 'the website';
-	}
-	if ( isset( $places[ $key ] ) ) {
-		return $places[ $key ];
-	}
-	if ( 'widget' === $surface ) {
-		return 'the website';
-	}
-	if ( 'portal' === $surface && '' === $route ) {
-		return 'their portal home';
-	}
-	if ( '' !== $title ) {
-		return $title;
-	}
-	if ( '' !== $route ) {
-		return 'a page';
-	}
-	return '';
-}
-
-/**
  * Specific name for the thing they were on (invoice number, gallery name, page title).
  *
  * @param array<string, mixed> $row Message.
@@ -955,17 +889,17 @@ function mankai_conv_context_activity_label( array $row ) {
 			}
 		}
 		$nouns = array(
-			'invoice'       => 'Invoice',
-			'quote'         => 'Quote',
-			'gallery'       => 'Gallery',
-			'session'       => 'Session',
-			'booking'       => 'Booking',
-			'print_order'   => 'Print order',
-			'questionnaire' => 'Questionnaire',
-			'contract'      => 'Contract',
-			'package'       => 'Package',
-			'product'       => 'Product',
-			'lead'          => 'Lead',
+			'invoice'       => __( 'Invoice', 'mankai-crm' ),
+			'quote'         => _x( 'Quote', 'price quote document', 'mankai-crm' ),
+			'gallery'       => __( 'Gallery', 'mankai-crm' ),
+			'session'       => __( 'Session', 'mankai-crm' ),
+			'booking'       => __( 'Booking', 'mankai-crm' ),
+			'print_order'   => __( 'Print order', 'mankai-crm' ),
+			'questionnaire' => __( 'Questionnaire', 'mankai-crm' ),
+			'contract'      => __( 'Contract', 'mankai-crm' ),
+			'package'       => __( 'Package', 'mankai-crm' ),
+			'product'       => __( 'Product', 'mankai-crm' ),
+			'lead'          => __( 'Lead', 'mankai-crm' ),
 		);
 		$noun  = isset( $nouns[ $type ] ) ? $nouns[ $type ] : ucwords( str_replace( '_', ' ', $type ) );
 		return $noun . ' #' . $id;
@@ -986,15 +920,11 @@ function mankai_conv_context_activity_sentence( array $row ) {
 	if ( '' === $place ) {
 		return '';
 	}
-	if ( 'widget' === $surface && 'the website' === $place ) {
-		return function_exists( '__' )
-			? __( 'They\'re messaging from the website.', 'mankai-crm' )
-			: "They're messaging from the website.";
+	if ( 'widget' === $surface && mankai_conv_context_website_place() === $place ) {
+		return __( 'They\'re messaging from the website.', 'mankai-crm' );
 	}
-	$tpl = function_exists( '__' )
-		/* translators: %s: page or item name */
-		? __( 'They\'re looking at %s.', 'mankai-crm' )
-		: "They're looking at %s.";
+	/* translators: %s: page or item name */
+	$tpl = __( 'They\'re looking at %s.', 'mankai-crm' );
 	return sprintf( $tpl, $place );
 }
 
@@ -1010,63 +940,6 @@ function mankai_conv_context_author_is_studio( $author_type ) {
 		array( 'staff', 'assistant', 'system', 'automation' ),
 		true
 	);
-}
-
-/**
- * Human page name for the popup (“their invoices page”).
- *
- * @param array<string, mixed> $row Message.
- * @return string
- */
-function mankai_conv_context_activity_page( array $row ) {
-	$type    = sanitize_key( (string) ( $row['ctx_object_type'] ?? '' ) );
-	$route   = sanitize_key( (string) ( $row['ctx_route'] ?? '' ) );
-	$surface = sanitize_key( (string) ( $row['ctx_surface'] ?? '' ) );
-	$key     = '' !== $type ? $type : $route;
-
-	$pages = array(
-		'gallery'            => 'their galleries page',
-		'galleries'          => 'their galleries page',
-		'gallery_view'       => 'their galleries page',
-		'invoice'            => 'their invoices page',
-		'invoice_view'       => 'their invoices page',
-		'billing'            => 'their invoices page',
-		'quote'              => 'their quotes page',
-		'quotes'             => 'their quotes page',
-		'quote_view'         => 'their quotes page',
-		'session'            => 'their sessions page',
-		'sessions'           => 'their sessions page',
-		'session_view'       => 'their sessions page',
-		'booking'            => 'their sessions page',
-		'print_order'        => 'their print orders page',
-		'print_orders'       => 'their print orders page',
-		'print_shop'         => 'the print shop',
-		'questionnaire'      => 'a questionnaire',
-		'questionnaire_view' => 'a questionnaire',
-		'questionnaire_fill' => 'a questionnaire',
-		'contract'           => 'their documents page',
-		'documents'          => 'their documents page',
-		'package'            => 'a package page',
-		'product'            => 'a product page',
-		'lead'               => 'a lead page',
-		'home'               => 'their portal home',
-		'dashboard'          => 'their portal home',
-		'messages'           => 'Messages',
-		'account'            => 'account settings',
-		'settings'           => 'account settings',
-		'transactions'       => 'their transactions page',
-	);
-
-	if ( 'page' === $key || 'widget' === $surface ) {
-		return 'the website';
-	}
-	if ( isset( $pages[ $key ] ) ) {
-		return $pages[ $key ];
-	}
-	if ( 'portal' === $surface && '' === $route ) {
-		return 'their portal home';
-	}
-	return '';
 }
 
 /**
@@ -1102,36 +975,26 @@ function mankai_conv_context_activity_blurb( array $row ) {
 
 	if ( $is_web ) {
 		if ( '' !== $title && 'the website' !== $title ) {
-			$tpl = function_exists( '__' )
-				/* translators: %s: page or item name */
-				? __( 'They sent this from the %s page on the website.', 'mankai-crm' )
-				: 'They sent this from the %s page on the website.';
+			/* translators: %s: page or item name */
+			$tpl = __( 'They sent this from the %s page on the website.', 'mankai-crm' );
 			return sprintf( $tpl, $title );
 		}
-		return function_exists( '__' )
-			? __( 'They sent this from the website chat.', 'mankai-crm' )
-			: 'They sent this from the website chat.';
+		return __( 'They sent this from the website chat.', 'mankai-crm' );
 	}
 
 	if ( mankai_conv_context_activity_is_specific( $row ) && '' !== $label && $label !== $page ) {
-		$tpl = function_exists( '__' )
-			/* translators: %s: page or item name */
-			? __( 'They sent this while looking at %s.', 'mankai-crm' )
-			: 'They sent this while looking at %s.';
+		/* translators: %s: page or item name */
+		$tpl = __( 'They sent this while looking at %s.', 'mankai-crm' );
 		return sprintf( $tpl, $label );
 	}
 	if ( '' !== $page ) {
-		$tpl = function_exists( '__' )
-			/* translators: %s: page or item name */
-			? __( 'They sent this from %s.', 'mankai-crm' )
-			: 'They sent this from %s.';
+		/* translators: %s: page or item name */
+		$tpl = __( 'They sent this from %s.', 'mankai-crm' );
 		return sprintf( $tpl, $page );
 	}
 	if ( '' !== $label ) {
-		$tpl = function_exists( '__' )
-			/* translators: %s: page or item name */
-			? __( 'They sent this while looking at %s.', 'mankai-crm' )
-			: 'They sent this while looking at %s.';
+		/* translators: %s: page or item name */
+		$tpl = __( 'They sent this while looking at %s.', 'mankai-crm' );
 		return sprintf( $tpl, $label );
 	}
 	return '';
@@ -1152,10 +1015,8 @@ function mankai_conv_context_activity_page_line( array $row ) {
 	if ( '' === $page || false !== strpos( $blurb, $page ) ) {
 		return '';
 	}
-	$tpl = function_exists( '__' )
-		/* translators: %s: page or item name */
-		? __( 'They were on %s.', 'mankai-crm' )
-		: 'They were on %s.';
+	/* translators: %s: page or item name */
+	$tpl = __( 'They were on %s.', 'mankai-crm' );
 	return sprintf( $tpl, $page );
 }
 
@@ -1183,9 +1044,7 @@ function mankai_conv_context_disclosure_markup( array $row, $prev = null ) {
 	$url       = function_exists( 'mankai_conv_context_activity_url' )
 		? mankai_conv_context_activity_url( $row, 'staff' )
 		: '';
-	$aria      = function_exists( '__' )
-		? __( 'Where they sent this from', 'mankai-crm' )
-		: 'Where they sent this from';
+	$aria      = __( 'Where they sent this from', 'mankai-crm' );
 
 	return '<button type="button" class="cp-conv-msg__ctx" data-cp-conv-ctx="1" aria-expanded="false" aria-label="' . $esca( $aria ) . '" data-blurb="' . $esca( $blurb ) . '" data-page="' . $esca( $page_line ) . '" data-label="' . $esca( $label ) . '" data-url="' . $esca( $url ) . '">'
 		. '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.4 12S6.2 6.2 12 6.2 21.6 12 21.6 12 17.8 17.8 12 17.8 2.4 12 2.4 12Z"/><circle cx="12" cy="12" r="2.35"/></svg>'
@@ -1281,10 +1140,9 @@ function mankai_conv_context_public_fields( array $row, $audience = 'client' ) {
  */
 function mankai_conv_context_asserted_from_raw( $raw ) {
 	if ( is_string( $raw ) && '' !== $raw ) {
-		$decoded = json_decode( $raw, true );
-		return is_array( $decoded ) ? $decoded : array();
+		return mankai_conv_context_clean_asserted( json_decode( $raw, true ) ); // Cleaned as it is decoded (conversations/context-asserted.php).
 	}
-	return is_array( $raw ) ? $raw : array();
+	return mankai_conv_context_clean_asserted( $raw );
 }
 
 /**
@@ -1503,8 +1361,7 @@ function mankai_conv_context_on_session_rescheduled( $session_id, $before, $afte
 	$date_label = '';
 	if ( '' !== $date ) {
 		$ts         = strtotime( $date );
-		$fmt        = function_exists( 'get_option' ) ? (string) get_option( 'date_format' ) : 'F j, Y';
-		$date_label = ( $ts && function_exists( 'date_i18n' ) ) ? date_i18n( $fmt, $ts ) : $date;
+		$date_label = $ts ? mankai_portal_client_date_wall( 'long', $ts ) : $date;
 	}
 	$time_label = $time;
 	if ( '' !== $time && function_exists( 'mankai_portal_format_session_time_range' ) ) {
@@ -1580,7 +1437,7 @@ function mankai_conv_context_on_quote_approved( $quote_id, $entity_id = 0 ) {
 			'object_type' => 'quote',
 			'object_id'   => $quote_id,
 			'project_id'  => absint( $entity_id ),
-			'title'       => 'Quote approved',
+			'title'       => __( 'Quote approved', 'mankai-crm' ),
 		)
 	);
 }
@@ -1606,7 +1463,7 @@ function mankai_conv_context_on_document_signed( $instance_id, $project_id, $use
 			'object_type' => 'contract',
 			'object_id'   => absint( $project_id ),
 			'project_id'  => absint( $project_id ),
-			'title'       => 'Contract signed',
+			'title'       => __( 'Contract signed', 'mankai-crm' ),
 		)
 	);
 }
@@ -1635,7 +1492,7 @@ function mankai_conv_context_on_session_status( $session_id, $status ) {
 			'object_type' => 'booking',
 			'object_id'   => $session_id,
 			'session_id'  => $session_id,
-			'title'       => 'Session booked',
+			'title'       => __( 'Session booked', 'mankai-crm' ),
 		)
 	);
 }
@@ -1660,7 +1517,7 @@ function mankai_conv_context_on_payment_recorded( $payment_id, $entity_id, $user
 			'object_type' => 'invoice',
 			'object_id'   => absint( $entity_id ),
 			'project_id'  => absint( $entity_id ),
-			'title'       => 'Payment recorded',
+			'title'       => __( 'Payment recorded', 'mankai-crm' ),
 		)
 	);
 }

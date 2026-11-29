@@ -168,9 +168,9 @@ function openNewByAddress( ctx, s, list ) {
 		return;
 	}
 	const win = ctx.root.ownerDocument.defaultView;
-	if ( s.dialog && win.cpChoiceDialog ) {
+	if ( s.dialog && win.mankaiChoiceDialog ) {
 		s.opened = true;
-		win.cpChoiceDialog.open( s.dialog.data.id );
+		win.mankaiChoiceDialog.open( s.dialog.data.id );
 	}
 }
 

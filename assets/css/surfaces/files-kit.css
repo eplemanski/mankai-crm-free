@@ -121,20 +121,24 @@ body.cp-admin-portal .cp-files-file__text {
 }
 
 body.cp-admin-portal .cp-files-file__name {
+	display: -webkit-box;
 	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
 	color: #0f172a;
 	font-weight: 600;
 	text-decoration: none;
-	text-overflow: ellipsis;
-	white-space: nowrap;
+	overflow-wrap: anywhere;
 }
 
 body.cp-admin-portal .cp-files-file__sub {
+	display: -webkit-box;
 	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
 	color: #64748b;
 	font-size: 12px;
-	text-overflow: ellipsis;
-	white-space: nowrap;
+	overflow-wrap: anywhere;
 }
 
 body.cp-admin-portal .cp-files-who {

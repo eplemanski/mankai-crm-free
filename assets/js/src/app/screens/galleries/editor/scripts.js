@@ -5,7 +5,7 @@
  * against the page's `mankaiApp.paneScripts` (a file of the plugin, window names PHP declared), sets its data and loads
  * its file, in order, once the screen has drawn the markup they bind to.
  *
- * Each of them is a start and stop pair registered on `window.CpGalleryEditorParts` under its script's handle (the PHP
+ * Each of them is a start and stop pair registered on `window.MankaiGalleryEditorParts` under its script's handle (the PHP
  * page starts each once, as the file loads). A file loads once a page, so the screen starts the pairs again on every
  * later arrival, and stops them when the person leaves (or the shell finds the tab on an old build, which stops the
  * screen the same way; CONTRACT section 3, "Hosted old scripts in a tab left open across an update"). A pair that was
@@ -42,7 +42,7 @@ function setData( win, scripts ) {
 export async function startScripts( doc, scripts, isCurrent ) {
 	const win = doc.defaultView;
 	const list = Array.isArray( scripts ) ? scripts : [];
-	const registry = () => win.CpGalleryEditorParts || {};
+	const registry = () => win.MankaiGalleryEditorParts || {};
 	const before = new Set(
 		Object.keys( registry() ).filter( ( name ) =>
 			registry()[ name ].running()
@@ -117,7 +117,7 @@ function mayAddSheet( url, win ) {
 }
 
 /**
- * The stylesheets the editor's server-made pieces queued (a paid module's switch or video tile), which the PHP page
+ * The stylesheets the editor's server-made pieces queued (an add-on's switch or video tile), which the PHP page
  * prints in its footer: added when this page does not have them, and taken away when the editor is left.
  *
  * @param {Document} doc    The page's document.

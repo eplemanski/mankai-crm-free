@@ -66,7 +66,7 @@ add_action( 'admin_enqueue_scripts', 'mankai_portal_account_settings_enqueue_css
  * @return string
  */
 function mankai_admin_portal_account_panel_return_url() {
-	$uri = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_unslash( $_SERVER['REQUEST_URI'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- becomes a return URL that is printed with esc_attr() and checked by wp_safe_redirect() when used.
+	$uri = mankai_request_server_uri(); // Becomes a return URL that is printed with esc_attr() and checked by wp_safe_redirect() when used.
 	$url = ( '' !== $uri ) ? preg_replace( '#^(https?://[^/]+).*$#i', '$1', home_url() ) . $uri : ''; // The URI already starts with a sub-directory install's path; home_url( $uri ) doubled it.
 	if ( '' === $url && function_exists( 'mankai_admin_portal_url' ) ) {
 		$url = mankai_admin_portal_url( '' );
@@ -422,7 +422,7 @@ function mankai_admin_portal_print_account_panel_if_needed() {
 	if ( ! function_exists( 'mankai_admin_portal_is_staff_screen' ) || ! mankai_admin_portal_is_staff_screen() ) {
 		return;
 	}
-	echo mankai_admin_portal_render_account_panel_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	echo mankai_admin_portal_render_account_panel_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the panel template escapes every value it prints (mankai_admin_portal_render_account_panel_html()).
 }
 add_action( 'admin_footer', 'mankai_admin_portal_print_account_panel_if_needed', 5 );
 add_action( 'wp_footer', 'mankai_admin_portal_print_account_panel_if_needed', 5 );

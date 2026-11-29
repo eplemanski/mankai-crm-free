@@ -51,7 +51,7 @@ function mankai_minibrain_last_reminded( $obligation, $entity_id ) {
 	}
 	$last = (int) mankai_portal_obligation_last_sent( $obligation, $entity_id, $obligation . ':' . $entity_id );
 	/* translators: %s: a date, e.g. "Oct 24" */
-	return $last > 0 ? ' ' . sprintf( __( 'Last reminded %s.', 'mankai-crm' ), wp_date( 'M j', $last ) ) : '';
+	return $last > 0 ? ' ' . sprintf( __( 'Last reminded %s.', 'mankai-crm' ), mankai_portal_client_date( 'short', $last ) ) : '';
 }
 
 /**
@@ -201,7 +201,7 @@ function mankai_minibrain_preview_quote( array $ref ) {
 	return array(
 		'title' => __( 'Send the quote again?', 'mankai-crm' ),
 		/* translators: %s: a date */
-		'text'  => $text . ( $auto > 0 ? ' ' . sprintf( __( 'The automatic follow-up went on %s.', 'mankai-crm' ), wp_date( 'M j', $auto ) ) : '' ),
+		'text'  => $text . ( $auto > 0 ? ' ' . sprintf( __( 'The automatic follow-up went on %s.', 'mankai-crm' ), mankai_portal_client_date( 'short', $auto ) ) : '' ),
 		'ok'    => __( 'Send again', 'mankai-crm' ),
 	);
 }
@@ -283,9 +283,9 @@ function mankai_minibrain_preview_times( array $ref ) {
 			$start   = date_create_immutable( $day->format( 'Y-m-d' ) . ' ' . $slot['value'], wp_timezone() );
 			$slots[] = array(
 				'value' => $day->format( 'Y-m-d' ) . '|' . $slot['value'],
-				'day'   => wp_date( 'D, M j', $start ? $start->getTimestamp() : 0 ),
+				'day'   => mankai_portal_client_date( 'weekday_short', $start ? $start->getTimestamp() : 0 ),
 				/* translators: 1: start time, 2: end time */
-				'range' => $start ? sprintf( __( '%1$s to %2$s', 'mankai-crm' ), wp_date( (string) get_option( 'time_format' ), $start->getTimestamp() ), wp_date( (string) get_option( 'time_format' ), $start->getTimestamp() + ( $minutes * MINUTE_IN_SECONDS ) ) ) : $slot['label'],
+				'range' => $start ? sprintf( _x( '%1$s to %2$s', 'a range from a start to an end', 'mankai-crm' ), mankai_portal_client_date( 'time', $start->getTimestamp() ), mankai_portal_client_date( 'time', $start->getTimestamp() + ( $minutes * MINUTE_IN_SECONDS ) ) ) : $slot['label'],
 			);
 			if ( isset( $slots[4] ) ) {
 				break;
@@ -340,7 +340,7 @@ function mankai_minibrain_preview_compose( array $ref ) {
 		$name = (string) ( $row['display_name'] ?? '' );
 		$last = (string) ( $row['preview'] ?? '' );
 		$when = mankai_dashboard_overview_todo_utc_ts( (string) ( $row['last_client_at'] ?? '' ) );
-		$ago  = implode( ' · ', array_filter( array( $name, $when > 0 ? sprintf( /* translators: %s: how long ago */ __( '%s ago', 'mankai-crm' ), human_time_diff( $when, time() ) ) : '' ) ) );
+		$ago  = implode( ' · ', array_filter( array( $name, $when > 0 ? mankai_portal_time_ago( $when, time() ) : '' ) ) );
 	} elseif ( in_array( $kind, array( 'inquiries', 'lead_cold' ), true ) ) {
 		$name = trim( (string) get_the_title( $id ) );
 		$last = mankai_minibrain_lead_message( $id );

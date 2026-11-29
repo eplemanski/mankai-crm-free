@@ -193,10 +193,10 @@ function mankai_portal_storage_gallery_closed_note( $gallery_id ) {
 	$date = function_exists( 'mankai_portal_gallery_expiry_sanitize_date' ) ? mankai_portal_gallery_expiry_sanitize_date( get_post_meta( $gallery_id, 'mankai_expiry_date', true ) ) : '';
 	$day  = '' !== $date ? DateTimeImmutable::createFromFormat( '!Y-m-d', $date, wp_timezone() ) : false;
 	if ( ! $day ) {
-		return __( 'Closed', 'mankai-crm' );
+		return _x( 'Closed', 'gallery status: closed to new uploads', 'mankai-crm' );
 	}
 	/* translators: %s: the last day a gallery was open, e.g. Oct 6 */
-	return sprintf( __( 'Closed %s', 'mankai-crm' ), wp_date( 'M j', $day->getTimestamp() ) );
+	return sprintf( __( 'Closed %s', 'mankai-crm' ), mankai_portal_client_date( 'short', $day->getTimestamp() ) );
 }
 
 /**

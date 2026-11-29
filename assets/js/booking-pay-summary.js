@@ -1,5 +1,5 @@
 (function() {
-  if (typeof window.cpBfPaySummary === "function") {
+  if (typeof window.mankaiBfPaySummary === "function") {
     return;
   }
   function round2(value) {
@@ -46,7 +46,7 @@
     const net = round2(original * (1 - pct / 100));
     return Math.max(0, round2(original - net));
   }
-  window.cpBfPaySummary = function(input) {
+  window.mankaiBfPaySummary = function(input) {
     const o = input || {};
     const mode = "pay_in_full" === o.mode ? "pay_in_full" : "retainer";
     const base = Math.max(0, Number(o.base) || 0);

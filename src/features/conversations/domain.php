@@ -874,7 +874,7 @@ function mankai_conv_last_previews( array $ids, $audience = 'client', $length = 
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	$rows = $wpdb->get_results(
 		$wpdb->prepare(
-			"SELECT m.conversation_id, m.body_text
+			"SELECT m.conversation_id, m.body_text, m.kind, m.event_type, m.ctx_surface, m.author_type
 			 FROM {$table} m
 			 INNER JOIN (
 				SELECT conversation_id, MAX(seq) AS max_seq
@@ -893,7 +893,7 @@ function mankai_conv_last_previews( array $ids, $audience = 'client', $length = 
 		if ( ! $cid ) {
 			continue;
 		}
-		$out[ $cid ] = mankai_conv_format_preview_text( (string) ( $row['body_text'] ?? '' ), $length );
+		$out[ $cid ] = mankai_conv_format_preview_text( function_exists( 'mankai_conv_stored_message_text' ) ? mankai_conv_stored_message_text( $row ) : (string) ( $row['body_text'] ?? '' ), $length ); // A task's finish and an inquiry's labels in the reader's language.
 	}
 	return $out;
 }

@@ -61,10 +61,10 @@
       }
     });
   }
-  if (window.cpShellFiltersDialogBooted) {
+  if (window.mankaiShellFiltersDialogBooted) {
     return;
   }
-  window.cpShellFiltersDialogBooted = true;
+  window.mankaiShellFiltersDialogBooted = true;
   document.addEventListener("DOMContentLoaded", function() {
     document.querySelectorAll(".cp-ap-shell-filters-dialog[id]").forEach(function(fPanel) {
       const fBtn = document.querySelector(

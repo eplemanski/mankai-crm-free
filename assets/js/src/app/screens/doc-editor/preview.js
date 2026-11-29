@@ -3,7 +3,7 @@
  * (assets/js/invoice-editor.js, quote-editor.js: schedulePreview(), requestPreview()), with "Updating…" in the
  * preview bar while it is asked and a failure line that keeps the form. Only the latest answer is drawn. Every
  * figure on the sheet is PHP's: the browser adds nothing up. The sheet is fitted to its pane by the reused
- * invoice-sheet-frame.js (window.cpInvoiceSheetFrame), as on the PHP page.
+ * invoice-sheet-frame.js (window.mankaiInvoiceSheetFrame), as on the PHP page.
  */
 import { sheetDocument } from '../../kit/pane-host.js';
 
@@ -36,14 +36,14 @@ export function createPreview( ctx, parts, spec ) {
 		state.classList.toggle( 'is-error', Boolean( isError ) );
 	}
 	function fit() {
-		if ( window.cpInvoiceSheetFrame ) {
-			window.cpInvoiceSheetFrame.fit( frame, options );
+		if ( window.mankaiInvoiceSheetFrame ) {
+			window.mankaiInvoiceSheetFrame.fit( frame, options );
 		}
 	}
 	// A hidden preview (another tab on a phone) keeps its last height until it shows.
 	function measure() {
-		if ( window.cpInvoiceSheetFrame ) {
-			window.cpInvoiceSheetFrame.measure( frame, options );
+		if ( window.mankaiInvoiceSheetFrame ) {
+			window.mankaiInvoiceSheetFrame.measure( frame, options );
 		}
 	}
 

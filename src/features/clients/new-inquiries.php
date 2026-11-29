@@ -188,6 +188,6 @@ function mankai_clients_directory_entry_name( array $entry ) {
 	if ( ! $user instanceof WP_User ) {
 		return '';
 	}
-	$name = trim( $user->first_name . ' ' . $user->last_name );
+	$name = mankai_i18n_full_name( $user->first_name, $user->last_name );
 	return '' !== $name ? $name : (string) $user->display_name;
 }

@@ -192,7 +192,7 @@ function mankai_mobile_status_confirm_day_ahead( $ymd ) {
 		return '';
 	}
 	$day = date_create_immutable( $ymd, wp_timezone() );
-	return $day ? wp_date( (string) get_option( 'date_format', 'F j, Y' ), $day->getTimestamp() ) : $ymd;
+	return $day ? mankai_portal_client_date( 'long', $day->getTimestamp() ) : $ymd;
 }
 
 /**

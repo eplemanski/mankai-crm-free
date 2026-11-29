@@ -1,6 +1,6 @@
 <?php
 /**
- * The leftover wp-admin pages (`admin.php?page=cp-ledger-portal-sessions` and the rest) answer through the door.
+ * The leftover wp-admin pages (`admin.php?page=mankai-crm-menu-sessions` and the rest) answer through the door.
  *
  * A GET to one of these addresses is redirected into the CRM before the page starts
  * (mankai_admin_portal_maybe_302_leftover_ledger_slug()). Only a request that is not a GET reaches the page callback,

@@ -137,7 +137,7 @@ function mankai_website_render_identity( $args = array() ) { // phpcs:ignore Squ
 		}
 		if ( '' !== $hours ) {
 			$channels[] = array(
-				'label' => __( 'Hours', 'mankai-crm' ),
+				'label' => _x( 'Hours', 'business opening hours', 'mankai-crm' ),
 				'value' => $hours,
 				'url'   => '',
 			);
@@ -193,7 +193,7 @@ function mankai_website_render_identity( $args = array() ) { // phpcs:ignore Squ
 	}
 	if ( 'map-adjacent' === $layout ) {
 		if ( '' !== $hours ) {
-			$html .= '<p class="mk-identity__hours"><span class="mk-identity__place-label">' . mankai_website_render_esc_html( __( 'Hours', 'mankai-crm' ) ) . '</span> ' . nl2br( mankai_website_render_esc_html( $hours ) ) . '</p>';
+			$html .= '<p class="mk-identity__hours"><span class="mk-identity__place-label">' . mankai_website_render_esc_html( _x( 'Hours', 'business opening hours', 'mankai-crm' ) ) . '</span> ' . nl2br( mankai_website_render_esc_html( $hours ) ) . '</p>';
 		}
 		if ( '' !== $phone ) {
 			$tel   = preg_replace( '/[^0-9+]/', '', $phone );

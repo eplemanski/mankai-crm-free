@@ -130,7 +130,7 @@ function mankai_portal_migrate_stored_menu_session_keys( $items, $mods = null ) 
 /**
  * Default portal menu row for a module key.
  *
- * @param string $key sessions|galleries|print_shop.
+ * @param string $key sessions|print_shop.
  * @return array<string, mixed>|null
  */
 function mankai_portal_shell_menu_default_row( $key ) {
@@ -141,13 +141,6 @@ function mankai_portal_shell_menu_default_row( $key ) {
 			'label'   => 'Sessions',
 			'icon'    => 'dashicons-camera',
 			'order'   => 20,
-			'enabled' => 1,
-		),
-		'galleries'  => array(
-			'key'     => 'galleries',
-			'label'   => 'Galleries',
-			'icon'    => 'dashicons-images-alt2',
-			'order'   => 30,
 			'enabled' => 1,
 		),
 		'print_shop' => array(

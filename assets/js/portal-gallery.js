@@ -1,10 +1,11 @@
 (function() {
-  if (window.cpGallery || !window.cpPortalGallery) {
+  if (window.mankaiGallery || !window.mankaiPortalGallery) {
     return;
   }
-  const C = window.cpPortalGallery;
+  const C = window.mankaiPortalGallery;
   const T = C.i18n || {};
   const images = C.images || [];
+  const viewSrc = (img) => window.mankaiGalleryViewSize(img, C.fitWidths);
   const byId = (id) => document.getElementById(id);
   const fmt = (text, ...values) => {
     let n = 0;
@@ -200,7 +201,7 @@
     offer("picks", info);
   }
   function offer(name, arg) {
-    const hooks = window.cpGallery && window.cpGallery.offer;
+    const hooks = window.mankaiGallery && window.mankaiGallery.offer;
     return hooks ? hooks[name](arg) : void 0;
   }
   function openSendDialog() {
@@ -355,13 +356,13 @@
     state.lb = (index % count + count) % count;
     const img = images[state.lb];
     closeNote();
-    const media = window.cpGallery && window.cpGallery.media;
+    const media = window.mankaiGallery && window.mankaiGallery.media;
     const played = !!(media && media.show(img, lb));
     lb.root.classList.toggle("is-media", played);
     if (!played) {
       lb.img.classList.add("is-loading");
       lb.img.onload = () => lb.img.classList.remove("is-loading");
-      lb.img.src = img.view || img.thumb;
+      lb.img.src = viewSrc(img);
     }
     lb.img.alt = fmt(T.photoOf, state.lb + 1, count);
     lb.count.textContent = fmt(T.photoOf, state.lb + 1, count);
@@ -377,7 +378,7 @@
     [state.lb + 1, state.lb - 1].forEach((n) => {
       const near = images[(n + count) % count];
       if (near && near.view) {
-        new window.Image().src = near.view;
+        new window.Image().src = viewSrc(near);
       }
     });
   }
@@ -394,8 +395,8 @@
   }
   function hideViewer() {
     closeNote();
-    if (window.cpGallery.media) {
-      window.cpGallery.media.hide();
+    if (window.mankaiGallery.media) {
+      window.mankaiGallery.media.hide();
     }
     lb.root.hidden = true;
     state.lb = -1;
@@ -621,10 +622,10 @@
       return;
     }
     const printBtn = target.closest("[data-print]");
-    if (printBtn && window.cpGallery.openShop) {
+    if (printBtn && window.mankaiGallery.openShop) {
       e.preventDefault();
       e.stopPropagation();
-      window.cpGallery.openShop(
+      window.mankaiGallery.openShop(
         parseInt(printBtn.getAttribute("data-print"), 10)
       );
       return;
@@ -679,7 +680,7 @@
     if (buy) {
       buy.addEventListener(
         "click",
-        () => window.cpGallery.openShop && window.cpGallery.openShop(state.lb)
+        () => window.mankaiGallery.openShop && window.mankaiGallery.openShop(state.lb)
       );
     }
     bindViewer();
@@ -704,7 +705,7 @@
       openViewer(index, null);
     }
   }
-  window.cpGallery = {
+  window.mankaiGallery = {
     config: C,
     i18n: T,
     images,

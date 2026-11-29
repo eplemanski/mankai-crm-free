@@ -115,7 +115,7 @@ function mankai_portal_print_shop_editor_heading( $is_new, $name ) {
 }
 
 /**
- * The words the editor's script uses (assets/js/print-shop-editor.js reads them as cpPrintShopEditor.i18n).
+ * The words the editor's script uses (assets/js/print-shop-editor.js reads them as mankaiPrintShopEditor.i18n).
  *
  * @return array<string,string>
  */

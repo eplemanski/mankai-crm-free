@@ -257,7 +257,7 @@ if ( ! defined( 'MANKAI_PORTAL_LAUNCH_USD_ONLY' ) ) {
  * by tests - flip false in dev/staging only, to confirm the full list repopulates every
  * currency select, then restore true for launch builds. This is a separate axis from
  * {@see MANKAI_PORTAL_LAUNCH_USD_ONLY}: this one is a correctness gate on what may be stored,
- * that one a commercial gate on what may be offered.
+ * that one a site policy on what may be offered.
  */
 if ( ! defined( 'MANKAI_PORTAL_LAUNCH_2_DECIMAL_CURRENCIES_ONLY' ) ) {
 	define( 'MANKAI_PORTAL_LAUNCH_2_DECIMAL_CURRENCIES_ONLY', true );
@@ -408,21 +408,21 @@ if ( ! defined( 'MANKAI_PORTAL_APPOINTMENTS_FEE_META_KEY' ) ) {
 
 // Standalone invoices CPT (general and future categories; ledger uses payment project_id = invoice post ID).
 const MANKAI_INVOICE_META_KEYS = array(
-	'mankai_client_user_id'               => 'integer',
-	'mankai_currency'                     => 'string',
-	'mankai_total_amount'                 => 'number',
+	'mankai_client_user_id'            => 'integer',
+	'mankai_currency'                  => 'string',
+	'mankai_total_amount'              => 'number',
 	'mankai_invoice_line_items'        => 'array',
-	'mankai_payment_mode'                 => 'string',
-	'mankai_payment_plan_preset'          => 'string', // optional; key from CRM payment plan presets when using Deposit + Plan.
-	'mankai_deposit_percent'              => 'integer',
-	'mankai_plan_months'                  => 'integer',
-	'mankai_finance_charge_percent'       => 'number',
-	'mankai_billing_start_date'           => 'string',
-	'mankai_billing_due_day'              => 'integer',
-	'mankai_next_due_date_override'       => 'string',
-	'mankai_original_monthly_amount'      => 'number',
-	'mankai_invoice_status'               => 'string',
-	'mankai_invoice_type'                 => 'string', // e.g. print_order, project_milestone; see CP_PORTAL_INVOICE_TYPE_* constants.
+	'mankai_payment_mode'              => 'string',
+	'mankai_payment_plan_preset'       => 'string', // optional; key from CRM payment plan presets when using Deposit + Plan.
+	'mankai_deposit_percent'           => 'integer',
+	'mankai_plan_months'               => 'integer',
+	'mankai_finance_charge_percent'    => 'number',
+	'mankai_billing_start_date'        => 'string',
+	'mankai_billing_due_day'           => 'integer',
+	'mankai_next_due_date_override'    => 'string',
+	'mankai_original_monthly_amount'   => 'number',
+	'mankai_invoice_status'            => 'string',
+	'mankai_invoice_type'              => 'string', // e.g. print_order, project_milestone; see CP_PORTAL_INVOICE_TYPE_* constants.
 	'mankai_invoice_account_category'  => 'string', // general | project_milestone | … (see CP_PORTAL_INVOICE_ACCOUNT_CATEGORY_*).
 	// Phase invoices (optional): link one invoice to one session phase (milestone); empty/unset for ordinary general invoices.
 	'mankai_invoice_source_project_id' => 'integer', // session post ID (historical key name)
@@ -450,11 +450,11 @@ const MANKAI_PAYMENT_META_KEYS = array(
 	'mankai_gateway_provider'           => 'string',
 	'mankai_gateway_transaction_id'     => 'string',
 	'mankai_payment_note'               => 'string',
-	'mankai_stripe_refunds'          => 'array',
-	'mankai_stripe_refund_total'     => 'number',
-	'mankai_paypal_refunds'          => 'array',
-	'mankai_paypal_refund_total'     => 'number',
-	'mankai_paypal_api_mode'         => 'string',
+	'mankai_stripe_refunds'             => 'array',
+	'mankai_stripe_refund_total'        => 'number',
+	'mankai_paypal_refunds'             => 'array',
+	'mankai_paypal_refund_total'        => 'number',
+	'mankai_paypal_api_mode'            => 'string',
 
 	// Record-only / account-level transactions
 	'mankai_applies_to_project_balance' => 'integer', // 1 counts toward ledger (default), 0 = record-only
@@ -481,8 +481,8 @@ const MANKAI_SESSION_META_KEYS = array(
 	'mankai_finance_charge_percent'         => 'number',
 	'mankai_retainer_amount'                => 'number',
 	'mankai_deposit_at_booking'             => 'string', // -1 = pay full session total at booking; else fixed deposit.
-	'mankai_invoice_line_items'          => 'array',
-	'mankai_appointment_fee_amount'      => 'number',
+	'mankai_invoice_line_items'             => 'array',
+	'mankai_appointment_fee_amount'         => 'number',
 	'mankai_session_code'                   => 'string',
 	'mankai_gallery_id'                     => 'integer',
 	'mankai_questionnaire_completed'        => 'integer',
@@ -496,8 +496,8 @@ const MANKAI_SESSION_META_KEYS = array(
 
 // Galleries CPT meta keys
 const MANKAI_GALLERY_META_KEYS = array(
-	'mankai_session_id'             => 'integer',
-	'mankai_client_user_id'         => 'integer',
+	'mankai_session_id'      => 'integer',
+	'mankai_client_user_id'  => 'integer',
 	'gallery_status'         => 'string',   // draft | published | delivered | archived
 	'gallery_mode'           => 'string',   // standard | soft_proof
 	'gallery_cover_image'    => 'integer',  // attachment ID
@@ -569,14 +569,4 @@ define( 'MANKAI_PRINT_ORDER_ACTIVITY_META', 'mankai_print_order_activity' );
 /** User-facing documentation base URL (Help links, dashboard hub, etc.). Filter: `mankai_portal_docs_url`. */
 if ( ! defined( 'MANKAI_PORTAL_DOCS_URL' ) ) {
 	define( 'MANKAI_PORTAL_DOCS_URL', 'https://mankaicrm.com/docs/' );
-}
-
-/**
- * Workspace switcher UI (Rev 2.1). Default true — Studio / Website / Money chrome ships live.
- * Override via constant or filter `mankai_admin_portal_workspace_switcher_ui_enabled`.
- *
- * @see mankai_admin_portal_is_workspace_switcher_ui_enabled()
- */
-if ( ! defined( 'MANKAI_PORTAL_WORKSPACE_SWITCHER_UI' ) ) {
-	define( 'MANKAI_PORTAL_WORKSPACE_SWITCHER_UI', true );
 }

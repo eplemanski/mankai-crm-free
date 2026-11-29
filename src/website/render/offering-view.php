@@ -115,9 +115,6 @@ function mankai_website_offering_package_addon_lines( $detail, $st ) {
 			return $lines;
 		}
 	}
-	if ( function_exists( 'mankai_session_addons_offered' ) && ! mankai_session_addons_offered() ) {
-		return array();
-	}
 	return mankai_website_package_addon_lines( $st );
 }
 

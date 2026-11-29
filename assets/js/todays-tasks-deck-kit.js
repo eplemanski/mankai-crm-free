@@ -1,13 +1,13 @@
 (function() {
   "use strict";
-  const D = window.cpTasksDeck = window.cpTasksDeck || {};
+  const D = window.mankaiTasksDeck = window.mankaiTasksDeck || {};
   D.parts = D.parts || {};
   if (D.parts.kit) {
     return;
   }
   D.parts.kit = true;
-  const cfg = window.cpTasksDeckConfig || {};
-  const TX = window.cpTasksDeckText || {};
+  const cfg = window.mankaiTasksDeckConfig || {};
+  const TX = window.mankaiTasksDeckText || {};
   const ICONS = {
     check: '<polyline points="20 6 9 17 4 12"/>',
     x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
@@ -176,7 +176,7 @@
     return typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
   if (window.jQuery) {
-    window.jQuery(document).on("heartbeat-tick.cpTasksDeck", function(event, data) {
+    window.jQuery(document).on("heartbeat-tick.mankaiTasksDeck", function(event, data) {
       const fresh = data && data.mankai_minibrain;
       if (fresh && typeof fresh.nonce === "string" && fresh.nonce) {
         cfg.nonce = fresh.nonce;

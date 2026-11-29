@@ -155,7 +155,7 @@ function mankai_mobile_people_money_row( array $detail ) {
 		return array(
 			'state' => 'due',
 			/* translators: %s: amount still owed */
-			'label' => sprintf( __( 'Balance due %s', 'mankai-crm' ), $money( 'remaining_fmt' ) ),
+			'label' => sprintf( _x( 'Balance due %s', 'balance due as an amount', 'mankai-crm' ), $money( 'remaining_fmt' ) ),
 			/* translators: 1: amount paid, 2: total billed */
 			'sub'   => sprintf( __( '%1$s paid of %2$s', 'mankai-crm' ), $money( 'total_paid_fmt' ), $money( 'total_owed_fmt' ) ),
 		);
@@ -361,7 +361,7 @@ function mankai_mobile_people_requested_label( $date, $time ) {
 	if ( ! $ts ) {
 		return '';
 	}
-	$label = wp_date( 'D, M j', $ts );
+	$label = mankai_portal_client_date( 'weekday_short', $ts );
 	if ( preg_match( '/^\d{1,2}:\d{2}$/', (string) $time ) ) {
 		$label .= ' · ' . ( function_exists( 'mankai_dashboard_format_local_time' ) ? mankai_dashboard_format_local_time( $time ) : $time );
 	}

@@ -428,7 +428,7 @@ function mankai_fb_booking_route_services_query_flags() {
  */
 function mankai_fb_booking_route_services_title_parts( $parts ) {
 	$parts          = is_array( $parts ) ? $parts : array();
-	$parts['title'] = mankai_fb_booking_services_title();
+	$parts['title'] = wp_strip_all_tags( mankai_fb_booking_services_title() ); // wp_get_document_title() escapes the parts, so plain text.
 	// The tagline only ever appears on the front page; on a 404-turned-page some
 	// themes leak it in beside an empty title.
 	unset( $parts['tagline'] );

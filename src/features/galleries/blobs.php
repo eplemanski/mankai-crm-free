@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // Photos and videos: which rows are videos, and the rules free code keeps for them.
 require_once __DIR__ . '/media-kind.php';
-// Videos already in a gallery: their files, the client tile and player, the editor tile (adding videos is Pro's).
+// Videos already in a gallery: their files, the client tile and player, the editor tile (adding videos is an add-on's).
 require_once __DIR__ . '/video-media.php';
 require_once __DIR__ . '/video-client.php';
 require_once __DIR__ . '/video-editor-tile.php';
@@ -77,7 +77,8 @@ function mankai_gallery_blob_dir( $gallery_id, $blob_id ) {
 		return '';
 	}
 
-	return $path;
+	// A photo still only in the folder an older version used outside uploads is copied across first (legacy-read.php).
+	return function_exists( 'mankai_private_media_pull_legacy' ) ? mankai_private_media_pull_legacy( $path ) : $path;
 }
 
 /**

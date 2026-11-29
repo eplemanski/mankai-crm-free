@@ -71,7 +71,7 @@ function mankai_portal_activation_wizard_forward() {
 		return;
 	}
 	// The updater SDK leaves its own one-minute note after an activation and forwards the person itself, to its connect
-	// screen (Mankai CRM > License) or, once that is settled, to the CRM, which opens Setup Wizard. It reads the note at
+	// screen or, once that is settled, to the CRM, which opens Setup Wizard. It reads the note at
 	// priority 10, after this, so the note is still there now: that forward is the one this request keeps.
 	if ( false !== get_transient( 'fs_plugin_mankai-crm_activated' ) ) {
 		return;
@@ -85,6 +85,6 @@ function mankai_portal_activation_wizard_forward() {
 		return;
 	}
 
-	wp_safe_redirect( admin_url( 'admin.php?page=cp-ledger-portal-setup' ) );
+	wp_safe_redirect( admin_url( 'admin.php?page=mankai-crm-menu-setup' ) );
 	exit;
 }

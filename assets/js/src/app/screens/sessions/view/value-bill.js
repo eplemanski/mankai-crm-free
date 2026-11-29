@@ -88,7 +88,7 @@ async function bill( ctx, ws, button ) {
 	if ( ! answer || ! answer.ok || ! dialog ) {
 		return;
 	}
-	const choice = ctx.root.ownerDocument.defaultView.cpChoiceDialog;
+	const choice = ctx.root.ownerDocument.defaultView.mankaiChoiceDialog;
 	if ( choice ) {
 		choice.close( dialog.id );
 	}

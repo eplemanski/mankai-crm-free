@@ -126,7 +126,7 @@ function mankai_portal_svp_payment_due( $session_id ) {
 
 	$out['due_date_lbl'] = function_exists( 'mankai_portal_date_i18n' )
 		? (string) mankai_portal_date_i18n( $dt )
-		: $dt->format( 'F j, Y' );
+		: mankai_portal_client_date( 'long', $dt->getTimestamp(), $dt->getTimezone() );
 
 	return $out;
 }
@@ -432,7 +432,7 @@ function mankai_portal_svp_progress_cta( $step, $ctx = array() ) {
 	$key = sanitize_key( (string) ( $step['key'] ?? '' ) );
 	$map = array(
 		'contract'      => array( __( 'Sign now', 'mankai-crm' ), (string) ( $ctx['contract_url'] ?? '' ) ),
-		'questionnaire' => array( __( 'Start', 'mankai-crm' ), (string) ( $ctx['quest_url'] ?? '' ) ),
+		'questionnaire' => array( _x( 'Start', 'button: start the questionnaire', 'mankai-crm' ), (string) ( $ctx['quest_url'] ?? '' ) ),
 		'retainer'      => array( __( 'Pay now', 'mankai-crm' ), (string) ( $ctx['retainer_pay_url'] ?? $ctx['pay_url'] ?? '' ) ),
 		'paid'          => array( __( 'Pay now', 'mankai-crm' ), (string) ( $ctx['pay_url'] ?? '' ) ),
 		'select_photos' => array( __( 'Choose photos', 'mankai-crm' ), (string) ( $ctx['gallery_url'] ?? '' ) ),
@@ -1092,7 +1092,7 @@ function mankai_portal_svp_pwa_needs_rows( $ctx ) {
 		$rows[] = array(
 			'title' => __( 'Questionnaire', 'mankai-crm' ),
 			'sub'   => $before,
-			'cta'   => __( 'Start', 'mankai-crm' ),
+			'cta'   => _x( 'Start', 'button: start the questionnaire', 'mankai-crm' ),
 			'url'   => $quest,
 			'tone'  => 'form',
 		);

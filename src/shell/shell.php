@@ -9,10 +9,10 @@ require_once __DIR__ . '/sidebar-parts.php';
 /**
  * Normalize mkportal route for sidebar / shell comparisons.
  *
- * {@see sanitize_key()} strips slashes, so nested routes like `licensing/settings` become
- * `licensingsettings` and never match nav `peer_routes` or child `route` values.
+ * {@see sanitize_key()} strips slashes, so nested routes like `website/settings` become
+ * `websitesettings` and never match nav `peer_routes` or child `route` values.
  *
- * @param string $route Raw route from rewrite (e.g. licensing/settings).
+ * @param string $route Raw route from rewrite (e.g. website/settings).
  * @return string Lowercase path segments; empty string for dashboard.
  */
 if ( ! function_exists( 'mankai_admin_portal_sanitize_active_route' ) ) {
@@ -813,26 +813,26 @@ function mankai_admin_portal_get_context_command_bar_work_mode_contexts() {
  * has no details dropdowns (empty NodeList).
  */
 function mankai_admin_portal_echo_context_command_bar_work_mode_script() {
-	mankai_portal_print_script_file( 'mankai-shell-command-bar', 'assets/js/shell-command-bar.js', array( 'cpShellCommandBar' => mankai_admin_portal_command_bar_script_data() ) );
+	mankai_portal_print_script_file( 'mankai-shell-command-bar', 'assets/js/shell-command-bar.js', array( 'mankaiShellCommandBar' => mankai_admin_portal_command_bar_script_data() ) );
 }
 
 /**
  * Detect whether this request should use the mobile render layer.
  *
- * A phone always gets the phone app: no link, remembered choice or URL opens the desktop CRM on
- * one (owner, 2026-09-25); wp_is_mobile() decides what a phone is. Anything else gets the desktop
- * CRM unless it chose the phone app (?cp_surface=mobile, remembered) and its viewport is
- * phone-sized: a tablet or the installed app. This function controls ONLY which PHP partial
- * renders - never business logic.
+ * A phone gets the phone app by default (wp_is_mobile() decides what a phone is), and the desktop CRM
+ * when it asks for it: ?cp_surface=desktop, the "Open the full page" link or the remembered choice.
+ * Anything else gets the desktop CRM unless it chose the phone app (?cp_surface=mobile, remembered)
+ * and its viewport is phone-sized: a tablet or the installed app. This function controls ONLY which
+ * PHP partial renders - never business logic.
  *
  * Two signals, deliberately kept apart:
  *
  *  - `mankai_admin_surface` is a *measurement*. The shell script rewrites it from
  *    the viewport on every load, so it is never evidence of intent.
  *  - `mankai_admin_surface_pref` is a *choice*: a link carried ?cp_surface=mobile|desktop.
- *    It lasts for the browser session (?cp_surface=auto forgets it). A phone choice counts
+ *    It lasts for the browser session (?cp_surface=auto forgets it). A phone-app choice counts
  *    only while the measurement says phone-sized, so a desktop browser that once used the
- *    phone app (devtools device mode) is back on the desktop CRM when its window is wide.
+ *    phone app (devtools device mode) is back on the desktop CRM when its window is wide; a phone's desktop choice holds.
  *
  * The measurement alone never selects the mobile surface, and nothing does without the phone app to draw it.
  * The swap exchanges the route's whole data-prep + render pair, not just the
@@ -843,11 +843,6 @@ function mankai_admin_portal_echo_context_command_bar_work_mode_script() {
  */
 function mankai_admin_portal_is_mobile_surface() {
 	static $result = null;
-
-	if ( mankai_admin_portal_request_is_mobile_ua() ) {
-		$result = true;
-		return $result;
-	}
 
 	if ( isset( $_GET['cp_surface'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only picks the phone or desktop layout for this browser: the value is checked against mobile, desktop and auto below, nothing is saved or changed, and the screens keep their own staff checks.
 		$surface = sanitize_key( wp_unslash( (string) $_GET['cp_surface'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- same read, see above.
@@ -867,7 +862,12 @@ function mankai_admin_portal_is_mobile_surface() {
 		return $result;
 	}
 
-	$pref            = isset( $_COOKIE['mankai_admin_surface_pref'] ) ? sanitize_key( wp_unslash( (string) $_COOKIE['mankai_admin_surface_pref'] ) ) : '';
+	$pref = isset( $_COOKIE['mankai_admin_surface_pref'] ) ? sanitize_key( wp_unslash( (string) $_COOKIE['mankai_admin_surface_pref'] ) ) : '';
+	if ( mankai_admin_portal_request_is_mobile_ua() ) {
+		$result = ( 'desktop' !== $pref ); // A phone: the phone app unless it asked for the desktop CRM.
+		return $result;
+	}
+
 	$measured_mobile = isset( $_COOKIE['mankai_admin_surface'] ) && 'mobile' === sanitize_key( wp_unslash( (string) $_COOKIE['mankai_admin_surface'] ) );
 	$result          = ( 'mobile' === $pref && $measured_mobile && mankai_admin_portal_mobile_surface_available() );
 	if ( ! isset( $_COOKIE['mankai_admin_surface'] ) ) {
@@ -878,7 +878,7 @@ function mankai_admin_portal_is_mobile_surface() {
 
 /**
  * Whether the HTTP user-agent is a mobile device (WordPress core helper).
- * Used for Scope M gate decisions independently of ?cp_surface / cookie.
+ * Tells a phone from a computer independently of ?cp_surface / cookie: a phone gets the phone app by default.
  *
  * @return bool
  */
@@ -966,7 +966,7 @@ function mankai_admin_portal_wrap( $content_html, $active_route = '' ) {
 	$client_portal = function_exists( 'mankai_portal_get_portal_route_url' )
 		? mankai_portal_get_portal_route_url( 'dashboard' )
 		: home_url( '/' );
-	$wp_admin_url  = admin_url( 'admin.php?page=cp-ledger-portal' );
+	$wp_admin_url  = admin_url( 'admin.php?page=mankai-crm-menu' );
 	$logout_url    = wp_logout_url( $portal_home );
 
 	$display_name = sanitize_text_field( (string) ( $user->display_name ?? '' ) );
@@ -1008,11 +1008,9 @@ function mankai_admin_portal_wrap( $content_html, $active_route = '' ) {
 	if ( $no_page_chrome ) {
 		$shell_classes .= ' cp-admin-portal-shell--no-page-chrome';
 	}
-	if ( function_exists( 'mankai_admin_portal_is_workspace_switcher_ui_enabled' ) && mankai_admin_portal_is_workspace_switcher_ui_enabled() ) {
-		$shell_classes .= ' cp-admin-portal-shell--workspace-switcher cp-admin-portal-shell--top-nav';
-		if ( function_exists( 'mankai_admin_portal_is_settings_layout_route' ) && mankai_admin_portal_is_settings_layout_route( $active_route ) ) {
-			$shell_classes .= ' cp-admin-portal-shell--settings-layout';
-		}
+	$shell_classes .= ' cp-admin-portal-shell--workspace-switcher cp-admin-portal-shell--top-nav';
+	if ( function_exists( 'mankai_admin_portal_is_settings_layout_route' ) && mankai_admin_portal_is_settings_layout_route( $active_route ) ) {
+		$shell_classes .= ' cp-admin-portal-shell--settings-layout';
 	}
 	$out .= '<div class="' . esc_attr( $shell_classes ) . '" style="' . esc_attr( $style_vars ) . '">';
 
@@ -1109,15 +1107,15 @@ function mankai_admin_portal_get_shell_css_vars( $settings ) {
 	$colors = is_array( $settings['theme']['colors'] ?? null ) ? $settings['theme']['colors'] : array();
 	$theme  = is_array( $settings['theme'] ?? null ) ? $settings['theme'] : array();
 	$sizing = is_array( $theme['shell_sizing'] ?? null ) ? $theme['shell_sizing'] : array();
-	/* Expanded width only - actual --cpa-sidebar-width is set in CSS so collapse can override (inline would win over .cp-admin-portal-shell--sidebar-collapsed). */
+	/* Expanded width only; the stylesheet sets --cpa-sidebar-width itself. */
 	$sidebar_expanded_px = max( 180, min( 420, absint( $sizing['sidebar_width'] ?? 260 ) ) );
 
 	$vars = array(
 		'--cpa-sidebar-expanded-width' => $sidebar_expanded_px . 'px',
-		/* Single content-column chrome (header + action bar merged). Top-nav uses 60px. */
-		'--cpa-chrome-height'          => ( function_exists( 'mankai_admin_portal_is_workspace_switcher_ui_enabled' ) && mankai_admin_portal_is_workspace_switcher_ui_enabled() ) ? '60px' : '56px',
-		'--cpa-header-height'          => ( function_exists( 'mankai_admin_portal_is_workspace_switcher_ui_enabled' ) && mankai_admin_portal_is_workspace_switcher_ui_enabled() ) ? '60px' : '56px',
-		'--cp-ap-cmd-bar-height'       => ( function_exists( 'mankai_admin_portal_is_workspace_switcher_ui_enabled' ) && mankai_admin_portal_is_workspace_switcher_ui_enabled() ) ? '60px' : '56px',
+		/* Single content-column chrome (header + action bar merged): the top bar's height. */
+		'--cpa-chrome-height'          => '60px',
+		'--cpa-header-height'          => '60px',
+		'--cp-ap-cmd-bar-height'       => '60px',
 		'--cpa-bg'                     => '#ffffff',
 		'--cpa-sidebar-bg'             => '#0a0a0a',
 		'--cpa-sidebar-text'           => 'rgba(255,255,255,.75)',
@@ -1156,7 +1154,7 @@ function mankai_admin_portal_get_route_title( $active_route ) {
 		'sessions'                       => __( 'Sessions', 'mankai-crm' ),
 		'session-types'                  => __( 'Session Types', 'mankai-crm' ),
 		'session-type-categories'        => __( 'Categories', 'mankai-crm' ),
-		'session-type-archive'           => __( 'Archive', 'mankai-crm' ),
+		'session-type-archive'           => _x( 'Archive', 'name of the archive area, tab or badge', 'mankai-crm' ),
 		'session-group'                  => __( 'Session group', 'mankai-crm' ),
 		'users'                          => __( 'Clients', 'mankai-crm' ),
 		'leads'                          => __( 'Leads', 'mankai-crm' ),
@@ -1244,19 +1242,19 @@ function mankai_admin_portal_render_search_trigger_html( $extra_class = '', $wor
 }
 
 /**
- * Renders the staff portal header, including the page title and account menu.
+ * Renders the staff portal header: the page title and the workspace view tabs.
  *
  * @param string  $brand_text          Portal brand label. Unused.
  * @param string  $logo_url            Logo URL. Unused.
  * @param string  $mode_label          Portal mode label. Unused.
  * @param string  $mode_class          Portal mode class. Unused.
  * @param string  $portal_home         Staff portal home URL. Unused.
- * @param string  $client_portal       Client portal URL for the account menu.
+ * @param string  $client_portal       Client portal URL. Unused.
  * @param string  $wp_admin_url        WordPress admin URL. Unused.
- * @param string  $logout_url          Logout URL for the account menu.
- * @param string  $display_name        Current user's display name.
- * @param string  $user_email          Current user's email address.
- * @param WP_User $user                Current user, used for the account menu.
+ * @param string  $logout_url          Logout URL. Unused.
+ * @param string  $display_name        Current user's display name. Unused.
+ * @param string  $user_email          Current user's email address. Unused.
+ * @param WP_User $user                Current user. Unused.
  * @param string  $active_route        Active route slug.
  * @param bool    $is_photographer     Whether the Sessions module is on. Unused.
  * @param string  $masthead_label      Workspace title shown instead of the route title.
@@ -1285,9 +1283,7 @@ function mankai_admin_portal_render_header(
 	// Masthead: when the route belongs to a workspace with local views, the
 	// header title names the workspace (Sessions, Galleries, Finance…) and
 	// the view tabs answer "which view". Otherwise the route title, as ever.
-	$page_title  = ( '' !== (string) $masthead_label ) ? (string) $masthead_label : mankai_admin_portal_get_route_title( $active_route );
-	$switcher_on = function_exists( 'mankai_admin_portal_is_workspace_switcher_ui_enabled' )
-		&& mankai_admin_portal_is_workspace_switcher_ui_enabled();
+	$page_title = ( '' !== (string) $masthead_label ) ? (string) $masthead_label : mankai_admin_portal_get_route_title( $active_route );
 
 	$html = '<header class="cp-admin-portal-header' . ( $has_masthead_tabs ? ' cp-admin-portal-header--with-tabs' : '' ) . ' cp-admin-portal-header--search-in-nav">';
 
@@ -1305,36 +1301,7 @@ function mankai_admin_portal_render_header(
 	$html .= '<div class="cp-admin-portal-header__right">';
 	$html .= '<div class="cp-admin-portal-header__actions">';
 	// Global New removed — page-level New lives in unified chrome (right slot).
-	// Mini Brain lives in the sidebar dock when workspace switcher UI is on.
-	if ( ! $switcher_on && function_exists( 'mankai_admin_portal_render_minibrain_trigger_button' ) ) {
-		$html .= mankai_admin_portal_render_minibrain_trigger_button( 'header' );
-	}
-
-	// Account menu lives in the sidebar dock when workspace switcher UI is on.
-	if ( ! $switcher_on && $user instanceof WP_User ) {
-		$html .= '<div class="cp-admin-portal-profile" data-ap-profile>';
-		$html .= '<button type="button" class="cp-admin-portal-profile__trigger" data-ap-profile-toggle aria-expanded="false" aria-label="' . esc_attr__( 'Account menu', 'mankai-crm' ) . '">';
-		$html .= '<span class="cp-admin-portal-avatar">' . ( function_exists( 'mankai_ui_person_avatar' ) ? mankai_ui_person_avatar( $user->ID, $user->display_name, 'sm' ) : '' ) . '</span>';
-		$html .= '<span class="cp-admin-portal-profile__name">' . esc_html( $display_name ? $display_name : __( 'Admin', 'mankai-crm' ) ) . '</span>';
-		$html .= '<span class="cp-admin-portal-profile__caret"><svg viewBox="0 0 24 24" width="14" height="14"><polyline points="6 9 12 15 18 9" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>';
-		$html .= '</button>';
-		$html .= '<div class="cp-admin-portal-profile__menu" data-ap-profile-menu hidden>';
-		$html .= '<div class="cp-admin-portal-profile__identity">';
-		$html .= '<span class="cp-admin-portal-avatar cp-admin-portal-avatar--lg">' . ( function_exists( 'mankai_ui_person_avatar' ) ? mankai_ui_person_avatar( $user->ID, $user->display_name, 'lg' ) : '' ) . '</span>';
-		$html .= '<div>';
-		$html .= '<div class="cp-admin-portal-profile__display">' . esc_html( $display_name ? $display_name : __( 'Admin', 'mankai-crm' ) ) . '</div>';
-		if ( $user_email ) {
-			$html .= '<div class="cp-admin-portal-profile__email">' . esc_html( $user_email ) . '</div>';
-		}
-		$html .= '</div>';
-		$html .= '</div>';
-		$html .= '<a class="cp-admin-portal-profile__link" href="' . esc_url( $client_portal ) . '" target="_blank" rel="noopener noreferrer"><span class="cp-ap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span> ' . esc_html__( 'Client view', 'mankai-crm' ) . ' <span class="screen-reader-text">' . esc_html__( '(opens in a new tab)', 'mankai-crm' ) . '</span></a>';
-		$html .= '<a class="cp-admin-portal-profile__link" href="' . esc_url( mankai_admin_portal_url( 'account-settings' ) ) . '" data-cp-side-panel-trigger="account" aria-controls="cp-account-panel" aria-expanded="false"><span class="cp-ap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span> ' . esc_html__( 'Account', 'mankai-crm' ) . '</a>';
-		$html .= '<a class="cp-admin-portal-profile__link" href="' . esc_url( mankai_admin_portal_url( 'settings' ) ) . '"><span class="cp-ap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></span> ' . esc_html__( 'Settings', 'mankai-crm' ) . '</a>';
-		$html .= '<a class="cp-admin-portal-profile__link cp-admin-portal-profile__link--danger" href="' . esc_url( $logout_url ) . '"><span class="cp-ap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></span> ' . esc_html__( 'Log out', 'mankai-crm' ) . '</a>';
-		$html .= '</div>';
-		$html .= '</div>';
-	}
+	// Mini Brain and the account menu live in the top bar's dock.
 
 	$html .= '</div>'; /* .cp-admin-portal-header__actions */
 	$html .= '</div>';
@@ -1615,7 +1582,7 @@ function mankai_admin_portal_render_bottom_dock( $active_route, $is_photographer
 			$html .= '<span class="cp-admin-portal-dock__badge" aria-hidden="true">' . esc_html( $show ) . '</span>';
 		}
 		$html .= '</span>';
-		$html .= '<span class="cp-admin-portal-dock__label" aria-hidden="true">' . esc_html( $lbl ) . '</span>';
+		$html .= '<span class="cp-admin-portal-dock__label" aria-hidden="true">' . esc_html( function_exists( 'mankai_mobile_dock_short_label' ) ? mankai_mobile_dock_short_label( $m_route, $lbl ) : $lbl ) . '</span>';
 		$html .= '</a>';
 	}
 
@@ -1959,28 +1926,26 @@ function mankai_admin_portal_render_settings_icon_link_html( $item, $active_rout
 }
 
 /**
- * The staff sidebar: the top bar when the workspace switcher UI is on, the left rail when it is off. Its
- * parts (brand, desktop and phone navigation, utility zone or footer) are in sidebar-parts.php.
+ * The staff top bar. Its parts (brand mark, desktop and phone navigation, utility zone) are in sidebar-parts.php.
  *
  * @param string $active_route    Active route, as mankai_admin_portal_wrap() passes it.
  * @param bool   $is_photographer Whether the Sessions module is on.
  * @param string $brand_text      Portal brand label (sidebar header).
- * @param string $logo_url        Logo URL for sidebar brand.
+ * @param string $logo_url        Logo URL. Unused (the bar shows the Mankai mark).
  * @param string $portal_home     Home URL for brand link.
  * @return string
  */
 function mankai_admin_portal_render_sidebar( $active_route, $is_photographer, $brand_text = '', $logo_url = '', $portal_home = '' ) {
 	$sections = mankai_admin_portal_get_nav_sections( $is_photographer, $active_route );
 
-	// The `footer` registry group is pinned to the sidebar bottom (above
-	// Help & Docs) instead of scrolling with the workspace groups.
+	// The `footer` group (Settings) goes to the bar's utility zone, beside search and the account menu.
 	list( $sections, $footer_items ) = mankai_admin_portal_sidebar_split_footer_sections( $sections );
 
 	$child_routes = mankai_admin_portal_sidebar_child_routes( $sections );
 
 	$nav_active    = mankai_admin_portal_normalize_mobile_active_route( $active_route );
 	$mobile_nav    = mankai_admin_portal_get_mobile_nav_items( $is_photographer );
-	$wp_admin_hint = admin_url( 'admin.php?page=cp-ledger-portal' );
+	$wp_admin_hint = admin_url( 'admin.php?page=mankai-crm-menu' );
 	$docs_url      = function_exists( 'mankai_portal_get_docs_url' ) ? mankai_portal_get_docs_url() : ( defined( 'MANKAI_PORTAL_DOCS_URL' ) ? MANKAI_PORTAL_DOCS_URL : 'https://mankaicrm.com/docs/' );
 
 	$brand_text  = sanitize_text_field( (string) $brand_text );
@@ -1989,17 +1954,8 @@ function mankai_admin_portal_render_sidebar( $active_route, $is_photographer, $b
 		$portal_home = mankai_admin_portal_url();
 	}
 
-	$sidebar_logo = function_exists( 'mankai_portal_get_logo_for_background' )
-		? mankai_portal_get_logo_for_background( 'dark' )
-		: $logo_url;
-
-	$switcher_on = function_exists( 'mankai_admin_portal_is_workspace_switcher_ui_enabled' )
-		&& mankai_admin_portal_is_workspace_switcher_ui_enabled();
-
-	$collapse_btn_legacy = mankai_admin_portal_render_sidebar_collapse_button_html();
-
-	$html  = '<aside class="cp-admin-portal-sidebar' . ( $switcher_on ? ' cp-admin-portal-sidebar--workspace-switcher cp-admin-portal-sidebar--top-nav' : '' ) . '" id="cp-admin-portal-sidebar">';
-	$html .= mankai_admin_portal_render_sidebar_brand_html( $switcher_on, $brand_text, $portal_home, $sidebar_logo, $collapse_btn_legacy );
+	$html  = '<aside class="cp-admin-portal-sidebar cp-admin-portal-sidebar--workspace-switcher cp-admin-portal-sidebar--top-nav" id="cp-admin-portal-sidebar">';
+	$html .= mankai_admin_portal_render_sidebar_brand_html( $brand_text, $portal_home );
 	$html .= '<div class="cp-admin-portal-sidebar__scroll">';
 	/* A11Y-001: the desktop sidebar is a navigation landmark. */
 	$html .= '<nav class="cp-admin-portal-sidebar__desktop-nav" aria-label="' . esc_attr__( 'CRM navigation', 'mankai-crm' ) . '">';
@@ -2017,11 +1973,7 @@ function mankai_admin_portal_render_sidebar( $active_route, $is_photographer, $b
 
 	$html .= '</div>'; // scroll
 
-	if ( $switcher_on ) {
-		$html .= mankai_admin_portal_render_sidebar_top_bar_dock_html( $footer_items, $active_route );
-	} else {
-		$html .= mankai_admin_portal_render_sidebar_rail_footer_html( $footer_items, $active_route, $docs_url );
-	}
+	$html .= mankai_admin_portal_render_sidebar_top_bar_dock_html( $footer_items, $active_route );
 
 	$html .= '</aside>';
 
@@ -2035,15 +1987,11 @@ function mankai_admin_portal_render_sidebar( $active_route, $is_photographer, $b
  * @param string|null $active_route    Current route, or null when the caller does not pass one.
  * @return array Navigation sections with keys, labels, and items.
  */
-function mankai_admin_portal_get_nav_sections( $is_photographer, $active_route = null ) {
-	// Sections come from the workspace registry (navigation design system):
-	// one section per registry group; key is passed through for consumers.
-	// When $active_route is non-null and the switcher flag is on for Studio,
-	// Rev 2.1 Studio tree replaces Daily/Business (footer Settings retained).
+function mankai_admin_portal_get_nav_sections( $is_photographer, $active_route = '' ) {
+	// Sections come from the workspace registry (navigation design system): one section per group (the flat top
+	// bar, then the Settings footer); key is passed through for consumers.
 	$sections = array();
-	$groups   = function_exists( 'mankai_admin_portal_get_shell_workspaces_for_context' )
-		? mankai_admin_portal_get_shell_workspaces_for_context( $is_photographer, $active_route )
-		: mankai_admin_portal_get_shell_workspaces( $is_photographer );
+	$groups   = mankai_admin_portal_get_shell_workspaces_for_context( $is_photographer, $active_route );
 	foreach ( $groups as $group ) {
 		$sections[] = array(
 			'key'   => isset( $group['key'] ) ? (string) $group['key'] : '',

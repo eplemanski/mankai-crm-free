@@ -1,5 +1,5 @@
 (function() {
-  const NS = window.CpCalQuickSchedule = window.CpCalQuickSchedule || {};
+  const NS = window.MankaiCalQuickSchedule = window.MankaiCalQuickSchedule || {};
   if (NS.cpCalQuickScheduleLoaded) {
     return;
   }
@@ -20,10 +20,12 @@
     "December"
   ];
   function qsDayHeads() {
-    return window.cpCalDays && window.cpCalDays.length === 7 ? window.cpCalDays : DAY_HEADS_FALLBACK;
+    const lists = [window.mankaiCalDays, window.mankaiQsDayHeads];
+    return lists.find((list) => list && list.length === 7) || DAY_HEADS_FALLBACK;
   }
   function qsMonths() {
-    return window.cpCalMonths && window.cpCalMonths.length === 12 ? window.cpCalMonths : MONTHS_FALLBACK;
+    const lists = [window.mankaiCalMonths, window.mankaiQsMonths];
+    return lists.find((list) => list && list.length === 12) || MONTHS_FALLBACK;
   }
   function pad(n) {
     return n < 10 ? "0" + n : "" + n;
@@ -32,7 +34,7 @@
     return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
   }
   function siteTodayYmd() {
-    const tz = typeof window.cpCalSiteTz === "string" ? window.cpCalSiteTz : "";
+    const tz = typeof window.mankaiCalSiteTz === "string" ? window.mankaiCalSiteTz : "";
     if (tz) {
       try {
         return new Intl.DateTimeFormat("en-CA", {
@@ -44,13 +46,13 @@
       } catch (e) {
       }
     }
-    if (typeof window.cpCalSiteTodayYmd === "string" && /^\d{4}-\d{2}-\d{2}$/.test(window.cpCalSiteTodayYmd)) {
-      return window.cpCalSiteTodayYmd;
+    if (typeof window.mankaiCalSiteTodayYmd === "string" && /^\d{4}-\d{2}-\d{2}$/.test(window.mankaiCalSiteTodayYmd)) {
+      return window.mankaiCalSiteTodayYmd;
     }
     return fmtYmd(/* @__PURE__ */ new Date());
   }
   function wizardStr(key, fallback) {
-    return window.CpCalQuickWizard && window.CpCalQuickWizard.str ? window.CpCalQuickWizard.str(key, fallback) : fallback;
+    return window.MankaiCalQuickWizard && window.MankaiCalQuickWizard.str ? window.MankaiCalQuickWizard.str(key, fallback) : fallback;
   }
   function longDate(ymd) {
     const p = String(ymd || "").split("-");
@@ -82,7 +84,7 @@
     if (startOnly) {
       return "Start time";
     }
-    return typeof window.cpQsStrPickTime === "string" ? window.cpQsStrPickTime : "Available times";
+    return typeof window.mankaiQsStrPickTime === "string" ? window.mankaiQsStrPickTime : "Available times";
   }
   function sessionMinutes(cfg) {
     const field = cfg.sessionDurationInputId ? document.getElementById(cfg.sessionDurationInputId) : null;
@@ -202,6 +204,9 @@
       if (isNaN(h) || isNaN(m)) {
         return "";
       }
+      if (window.mankaiCalClock24 === true) {
+        return pad(h) + ":" + pad(m);
+      }
       const ampm = h >= 12 ? "PM" : "AM";
       let h12 = h % 12;
       if (h12 === 0) {
@@ -242,20 +247,21 @@
     if (btnPrev) {
       btnPrev.setAttribute(
         "aria-label",
-        typeof window.cpQsStrPrevMonth === "string" ? window.cpQsStrPrevMonth : "Previous month"
+        typeof window.mankaiQsStrPrevMonth === "string" ? window.mankaiQsStrPrevMonth : "Previous month"
       );
     }
     if (btnNext) {
       btnNext.setAttribute(
         "aria-label",
-        typeof window.cpQsStrNextMonth === "string" ? window.cpQsStrNextMonth : "Next month"
+        typeof window.mankaiQsStrNextMonth === "string" ? window.mankaiQsStrNextMonth : "Next month"
       );
     }
     function renderMonthGrid() {
       const y = viewMonth.getFullYear();
       const m = viewMonth.getMonth();
       const months = qsMonths();
-      const heads = qsDayHeads();
+      const weekStart = (Number(window.mankaiCalWeekStart) || 0) % 7;
+      const heads = qsDayHeads().slice(weekStart).concat(qsDayHeads().slice(0, weekStart));
       elMonth.textContent = months[m] + " " + y;
       elGrid.innerHTML = "";
       for (let h = 0; h < 7; h++) {
@@ -265,7 +271,7 @@
         elGrid.appendChild(hd);
       }
       const first = new Date(y, m, 1);
-      const firstDow = first.getDay();
+      const firstDow = (first.getDay() - weekStart + 7) % 7;
       const dim = new Date(y, m + 1, 0).getDate();
       const todayYmd = siteTodayYmd();
       for (let p = 0; p < firstDow; p++) {
@@ -502,7 +508,7 @@
         }
         if (!resp || !resp.success || !resp.data) {
           setMsg(
-            resp && resp.data && resp.data.message || (typeof window.cpQsStrLoadFailed === "string" ? window.cpQsStrLoadFailed : "Could not load slots."),
+            resp && resp.data && resp.data.message || (typeof window.mankaiQsStrLoadFailed === "string" ? window.mankaiQsStrLoadFailed : "Could not load slots."),
             true,
             true
           );
@@ -512,7 +518,7 @@
         const data = resp.data;
         if (data.needs_type) {
           setMsg(
-            typeof window.cpQsStrSelectType === "string" ? window.cpQsStrSelectType : "Select a type first."
+            typeof window.mankaiQsStrSelectType === "string" ? window.mankaiQsStrSelectType : "Select a type first."
           );
           return;
         }
@@ -527,7 +533,7 @@
             slotStartOnly
           );
         }
-        const none = wizard ? noTimesText() : window.cpQsStrNoSlots || "No times for this date.";
+        const none = wizard ? noTimesText() : window.mankaiQsStrNoSlots || "No times for this date.";
         setMsg(slots.length ? "" : data.note || none);
         if (data.anyway) {
           const inColumn = wizard && !slots.length;
@@ -570,7 +576,7 @@
           return;
         }
         setMsg(
-          typeof window.cpQsStrNetworkError === "string" && !wizard ? window.cpQsStrNetworkError : wizardStr("loadFailed", "Network error."),
+          typeof window.mankaiQsStrNetworkError === "string" && !wizard ? window.mankaiQsStrNetworkError : wizardStr("loadFailed", "Network error."),
           true,
           true
         );

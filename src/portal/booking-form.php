@@ -24,6 +24,7 @@ require_once __DIR__ . '/booking-reply.php';
 require_once __DIR__ . '/booking-form-records.php';
 require_once __DIR__ . '/contact-form-fields.php';
 require_once __DIR__ . '/booking-form-scripts.php';
+require_once __DIR__ . '/booking-ajax-output.php';
 require_once __DIR__ . '/booking-submit-checks.php';
 require_once __DIR__ . '/booking-submit-checkout.php';
 require_once __DIR__ . '/booking-submit-session.php';
@@ -573,62 +574,6 @@ function mankai_bf_send_nonce_error() {
 }
 
 /**
- * Buffer a public booking AJAX reply so stray output cannot corrupt the JSON.
- */
-function mankai_bf_ajax_output_guard() {
-	if ( ! empty( $GLOBALS['mankai_bf_internal_stripe_complete'] ) || ! empty( $GLOBALS['mankai_bf_internal_paypal_complete'] ) ) {
-		return;
-	}
-	if ( ! function_exists( 'wp_doing_ajax' ) || ! wp_doing_ajax() || ! empty( $GLOBALS['mankai_bf_output_guard_on'] ) ) {
-		return;
-	}
-	$GLOBALS['mankai_bf_output_guard_on'] = true;
-	ob_start( 'mankai_bf_ajax_output_filter' );
-}
-
-/**
- * Output handler for mankai_bf_ajax_output_guard(): drops notices/warnings printed
- * before the JSON body and turns a fatal error page into a JSON error.
- *
- * @param string $buffer Buffered output.
- * @param int    $phase  PHP_OUTPUT_HANDLER_* bitmask.
- * @return string
- */
-function mankai_bf_ajax_output_filter( $buffer, $phase = 0 ) {
-	if ( ! is_string( $buffer ) || '' === $buffer ) {
-		return $buffer;
-	}
-	$pos = strpos( $buffer, '{"success":' );
-	if ( false !== $pos ) {
-		return 0 === $pos ? $buffer : substr( $buffer, $pos );
-	}
-	if ( ! ( $phase & PHP_OUTPUT_HANDLER_FINAL ) ) {
-		return $buffer;
-	}
-	$trim = trim( $buffer );
-	if ( '-1' === $trim || '0' === $trim ) {
-		return $buffer;
-	}
-	$err   = error_get_last();
-	$fatal = is_array( $err ) && in_array( (int) ( $err['type'] ?? 0 ), array( E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR, E_RECOVERABLE_ERROR, E_USER_ERROR ), true );
-	if ( ! $fatal && false === stripos( $buffer, 'critical error' ) ) {
-		return $buffer;
-	}
-	$json = function_exists( 'wp_json_encode' ) ? 'wp_json_encode' : 'json_encode';
-	return (string) $json(
-		array(
-			'success' => false,
-			'data'    => array(
-				'message' => function_exists( '__' )
-					? __( 'The website hit an error while saving. Your answers are still on this page. Please try again in a moment, and contact the studio if it keeps happening.', 'mankai-crm' )
-					: 'The website hit an error while saving. Please try again in a moment.',
-				'code'    => 'cp_bf_server_error',
-			),
-		)
-	);
-}
-
-/**
  * Release the short calendar-slot lock on shutdown (error exits and fatals).
  * The success path clears $GLOBALS['mankai_bf_slot_lock_held'] after releasing.
  */
@@ -1045,44 +990,32 @@ function mankai_bf_ajax_pp_create_order() {
  * Public golden-hour times for booking form calendar (photography mode, same data as admin calendar).
  */
 function mankai_bf_ajax_golden_hour() {
-	if ( function_exists( 'ob_get_level' ) && ob_get_level() < 50 ) {
-		ob_start();
-	}
-	// Public, read-only sun times for a date: no security token needed, so a
-	// page left open (or served from a cache) keeps working. Rate limited below.
-	$ip   = mankai_pi_client_ip();
-	$key  = 'mankai_bf_gh_' . md5( $ip );
-	$hits = (int) get_transient( $key );
-	if ( $hits > 45 ) {
-		if ( ob_get_level() ) {
-			ob_end_clean();
-		}
-		wp_send_json_error( array( 'message' => __( 'Too many requests.', 'mankai-crm' ) ), 429 );
-	}
-	set_transient( $key, $hits + 1, 60 );
+	// The work runs in its own output buffer, closed before the JSON is sent, so anything printed on the way is dropped.
+	mankai_ajax_send_buffered(
+		static function () {
+			// Public, read-only sun times for a date: no security token needed, so a
+			// page left open (or served from a cache) keeps working. Rate limited below.
+			$ip   = mankai_pi_client_ip();
+			$key  = 'mankai_bf_gh_' . md5( $ip );
+			$hits = (int) get_transient( $key );
+			if ( $hits > 45 ) {
+				return mankai_ajax_answer( false, array( 'message' => __( 'Too many requests.', 'mankai-crm' ) ), 429 );
+			}
+			set_transient( $key, $hits + 1, 60 );
 
-	$date = mankai_bf_public_post_field( 'date' );
-	if ( ! function_exists( 'mankai_cal_golden_hour_data_for_date' ) ) {
-		if ( ob_get_level() ) {
-			ob_end_clean();
+			$date = mankai_bf_public_post_field( 'date' );
+			if ( ! function_exists( 'mankai_cal_golden_hour_data_for_date' ) ) {
+				return mankai_ajax_answer( false, array( 'message' => __( 'Service unavailable.', 'mankai-crm' ) ), 500 );
+			}
+			$data = mankai_cal_golden_hour_data_for_date( $date );
+			if ( is_wp_error( $data ) ) {
+				return mankai_ajax_answer( false, array( 'message' => $data->get_error_message() ), 'invalid_date' === $data->get_error_code() ? 400 : 500 );
+			}
+			$data            = array_intersect_key( $data, array_flip( array( 'ok', 'error', 'message', 'date', 'date_label', 'location_label', 'golden' ) ) ); // Sun times only: never the studio/home GPS.
+			$data['windows'] = mankai_bf_golden_hour_windows_for_date( $date );
+			return mankai_ajax_answer( true, $data );
 		}
-		wp_send_json_error( array( 'message' => __( 'Service unavailable.', 'mankai-crm' ) ), 500 );
-	}
-	$data = mankai_cal_golden_hour_data_for_date( $date );
-	if ( is_wp_error( $data ) ) {
-		if ( ob_get_level() ) {
-			ob_end_clean();
-		}
-		$err_code = ( 'invalid_date' === $data->get_error_code() ) ? 400 : 500;
-		wp_send_json_error( array( 'message' => $data->get_error_message() ), $err_code );
-	}
-	$data            = array_intersect_key( $data, array_flip( array( 'ok', 'error', 'message', 'date', 'date_label', 'location_label', 'golden' ) ) ); // Sun times only: never the studio/home GPS.
-	$data['windows'] = mankai_bf_golden_hour_windows_for_date( $date );
-
-	if ( ob_get_level() ) {
-		ob_end_clean();
-	}
-	wp_send_json_success( $data );
+	);
 }
 
 /**
@@ -1146,7 +1079,6 @@ function mankai_bf_golden_hour_windows_for_date( $date ) {
  * @return void
  */
 function mankai_bf_refresh_payment_config() {
-	mankai_bf_ajax_output_guard();
 	// Public, read-only pricing for a session type (already printed on the page),
 	// so no security token is required. SEC-003: bounded per-IP budget.
 	$rl = mankai_pi_rate_limit( 'bf_refresh_cfg', array( mankai_pi_client_ip() ), 30, 60 );
@@ -1171,7 +1103,7 @@ function mankai_bf_refresh_payment_config() {
 	}
 	// Same booking-time view the page was rendered from.
 	$st_row            = mankai_bf_session_type_for_booking( $st_row );
-	$has_priced_addons = mankai_portal_session_type_has_priced_addons( $st_row );
+	$has_priced_addons = mankai_portal_booking_offers_priced_addons( $st_row );
 	$bpm               = mankai_portal_session_type_get_booking_payment_mode( $st_row );
 	$base_price        = (float) ( $st_row['base_price'] ?? 0 );
 	$dep_at            = mankai_portal_session_type_get_deposit_at_booking( $st_row );
@@ -1220,7 +1152,6 @@ function mankai_bf_refresh_payment_config() {
  * calendar missing sessions booked since. Public data only.
  */
 function mankai_bf_ajax_session() {
-	mankai_bf_ajax_output_guard();
 	$data = array(
 		'nonce'          => wp_create_nonce( 'mankai_bf_submit' ),
 		'uploadNonce'    => wp_create_nonce( 'mankai_form_upload' ),
@@ -1244,7 +1175,6 @@ function mankai_bf_ajax_session() {
  * is housekeeping the client never needs to hear about.
  */
 function mankai_bf_ajax_release_hold() {
-	mankai_bf_ajax_output_guard();
 	$released = false;
 	if ( mankai_bf_request_nonce_valid( 'nonce' ) ) {
 		$owner = mankai_pi_slot_hold_owner_from_request( '' );
@@ -1277,13 +1207,13 @@ function mankai_bf_ajax_release_hold() {
  * @return array{json:string,threw:string}
  */
 function mankai_bf_run_internal_submit( array $post_data, array $overrides, $user_id, array $flags ) {
-	$old_post                            = $_POST; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- snapshot restored below; no request field is read here.
-	$old_req                             = $_REQUEST; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- snapshot restored below; no request field is read here.
+	$old_post                            = wp_slash( map_deep( wp_unslash( $_POST ), 'sanitize_textarea_field' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- a cleaned snapshot, restored below; no request field is acted on here.
+	$old_req                             = wp_slash( map_deep( wp_unslash( $_REQUEST ), 'sanitize_textarea_field' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a cleaned snapshot, restored below; no request field is acted on here.
 	$fields                              = array_merge( $post_data, $overrides );
 	$fields['cp_bf_hp']                  = '';
 	$GLOBALS['mankai_bf_replay_payload'] = $fields;
 	$_POST                               = wp_slash( $fields );
-	$_REQUEST                            = array_merge( is_array( $_REQUEST ) ? $_REQUEST : array(), $_POST ); // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.NonceVerification.Recommended -- $_POST is the stored, payment-verified payload assigned on the line above, not request input.
+	$_REQUEST                            = array_merge( $old_req, wp_slash( $fields ) ); // The stored, payment-verified payload, not request input.
 
 	$prev_user = (int) get_current_user_id();
 	$user_id   = (int) $user_id;
@@ -1518,13 +1448,13 @@ function mankai_bf_complete_paid_stripe_booking( $token ) {
 		if ( in_array( $code, array( 'cp_bf_busy', 'cp_bf_slot_busy', 'cp_bf_server_error' ), true ) ) {
 			// Another request is finishing this (or an overlapping) booking right
 			// now: leave the payment in place and let the next attempt decide.
-			return new WP_Error( 'cp_bf_stripe_submit_fail', $msg !== '' ? $msg : 'Booking submit failed' );
+			return new WP_Error( 'cp_bf_stripe_submit_fail', '' !== $msg ? $msg : __( 'Booking submit failed', 'mankai-crm' ) );
 		}
 		// The client has paid, but this booking can never be created (slot taken
 		// meanwhile, form changed, …). Give the money back now instead of
 		// leaving it for someone to notice.
 		mankai_bf_refund_unbookable_stripe_payment( $token, $pay, $msg );
-		return new WP_Error( 'cp_bf_booking_refunded', $msg !== '' ? $msg : 'Booking could not be completed; payment refunded' );
+		return new WP_Error( 'cp_bf_booking_refunded', '' !== $msg ? $msg : __( 'Booking could not be completed; payment refunded', 'mankai-crm' ) );
 	}
 	$post_id = isset( $decoded['data']['post_id'] ) ? absint( $decoded['data']['post_id'] ) : 0;
 	if ( $post_id > 0 ) {
@@ -2030,7 +1960,7 @@ function mankai_fb_render_contact_form_shortcode( $atts ) {
 			<input type="hidden" name="form_post_id" value="<?php echo esc_attr( $form_post_id ); ?>" />
 			<input type="hidden" name="form_mode" value="<?php echo esc_attr( $mode ); ?>" />
 
-			<?php mankai_fb_render_contact_form_field_groups( $fields ); ?>
+			<?php mankai_fb_render_contact_form_fields_and_box( $fields ); ?>
 
 			<div style="position:absolute;left:-9999px;top:-9999px;height:1px;width:1px;overflow:hidden;" aria-hidden="true">
 				<label for="cp-cf-website-field" tabindex="-1"><?php esc_html_e( 'Leave this field empty', 'mankai-crm' ); ?></label>
@@ -2047,7 +1977,7 @@ function mankai_fb_render_contact_form_shortcode( $atts ) {
 	<?php
 	$cf_data = mankai_fb_contact_form_script_data( $cf_draft_scope, $ajax_url, $btn_text );
 	// Queued once for the footer: content can render more than once (mankai_portal_queue_script_file()).
-	mankai_portal_queue_script_file( 'mankai-contact-form', 'assets/js/contact-form.js', array( 'cpContactForm' => $cf_data ) );
+	mankai_portal_queue_script_file( 'mankai-contact-form', 'assets/js/contact-form.js', array( 'mankaiContactForm' => $cf_data ) );
 	return ob_get_clean();
 }
 
@@ -2080,7 +2010,7 @@ function mankai_fb_ajax_contact_form_submit() {
 	$form_post_id = absint( wp_unslash( $_POST['form_post_id'] ?? 0 ) );
 	$form_mode    = sanitize_key( wp_unslash( $_POST['form_mode'] ?? 'developer' ) );
 
-	$form = mankai_fb_contact_submit_load_form( $form_post_id );
+	$form = mankai_fb_contact_submit_load_form( $form_post_id, $form_mode );
 
 	list( $fields, $name, $email, $message ) = mankai_fb_contact_submit_fields( $form );
 

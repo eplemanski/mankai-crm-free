@@ -140,12 +140,12 @@ function mankai_portal_get_shell_nav_items( $active_menu_key = '' ) {
 }
 
 /**
- * Primary header pills: Overview (dashboard), Galleries (every gallery the client may open) and Messages.
+ * Primary header pills: Overview (dashboard, where every gallery is reached) and Messages.
  *
  * @return string[]
  */
 function mankai_portal_get_shell_primary_nav_keys() {
-	return array( 'dashboard', 'galleries', 'messages' );
+	return array( 'dashboard', 'messages' );
 }
 
 /**
@@ -674,10 +674,10 @@ function mankai_portal_render_admin_preview_bar( $admin_bar_offset = 0, $back_ur
 	$bar .= 'padding:0 16px;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font-size:13px;line-height:1.3;font-family:-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,sans-serif;';
 	$bar .= 'box-shadow:0 1px 3px rgba(0,0,0,.25)">';
 
-	$bar .= '<span style="display:flex;align-items:center;gap:9px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">';
+	$bar .= '<span style="display:flex;align-items:center;gap:9px;min-width:0;">';
 	$bar .= '<svg viewBox="0 0 24 24" width="16" height="16" style="flex-shrink:0" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
 	$bar .= '<strong style="font-weight:700;color:#f8fafc;">' . esc_html__( 'Client view', 'mankai-crm' ) . '</strong>';
-	$bar .= '<span style="color:#94a3b8;overflow:hidden;text-overflow:ellipsis;">' . esc_html__( 'You’re seeing the portal exactly as your client does', 'mankai-crm' ) . '</span>';
+	$bar .= '<span class="cp-admin-preview-bar__note" style="color:#94a3b8;">' . esc_html__( 'You’re seeing the portal exactly as your client does', 'mankai-crm' ) . '</span>';
 	$bar .= '</span>';
 
 	$bar .= '<span style="display:flex;align-items:center;gap:8px;flex-shrink:0;">';
@@ -728,7 +728,7 @@ function mankai_portal_render_mobile_menu( $active_menu_key ) {
 		}
 	}
 	$hour     = (int) current_time( 'G' );
-	$greeting = ( $hour < 12 ) ? __( 'Good morning', 'mankai-crm' ) : ( ( $hour < 18 ) ? __( 'Good afternoon', 'mankai-crm' ) : __( 'Good evening', 'mankai-crm' ) );
+	$greeting = ( $hour < 12 ) ? _x( 'Good morning', 'greeting shown to a client', 'mankai-crm' ) : ( ( $hour < 18 ) ? _x( 'Good afternoon', 'greeting shown to a client', 'mankai-crm' ) : _x( 'Good evening', 'greeting shown to a client', 'mankai-crm' ) );
 
 	/* Panel isolation style - hard reset prevents theme profile photos / widgets bleeding in */
 	$panel_style = 'position:fixed;inset:0;display:flex;flex-direction:column;'
@@ -755,7 +755,7 @@ function mankai_portal_render_mobile_menu( $active_menu_key ) {
 	if ( '' !== $name || '' !== $brand_text ) {
 		$html .= '<div class="cp-mobile-menu__welcome">';
 		if ( '' !== $name ) {
-			$html .= '<p class="cp-mobile-menu__greet">' . esc_html( $greeting ) . ', ' . esc_html( $name ) . '</p>';
+			$html .= '<p class="cp-mobile-menu__greet">' . esc_html( sprintf( /* translators: 1: time-of-day greeting such as "Good evening", 2: the client's first name */ _x( '%1$s, %2$s', 'client portal menu greeting with the client first name', 'mankai-crm' ), $greeting, $name ) ) . '</p>';
 		}
 		if ( '' !== $brand_text ) {
 			$html .= '<p class="cp-mobile-menu__sub">' . esc_html( $brand_text ) . '</p>';

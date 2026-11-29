@@ -1,8 +1,8 @@
 (function() {
-  if (window.cpDateRangeReady) {
+  if (window.mankaiDateRangeReady) {
     return;
   }
-  window.cpDateRangeReady = true;
+  window.mankaiDateRangeReady = true;
   const ROOT = "[data-cp-date-range]";
   const states = /* @__PURE__ */ new WeakMap();
   const NAV = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="';

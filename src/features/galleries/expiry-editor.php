@@ -177,7 +177,7 @@ function mankai_portal_gallery_expiry_asked_note( $gallery_id, array $gallery ) 
 	$user = get_userdata( absint( $gallery['client_user_id'] ?? 0 ) );
 	$name = $user ? ( $user->first_name ? $user->first_name : $user->display_name ) : __( 'The client', 'mankai-crm' );
 	/* translators: 1: client's name, 2: date, e.g. "Oct 29" */
-	return sprintf( __( '%1$s asked for more time on %2$s.', 'mankai-crm' ), $name, wp_date( 'M j', $asked ) );
+	return sprintf( __( '%1$s asked for more time on %2$s.', 'mankai-crm' ), $name, mankai_portal_client_date( 'short', $asked ) );
 }
 
 /**
@@ -215,7 +215,7 @@ function mankai_portal_gallery_expiry_state_payload( $gallery_id, $emailed = fal
 }
 
 /**
- * The staff expiry script's data (window.cpGalleryExpiry): the editor pills and the Settings
+ * The staff expiry script's data (window.mankaiGalleryExpiry): the editor pills and the Settings
  * "Apply package access" button share it.
  *
  * @return array<string,mixed>
@@ -248,5 +248,5 @@ function mankai_portal_gallery_expiry_enqueue_staff_script() {
 	$path = trailingslashit( dirname( MANKAI_PORTAL_FILE ) ) . $rel;
 	$ver  = file_exists( $path ) ? (string) filemtime( $path ) : ( defined( 'MANKAI_PORTAL_VERSION' ) ? MANKAI_PORTAL_VERSION : '1.0' );
 	wp_enqueue_script( 'mankai-gallery-expiry', plugins_url( $rel, MANKAI_PORTAL_FILE ), array(), $ver, true );
-	wp_add_inline_script( 'mankai-gallery-expiry', 'window.cpGalleryExpiry = ' . wp_json_encode( mankai_portal_gallery_expiry_script_data() ) . ';', 'before' );
+	wp_add_inline_script( 'mankai-gallery-expiry', 'window.mankaiGalleryExpiry = ' . wp_json_encode( mankai_portal_gallery_expiry_script_data() ) . ';', 'before' );
 }

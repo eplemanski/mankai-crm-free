@@ -7,7 +7,7 @@
   const cfg = window.mankaiMsgChooser;
   const i18n = cfg.i18n;
   const picker = dialog.querySelector("[data-cp-client-picker]");
-  const people = window.CpClientPicker;
+  const people = window.MankaiClientPicker;
   const input = document.getElementById("cp-msg-chooser-q");
   let request = 0;
   let aborter = null;

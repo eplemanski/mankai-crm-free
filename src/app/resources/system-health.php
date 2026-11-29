@@ -221,7 +221,7 @@ function mankai_app_system_health_op_test( array $args ) {
 			'ok'      => $ok,
 			'message' => (string) ( $result['message'] ?? '' ),
 			'status'  => array(
-				'text' => $ok ? __( 'OK', 'mankai-crm' ) : __( 'Fail', 'mankai-crm' ),
+				'text' => $ok ? _x( 'OK', 'status: a check passed', 'mankai-crm' ) : __( 'Fail', 'mankai-crm' ),
 				'pill' => mankai_portal_health_status_pill_class( $ok ? MANKAI_HEALTH_OK : MANKAI_HEALTH_FAIL ),
 			),
 		)

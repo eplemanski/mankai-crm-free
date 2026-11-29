@@ -39,7 +39,7 @@ function mankai_portal_svp_render_cover( $view ) {
 /**
  * The page head: the type kicker, the title, the when and where line, the "Add to calendar" link, whatever
  * the `mankai_portal_svp_intro_actions` filter adds under them (the client's "Change date" and "Cancel session",
- * Pro) and, off the PWA surface, the days-to-go stamp for a session today or later.
+ * from an add-on) and, off the PWA surface, the days-to-go stamp for a session today or later.
  *
  * @param array<string, mixed> $view The page's values, with mankai_portal_svp_view_intro()'s.
  * @return string HTML.
@@ -292,7 +292,7 @@ function mankai_portal_svp_progress_context( $view ) {
 /**
  * "Good to know": the type's what to expect, how to prepare and cancellation policy, each a fold (the first
  * one open); nothing when all three are empty. The `mankai_portal_svp_know_blocks` filter can add to them (the
- * client's online change deadline, Pro).
+ * client's online change deadline, from an add-on).
  *
  * @param array<string, mixed> $type_data  The session's type row.
  * @param int                  $session_id Session post ID.
@@ -566,7 +566,7 @@ function mankai_portal_svp_delivery_facts( $type_data, $gallery_closes = false )
 }
 
 /**
- * "Available if you want them": the type's priced add-ons (the Pro module's rows, none while add-ons are not
+ * "Available if you want them": the type's priced add-ons (the add-on's rows, none while add-ons are not
  * offered), or its plain add-ons note.
  *
  * @param array<string, mixed> $type_data The session's type row.
@@ -576,10 +576,8 @@ function mankai_portal_svp_delivery_facts( $type_data, $gallery_closes = false )
 function mankai_portal_svp_render_addon_offer( $type_data, $money ) {
 	$html = '';
 
-	// Do not advertise a priced catalog to clients that they cannot buy while
-	// add-ons are not offered. Add-ons already on the booking still show below.
-	$addons_offerable = ! ( function_exists( 'mankai_session_addons_offered' ) && ! mankai_session_addons_offered() );
-	$offered          = $addons_offerable ? apply_filters( 'mankai_portal_svp_addon_offer_rows', array(), $type_data, $money ) : array();
+	// The priced catalog is the add-ons module's to list (add-ons already on the booking show elsewhere).
+	$offered = apply_filters( 'mankai_portal_svp_addon_offer_rows', array(), $type_data, $money );
 	if ( ! empty( $offered ) ) {
 		$html .= '<div class="cp-svp-band">';
 		$html .= '<h2 class="cp-svp-h">' . esc_html__( 'Available if you want them', 'mankai-crm' ) . '</h2>';

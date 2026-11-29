@@ -13,8 +13,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Registers what the calendar script needs before it, as footer scripts, and answers their handles: the quick
- * scheduler, contact switcher and wizard, the month grid (renderMonth() calls CpCalMonthGrid), the Day view's
- * timeline (CpCalDayGrid), the event pane's cards (CpCalDetailPane), Delete block and its Undo, and the host that
+ * scheduler, contact switcher and wizard, the month grid (renderMonth() calls MankaiCalMonthGrid), the Day view's
+ * timeline (MankaiCalDayGrid), the event pane's cards (MankaiCalDetailPane), Delete block and its Undo, and the host that
  * starts and stops the calendar (assets/js/cp-cal-page-host.js).
  *
  * @return string[] Handles.
@@ -22,6 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 function mankai_cal_register_page_scripts() {
 	$deps  = function_exists( 'mankai_cal_register_quick_scripts' ) ? mankai_cal_register_quick_scripts() : array();
 	$files = array(
+		'mankai-cal-week-clock'     => 'assets/js/cp-cal-week-clock.js',
 		'mankai-cal-month-grid'     => 'assets/js/cp-cal-month-grid.js',
 		'mankai-cal-day-grid'       => 'assets/js/cp-cal-day-grid.js',
 		'mankai-cal-detail-pane'    => 'assets/js/cp-cal-detail-pane.js',
@@ -51,7 +52,7 @@ function mankai_cal_enqueue_app_scripts() {
 }
 
 /**
- * Everything the calendar script reads as CFG (window.cpCalPage).
+ * Everything the calendar script reads as CFG (window.mankaiCalPage).
  *
  * @param array $ctx The page's values: nonce, ajax_url, is_ph, sessions_on, cal_sess_edit_tpl,
  *                   cal_sess_view_tpl, cal_lead_edit_tpl, gh_illust_url, gh_blue_url, cal_settings_url,
@@ -140,7 +141,7 @@ function mankai_cal_page_script_config( array $ctx ) {
  */
 function mankai_cal_page_script_strings_1() {
 	return array(
-		'STR_AVAIL_START'              => __( 'Start', 'mankai-crm' ),
+		'STR_AVAIL_START'              => _x( 'Start', 'start time of a day in the availability hours', 'mankai-crm' ),
 		'STR_AVAIL_END'                => __( 'End', 'mankai-crm' ),
 		'STR_PLACEHOLDER_DATE'         => __( 'yyyy-mm-dd', 'mankai-crm' ),
 		'STR_PLACEHOLDER_TIME'         => __( 'hh:mm', 'mankai-crm' ),
@@ -177,8 +178,8 @@ function mankai_cal_page_script_strings_1() {
 		'STR_GH_INLINE_UNAVAILABLE'    => __( 'Couldn’t load', 'mankai-crm' ),
 		'STR_GH_OPEN_SETTINGS'         => __( 'Open golden hour settings', 'mankai-crm' ),
 		'STR_GH_INTRO'                 => __( 'Best natural-light windows for outdoor sessions.', 'mankai-crm' ),
-		'STR_GH_MORNING'               => __( 'Morning', 'mankai-crm' ),
-		'STR_GH_EVENING'               => __( 'Evening', 'mankai-crm' ),
+		'STR_GH_MORNING'               => _x( 'Morning', 'golden hour window', 'mankai-crm' ),
+		'STR_GH_EVENING'               => _x( 'Evening', 'golden hour window', 'mankai-crm' ),
 		'HTML_GH_API_NOTE'             => mankai_cal_golden_hour_note_html(),
 		'STR_QUICK_TYPE_REQUIRED'      => __( 'Choose a session type to continue.', 'mankai-crm' ),
 		'STR_MINUTES_SHORT'            => __( 'min', 'mankai-crm' ),
@@ -193,12 +194,14 @@ function mankai_cal_page_script_strings_1() {
 		'STR_RESCHEDULE_SECTION'       => __( 'Change date or time', 'mankai-crm' ),
 		'STR_RESCHEDULED'              => __( 'Appointment updated.', 'mankai-crm' ),
 		'STR_CAL_LOAD_FAILED'          => __( 'Could not load the calendar. Refresh the page or check that you are logged in.', 'mankai-crm' ),
+		/* translators: %s: the sentence saying the calendar could not load */
+		'STR_CAL_LOAD_INVALID'         => sprintf( __( '%s (invalid JSON)', 'mankai-crm' ), __( 'Could not load the calendar. Refresh the page or check that you are logged in.', 'mankai-crm' ) ),
 		'STR_CAL_NONCE_OR_EXPIRED'     => __( 'Your session expired or the security token is out of date. Reload the page.', 'mankai-crm' ),
-		'cpQsStrSelectType'            => __( 'Select an appointment type to see times.', 'mankai-crm' ),
-		'cpQsStrNoSlots'               => __( 'No times available for this date.', 'mankai-crm' ),
-		'cpQsStrPickTime'              => __( 'Available times', 'mankai-crm' ),
-		'cpQsStrPickSlot'              => __( 'Choose a time slot to continue.', 'mankai-crm' ),
-		'cpQsStrLoadFailed'            => __( 'Could not load slots.', 'mankai-crm' ),
+		'mankaiQsStrSelectType'            => __( 'Select an appointment type to see times.', 'mankai-crm' ),
+		'mankaiQsStrNoSlots'               => __( 'No times available for this date.', 'mankai-crm' ),
+		'mankaiQsStrPickTime'              => __( 'Available times', 'mankai-crm' ),
+		'mankaiQsStrPickSlot'              => __( 'Choose a time slot to continue.', 'mankai-crm' ),
+		'mankaiQsStrLoadFailed'            => __( 'Could not load slots.', 'mankai-crm' ),
 	);
 }
 
@@ -209,9 +212,9 @@ function mankai_cal_page_script_strings_1() {
  */
 function mankai_cal_page_script_strings_2() {
 	return array(
-		'cpQsStrNetworkError'           => __( 'Network error.', 'mankai-crm' ),
-		'cpQsStrPrevMonth'              => __( 'Previous month', 'mankai-crm' ),
-		'cpQsStrNextMonth'              => __( 'Next month', 'mankai-crm' ),
+		'mankaiQsStrNetworkError'           => __( 'Network error.', 'mankai-crm' ),
+		'mankaiQsStrPrevMonth'              => __( 'Previous month', 'mankai-crm' ),
+		'mankaiQsStrNextMonth'              => __( 'Next month', 'mankai-crm' ),
 		'STR_LIST_TITLE_SUFFIX'         => __( ' - List', 'mankai-crm' ),
 		'STR_LIST_TITLE_SUFFIX_COMPACT' => __( ' · List', 'mankai-crm' ),
 		/* translators: %d: how many more events the day has. */
@@ -287,7 +290,7 @@ function mankai_cal_page_script_strings_3() {
 		'STR_SELECT_AN_APPOINTMENT_TYPE'   => __( 'Select an appointment type.', 'mankai-crm' ),
 		'STR_COULD_NOT_CREATE'             => __( 'Could not create.', 'mankai-crm' ),
 		// Month grid (assets/js/cp-cal-month-grid.js).
-		'STR_DAY_CLOSED'                   => __( 'Closed', 'mankai-crm' ),
+		'STR_DAY_CLOSED'                   => _x( 'Closed', 'calendar: a day with no bookable hours', 'mankai-crm' ),
 		/* translators: %s: short date, e.g. "Oct 5". */
 		'STR_ADD_ON_DAY'                   => __( 'Add something on %s', 'mankai-crm' ),
 		/* translators: %s: short date, e.g. "Oct 5". */

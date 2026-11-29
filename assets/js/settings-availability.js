@@ -72,7 +72,7 @@
       }).then(function(resp) {
         busy = false;
         if (resp && resp.success) {
-          window.cpPortalUnsavedGuard.saved(form);
+          window.mankaiPortalUnsavedGuard.saved(form);
           say(data.saved, true);
         } else {
           let msg = data.failed;
@@ -107,15 +107,15 @@
       }
     }
     form.addEventListener("change", onChange);
-    if (save && window.cpSettingsAvailability) {
-      bindSave(form, window.cpSettingsAvailability);
+    if (save && window.mankaiSettingsAvailability) {
+      bindSave(form, window.mankaiSettingsAvailability);
     }
     return function stop() {
       form.removeEventListener("change", onChange);
       form.removeAttribute("data-cps-cal-avail-ready");
     };
   }
-  (window.cpPageScripts = window.cpPageScripts || {}).settingsAvailability = function() {
+  (window.mankaiPageScripts = window.mankaiPageScripts || {}).settingsAvailability = function() {
     return start(false);
   };
   start(true);

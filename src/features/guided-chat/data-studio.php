@@ -67,7 +67,7 @@ function mankai_gchat_time_label( $hhmm ) {
 		return '';
 	}
 	$ts = gmmktime( (int) $m[1], (int) $m[2], 0, 1, 1, 2000 );
-	return (string) gmdate( (string) get_option( 'time_format', 'g:i A' ), $ts );
+	return mankai_portal_client_date_wall( 'time', $ts );
 }
 
 /**
@@ -129,7 +129,7 @@ function mankai_gchat_hours() {
 		}
 		$out[] = array(
 			'day'   => $day,
-			'label' => (string) gmdate( 'l', $ts ),
+			'label' => mankai_portal_client_date( 'weekday_name', $ts, new DateTimeZone( 'UTC' ) ),
 			'start' => mankai_gchat_time_label( substr( (string) ( $row['start_time'] ?? '' ), 0, 5 ) ),
 			'end'   => mankai_gchat_time_label( substr( (string) ( $row['end_time'] ?? '' ), 0, 5 ) ),
 		);
@@ -160,7 +160,7 @@ function mankai_gchat_reply_by_label( $from = null ) {
 		return __( 'tomorrow', 'mankai-crm' );
 	}
 	$within_week = ( $ts - $start ) < ( 6 * DAY_IN_SECONDS );
-	return (string) wp_date( $within_week ? 'l' : 'l, F j', $ts );
+	return $within_week ? mankai_portal_client_date( 'weekday_name', $ts ) : mankai_portal_client_date( 'weekday_month_day', $ts );
 }
 
 /**

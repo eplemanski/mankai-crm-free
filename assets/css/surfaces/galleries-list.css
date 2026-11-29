@@ -477,9 +477,10 @@ body.cp-admin-portal.cp-admin-portal--galleries .cp-gal-card__body,
 body.cp-admin-portal.cp-admin-portal--galleries .cp-gal-card__topline,
 .cp-galleries-wrap .cp-gal-card__topline {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
 	justify-content: space-between;
-	gap: 10px;
+	gap: 6px 10px;
 	min-width: 0;
 }
 
@@ -488,6 +489,7 @@ body.cp-admin-portal.cp-admin-portal--galleries .cp-gal-card__title,
 	margin: 0;
 	min-width: 0;
 	flex: 1 1 auto;
+	font-family: var(--cpa-font-body, inherit);
 	font-size: 15px;
 	font-weight: 700;
 	line-height: 1.3;
@@ -528,8 +530,9 @@ body.cp-admin-portal.cp-admin-portal--galleries .cp-gal-card__subline,
 .cp-galleries-wrap .cp-gal-card__subline {
 	display: flex;
 	align-items: center;
+	flex-wrap: wrap;
 	justify-content: space-between;
-	gap: 12px;
+	gap: 4px 12px;
 	min-width: 0;
 }
 

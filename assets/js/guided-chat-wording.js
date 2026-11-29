@@ -102,17 +102,20 @@
     field.dispatchEvent(new Event("change", { bubbles: true }));
   }
   function pickPhoto(box) {
-    if (typeof window.cpSettingsPickImage !== "function") {
+    if (typeof window.mankaiSettingsPickImage !== "function") {
       return;
     }
     const strings = data().strings || {};
-    window.cpSettingsPickImage(strings.pickPhoto || "", function(att) {
-      const sizes = att && att.sizes || {};
-      const url = sizes.thumbnail ? sizes.thumbnail.url : att && att.url;
-      if (att && att.id && url) {
-        setPhoto(box, att.id, url);
+    window.mankaiSettingsPickImage(
+      strings.pickPhoto || "",
+      function(att) {
+        const sizes = att && att.sizes || {};
+        const url = sizes.thumbnail ? sizes.thumbnail.url : att && att.url;
+        if (att && att.id && url) {
+          setPhoto(box, att.id, url);
+        }
       }
-    });
+    );
   }
   function onPhoto(event) {
     const control = event.target.closest ? event.target.closest(
@@ -216,8 +219,8 @@
     bound.forEach(function(pair) {
       document.addEventListener(pair[0], pair[1]);
     });
-    if (window.cpCardSlider && window.cpCardSlider.scan) {
-      window.cpCardSlider.scan(root);
+    if (window.mankaiCardSlider && window.mankaiCardSlider.scan) {
+      window.mankaiCardSlider.scan(root);
     }
     return function stop() {
       bound.forEach(function(pair) {
@@ -234,6 +237,6 @@
       }
     };
   }
-  (window.cpPageScripts = window.cpPageScripts || {}).gchatWording = start;
+  (window.mankaiPageScripts = window.mankaiPageScripts || {}).gchatWording = start;
   start();
 })();

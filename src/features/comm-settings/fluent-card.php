@@ -153,16 +153,6 @@ function mankai_comm_old_account_node( array $status ) {
  * @return string
  */
 function mankai_comm_old_account_state_text( array $status ) {
-	$retired = get_option( 'mankai_mail_settings_retired', array() );
-	if ( is_array( $retired ) && ! empty( $retired['at'] ) ) {
-		$on = wp_date( get_option( 'date_format' ), (int) $retired['at'] );
-		if ( ! empty( $retired['password_removed'] ) ) {
-			/* translators: %s: date. */
-			return sprintf( __( 'Switched off on %s, when a test email went through FluentSMTP. Its password has been removed.', 'mankai-crm' ), $on );
-		}
-		/* translators: %s: date. */
-		return sprintf( __( 'Switched off on %s, when a test email went through FluentSMTP. Its saved password is removed once FluentSMTP has sent two more emails and 7 days have passed.', 'mankai-crm' ), $on );
-	}
 	if ( 'account' === $status['mode'] ) {
 		return __( 'The CRM still sends through this account. It keeps doing so until FluentSMTP is set up and a test email goes through it; then this account is switched off. Nothing is deleted.', 'mankai-crm' );
 	}

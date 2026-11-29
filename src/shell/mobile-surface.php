@@ -72,7 +72,7 @@ function mankai_mobile_ajax_maybe_boot_fragment() {
 		return;
 	}
 	$action = isset( $_REQUEST['action'] ) ? sanitize_key( wp_unslash( (string) $_REQUEST['action'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- action identity only.
-	// This runs on init, before admin_init, so the premium build's request remap has not rewritten an old name yet:
+	// This runs on init, before admin_init, so an add-on's request remap has not rewritten an old name yet:
 	// a phone page cached before the 1.1.0 prefix rename still posts cp_mobile_fragment.
 	if ( ! in_array( $action, array( 'mankai_mobile_fragment', 'cp_mobile_fragment', 'mankai_mobile_older_messages' ), true ) ) {
 		return;

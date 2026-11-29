@@ -166,7 +166,7 @@ function mankai_filebase_url( $args = array() ) {
  */
 function mankai_filebase_redirect_args_from_request( $query = null ) {
 	if ( null === $query ) {
-		$query = isset( $_GET ) && is_array( $_GET ) ? wp_unslash( $_GET ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$query = wp_unslash( mankai_request_get_source() ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	}
 	if ( ! is_array( $query ) ) {
 		return array();

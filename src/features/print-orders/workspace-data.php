@@ -667,13 +667,13 @@ function mankai_workspace_porders_row_group( array $provider, array $state, $pid
 		if ( 'shipped' === $rec['st'] ) {
 			return __( 'In transit', 'mankai-crm' );
 		}
-		return date_i18n( 'F Y', $rec['mod'] );
+		return mankai_portal_client_date_wall( 'month_year', $rec['mod'] );
 	}
 	if ( 'all' === $state['view'] ) {
-		return date_i18n( 'F Y', $rec['crt'] );
+		return mankai_portal_client_date_wall( 'month_year', $rec['crt'] );
 	}
 	if ( 'archived' === $state['view'] ) {
-		return date_i18n( 'F Y', $rec['mod'] );
+		return mankai_portal_client_date_wall( 'month_year', $rec['mod'] );
 	}
 	return '';
 }
@@ -703,7 +703,7 @@ function mankai_workspace_porders_row_story( array $rec ) {
 			$days = (int) floor( ( time() - $rec['crt'] ) / DAY_IN_SECONDS );
 			if ( $days >= 2 ) {
 				return array(
-					'text' => sprintf( /* translators: %d: number of days */ __( 'Waiting %d days to start', 'mankai-crm' ), $days ),
+					'text' => sprintf( /* translators: %d: number of days */ _n( 'Waiting %d day to start', 'Waiting %d days to start', $days, 'mankai-crm' ), $days ),
 					'tone' => 'warn',
 				);
 			}
@@ -805,7 +805,7 @@ function mankai_workspace_porders_row_parts( array $rec, array $state ) {
 	$gross = (float) $rec['amt'] + (float) $rec['ref'];
 	$sub   = $rec['ps'];
 	if ( $rec['ic'] > 1 ) {
-		$sub = sprintf( /* translators: 1: item count, 2: product summary */ __( '%1$d items · %2$s', 'mankai-crm' ), $rec['ic'], $rec['ps'] );
+		$sub = sprintf( /* translators: 1: item count, 2: product summary */ _n( '%1$d item · %2$s', '%1$d items · %2$s', (int) $rec['ic'], 'mankai-crm' ), $rec['ic'], $rec['ps'] );
 	}
 	$flags = array();
 	if ( $rec['rush'] ) {
@@ -825,7 +825,7 @@ function mankai_workspace_porders_row_parts( array $rec, array $state ) {
 		'gross'  => $gross,
 		'money'  => function_exists( 'mankai_workspace_money_short' ) ? mankai_workspace_money_short( $gross, $rec['cur'] ) : number_format_i18n( $gross, 2 ),
 		'sub'    => $sub,
-		'date'   => $rec['paidts'] > 0 ? date_i18n( 'M j', $rec['paidts'] ) : date_i18n( 'M j', $rec['crt'] ),
+		'date'   => $rec['paidts'] > 0 ? mankai_portal_client_date_wall( 'short', $rec['paidts'] ) : mankai_portal_client_date_wall( 'short', $rec['crt'] ),
 		'pill'   => mankai_workspace_porders_status_pill( $rec['st'] ),
 		'flags'  => $flags,
 		'story'  => mankai_workspace_porders_row_story( $rec ),

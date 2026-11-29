@@ -23,7 +23,7 @@ function mankai_portal_session_type_milestones_max() {
 }
 
 /**
- * Registers the editor's value rules (assets/js/session-type-editor-rules.js, window.cpStEditorRules), which the page's
+ * Registers the editor's value rules (assets/js/session-type-editor-rules.js, window.mankaiStEditorRules), which the page's
  * script and the browser-drawn editor share, and returns its handle for a script's dependency list.
  *
  * @return string Script handle.
@@ -39,7 +39,7 @@ function mankai_portal_session_type_editor_rules_script() {
 }
 
 /**
- * The phase cards' limits and labels (window.cpStMsCfg).
+ * The phase cards' limits and labels (window.mankaiStMsCfg).
  *
  * @return array
  */
@@ -62,7 +62,7 @@ function mankai_portal_session_type_milestones_ui_strings() {
 }
 
 /**
- * The rest of the editor script's data (window.cpStEditor).
+ * The rest of the editor script's data (window.mankaiStEditor).
  *
  * @param array $strings The live summary's strings and settings.
  * @return array
@@ -76,7 +76,7 @@ function mankai_portal_session_type_editor_script_data( array $strings ) {
 		'featuredFrameButton' => __( 'Use image', 'mankai-crm' ),
 		'archiveTitle'        => __( 'Archive session type', 'mankai-crm' ),
 		'archiveMessage'      => __( 'Moves it to the archive. Existing sessions keep it.', 'mankai-crm' ),
-		'archiveConfirm'      => __( 'Archive', 'mankai-crm' ),
+		'archiveConfirm'      => _x( 'Archive', 'button: archive it', 'mankai-crm' ),
 		'archiveCancel'       => __( 'Cancel', 'mankai-crm' ),
 	);
 }

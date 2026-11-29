@@ -26,110 +26,105 @@ function mankai_fb_get_field_types() {
 	$types = array(
 		// Standard inputs
 		'text'        => array(
-			'label' => 'Short Text',
+			'label' => __( 'Short Text', 'mankai-crm' ),
 			'icon'  => 'text',
 			'group' => 'text',
 		),
 		'textarea'    => array(
-			'label' => 'Long Text',
+			'label' => __( 'Long Text', 'mankai-crm' ),
 			'icon'  => 'textarea',
 			'group' => 'text',
 		),
 		'email'       => array(
-			'label' => 'Email',
+			'label' => __( 'Email', 'mankai-crm' ),
 			'icon'  => 'email',
 			'group' => 'text',
 		),
 		'phone'       => array(
-			'label' => 'Phone',
+			'label' => __( 'Phone', 'mankai-crm' ),
 			'icon'  => 'phone',
 			'group' => 'text',
 		),
 		'number'      => array(
-			'label' => 'Number',
+			'label' => __( 'Number', 'mankai-crm' ),
 			'icon'  => 'number',
 			'group' => 'number',
 		),
 		'url'         => array(
-			'label' => 'Website URL',
+			'label' => __( 'Website URL', 'mankai-crm' ),
 			'icon'  => 'link',
 			'group' => 'text',
 		),
 
 		// Choices
 		'select'      => array(
-			'label' => 'Dropdown',
+			'label' => __( 'Dropdown', 'mankai-crm' ),
 			'icon'  => 'select',
 			'group' => 'choice',
 		),
 		'radio'       => array(
-			'label' => 'Radio Buttons',
+			'label' => __( 'Radio Buttons', 'mankai-crm' ),
 			'icon'  => 'radio',
 			'group' => 'choice',
 		),
 		'checkbox'    => array(
-			'label' => 'Checkboxes',
+			'label' => __( 'Checkboxes', 'mankai-crm' ),
 			'icon'  => 'check',
 			'group' => 'choice',
 		),
 
 		// Date/time
 		'date'        => array(
-			'label' => 'Date',
+			'label' => __( 'Date', 'mankai-crm' ),
 			'icon'  => 'date',
 			'group' => 'datetime',
 		),
 		'time'        => array(
-			'label' => 'Time',
+			'label' => __( 'Time', 'mankai-crm' ),
 			'icon'  => 'time',
 			'group' => 'datetime',
 		),
 		'datetime'    => array(
-			'label' => 'Date and Time',
+			'label' => __( 'Date and Time', 'mankai-crm' ),
 			'icon'  => 'datetime',
 			'group' => 'datetime',
 		),
 
 		// Rich
 		'file_upload' => array(
-			'label' => 'File Upload',
+			'label' => __( 'File Upload', 'mankai-crm' ),
 			'icon'  => 'upload',
 			'group' => 'uploads',
 		),
 		'heading'     => array(
-			'label' => 'Section Heading',
+			'label' => __( 'Section Heading', 'mankai-crm' ),
 			'icon'  => 'heading',
 			'group' => 'layout',
 		),
 		'paragraph'   => array(
-			'label' => 'Info Text',
+			'label' => __( 'Info Text', 'mankai-crm' ),
 			'icon'  => 'info',
 			'group' => 'layout',
 		),
 		'divider'     => array(
-			'label' => 'Divider',
+			'label' => __( 'Divider', 'mankai-crm' ),
 			'icon'  => 'divider',
 			'group' => 'layout',
-		),
-		'hidden'      => array(
-			'label' => 'Hidden Field',
-			'icon'  => 'hidden',
-			'group' => 'advanced',
 		),
 
 		// Special (system-managed, not draggable by user)
 		'appointment' => array(
-			'label' => 'Appointment Picker',
+			'label' => __( 'Appointment Picker', 'mankai-crm' ),
 			'icon'  => 'calendar',
 			'group' => 'special',
 		),
 		'contract'    => array(
-			'label' => 'Contract Signing',
+			'label' => __( 'Contract Signing', 'mankai-crm' ),
 			'icon'  => 'contract',
 			'group' => 'special',
 		),
 		'payment'     => array(
-			'label' => 'Payment Step',
+			'label' => __( 'Payment Step', 'mankai-crm' ),
 			'icon'  => 'payment',
 			'group' => 'special',
 		),
@@ -138,7 +133,8 @@ function mankai_fb_get_field_types() {
 }
 
 /**
- * Whether a field type key is in the registered registry (built-in or plugin).
+ * Whether a field type key is in the registered registry (built-in or plugin), or is a hidden field: a form saved
+ * with one keeps it, shows it to clients and takes its submissions; the builder palette offers it through mankai_fb_field_types.
  *
  * @param string $type Field type key.
  * @return bool
@@ -149,7 +145,7 @@ function mankai_fb_is_registered_field_type( $type ) {
 		return false;
 	}
 	$types = mankai_fb_get_field_types();
-	return isset( $types[ $type ] );
+	return isset( $types[ $type ] ) || 'hidden' === $type;
 }
 
 /**
@@ -396,7 +392,7 @@ function mankai_fb_default_form( string $mode = 'photographer' ) {
 		'steps'    => array(
 			array(
 				'id'     => 'step_' . bin2hex( random_bytes( 4 ) ),
-				'label'  => 'Details',
+				'label'  => __( 'Details', 'mankai-crm' ),
 				'fields' => array(),
 			),
 		),
@@ -437,12 +433,12 @@ function mankai_fb_default_form_settings() {
 		array(
 			'payment_enabled'            => false,
 			'payment_amount'             => 0,
-			'payment_label'              => 'Retainer',
+			'payment_label'              => __( 'Retainer', 'mankai-crm' ),
 			'payment_currency'           => function_exists( 'mankai_portal_get_default_currency' ) ? mankai_portal_get_default_currency() : 'USD',
 			'contract_enabled'           => false,
 			'contract_text'              => '',
 			'redirect_url'               => '',
-			'confirmation_msg'           => 'Booking submitted. We\'ll be in touch.',
+			'confirmation_msg'           => __( 'Booking submitted. We\'ll be in touch.', 'mankai-crm' ),
 			'appointment_enabled'        => false,
 			'session_type_key'           => '',
 			'appointment_type_id'        => '',
@@ -453,7 +449,7 @@ function mankai_fb_default_form_settings() {
 			'buffer_before'              => 0,
 			'buffer_after'               => 0,
 			'golden_hour_helper_enabled' => false,
-			'button_text'                => 'Submit',
+			'button_text'                => __( 'Submit', 'mankai-crm' ),
 			'on_submit_workflow'         => '',
 			'style'                      => array(
 				'accent_color'  => '',
@@ -724,7 +720,7 @@ function mankai_fb_get_session_type_form( string $session_type_key ) {
 				return mankai_fb_normalize_form_plain_text_entities( $form );
 			}
 			$new          = mankai_fb_default_form( 'photographer' );
-			$new['title'] = ( $st['label'] ?? $session_type_key ) . ' Intake Form';
+			$new['title'] = sprintf( /* translators: %s: the session type's name */ __( '%s Intake Form', 'mankai-crm' ), $st['label'] ?? $session_type_key );
 			$new          = mankai_fb_normalize_form_choice_options( $new );
 			if ( ! empty( $new['settings'] ) && is_array( $new['settings'] ) ) {
 				$new['settings'] = mankai_fb_normalize_settings_payment_currency( $new['settings'] );
@@ -904,7 +900,7 @@ function mankai_fb_save_session_type_form( string $session_type_key, array $form
 	unset( $st );
 
 	if ( ! $found ) {
-		return new WP_Error( 'not_found', 'Session type not found.' );
+		return new WP_Error( 'not_found', __( 'Session type not found.', 'mankai-crm' ) );
 	}
 
 	$settings['session_types'] = $types;
@@ -937,8 +933,8 @@ function mankai_fb_register_intake_form_cpt() {
 		MANKAI_PORTAL_INTAKE_FORM_CPT,
 		array(
 			'labels'              => array(
-				'name'          => 'Intake Forms',
-				'singular_name' => 'Intake Form',
+				'name'          => __( 'Intake Forms', 'mankai-crm' ),
+				'singular_name' => __( 'Intake Form', 'mankai-crm' ),
 			),
 			'public'              => false,
 			'publicly_queryable'  => false,
@@ -994,7 +990,7 @@ function mankai_fb_get_intake_form( int $form_post_id ) {
 		update_post_meta( $form_post_id, '_mankai_form_data', $persist );
 	}
 
-	return $out;
+	return mankai_fb_follow_stock_language( $out );
 }
 
 /**
@@ -1007,7 +1003,7 @@ function mankai_fb_get_intake_form( int $form_post_id ) {
 function mankai_fb_save_intake_form( int $form_post_id, array $form_data ) {
 	$post = get_post( $form_post_id );
 	if ( ! $post || MANKAI_PORTAL_INTAKE_FORM_CPT !== $post->post_type ) {
-		return new WP_Error( 'not_found', 'Intake form post not found.' );
+		return new WP_Error( 'not_found', __( 'Intake form post not found.', 'mankai-crm' ) );
 	}
 
 	$previous  = get_post_meta( $form_post_id, '_mankai_form_data', true );
@@ -1039,7 +1035,7 @@ function mankai_fb_save_intake_form( int $form_post_id, array $form_data ) {
  * @return int|\WP_Error New post ID, or an error from validation or insert.
  */
 function mankai_fb_create_intake_form( array $form_data ) {
-	$title = sanitize_text_field( $form_data['title'] ?? 'New Intake Form' );
+	$title = sanitize_text_field( $form_data['title'] ?? __( 'New Intake Form', 'mankai-crm' ) );
 
 	if ( empty( $form_data['form_id'] ) ) {
 		$form_data = wp_parse_args( $form_data, mankai_fb_default_form( 'developer' ) );
@@ -1071,7 +1067,7 @@ function mankai_fb_create_intake_form( array $form_data ) {
 
 	$settings = $form_data['settings'] ?? mankai_fb_default_form_settings();
 	update_post_meta( $post_id, '_mankai_form_fee_amount', (float) ( $settings['payment_amount'] ?? 0 ) );
-	update_post_meta( $post_id, '_mankai_form_fee_label', sanitize_text_field( $settings['payment_label'] ?? 'Planning Fee' ) );
+	update_post_meta( $post_id, '_mankai_form_fee_label', sanitize_text_field( $settings['payment_label'] ?? __( 'Planning Fee', 'mankai-crm' ) ) );
 	update_post_meta( $post_id, '_mankai_form_active', 1 );
 
 	return $post_id;
@@ -1115,7 +1111,7 @@ function mankai_fb_list_intake_forms( array $args = array() ) {
 function mankai_fb_delete_intake_form( int $form_post_id ) {
 	$post = get_post( $form_post_id );
 	if ( ! $post || MANKAI_PORTAL_INTAKE_FORM_CPT !== $post->post_type ) {
-		return new WP_Error( 'not_found', 'Intake form not found.' );
+		return new WP_Error( 'not_found', __( 'Intake form not found.', 'mankai-crm' ) );
 	}
 	wp_delete_post( $form_post_id, true );
 	return true;
@@ -1152,6 +1148,7 @@ const MANKAI_LEAD_META_KEYS = array(
 	'source'                 => 'string',   // where the lead came from (form URL, referral, etc.)
 	'idempotency_key'        => 'string',
 	'created_at'             => 'string',
+	'lead_locale'            => 'string',   // the language the inquiry or booking form was shown in (lead-locale.php)
 );
 
 const MANKAI_LEAD_STATUSES = array(
@@ -1178,8 +1175,8 @@ function mankai_fb_register_lead_cpt() {
 		MANKAI_PORTAL_LEAD_CPT,
 		array(
 			'labels'              => array(
-				'name'          => 'Leads',
-				'singular_name' => 'Lead',
+				'name'          => __( 'Leads', 'mankai-crm' ),
+				'singular_name' => __( 'Lead', 'mankai-crm' ),
 			),
 			'public'              => false,
 			'publicly_queryable'  => false,
@@ -1235,7 +1232,7 @@ function mankai_fb_sanitize_lead_meta_for_storage( $key, $val, $type ) {
 function mankai_fb_create_lead( array $data ) {
 	$title = sanitize_text_field( (string) ( $data['post_title'] ?? '' ) );
 	if ( '' === $title ) {
-		$title = sanitize_text_field( $data['client_name'] ?? 'New Lead' );
+		$title = sanitize_text_field( $data['client_name'] ?? __( 'New Lead', 'mankai-crm' ) );
 	}
 
 	$post_id = wp_insert_post(
@@ -1254,6 +1251,7 @@ function mankai_fb_create_lead( array $data ) {
 	$defaults = array(
 		'lead_status' => 'new',
 		'created_at'  => current_time( 'mysql' ),
+		'lead_locale' => function_exists( 'mankai_lead_locale_for_request' ) ? mankai_lead_locale_for_request() : null, // A visitor's form only.
 	);
 	$data     = wp_parse_args( $data, $defaults );
 
@@ -1314,25 +1312,20 @@ function mankai_fb_get_lead( int $lead_id ) {
 function mankai_fb_update_lead( int $lead_id, array $updates ) {
 	$post = get_post( $lead_id );
 	if ( ! $post || MANKAI_PORTAL_LEAD_CPT !== $post->post_type ) {
-		return new WP_Error( 'not_found', 'Lead not found.' );
+		return new WP_Error( 'not_found', __( 'Lead not found.', 'mankai-crm' ) );
 	}
 
-	if ( isset( $updates['post_title'] ) && '' !== trim( (string) $updates['post_title'] ) ) {
+	$title = isset( $updates['post_title'] ) && '' !== trim( (string) $updates['post_title'] ) ? $updates['post_title'] : ( $updates['client_name'] ?? null );
+	if ( null !== $title ) {
 		wp_update_post(
 			array(
 				'ID'         => $lead_id,
-				'post_title' => wp_slash( sanitize_text_field( $updates['post_title'] ) ),
-			)
-		);
-	} elseif ( isset( $updates['client_name'] ) ) {
-		wp_update_post(
-			array(
-				'ID'         => $lead_id,
-				'post_title' => wp_slash( sanitize_text_field( $updates['client_name'] ) ),
+				'post_title' => wp_slash( sanitize_text_field( $title ) ),
 			)
 		);
 	}
 
+	$from = (string) get_post_meta( $lead_id, mankai_portal_meta_key( 'lead_status' ), true );
 	foreach ( MANKAI_LEAD_META_KEYS as $key => $type ) {
 		if ( ! array_key_exists( $key, $updates ) ) {
 			continue;
@@ -1348,6 +1341,9 @@ function mankai_fb_update_lead( int $lead_id, array $updates ) {
 			continue;
 		}
 		update_post_meta( $lead_id, mankai_portal_meta_key( $key ), wp_slash( mankai_fb_sanitize_lead_meta_for_storage( $key, $val, $type ) ) );
+	}
+	if ( array_key_exists( 'lead_status', $updates ) && function_exists( 'mankai_fb_lead_status_changed' ) ) {
+		mankai_fb_lead_status_changed( $lead_id, $from ); // The hook mankai_portal_lead_status_changed (lead-status-changed.php).
 	}
 
 	return true;
@@ -1391,10 +1387,10 @@ function mankai_lead_send_appointment_notification_email( $lead_id, $user_id = 0
 			$name = $u->display_name;
 		}
 	}
-	$greeting = $name ? $name : __( 'there', 'mankai-crm' );
+	$greeting = $name ? $name : '';
 	$ts       = strtotime( $date . ' ' . $time );
-	$date_fmt = $ts ? date_i18n( get_option( 'date_format' ), $ts ) : $date;
-	$time_fmt = $ts ? date_i18n( get_option( 'time_format' ), $ts ) : $time;
+	$date_fmt = $ts ? mankai_portal_client_date_wall( 'long', $ts ) : $date;
+	$time_fmt = $ts ? mankai_portal_client_date_wall( 'time', $ts ) : $time;
 	$blog     = function_exists( 'mankai_portal_email_events_studio_site_name' ) ? mankai_portal_email_events_studio_site_name() : get_bloginfo( 'name', 'display' );
 
 	$duration_label = mankai_portal_duration_words( $duration );
@@ -1475,14 +1471,14 @@ function mankai_lead_send_appointment_notification_email( $lead_id, $user_id = 0
 		$duration
 	);
 
-	$headers  = array_merge( array( 'Content-Type: text/plain; charset=UTF-8' ), function_exists( 'mankai_portal_wp_email_events_build_headers' ) ? mankai_portal_wp_email_events_build_headers( false ) : array() ); // From and Reply-To: the studio's.
-	$plain_ok = (bool) wp_mail( $email, $subject, $body, $headers );
-
-	$result = array(
-		'ok'        => $plain_ok,
+	$result            = array(
 		'event_key' => 'lead_appointment_scheduled_plain_fallback',
-		'message'   => $plain_ok ? 'Sent plain-text fallback.' : 'wp_mail returned false.',
+		'headers'   => array_merge( array( 'Content-Type: text/plain; charset=UTF-8' ), function_exists( 'mankai_portal_wp_email_events_build_headers' ) ? mankai_portal_wp_email_events_build_headers( false ) : array() ), // From and Reply-To: the studio's.
+		'retry'     => false,
 	);
+	$plain_ok          = (bool) mankai_mail( $email, $subject, $body, $result );
+	$result['ok']      = $plain_ok;
+	$result['message'] = $plain_ok ? 'Sent plain-text fallback.' : 'mankai_mail returned false.';
 
 	do_action( 'mankai_portal_lead_appointment_scheduled', $lead_id, $email_context, $result );
 
@@ -1535,7 +1531,7 @@ function mankai_lead_ensure_client_user_for_appointment( $lead_id, array $args =
 	if ( $existing_uid ) {
 		$uid = (int) $existing_uid;
 	} else {
-		$created = mankai_portal_get_or_create_client_user( $email, $name );
+		$created = mankai_portal_get_or_create_client_user( $email, $name, 'lead', $lead_id );
 		if ( is_wp_error( $created ) ) {
 			return $created;
 		}
@@ -1809,11 +1805,11 @@ function mankai_fb_copy_lead_meta_to_session( int $lead_id, int $session_id ) {
 function mankai_fb_convert_lead_to_session( int $lead_id ) {
 	$lead = mankai_fb_get_lead( $lead_id );
 	if ( ! $lead ) {
-		return new WP_Error( 'not_found', 'Lead not found.' );
+		return new WP_Error( 'not_found', __( 'Lead not found.', 'mankai-crm' ) );
 	}
 
 	if ( ! empty( $lead['converted_to'] ) ) {
-		return new WP_Error( 'already_converted', 'This lead has already been converted to a session.' );
+		return new WP_Error( 'already_converted', __( 'This lead has already been converted to a session.', 'mankai-crm' ) );
 	}
 
 	$client_uid = absint( $lead['client_user_id'] ?? 0 );
@@ -1825,10 +1821,7 @@ function mankai_fb_convert_lead_to_session( int $lead_id ) {
 		if ( $existing ) {
 			$client_uid = (int) $existing->ID;
 		} else {
-			$created = mankai_portal_get_or_create_client_user(
-				$email,
-				sanitize_text_field( $lead['client_name'] ? $lead['client_name'] : ( $lead['post_title'] ? $lead['post_title'] : '' ) )
-			);
+			$created = mankai_portal_get_or_create_client_user( $email, sanitize_text_field( $lead['client_name'] ? $lead['client_name'] : ( $lead['post_title'] ? $lead['post_title'] : '' ) ), 'lead', $lead_id );
 			if ( is_wp_error( $created ) ) {
 				return $created;
 			}
@@ -1843,7 +1836,7 @@ function mankai_fb_convert_lead_to_session( int $lead_id ) {
 	$session_id = wp_insert_post(
 		array(
 			'post_type'   => MANKAI_PORTAL_SESSION_CPT,
-			'post_title'  => wp_slash( sanitize_text_field( $lead['post_title'] ?? 'Session from Lead' ) ),
+			'post_title'  => wp_slash( sanitize_text_field( $lead['post_title'] ?? __( 'Session from Lead', 'mankai-crm' ) ) ),
 			'post_status' => 'publish',
 		),
 		true
@@ -1870,7 +1863,7 @@ function mankai_fb_convert_lead_to_session( int $lead_id ) {
 
 	mankai_fb_relink_lead_payments_to_session( $lead_id, $session_id );
 
-	update_post_meta( $lead_id, 'mankai_lead_status', 'converted' );
+	mankai_fb_update_lead( $lead_id, array( 'lead_status' => 'converted' ) ); // Fires mankai_portal_lead_status_changed first.
 	update_post_meta( $lead_id, 'mankai_converted_to', $session_id );
 
 	do_action( 'mankai_portal_lead_converted', $lead_id, $session_id );
@@ -2354,7 +2347,7 @@ function mankai_fb_validate_submission( array $form, array $values ) {
 		if ( ! empty( $field['required'] ) ) {
 			$empty = is_array( $value ) ? empty( $value ) : ( '' === trim( (string) $value ) );
 			if ( $empty ) {
-				$errors[ $fid ] = sprintf( '%s is required.', $label );
+				$errors[ $fid ] = sprintf( /* translators: %s: the name of the form field */ __( '%s is required.', 'mankai-crm' ), $label );
 				continue;
 			}
 		}
@@ -2364,19 +2357,19 @@ function mankai_fb_validate_submission( array $form, array $values ) {
 		}
 
 		if ( 'email' === $type && ! is_email( (string) $value ) ) {
-			$errors[ $fid ] = sprintf( '%s must be a valid email address.', $label );
+			$errors[ $fid ] = sprintf( /* translators: %s: the name of the form field */ __( '%s must be a valid email address.', 'mankai-crm' ), $label );
 		}
 
 		if ( 'url' === $type && ! filter_var( (string) $value, FILTER_VALIDATE_URL ) ) {
-			$errors[ $fid ] = sprintf( '%s must be a valid URL.', $label );
+			$errors[ $fid ] = sprintf( /* translators: %s: the name of the form field */ __( '%s must be a valid URL.', 'mankai-crm' ), $label );
 		}
 
 		if ( 'number' === $type ) {
 			if ( '' !== $field['min'] && (float) $value < (float) $field['min'] ) {
-				$errors[ $fid ] = sprintf( '%s must be at least %s.', $label, $field['min'] );
+				$errors[ $fid ] = sprintf( /* translators: 1: the name of the form field, 2: the smallest number allowed */ __( '%1$s must be at least %2$s.', 'mankai-crm' ), $label, $field['min'] );
 			}
 			if ( '' !== $field['max'] && (float) $value > (float) $field['max'] ) {
-				$errors[ $fid ] = sprintf( '%s must be no more than %s.', $label, $field['max'] );
+				$errors[ $fid ] = sprintf( /* translators: 1: the name of the form field, 2: the largest number allowed */ __( '%1$s must be no more than %2$s.', 'mankai-crm' ), $label, $field['max'] );
 			}
 		}
 	}
@@ -2569,7 +2562,7 @@ function mankai_fb_index_form_fields_by_id( array $form ) {
  * @return true|\WP_Error
  */
 function mankai_fb_validate_form_known_field_types( array $posted, $previous = null ) {
-	$known       = array_keys( mankai_fb_get_field_types() );
+	$known       = array_merge( array_keys( mankai_fb_get_field_types() ), array( 'hidden' ) );
 	$prev_fields = is_array( $previous ) ? mankai_fb_index_form_fields_by_id( $previous ) : array();
 	$post_fields = mankai_fb_index_form_fields_by_id( $posted );
 
@@ -2680,24 +2673,24 @@ function mankai_fb_contact_form_default_fields( $mode = 'developer' ) {
 		array(
 			'id'          => 'cf_name',
 			'type'        => 'text',
-			'label'       => 'Full Name',
-			'placeholder' => 'Your full name',
+			'label'       => __( 'Full Name', 'mankai-crm' ),
+			'placeholder' => __( 'Your full name', 'mankai-crm' ),
 			'required'    => true,
 			'system'      => true,
 		),
 		array(
 			'id'          => 'cf_email',
 			'type'        => 'email',
-			'label'       => 'Email Address',
-			'placeholder' => 'your@email.com',
+			'label'       => __( 'Email Address', 'mankai-crm' ),
+			'placeholder' => __( 'your@email.com', 'mankai-crm' ),
 			'required'    => true,
 			'system'      => true,
 		),
 		array(
 			'id'          => 'cf_phone',
 			'type'        => 'text',
-			'label'       => 'Phone Number',
-			'placeholder' => '(optional)',
+			'label'       => __( 'Phone Number', 'mankai-crm' ),
+			'placeholder' => __( '(optional)', 'mankai-crm' ),
 			'required'    => false,
 			'system'      => false,
 		),
@@ -2707,16 +2700,16 @@ function mankai_fb_contact_form_default_fields( $mode = 'developer' ) {
 		$fields[] = array(
 			'id'          => 'cf_event_type',
 			'type'        => 'select',
-			'label'       => 'Type of Session',
-			'placeholder' => 'Select...',
+			'label'       => __( 'Type of Session', 'mankai-crm' ),
+			'placeholder' => __( 'Select...', 'mankai-crm' ),
 			'required'    => false,
 			'system'      => false,
-			'options'     => mankai_fb_normalize_select_options( array( 'Portrait', 'Wedding', 'Event', 'Family', 'Commercial', 'Other' ) ),
+			'options'     => mankai_fb_normalize_select_options( array( __( 'Portrait', 'mankai-crm' ), __( 'Wedding', 'mankai-crm' ), __( 'Event', 'mankai-crm' ), __( 'Family', 'mankai-crm' ), __( 'Commercial', 'mankai-crm' ), __( 'Other', 'mankai-crm' ) ) ),
 		);
 		$fields[] = array(
 			'id'          => 'cf_preferred_date',
 			'type'        => 'date',
-			'label'       => 'Preferred Date',
+			'label'       => __( 'Preferred Date', 'mankai-crm' ),
 			'placeholder' => '',
 			'required'    => false,
 			'system'      => false,
@@ -2725,28 +2718,28 @@ function mankai_fb_contact_form_default_fields( $mode = 'developer' ) {
 		$fields[] = array(
 			'id'          => 'cf_project_type',
 			'type'        => 'select',
-			'label'       => 'Project Type',
-			'placeholder' => 'Select...',
+			'label'       => __( 'Project Type', 'mankai-crm' ),
+			'placeholder' => __( 'Select...', 'mankai-crm' ),
 			'required'    => false,
 			'system'      => false,
-			'options'     => mankai_fb_normalize_select_options( array( 'Website', 'Web App', 'Mobile App', 'Design', 'Consulting', 'Other' ) ),
+			'options'     => mankai_fb_normalize_select_options( array( __( 'Website', 'mankai-crm' ), __( 'Web App', 'mankai-crm' ), __( 'Mobile App', 'mankai-crm' ), __( 'Design', 'mankai-crm' ), __( 'Consulting', 'mankai-crm' ), __( 'Other', 'mankai-crm' ) ) ),
 		);
 		$fields[] = array(
 			'id'          => 'cf_budget',
 			'type'        => 'select',
-			'label'       => 'Estimated Budget',
-			'placeholder' => 'Select...',
+			'label'       => __( 'Estimated Budget', 'mankai-crm' ),
+			'placeholder' => __( 'Select...', 'mankai-crm' ),
 			'required'    => false,
 			'system'      => false,
-			'options'     => mankai_fb_normalize_select_options( array( 'Under $1,000', '$1,000 - $5,000', '$5,000 - $10,000', '$10,000 - $25,000', '$25,000+', 'Not sure yet' ) ),
+			'options'     => mankai_fb_normalize_select_options( array( 'Under $1,000', '$1,000 - $5,000', '$5,000 - $10,000', '$10,000 - $25,000', '$25,000+', __( 'Not sure yet', 'mankai-crm' ) ) ),
 		);
 	}
 
 	$fields[] = array(
 		'id'          => 'cf_message',
 		'type'        => 'textarea',
-		'label'       => 'Message',
-		'placeholder' => 'Tell us about your project or inquiry...',
+		'label'       => __( 'Message', 'mankai-crm' ),
+		'placeholder' => __( 'Tell us about your project or inquiry...', 'mankai-crm' ),
 		'required'    => true,
 		'system'      => true,
 	);
@@ -2761,7 +2754,7 @@ function mankai_fb_contact_form_default_fields( $mode = 'developer' ) {
  * @return array Form schema.
  */
 function mankai_fb_build_contact_form_data( $mode = 'developer' ) {
-	$title = 'Contact Form';
+	$title = __( 'Contact Form', 'mankai-crm' );
 
 	return array(
 		'form_id'  => 'contact_form_' . $mode,
@@ -2770,7 +2763,7 @@ function mankai_fb_build_contact_form_data( $mode = 'developer' ) {
 		'steps'    => array(
 			array(
 				'id'     => 'step_contact_main',
-				'label'  => 'Get in Touch',
+				'label'  => __( 'Get in Touch', 'mankai-crm' ),
 				'fields' => mankai_fb_contact_form_default_fields( $mode ),
 			),
 		),
@@ -2779,8 +2772,8 @@ function mankai_fb_build_contact_form_data( $mode = 'developer' ) {
 			array(
 				'payment_enabled'  => false,
 				'contract_enabled' => false,
-				'button_text'      => 'Send Message',
-				'confirmation_msg' => "Thank you for reaching out! We'll get back to you as soon as possible.",
+				'button_text'      => __( 'Send Message', 'mankai-crm' ),
+				'confirmation_msg' => __( "Thank you for reaching out! We'll get back to you as soon as possible.", 'mankai-crm' ),
 			)
 		),
 	);
@@ -2838,7 +2831,7 @@ function mankai_fb_seed_contact_form( $mode = '' ) {
 		return $existing_id;
 	}
 
-	$form_data = mankai_fb_build_contact_form_data( $mode );
+	$form_data = mankai_i18n_with( 'client', static fn() => mankai_fb_build_contact_form_data( $mode ) );
 	$title     = $form_data['title'];
 
 	$post_id = wp_insert_post(

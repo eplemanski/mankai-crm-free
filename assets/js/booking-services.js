@@ -1,9 +1,9 @@
 (function() {
   "use strict";
-  if (window.mkServicesFilterLoaded) {
+  if (window.mankaiServicesFilterLoaded) {
     return;
   }
-  window.mkServicesFilterLoaded = true;
+  window.mankaiServicesFilterLoaded = true;
   function ready(fn) {
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", fn, { once: true });
@@ -71,8 +71,8 @@
     page.style.paddingTop = overlap + 32 + "px";
   }
   function applyScheme() {
-    if (typeof window.mkServicesApplyScheme === "function") {
-      window.mkServicesApplyScheme();
+    if (typeof window.mankaiServicesApplyScheme === "function") {
+      window.mankaiServicesApplyScheme();
     }
   }
   function watchScheme() {

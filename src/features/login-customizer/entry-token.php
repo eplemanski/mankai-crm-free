@@ -78,7 +78,7 @@ function mankai_portal_login_post_entry_url( $url ) {
  * @return string
  */
 function mankai_portal_login_entry_posted() {
-	$method = isset( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( (string) wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- compared to a literal.
+	$method = mankai_request_method();
 	if ( 'POST' !== $method || ! isset( $_REQUEST[ MANKAI_PORTAL_LOGIN_ENTRY_ARG ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- this *is* the token check.
 		return '';
 	}
@@ -93,11 +93,11 @@ function mankai_portal_login_entry_posted() {
  * @return bool
  */
 function mankai_portal_login_entry_is_authorised() {
-	$method = isset( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( (string) wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- compared to a literal.
+	$method = mankai_request_method();
 	if ( 'POST' !== $method ) {
 		return false;
 	}
-	if ( isset( $_REQUEST['action'] ) && 'postpass' === $_REQUEST['action'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput -- compared to a literal.
+	if ( isset( $_REQUEST['action'] ) && 'postpass' === $_REQUEST['action'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only display state from the address.
 		return true;
 	}
 	$token = mankai_portal_login_entry_posted();

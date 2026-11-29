@@ -5,14 +5,14 @@
     return;
   }
   const page = document.querySelector(".mk-session-editor-page");
-  const cfg = window.cpOfferingEditor.cfg;
-  const editingTpl = window.cpOfferingEditor.editingTpl;
-  const untitledLbl = window.cpOfferingEditor.untitledLbl;
-  const savingLbl = window.cpOfferingEditor.savingLbl;
-  const saveLbl = window.cpOfferingEditor.saveLbl;
-  const savedTitle = window.cpOfferingEditor.savedTitle;
-  const errTitle = window.cpOfferingEditor.errTitle;
-  const genericErr = window.cpOfferingEditor.genericErr;
+  const cfg = window.mankaiOfferingEditor.cfg;
+  const editingTpl = window.mankaiOfferingEditor.editingTpl;
+  const untitledLbl = window.mankaiOfferingEditor.untitledLbl;
+  const savingLbl = window.mankaiOfferingEditor.savingLbl;
+  const saveLbl = window.mankaiOfferingEditor.saveLbl;
+  const savedTitle = window.mankaiOfferingEditor.savedTitle;
+  const errTitle = window.mankaiOfferingEditor.errTitle;
+  const genericErr = window.mankaiOfferingEditor.genericErr;
   let saving = false;
   const tabs = shell.querySelectorAll(".cp-doc-editor-rail__tab");
   const panels = shell.querySelectorAll(".cp-doc-editor-rail__panel");
@@ -144,7 +144,7 @@
       if (d.previewUrl) {
         bpEnsureFrame(d.previewUrl);
       }
-      window.cpPortalUnsavedGuard.saved(form);
+      window.mankaiPortalUnsavedGuard.saved(form);
       toast({
         variant: "success",
         title: savedTitle,

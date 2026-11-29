@@ -1,5 +1,5 @@
 (function() {
-  const C = window.CP_BF;
+  const C = window.MANKAI_BF;
   if (!C || !C.contractAtCheckout) {
     return;
   }
@@ -97,7 +97,7 @@
       }
     });
   }
-  window.cpBfContract = {
+  window.mankaiBfContract = {
     fill,
     ready: () => loaded,
     // The signature, the "I agree" tick and the fingerprint of the text they were given.

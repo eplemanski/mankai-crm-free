@@ -78,7 +78,7 @@
       });
     })(jQuery);
   }
-  var queued = window.cpWebsiteAttachmentFields || [];
-  window.cpWebsiteAttachmentFields = { push: bindAttachmentField };
+  var queued = window.mankaiWebsiteAttachmentFields || [];
+  window.mankaiWebsiteAttachmentFields = { push: bindAttachmentField };
   queued.forEach(bindAttachmentField);
 })();

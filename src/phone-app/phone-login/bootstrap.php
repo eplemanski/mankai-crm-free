@@ -38,18 +38,18 @@ require_once __DIR__ . '/renew.php';
 /**
  * How long a staff app login lasts, in seconds: 90 days.
  *
- * A site can change it with the mankai_portal_pro_phone_login_length filter. It
+ * A site can change it with the mankai_phone_login_length filter. It
  * is kept between one day and 400 days, the longest a browser keeps a cookie.
  *
  * @return int
  */
-function mankai_portal_pro_phone_login_length() {
+function mankai_phone_login_length() {
 	/**
 	 * Filters how long a staff app login lasts.
 	 *
 	 * @param int $seconds Seconds. Default 90 days.
 	 */
-	$seconds = (int) apply_filters( 'mankai_portal_pro_phone_login_length', 90 * DAY_IN_SECONDS );
+	$seconds = (int) apply_filters( 'mankai_phone_login_length', 90 * DAY_IN_SECONDS );
 
 	return max( DAY_IN_SECONDS, min( 400 * DAY_IN_SECONDS, $seconds ) );
 }
@@ -57,20 +57,20 @@ function mankai_portal_pro_phone_login_length() {
 /**
  * How close to its end a staff app login is renewed, in seconds: 30 days.
  *
- * A site can change it with the mankai_portal_pro_phone_login_renew_window
+ * A site can change it with the mankai_phone_login_renew_window
  * filter. It is never longer than the login itself.
  *
  * @return int
  */
-function mankai_portal_pro_phone_login_renew_window() {
+function mankai_phone_login_renew_window() {
 	/**
 	 * Filters how many seconds before its end a staff app login is renewed.
 	 *
 	 * @param int $seconds Seconds. Default 30 days.
 	 */
-	$seconds = (int) apply_filters( 'mankai_portal_pro_phone_login_renew_window', 30 * DAY_IN_SECONDS );
+	$seconds = (int) apply_filters( 'mankai_phone_login_renew_window', 30 * DAY_IN_SECONDS );
 
-	return max( 0, min( mankai_portal_pro_phone_login_length(), $seconds ) );
+	return max( 0, min( mankai_phone_login_length(), $seconds ) );
 }
 
 /**
@@ -84,14 +84,14 @@ function mankai_portal_pro_phone_login_renew_window() {
  * @param string $redirect_to Redirect URL from the login request.
  * @return bool
  */
-function mankai_portal_pro_phone_login_is_phone_redirect( $redirect_to ) {
+function mankai_phone_login_is_phone_redirect( $redirect_to ) {
 	$raw = (string) $redirect_to;
 	if ( '' === $raw || false !== strpos( $raw, '\\' ) ) {
 		return false;
 	}
 
 	$parts = wp_parse_url( $raw );
-	if ( ! is_array( $parts ) || ! mankai_portal_pro_phone_login_parts_are_phone_app( $parts ) ) {
+	if ( ! is_array( $parts ) || ! mankai_phone_login_parts_are_phone_app( $parts ) ) {
 		return false;
 	}
 
@@ -100,7 +100,7 @@ function mankai_portal_pro_phone_login_is_phone_redirect( $redirect_to ) {
 		return false;
 	}
 
-	return mankai_portal_pro_phone_login_same_admin_target( $parts, $admin );
+	return mankai_phone_login_same_admin_target( $parts, $admin );
 }
 
 /**
@@ -111,13 +111,13 @@ function mankai_portal_pro_phone_login_is_phone_redirect( $redirect_to ) {
  * @param array $parts Parsed URL.
  * @return bool
  */
-function mankai_portal_pro_phone_login_parts_are_phone_app( $parts ) {
+function mankai_phone_login_parts_are_phone_app( $parts ) {
 	if ( array_key_exists( 'user', $parts ) || array_key_exists( 'pass', $parts ) ) {
 		return false;
 	}
 	$query = ( isset( $parts['query'] ) && is_string( $parts['query'] ) ) ? $parts['query'] : '';
 
-	return '' !== $query && mankai_portal_pro_phone_login_query_is_phone_app( $query );
+	return '' !== $query && mankai_phone_login_query_is_phone_app( $query );
 }
 
 /**
@@ -130,14 +130,14 @@ function mankai_portal_pro_phone_login_parts_are_phone_app( $parts ) {
  * @param array $admin Parsed admin_url( 'admin.php' ).
  * @return bool
  */
-function mankai_portal_pro_phone_login_same_admin_target( $parts, $admin ) {
+function mankai_phone_login_same_admin_target( $parts, $admin ) {
 	$host       = ( isset( $parts['host'] ) && is_string( $parts['host'] ) ) ? $parts['host'] : '';
 	$admin_host = ( isset( $admin['host'] ) && is_string( $admin['host'] ) ) ? $admin['host'] : '';
 	if ( '' !== $host ) {
 		if ( strtolower( $host ) !== strtolower( $admin_host ) ) {
 			return false;
 		}
-		if ( mankai_portal_pro_phone_login_url_port( $parts ) !== mankai_portal_pro_phone_login_url_port( $admin ) ) {
+		if ( mankai_phone_login_url_port( $parts ) !== mankai_phone_login_url_port( $admin ) ) {
 			return false;
 		}
 	}
@@ -154,7 +154,7 @@ function mankai_portal_pro_phone_login_same_admin_target( $parts, $admin ) {
  * @param array $parts Parsed URL.
  * @return int
  */
-function mankai_portal_pro_phone_login_url_port( $parts ) {
+function mankai_phone_login_url_port( $parts ) {
 	if ( isset( $parts['port'] ) && is_numeric( $parts['port'] ) ) {
 		return (int) $parts['port'];
 	}
@@ -175,7 +175,7 @@ function mankai_portal_pro_phone_login_url_port( $parts ) {
  * @param string $query Raw query string, without the leading question mark.
  * @return bool
  */
-function mankai_portal_pro_phone_login_query_is_phone_app( $query ) {
+function mankai_phone_login_query_is_phone_app( $query ) {
 	$args = array();
 	wp_parse_str( (string) $query, $args );
 
@@ -192,7 +192,7 @@ function mankai_portal_pro_phone_login_query_is_phone_app( $query ) {
  *
  * @return string A cleaned address, empty when there is none or it carries a backslash.
  */
-function mankai_portal_pro_phone_login_request_redirect() {
+function mankai_phone_login_request_redirect() {
 	$posted = filter_input( INPUT_POST, 'redirect_to', FILTER_UNSAFE_RAW );
 	if ( is_string( $posted ) && '' !== $posted ) {
 		$text = sanitize_text_field( $posted );
@@ -215,7 +215,7 @@ function mankai_portal_pro_phone_login_request_redirect() {
  *
  * @return string
  */
-function mankai_portal_pro_phone_login_app_mark_name() {
+function mankai_phone_login_app_mark_name() {
 	return 'mankai_staff_app';
 }
 
@@ -224,7 +224,7 @@ function mankai_portal_pro_phone_login_app_mark_name() {
  *
  * @return bool
  */
-function mankai_portal_pro_phone_login_request_is_phone() {
+function mankai_phone_login_request_is_phone() {
 	return function_exists( 'wp_is_mobile' ) && wp_is_mobile();
 }
 
@@ -240,14 +240,14 @@ function mankai_portal_pro_phone_login_request_is_phone() {
  *
  * @return bool
  */
-function mankai_portal_pro_phone_login_request_has_app_mark() {
-	$name = mankai_portal_pro_phone_login_app_mark_name();
+function mankai_phone_login_request_has_app_mark() {
+	$name = mankai_phone_login_app_mark_name();
 	if ( ! isset( $_COOKIE[ $name ] ) || ! is_string( $_COOKIE[ $name ] ) ) {
 		return false;
 	}
 	$value = sanitize_key( wp_unslash( $_COOKIE[ $name ] ) );
 
-	return 'app' === $value || ( 'phone' === $value && mankai_portal_pro_phone_login_request_is_phone() );
+	return 'app' === $value || ( 'phone' === $value && mankai_phone_login_request_is_phone() );
 }
 
 /**
@@ -256,10 +256,10 @@ function mankai_portal_pro_phone_login_request_has_app_mark() {
  *
  * @return bool
  */
-function mankai_portal_pro_phone_login_is_app_sign_in() {
-	return mankai_portal_pro_phone_login_is_phone_redirect( mankai_portal_pro_phone_login_request_redirect() )
-		|| mankai_portal_pro_phone_login_request_is_phone()
-		|| mankai_portal_pro_phone_login_request_has_app_mark();
+function mankai_phone_login_is_app_sign_in() {
+	return mankai_phone_login_is_phone_redirect( mankai_phone_login_request_redirect() )
+		|| mankai_phone_login_request_is_phone()
+		|| mankai_phone_login_request_has_app_mark();
 }
 
 /**
@@ -271,8 +271,8 @@ function mankai_portal_pro_phone_login_is_app_sign_in() {
  * @param int $now        Unix time now.
  * @return bool
  */
-function mankai_portal_pro_phone_login_should_renew( $expiration, $now ) {
-	return ( (int) $expiration - (int) $now ) < mankai_portal_pro_phone_login_renew_window();
+function mankai_phone_login_should_renew( $expiration, $now ) {
+	return ( (int) $expiration - (int) $now ) < mankai_phone_login_renew_window();
 }
 
 /**
@@ -288,21 +288,21 @@ function mankai_portal_pro_phone_login_should_renew( $expiration, $now ) {
  * @param bool $remember   Whether the login asked to be remembered.
  * @return int
  */
-function mankai_portal_pro_phone_login_expiration( $expiration, $user_id, $remember ) {
-	$GLOBALS['mankai_portal_pro_phone_login_mark_next'] = false;
+function mankai_phone_login_expiration( $expiration, $user_id, $remember ) {
+	$GLOBALS['mankai_phone_login_mark_next'] = false;
 
 	if ( ! $remember || ! user_can( $user_id, 'manage_options' ) ) {
 		return $expiration;
 	}
 
-	$until = function_exists( 'mankai_portal_pro_phone_login_renewing_until' ) ? mankai_portal_pro_phone_login_renewing_until( $user_id ) : 0;
+	$until = function_exists( 'mankai_phone_login_renewing_until' ) ? mankai_phone_login_renewing_until( $user_id ) : 0;
 	if ( 0 < $until ) {
 		return max( 1, $until - time() );
 	}
 
-	if ( mankai_portal_pro_phone_login_is_app_sign_in() ) {
-		$GLOBALS['mankai_portal_pro_phone_login_mark_next'] = true;
-		return mankai_portal_pro_phone_login_length();
+	if ( mankai_phone_login_is_app_sign_in() ) {
+		$GLOBALS['mankai_phone_login_mark_next'] = true;
+		return mankai_phone_login_length();
 	}
 
 	return $expiration;
@@ -315,14 +315,14 @@ function mankai_portal_pro_phone_login_expiration( $expiration, $user_id, $remem
  * @param int   $user_id User id. WordPress passes it with the session.
  * @return array
  */
-function mankai_portal_pro_phone_login_session( $session, $user_id ) {
+function mankai_phone_login_session( $session, $user_id ) {
 	if ( ! is_array( $session ) ) {
 		$session = array();
 	}
-	if ( ! empty( $GLOBALS['mankai_portal_pro_phone_login_mark_next'] ) && user_can( $user_id, 'manage_options' ) ) {
+	if ( ! empty( $GLOBALS['mankai_phone_login_mark_next'] ) && user_can( $user_id, 'manage_options' ) ) {
 		$session['cp_phone_app'] = true;
 	}
-	$GLOBALS['mankai_portal_pro_phone_login_mark_next'] = false;
+	$GLOBALS['mankai_phone_login_mark_next'] = false;
 
 	return $session;
 }
@@ -333,7 +333,7 @@ function mankai_portal_pro_phone_login_session( $session, $user_id ) {
  * @param mixed $session Session fields from WordPress's session store, or null.
  * @return bool
  */
-function mankai_portal_pro_phone_login_session_is_marked( $session ) {
+function mankai_phone_login_session_is_marked( $session ) {
 	return is_array( $session ) && ! empty( $session['cp_phone_app'] );
 }
 
@@ -346,8 +346,8 @@ function mankai_portal_pro_phone_login_session_is_marked( $session ) {
  *
  * @return void
  */
-function mankai_portal_pro_phone_login_clear_mark() {
-	$GLOBALS['mankai_portal_pro_phone_login_mark_next'] = false;
+function mankai_phone_login_clear_mark() {
+	$GLOBALS['mankai_phone_login_mark_next'] = false;
 }
 
 /**
@@ -360,15 +360,15 @@ function mankai_portal_pro_phone_login_clear_mark() {
  *
  * @return void
  */
-function mankai_portal_pro_phone_login_enqueue() {
+function mankai_phone_login_enqueue() {
 	if ( 'GET' !== mankai_request_method() ) {
 		return;
 	}
-	if ( ! mankai_portal_pro_phone_login_is_phone_redirect( mankai_portal_pro_phone_login_request_redirect() ) && ! mankai_portal_pro_phone_login_request_has_app_mark() ) {
+	if ( ! mankai_phone_login_is_phone_redirect( mankai_phone_login_request_redirect() ) && ! mankai_phone_login_request_has_app_mark() ) {
 		return;
 	}
 
-	$script = mankai_portal_pro_phone_login_script( 'login-remember.js' );
+	$script = mankai_phone_login_script( 'login-remember.js' );
 	if ( array() === $script ) {
 		return;
 	}
@@ -381,7 +381,7 @@ function mankai_portal_pro_phone_login_enqueue() {
  * @param string $file File name in this folder.
  * @return array{url: string, version: string}|array{}
  */
-function mankai_portal_pro_phone_login_script( $file ) {
+function mankai_phone_login_script( $file ) {
 	if ( ! defined( 'MANKAI_PORTAL_DIR' ) || ! defined( 'MANKAI_PORTAL_URL' ) ) {
 		return array();
 	}
@@ -409,18 +409,18 @@ function mankai_portal_pro_phone_login_script( $file ) {
  *
  * @return array<string,mixed>
  */
-function mankai_portal_pro_phone_login_app_mark_data() {
+function mankai_phone_login_app_mark_data() {
 	$paths = array( ( defined( 'COOKIEPATH' ) && COOKIEPATH ) ? (string) COOKIEPATH : '/' );
 	if ( defined( 'SITECOOKIEPATH' ) && SITECOOKIEPATH && (string) SITECOOKIEPATH !== $paths[0] ) {
 		$paths[] = (string) SITECOOKIEPATH;
 	}
 
 	return array(
-		'name'   => mankai_portal_pro_phone_login_app_mark_name(),
-		'maxAge' => mankai_portal_pro_phone_login_length(),
+		'name'   => mankai_phone_login_app_mark_name(),
+		'maxAge' => mankai_phone_login_length(),
 		'paths'  => $paths,
 		'secure' => is_ssl(),
-		'phone'  => mankai_portal_pro_phone_login_request_is_phone(),
+		'phone'  => mankai_phone_login_request_is_phone(),
 	);
 }
 
@@ -432,7 +432,7 @@ function mankai_portal_pro_phone_login_app_mark_data() {
  *
  * @return void
  */
-function mankai_portal_pro_phone_login_enqueue_app_mark() {
+function mankai_phone_login_enqueue_app_mark() {
 	if ( ! function_exists( 'mankai_admin_portal_pwa_should_print_on_admin_host' ) || ! mankai_admin_portal_pwa_should_print_on_admin_host() ) {
 		return;
 	}
@@ -440,8 +440,8 @@ function mankai_portal_pro_phone_login_enqueue_app_mark() {
 		return;
 	}
 
-	$script = mankai_portal_pro_phone_login_script( 'app-mark.js' );
-	$json   = wp_json_encode( mankai_portal_pro_phone_login_app_mark_data(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
+	$script = mankai_phone_login_script( 'app-mark.js' );
+	$json   = wp_json_encode( mankai_phone_login_app_mark_data(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
 	if ( array() === $script || ! is_string( $json ) ) {
 		return;
 	}
@@ -450,17 +450,17 @@ function mankai_portal_pro_phone_login_enqueue_app_mark() {
 }
 
 // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress's own hook.
-add_filter( 'auth_cookie_expiration', 'mankai_portal_pro_phone_login_expiration', 99, 3 );
+add_filter( 'auth_cookie_expiration', 'mankai_phone_login_expiration', 99, 3 );
 // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress's own hook.
-add_filter( 'attach_session_information', 'mankai_portal_pro_phone_login_session', 10, 2 );
+add_filter( 'attach_session_information', 'mankai_phone_login_session', 10, 2 );
 // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress's own hook.
-add_action( 'set_logged_in_cookie', 'mankai_portal_pro_phone_login_clear_mark' );
+add_action( 'set_logged_in_cookie', 'mankai_phone_login_clear_mark' );
 // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress's own hook.
-add_action( 'login_enqueue_scripts', 'mankai_portal_pro_phone_login_enqueue' );
+add_action( 'login_enqueue_scripts', 'mankai_phone_login_enqueue' );
 // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress's own hook.
-add_action( 'admin_enqueue_scripts', 'mankai_portal_pro_phone_login_enqueue_app_mark', 30 );
+add_action( 'admin_enqueue_scripts', 'mankai_phone_login_enqueue_app_mark', 30 );
 // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress's own hook.
-add_action( 'admin_init', 'mankai_portal_pro_phone_login_maybe_renew', 100 );
+add_action( 'admin_init', 'mankai_phone_login_maybe_renew', 100 );
 
 // "Sign out of other devices" on the account panel: its own file, with its own hooks, registered after this module's (other-devices.php).
 require_once __DIR__ . '/other-devices.php';

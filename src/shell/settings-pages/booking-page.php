@@ -1,7 +1,7 @@
 <?php
 /**
  * Settings > Booking > Booking page, built as nodes (settings-nodes.php): the PHP page prints them, and the
- * browser-drawn page draws the same list. The cards a module adds (the Pro "Online changes" card) arrive as nodes
+ * browser-drawn page draws the same list. The cards a module adds (an add-on's "Online changes" card) arrive as nodes
  * through the mankai_admin_portal_settings_booking_card_nodes filter; their `cps[...]` fields post with the page's
  * form and are saved on mankai_admin_portal_settings_booking_page_saved. What a callback still on the old
  * mankai_admin_portal_settings_booking_cards action prints comes after them, as a server-made piece.
@@ -105,7 +105,7 @@ function mankai_admin_portal_settings_booking_page_nodes() {
 		mankai_admin_portal_settings_booking_after_node( $booking ),
 	);
 	/**
-	 * More cards on the Booking page (the Pro "Online changes" card), as nodes (settings-nodes.php). Their `cps[...]`
+	 * More cards on the Booking page (an add-on's "Online changes" card), as nodes (settings-nodes.php). Their `cps[...]`
 	 * fields post with the page's form; read them on mankai_admin_portal_settings_booking_page_saved.
 	 *
 	 * @param array<int,array<string,mixed>> $cards Nodes, empty without a module.

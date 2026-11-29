@@ -182,7 +182,8 @@
   function emptyTiles(ym) {
     const year = Number(ym.slice(0, 4));
     const month = Number(ym.slice(5, 7)) - 1;
-    const lead = new Date(Date.UTC(year, month, 1)).getUTCDay();
+    const weekStart = (Number(cfg.weekStart) || 0) % 7;
+    const lead = (new Date(Date.UTC(year, month, 1)).getUTCDay() - weekStart + 7) % 7;
     const length = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
     const count = Math.ceil((lead + length) / 7) * 7;
     let html = "";
@@ -190,7 +191,7 @@
       const day = new Date(Date.UTC(year, month, 1 - lead + i));
       const ymd = day.toISOString().slice(0, 10);
       const other = day.getUTCMonth() !== month;
-      const closed = !other && closedDays.indexOf(i % 7) !== -1;
+      const closed = !other && closedDays.indexOf((i + weekStart) % 7) !== -1;
       let cls = "cpm-cal-grid__day";
       if (other) {
         cls += " cpm-cal-grid__day--other-month";

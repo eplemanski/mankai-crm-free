@@ -48,7 +48,7 @@ function mankai_portal_health_status_label( $status ) {
 		case MANKAI_HEALTH_WARN:
 			return __( 'Warn', 'mankai-crm' );
 		default:
-			return __( 'OK', 'mankai-crm' );
+			return _x( 'OK', 'status: a check passed', 'mankai-crm' );
 	}
 }
 
@@ -139,11 +139,15 @@ function mankai_portal_health_refresh_url() {
  */
 function mankai_portal_health_build_report( array $checks, array $summary ) {
 	$lines   = array();
-	$lines[] = 'Mankai CRM - System Health report';
-	$lines[] = 'Generated: ' . gmdate( 'Y-m-d H:i:s' ) . ' UTC';
-	$lines[] = 'Plugin: ' . ( defined( 'MANKAI_PORTAL_VERSION' ) ? MANKAI_PORTAL_VERSION : 'unknown' );
-	$lines[] = 'Site: ' . home_url( '/' );
-	$lines[] = sprintf( 'Overall: %s  (ok %d / warn %d / fail %d)', strtoupper( $summary['overall'] ), $summary['ok'], $summary['warn'], $summary['fail'] );
+	$lines[] = __( 'Mankai CRM - System Health report', 'mankai-crm' );
+	/* translators: %s: date and time in UTC. */
+	$lines[] = sprintf( __( 'Generated: %s UTC', 'mankai-crm' ), gmdate( 'Y-m-d H:i:s' ) );
+	/* translators: %s: plugin version number. */
+	$lines[] = sprintf( __( 'Plugin: %s', 'mankai-crm' ), defined( 'MANKAI_PORTAL_VERSION' ) ? MANKAI_PORTAL_VERSION : __( 'unknown', 'mankai-crm' ) );
+	/* translators: %s: site address. */
+	$lines[] = sprintf( __( 'Site: %s', 'mankai-crm' ), home_url( '/' ) );
+	/* translators: 1: overall status word, 2: number of checks ok, 3: number with warnings, 4: number failed. */
+	$lines[] = sprintf( __( 'Overall: %1$s  (ok %2$d / warn %3$d / fail %4$d)', 'mankai-crm' ), strtoupper( $summary['overall'] ), $summary['ok'], $summary['warn'], $summary['fail'] );
 	$lines[] = str_repeat( '-', 48 );
 
 	$groups = mankai_portal_health_group_labels();
@@ -373,6 +377,22 @@ function mankai_portal_admin_register_system_health_shell_command_bar( array $ar
 }
 
 /**
+ * The data assets/js/system-health.js reads (the connection test's address, nonce and words).
+ *
+ * @return array<string, string>
+ */
+function mankai_portal_system_health_conn_data() {
+	return array(
+		'url'           => admin_url( 'admin-ajax.php' ),
+		'nonce'         => wp_create_nonce( 'mankai_portal_health_test' ),
+		'ok'            => _x( 'OK', 'status: a check passed', 'mankai-crm' ),
+		'fail'          => __( 'Fail', 'mankai-crm' ),
+		'requestFailed' => __( 'Request failed.', 'mankai-crm' ),
+		'networkError'  => __( 'Network error.', 'mankai-crm' ),
+	);
+}
+
+/**
  * Render the System Health portal page (route: system-health).
  *
  * Echoes the page body; the portal shell wraps it.
@@ -492,12 +512,7 @@ function mankai_portal_admin_system_health_page() {
 	// Live connectivity tests (button-gated; no calls on page load) and copy-to-clipboard.
 	$health_globals = array();
 	if ( ! empty( $testable ) ) {
-		$health_globals['cpSysHealthConn'] = array(
-			'url'   => admin_url( 'admin-ajax.php' ),
-			'nonce' => wp_create_nonce( 'mankai_portal_health_test' ),
-			'ok'    => __( 'OK', 'mankai-crm' ),
-			'fail'  => __( 'Fail', 'mankai-crm' ),
-		);
+		$health_globals['mankaiSysHealthConn'] = mankai_portal_system_health_conn_data();
 	}
 	mankai_portal_print_script_file( 'mankai-system-health', 'assets/js/system-health.js', $health_globals );
 

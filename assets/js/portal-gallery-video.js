@@ -1,10 +1,10 @@
 (function() {
   "use strict";
-  if (window.cpGalleryVideoBooted) {
+  if (window.mankaiGalleryVideoBooted) {
     return;
   }
-  window.cpGalleryVideoBooted = true;
-  const T = window.cpGalleryVideo && window.cpGalleryVideo.i18n || {};
+  window.mankaiGalleryVideoBooted = true;
+  const T = window.mankaiGalleryVideo && window.mankaiGalleryVideo.i18n || {};
   const PLAY = '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.92-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z" fill="currentColor"/></svg>';
   const DOWNLOAD = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>';
   let ui = null;
@@ -194,7 +194,7 @@
       target.click();
     }
   });
-  if (window.cpGallery) {
-    window.cpGallery.media = media;
+  if (window.mankaiGallery) {
+    window.mankaiGallery.media = media;
   }
 })();

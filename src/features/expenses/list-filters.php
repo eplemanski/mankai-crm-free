@@ -95,6 +95,25 @@ function mankai_portal_admin_expenses_date_filter_args( array $fa ) {
 }
 
 /**
+ * Names for the category slugs that an import, the quote conversion or an extension commonly stores beyond the
+ * form's own list, so such an expense reads in the reader's language instead of its slug as English words.
+ *
+ * @return array<string,string> Slug (underscores) => label.
+ */
+function mankai_portal_admin_expenses_other_category_labels() {
+	return array(
+		'products'         => __( 'Products', 'mankai-crm' ),
+		'supplies'         => __( 'Supplies', 'mankai-crm' ),
+		'insurance'        => __( 'Insurance', 'mankai-crm' ),
+		'quote_conversion' => __( 'Quote conversion', 'mankai-crm' ),
+		'equipment'        => __( 'Equipment', 'mankai-crm' ),
+		'marketing'        => __( 'Marketing', 'mankai-crm' ),
+		'education'        => __( 'Education', 'mankai-crm' ),
+		'rent'             => __( 'Rent', 'mankai-crm' ),
+	);
+}
+
+/**
  * A category's name as the list, its filter, an expense's details, the form and the phone app say it: its label,
  * or its slug as words (sentence case, like the labels: "Quote conversion") for a category that has none (one an
  * import or an extension added).
@@ -108,6 +127,11 @@ function mankai_portal_admin_expenses_category_label( $slug, $labels = null ) {
 	$labels = is_array( $labels ) ? $labels : mankai_portal_admin_expenses_category_labels();
 	if ( isset( $labels[ $slug ] ) ) {
 		return (string) $labels[ $slug ];
+	}
+	$known = mankai_portal_admin_expenses_other_category_labels();
+	$under = str_replace( '-', '_', $slug );
+	if ( isset( $known[ $under ] ) ) {
+		return $known[ $under ];
 	}
 	$pretty = str_replace( array( '-', '_' ), ' ', $slug );
 	return function_exists( 'mb_strtoupper' ) ? mb_strtoupper( mb_substr( $pretty, 0, 1, 'UTF-8' ), 'UTF-8' ) . mb_substr( $pretty, 1, null, 'UTF-8' ) : ucfirst( $pretty );

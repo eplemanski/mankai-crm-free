@@ -2,12 +2,13 @@
  * The details drawer's insides for one person, as the PHP pane script draws them (cp-clients-hub.js,
  * renderPane()): the name, avatar, email and phone lines, the type pill, the footer (Open messages,
  * WP profile and Reset password for an account, Give portal access for a lead, Edit), and the body
- * (Client value, Notes, Session history). Then it announces the person with the mankai:client-pane
+ * (Client value, Notes, Tags, Session history, AI assistants). Then it announces the person with the mankai:client-pane
  * event, as the PHP pane does, for the personal-data tools (client-privacy.js), which add their
  * Actions menu and section.
  */
 import { h, svg, replaceKids } from '../../shell/dom.js';
 import { avatar } from '../../kit/avatar.js';
+import { optionSections } from './options.js';
 
 const LINE = {
 	viewBox: '0 0 24 24',
@@ -238,7 +239,29 @@ function footParts( p, t ) {
 }
 
 /**
- * The body: Client value, Notes, Session history.
+ * A lead's language (the one its form was shown in, or staff chose), by its name in the picker's list.
+ *
+ * @param {Object}   p The person.
+ * @param {Function} t Words.
+ * @return {HTMLElement|null} The section, none for an account.
+ */
+function languageSection( p, t ) {
+	const list = p.languages || [];
+	if ( 'lead' !== p.kind || ! list.length ) {
+		return null;
+	}
+	const pair = list.find( ( item ) => item[ 0 ] === ( p.language || '' ) );
+	return h(
+		'section',
+		{ class: 'cp-cl-sec cp-cl-sec--language' },
+		h( 'h3', null, t( 'language' ) ),
+		h( 'p', { class: 'cp-cl-box' }, pair ? pair[ 1 ] : p.language )
+	);
+}
+
+/**
+ * The body: Client value, Notes, a lead's Language, Tags, Session history, AI assistants (an account's own options,
+ * options.js).
  *
  * @param {Object}   p The person.
  * @param {Function} t Words.
@@ -246,6 +269,7 @@ function footParts( p, t ) {
  */
 function bodySections( p, t ) {
 	const notes = '' !== String( p.notes || '' ).trim() ? p.notes : '';
+	const options = optionSections( p, t );
 	return [
 		h(
 			'section',
@@ -274,12 +298,15 @@ function bodySections( p, t ) {
 				notes || t( 'none_notes' )
 			)
 		),
+		languageSection( p, t ),
+		options.tags,
 		h(
 			'section',
 			{ class: 'cp-cl-sec cp-cl-sec--sessions' },
 			h( 'h3', null, t( 'sessions' ) ),
 			sessionLines( p.sessions, t )
 		),
+		options.ai,
 	];
 }
 

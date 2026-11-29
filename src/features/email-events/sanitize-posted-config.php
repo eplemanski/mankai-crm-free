@@ -76,7 +76,7 @@ function mankai_portal_email_events_with_event_fields( array $config, $event_key
 }
 
 /**
- * Where a save takes an email's fields from: the saved row, or, with the Pro email customizer, the posted one.
+ * Where a save takes an email's fields from: the saved row, or, with the add-on email customizer, the posted one.
  * Free code never accepts posted subject, body, button or sender fields by itself.
  *
  * @param array<string, mixed> $existing The saved row (or the default one).
@@ -86,7 +86,7 @@ function mankai_portal_email_events_with_event_fields( array $config, $event_key
  */
 function mankai_portal_email_events_posted_event_source( array $existing, array $posted, $scope ) {
 	/**
-	 * The row an email's fields are taken from on a save. The Pro email customizer returns the posted row.
+	 * The row an email's fields are taken from on a save. The add-on email customizer returns the posted row.
 	 *
 	 * @param array<string, mixed> $existing The saved row (or the default one).
 	 * @param array<string, mixed> $posted   The posted row.
@@ -123,7 +123,7 @@ function mankai_portal_email_events_sanitize_posted_events( array $config, array
 		// Above the branches on purpose: it has to survive a post that carries
 		// no `events` at all, which is what the plain settings form sends.
 		// Carried forward untouched; the builder is the only thing that writes
-		// it, through mankai_portal_email_layout_event_save() (src/pro/email-customizer/layout-authoring.php).
+		// it, through mankai_portal_email_layout_event_save().
 		if ( isset( $ex['layout'] ) && is_array( $ex['layout'] ) ) {
 			$config['events'][ $event_key ]['layout'] = $ex['layout'];
 		}

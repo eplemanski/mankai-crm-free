@@ -401,7 +401,7 @@ function mankai_gallery_upload_append( $dir, $offset, $chunk_path, $total ) {
 function mankai_gallery_upload_ajax_chunk() {
 	$req    = mankai_gallery_upload_request( true );
 	$offset = absint( wp_unslash( $_POST['offset'] ?? 0 ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in mankai_gallery_upload_request().
-	$chunk  = isset( $_FILES['chunk'] ) && is_array( $_FILES['chunk'] ) ? $_FILES['chunk'] : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- checked in mankai_gallery_upload_request(); only the temporary path is used, after is_uploaded_file().
+	$chunk  = mankai_request_file( 'chunk' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in mankai_gallery_upload_request(); the path is confirmed by mankai_gallery_upload_is_http_upload() below.
 	$tmp    = (string) ( $chunk['tmp_name'] ?? '' );
 	if ( 0 !== (int) ( $chunk['error'] ?? 4 ) || ! mankai_gallery_upload_is_http_upload( $tmp ) ) {
 		mankai_gallery_upload_fail( 'chunk_failed', __( 'A piece of the file didn’t arrive.', 'mankai-crm' ), 400 );

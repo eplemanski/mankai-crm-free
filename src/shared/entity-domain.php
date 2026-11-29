@@ -60,7 +60,7 @@ function mankai_portal_admin_print_session_booking_reminder_script() {
 		'mankai-session-booking-reminders',
 		'assets/js/session-booking-reminders.js',
 		array(
-			'cpSessionReminders' => array(
+			'mankaiSessionReminders' => array(
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'i18n'    => array(
 					'copiedTitle' => __( 'Copied', 'mankai-crm' ),

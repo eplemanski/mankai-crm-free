@@ -95,6 +95,8 @@ function mankai_portal_admin_workflows_known_query( $tab, $search, $enabled, $is
  * @return array{id:string,title:string,description:string,type:string,trigger:string,steps:string,enabled:bool,last:string,runs:int,errors:int,issues:string,open_url:string}
  */
 function mankai_portal_admin_workflows_row_parts( $wf, $is_system_tab, $wf_run_stats ) {
+	require_once __DIR__ . '/stock-text.php';
+	$wf            = mankai_portal_wf_follow_stock( (array) $wf );
 	$act_count     = count( $wf['actions'] ?? array() );
 	$trigger_key   = $wf['trigger']['type'] ?? '';
 	$default_trig  = $is_system_tab ? __( 'Email Event', 'mankai-crm' ) : __( 'Manual', 'mankai-crm' );
@@ -111,9 +113,10 @@ function mankai_portal_admin_workflows_row_parts( $wf, $is_system_tab, $wf_run_s
 		'description' => ! empty( $wf['description'] ) ? (string) $wf['description'] : '',
 		'type'        => $is_system_tab ? __( 'System', 'mankai-crm' ) : __( 'Custom', 'mankai-crm' ),
 		'trigger'     => (string) $trigger_label,
-		'steps'       => $act_count . ' ' . _n( 'action', 'actions', $act_count, 'mankai-crm' ),
+		/* translators: %d: number of actions */
+		'steps'       => sprintf( _n( '%d action', '%d actions', $act_count, 'mankai-crm' ), $act_count ),
 		'enabled'     => ! empty( $wf['enabled'] ),
-		'last'        => $last_ts > 0 ? (string) date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $last_ts ) : '',
+		'last'        => $last_ts > 0 ? mankai_portal_client_date( 'long', $last_ts ) . ' ' . mankai_portal_client_date( 'time', $last_ts ) : '',
 		'runs'        => (int) ( $st['runs'] ?? 0 ),
 		'errors'      => $err_count,
 		/* translators: %d: failed step count */

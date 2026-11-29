@@ -1,11 +1,11 @@
-if (!window.cpSettingsBooted && window.cpSettings) {
-  window.cpSettingsBooted = true;
+if (!window.mankaiSettingsBooted && window.mankaiSettings) {
+  window.mankaiSettingsBooted = true;
   (function() {
-    const data = window.cpSettings;
+    const data = window.mankaiSettings;
     const i18n = data.i18n || {};
     function pickImage(title, done) {
-      if (window.cpMediaPicker && typeof window.cpMediaPicker.open === "function") {
-        window.cpMediaPicker.open({
+      if (window.mankaiMediaPicker && typeof window.mankaiMediaPicker.open === "function") {
+        window.mankaiMediaPicker.open({
           title,
           multiple: false,
           type: "image",
@@ -36,7 +36,7 @@ if (!window.cpSettingsBooted && window.cpSettings) {
       });
       frame.open();
     }
-    window.cpSettingsPickImage = pickImage;
+    window.mankaiSettingsPickImage = pickImage;
     function copyText(text, btn) {
       const label = btn.getAttribute("data-cps-copy-label") || "";
       const copied = btn.getAttribute("data-cps-copied-label") || "";
@@ -251,8 +251,8 @@ if (!window.cpSettingsBooted && window.cpSettings) {
         if (wmRemove) {
           wmRemove.hidden = !id;
         }
-        if (typeof window.cpSettingsSetWmMarkUrl === "function") {
-          window.cpSettingsSetWmMarkUrl(mark || "");
+        if (typeof window.mankaiSettingsSetWmMarkUrl === "function") {
+          window.mankaiSettingsSetWmMarkUrl(mark || "");
         }
       }
       if (wmPick && wmId && wmThumb) {
@@ -277,8 +277,8 @@ if (!window.cpSettingsBooted && window.cpSettings) {
     }
     function bindLoginLogo() {
       function syncLoginPreview() {
-        if (typeof window.cpsLoginPreviewSync === "function") {
-          window.cpsLoginPreviewSync();
+        if (typeof window.mankaiSettingsLoginPreviewSync === "function") {
+          window.mankaiSettingsLoginPreviewSync();
         }
       }
       const loginLogoBtn = document.getElementById(
@@ -504,7 +504,7 @@ if (!window.cpSettingsBooted && window.cpSettings) {
         offs.splice(0).forEach((off) => off());
       };
     }
-    (window.cpPageScripts = window.cpPageScripts || {}).settings = startPage;
+    (window.mankaiPageScripts = window.mankaiPageScripts || {}).settings = startPage;
     startPage();
   })();
 }

@@ -1447,8 +1447,7 @@ function mankai_conv_card_view_model( array $card, $audience = 'client' ) {
 	if ( $open && '' !== $due ) {
 		$ts = strtotime( $due . ' UTC' );
 		if ( $ts ) {
-			$fmt       = function_exists( 'get_option' ) ? (string) get_option( 'date_format', 'M j, Y' ) : 'M j, Y';
-			$due_label = function_exists( 'wp_date' ) ? (string) wp_date( $fmt, $ts ) : gmdate( $fmt, $ts );
+			$due_label = mankai_portal_client_date( 'long', $ts );
 		}
 	}
 	if ( $open && '' === $due_label && mankai_conv_card_is_pay_action( $action_type ) ) {
@@ -1479,14 +1478,14 @@ function mankai_conv_card_view_model( array $card, $audience = 'client' ) {
 		'state_label'  => mankai_conv_card_state_label( $state, $action_type ),
 		'title'        => sanitize_text_field( (string) ( $card['title'] ?? '' ) ),
 		'body'         => sanitize_text_field( (string) ( $card['body'] ?? '' ) ),
-		'cta_label'    => $open ? mankai_conv_card_cta_label( $card ) : '',
+		'cta_label'    => $open ? ( 'client' === $audience && 'approve_quote' === $action_type ? __( 'Open quote', 'mankai-crm' ) : mankai_conv_card_cta_label( $card ) ) : '',
 		'cta_url'      => $cta_url,
 		'login_url'    => $login,
 		'due_at'       => $due,
 		'due_label'    => $due_label,
 		'open'         => $open,
 		'needs_login'  => $needs_login,
-		'can_act'      => $open && ! $needs_login && 'client' === $audience && in_array( $action_type, array( 'approve_quote', 'custom' ), true ),
+		'can_act'      => $open && ! $needs_login && 'client' === $audience && 'custom' === $action_type,
 		'is_pay'       => false,
 		'kind'         => '',
 		'heading'      => '',
@@ -1526,7 +1525,7 @@ function mankai_conv_card_kind_meta( $action_type, $open = true ) {
 		'approve_quote'          => array(
 			'kind'        => 'quote',
 			'brand_label' => __( 'Needs your approval', 'mankai-crm' ),
-			'done_label'  => __( 'Quote', 'mankai-crm' ),
+			'done_label'  => _x( 'Quote', 'price quote document', 'mankai-crm' ),
 		),
 		'complete_questionnaire' => array(
 			'kind'        => 'form',
@@ -1701,7 +1700,9 @@ function mankai_conv_card_act( $card_id, $user_id = 0 ) {
 		return $result;
 	}
 
-	if ( 'approve_quote' === $type ) {
+	// The card shows no price: only staff approve through it. A client is sent below to the quote page
+	// (its CTA), sees the current figures and accepts there, where a stale page is refused.
+	if ( 'approve_quote' === $type && function_exists( 'mankai_conv_user_is_staff' ) && mankai_conv_user_is_staff() ) {
 		$quote_id = absint( $card['object_id'] ?? 0 );
 		if ( ! $quote_id || ! function_exists( 'mankai_quote_approve' ) || ! function_exists( 'mankai_quote_get' ) ) {
 			$result['error'] = __( 'Quotes are not available right now.', 'mankai-crm' );
@@ -1710,12 +1711,6 @@ function mankai_conv_card_act( $card_id, $user_id = 0 ) {
 		$quote = mankai_quote_get( $quote_id );
 		if ( ! is_array( $quote ) ) {
 			$result['error'] = __( 'We could not find that quote.', 'mankai-crm' );
-			return $result;
-		}
-		$owner = absint( $quote['client_user_id'] ?? 0 );
-		$staff = mankai_conv_user_is_staff();
-		if ( ! $staff && ( ! $user_id || ! $owner || $user_id !== $owner ) ) {
-			$result['error'] = __( 'You are not allowed to approve this quote.', 'mankai-crm' );
 			return $result;
 		}
 		$approved = mankai_quote_approve( $quote_id );

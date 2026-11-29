@@ -105,7 +105,7 @@ function mankai_portal_session_staff_should_email_booking_confirmation( string $
 		return true;
 	}
 	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Same request as an already-nonce-checked create handler.
-	$post = $_POST;
+	$post = wp_slash( mankai_request_post_all( array( 'url' => array( 'cp_mkportal_return_url' ) ) ) ); // Slashed, as the reads below unslash each field.
 	if ( 'calendar_quick' === $source ) {
 		$raw = isset( $post['send_booking_confirmation'] )
 			? sanitize_text_field( wp_unslash( $post['send_booking_confirmation'] ) )

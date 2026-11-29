@@ -243,7 +243,7 @@ function mankai_portal_gallery_expiry_label( $date, $long = false ) {
 	// Noon, so the date reads the same in any format call whatever the DST.
 	$ts = DateTimeImmutable::createFromFormat( '!Y-m-d H:i', $date . ' 12:00', wp_timezone() )->getTimestamp();
 	if ( $long ) {
-		return wp_date( 'F j, Y', $ts );
+		return mankai_portal_client_date( 'long', $ts );
 	}
-	return wp_date( wp_date( 'Y', $ts ) === wp_date( 'Y' ) ? 'M j' : 'M j, Y', $ts );
+	return mankai_portal_client_date( wp_date( 'Y', $ts ) === wp_date( 'Y' ) ? 'short' : 'short_year', $ts );
 }

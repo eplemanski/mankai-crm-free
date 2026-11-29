@@ -74,7 +74,7 @@ function mankai_portal_admin_workflows_render_custom_view( array $workflow, $bac
 	$parts = mankai_portal_admin_workflows_custom_view_parts( $workflow );
 	$title = $parts['title'];
 
-	mankai_portal_workflows_queue_builder_shell_bar( $back_url, $title, mankai_portal_workflows_readonly_shell_actions_html( __( 'Custom workflow (view only)', 'mankai-crm' ) ), $title, $title );
+	mankai_portal_workflows_queue_builder_shell_bar( $back_url, $title, mankai_portal_workflows_readonly_shell_actions_html( __( 'Written with the workflow builder', 'mankai-crm' ), false ), $title, $title );
 	?>
 	<div class="wrap admin-page-layout cp-admin-wrap cp-wf-wrap cp-wf-system-view cp-wf-custom-view">
 		<div class="crm-empty crm-empty--ap-list cp-wf-empty--in-card" role="status">

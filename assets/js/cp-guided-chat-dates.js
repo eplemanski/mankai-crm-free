@@ -1,6 +1,6 @@
 (function() {
   "use strict";
-  const PARTS = window.cpGuidedChatParts = window.cpGuidedChatParts || {};
+  const PARTS = window.mankaiGuidedChatParts = window.mankaiGuidedChatParts || {};
   const ICON_PREV = "m15 6-6 6 6 6";
   const ICON_NEXT = "m9 6 6 6-6 6";
   const SUNDAY = "2023-01-0";

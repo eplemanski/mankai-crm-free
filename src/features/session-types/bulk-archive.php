@@ -39,7 +39,7 @@ function mankai_session_types_list_select_bar_args() {
 		'done_one'     => __( '%d session type archived.', 'mankai-crm' ),
 		/* translators: %d: how many session types */
 		'done_many'    => __( '%d session types archived.', 'mankai-crm' ),
-		'verb'         => __( 'Archive', 'mankai-crm' ),
+		'verb'         => _x( 'Archive', 'button: archive it', 'mankai-crm' ),
 		'undo'         => true,
 	);
 }

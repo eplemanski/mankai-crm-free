@@ -226,7 +226,7 @@ function mankai_gchat_blocks_hours() {
 		$items[] = array(
 			'label' => $day['label'],
 			/* translators: 1: opening time, 2: closing time. */
-			'value' => sprintf( __( '%1$s to %2$s', 'mankai-crm' ), $day['start'], $day['end'] ),
+			'value' => sprintf( _x( '%1$s to %2$s', 'a range from a start to an end', 'mankai-crm' ), $day['start'], $day['end'] ),
 		);
 	}
 	return array(
@@ -308,7 +308,7 @@ function mankai_gchat_sign_in_links() {
 	if ( function_exists( 'mankai_portal_login_codes_enabled' ) && mankai_portal_login_codes_enabled() ) {
 		$links[] = array(
 			'label'   => __( 'Email me a sign-in code', 'mankai-crm' ),
-			'url'     => add_query_arg( 'action', 'cp-code', wp_login_url( $portal ) ),
+			'url'     => add_query_arg( 'action', 'mankai-code', wp_login_url( $portal ) ),
 			'primary' => false,
 		);
 	}

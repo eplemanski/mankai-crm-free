@@ -42,6 +42,12 @@ const MANKAI_GALLERY_FIT_WIDTHS = array( 360, 480, 640, 800, 1000, 1280 );
 const MANKAI_GALLERY_FIT_QUALITY = 78;
 
 /**
+ * What a paced tile shows until its picture is asked for (mankai_gallery_tile_img_paced()): a transparent 1 by 1 GIF.
+ * The tile keeps its shape from its width and height, and no request is made for it.
+ */
+const MANKAI_GALLERY_TILE_PLACEHOLDER = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
+/**
  * Whether a variant is a preview (never the original): the thumbnail, the 1600 px preview, or a
  * fit preview in between.
  *
@@ -104,19 +110,51 @@ function mankai_gallery_fit_clean_path( $preview, $width ) {
 	if ( ! is_array( $size ) || (int) $size[0] <= $width || (int) $size[1] < 1 ) {
 		return $preview;
 	}
-	$fit = dirname( $preview ) . '/fit-' . $width . '.jpg';
-	if ( is_file( $fit ) && filemtime( $fit ) >= filemtime( $preview ) ) {
-		return $fit;
-	}
+	$fit   = dirname( $preview ) . '/fit-' . $width . '.jpg';
+	$ready = static function () use ( $fit, $preview ) {
+		clearstatcache( true, $fit );
+		return is_file( $fit ) && filemtime( $fit ) >= filemtime( $preview );
+	};
 	// The long edge that makes it $width wide: the resizer fits a long edge.
-	$edge = (int) ceil( $width * max( (int) $size[0], (int) $size[1] ) / (int) $size[0] );
-	$part = dirname( $preview ) . '/.part-' . uniqid( '', true ) . '-fit.jpg';
-	// phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename, WordPress.PHP.NoSilencedErrors.Discouraged -- same-folder move of the file just written, so no request reads half a file; it fails quietly when another request got there first.
-	if ( ! mankai_gallery_ingest_resize_to_jpeg( $preview, $part, $edge, MANKAI_GALLERY_FIT_QUALITY ) || ! @rename( $part, $fit ) ) {
-		wp_delete_file( $part );
-		return is_file( $fit ) ? $fit : $preview;
+	$edge  = (int) ceil( $width * max( (int) $size[0], (int) $size[1] ) / (int) $size[0] );
+	$build = static function () use ( $fit, $preview, $edge ) {
+		$part = dirname( $preview ) . '/.part-' . uniqid( '', true ) . '-fit.jpg';
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename, WordPress.PHP.NoSilencedErrors.Discouraged -- same-folder move of the file just written, so no request reads half a file.
+		if ( ! mankai_gallery_ingest_resize_to_jpeg( $preview, $part, $edge, MANKAI_GALLERY_FIT_QUALITY ) || ! @rename( $part, $fit ) ) {
+			wp_delete_file( $part );
+		}
+	};
+	mankai_gallery_build_once( dirname( $preview ), $ready, $build );
+	return is_file( $fit ) ? $fit : $preview;
+}
+
+/**
+ * Make one of a photo's files that is missing, one request at a time per photo. A request that finds another one
+ * making a file in the same photo's folder waits for it, then looks again and uses what it made instead of making the
+ * same file a second time; the background job (preview-warm.php) takes the same turn. Where the server can't lock a
+ * file, the file is made without waiting, as before.
+ *
+ * @param string   $dir   The photo's folder.
+ * @param callable $ready () => bool: whether the file is there and current.
+ * @param callable $build () => void: makes it.
+ * @return void
+ */
+function mankai_gallery_build_once( $dir, callable $ready, callable $build ) {
+	if ( $ready() ) {
+		return;
 	}
-	return $fit;
+	// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen, WordPress.PHP.NoSilencedErrors.Discouraged -- a lock file beside the photo's own files, never read or written; false where the folder can't take one.
+	$lock = @fopen( rtrim( (string) $dir, '/' ) . '/.build.lock', 'c' );
+	$held = $lock && flock( $lock, LOCK_EX );
+	if ( ! $ready() ) {
+		$build();
+	}
+	if ( $held ) {
+		flock( $lock, LOCK_UN );
+	}
+	if ( $lock ) {
+		fclose( $lock ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- the lock file opened above.
+	}
 }
 
 /**
@@ -273,22 +311,41 @@ function mankai_gallery_tile_sizes( $grid, $scale = 1.0 ) {
 }
 
 /**
- * The srcset and sizes attributes for a tile's picture, ready to print inside the img tag (with a
- * leading space); '' when the tile has only its one address.
+ * A client tile's picture, paced: a transparent placeholder as its src, and the thumbnail, srcset and sizes kept in
+ * data attributes until assets/js/portal-gallery-pace.js moves them into place, a few tiles at a time, nearest the
+ * screen first. Left to the browser, the first open of a 56-photo gallery asked for 34 pictures at once on a 1440
+ * screen and 50 on a phone (crm-tester, 2026-11-25), each one a PHP request; on shared hosting that outruns the PHP
+ * workers, and a host may block the visitor's address for it (a 114-photo gallery, 2026-11-15).
  *
- * @param array{thumb?:string,fit?:string,view?:string} $urls    Signed addresses for this viewer.
+ * @param string                                        $thumb   The thumbnail's signed address.
+ * @param array{thumb?:string,fit?:string,view?:string} $urls    Signed addresses, as for mankai_gallery_tile_srcset().
  * @param int                                           $photo_w The photo's width (0 when not known).
  * @param int                                           $photo_h The photo's height (0 when not known).
  * @param string                                        $grid    client|editor.
- * @param float                                         $scale   See mankai_gallery_tile_sizes().
- * @return string
+ * @return string Attributes for the img tag, each with a leading space.
  */
-function mankai_gallery_tile_img_attrs( array $urls, $photo_w, $photo_h, $grid = 'client', $scale = 1.0 ) {
+function mankai_gallery_tile_img_paced( $thumb, array $urls, $photo_w, $photo_h, $grid = 'client' ) {
+	$out    = ' src="' . esc_attr( MANKAI_GALLERY_TILE_PLACEHOLDER ) . '" data-cp-src="' . esc_url( (string) $thumb ) . '"';
 	$srcset = mankai_gallery_tile_srcset( $urls, $photo_w, $photo_h );
-	if ( '' === $srcset ) {
-		return '';
+	if ( '' !== $srcset ) {
+		$out .= ' data-cp-srcset="' . esc_attr( $srcset ) . '" data-cp-sizes="' . esc_attr( mankai_gallery_tile_sizes( $grid ) ) . '"';
 	}
-	return ' srcset="' . esc_attr( $srcset ) . '" sizes="' . esc_attr( mankai_gallery_tile_sizes( $grid, $scale ) ) . '"';
+	return $out;
+}
+
+/**
+ * Queue the script that gives a client gallery's tiles their pictures a few at a time
+ * (assets/js/portal-gallery-pace.js; see mankai_gallery_tile_img_paced()).
+ *
+ * @return void
+ */
+function mankai_gallery_tile_pace_enqueue() {
+	if ( ! defined( 'MANKAI_PORTAL_URL' ) || wp_script_is( 'mankai-portal-gallery-pace', 'enqueued' ) ) {
+		return;
+	}
+	$rel = 'assets/js/portal-gallery-pace.js';
+	$ver = function_exists( 'mankai_portal_get_asset_version' ) ? mankai_portal_get_asset_version( $rel, MANKAI_PORTAL_VERSION ) : MANKAI_PORTAL_VERSION;
+	wp_enqueue_script( 'mankai-portal-gallery-pace', trailingslashit( MANKAI_PORTAL_URL ) . $rel, array(), $ver, true );
 }
 
 /**

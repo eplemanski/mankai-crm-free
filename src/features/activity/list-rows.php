@@ -80,7 +80,7 @@ function mankai_portal_activity_list_day_text( array $row ) {
 	if ( wp_date( 'Y-m-d', time() - DAY_IN_SECONDS ) === $day ) {
 		return __( 'Yesterday', 'mankai-crm' );
 	}
-	return $stamp > 0 ? (string) wp_date( __( 'M j, Y', 'mankai-crm' ), $stamp ) : '';
+	return $stamp > 0 ? mankai_portal_client_date( 'short_year', $stamp ) : '';
 }
 
 /**

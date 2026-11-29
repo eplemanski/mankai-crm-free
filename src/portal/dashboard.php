@@ -50,7 +50,7 @@ function mankai_portal_dashboard_session_card_fields( array $card, $session_id, 
 		$due = sprintf(
 			/* translators: %s: due date */
 			__( 'Due %s', 'mankai-crm' ),
-			wp_date( 'M j', $due_ts )
+			mankai_portal_client_date( 'short', $due_ts )
 		);
 	}
 
@@ -153,7 +153,7 @@ function mankai_portal_build_attention_items( $user_id ) {
 	$is_photo = true;
 	$sess_cpt = defined( 'MANKAI_PORTAL_SESSION_CPT' ) ? MANKAI_PORTAL_SESSION_CPT : 'mankai_crm_session';
 
-	$galleries_url = function_exists( 'mankai_portal_get_galleries_list_url' ) ? mankai_portal_get_galleries_list_url() : '';
+	$galleries_url = function_exists( 'mankai_portal_get_overview_url' ) ? mankai_portal_get_overview_url() : '';
 	$icons         = mankai_portal_attention_icons();
 	$seen_fp       = array();
 

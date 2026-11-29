@@ -3,7 +3,7 @@
  * Every word the Today's Tasks deck script shows, in the viewer's language.
  *
  * The deck's scripts (assets/js/todays-tasks-deck*.js) have no strings of their own: they ask for a key and the
- * page hands them this array as window.cpTasksDeckText. `%d` and `%s` (or `%1$d`, `%2$s` when a
+ * page hands them this array as window.mankaiTasksDeckText. `%d` and `%s` (or `%1$d`, `%2$s` when a
  * string takes two) are filled in by the script. The items' own text (titles, buttons, the words of a confirm)
  * is made by the server and arrives with the items.
  *

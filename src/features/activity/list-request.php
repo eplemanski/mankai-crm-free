@@ -120,7 +120,7 @@ function mankai_portal_activity_list_filters( array $src ) {
  */
 function mankai_portal_activity_list_request() {
 	// Read-only view of the list (a search, filters and a page); nothing is changed, so no nonce.
-	$src = isset( $_GET ) ? wp_unslash( $_GET ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- every value is checked by mankai_portal_activity_list_filters().
+	$src = wp_unslash( mankai_request_get_source() ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only display state from the address.
 	return mankai_portal_activity_list_filters( (array) $src );
 }
 

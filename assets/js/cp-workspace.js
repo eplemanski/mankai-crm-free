@@ -1,13 +1,13 @@
 (function() {
   "use strict";
-  const boot = window.cpWorkspaceBoot || null;
+  const boot = window.mankaiWorkspaceBoot || null;
   const root = document.getElementById("cp-ws");
   if (!boot || !root) {
     return;
   }
-  let readyShim = window.__cpWsReadyShim;
+  let readyShim = window.__mankaiWsReadyShim;
   if (!readyShim || typeof readyShim !== "object") {
-    readyShim = window.__cpWsReadyShim = { depth: 0, pending: 0 };
+    readyShim = window.__mankaiWsReadyShim = { depth: 0, pending: 0 };
     const origDocAdd = document.addEventListener.bind(document);
     const origWinAdd = window.addEventListener.bind(window);
     let domReadyFired = document.readyState === "interactive" || document.readyState === "complete";
@@ -42,7 +42,7 @@
     };
   }
   function cpWsFragmentScopeActive() {
-    const s = window.__cpWsReadyShim;
+    const s = window.__mankaiWsReadyShim;
     return !!s && typeof s === "object" && (s.depth > 0 || s.pending > 0);
   }
   function cpWsFragmentError(e) {
@@ -54,7 +54,7 @@
     }
   }
   function runFragmentScope(fn) {
-    const s = window.__cpWsReadyShim;
+    const s = window.__mankaiWsReadyShim;
     const scoped = !!s && typeof s === "object";
     if (scoped) {
       s.depth++;
@@ -69,7 +69,7 @@
   }
   function runFragmentScript(spec, place) {
     const s = document.createElement("script");
-    const shim = window.__cpWsReadyShim;
+    const shim = window.__mankaiWsReadyShim;
     let held = false;
     if (spec.src) {
       if (shim && typeof shim === "object") {
@@ -293,7 +293,7 @@
     window.history.replaceState(historyState(), "", buildUrl());
   }
   function confirmDiscard() {
-    const guard = window.cpPortalUnsavedGuard;
+    const guard = window.mankaiPortalUnsavedGuard;
     return guard.confirmLeave(document.getElementById("cp-sv-side-panel")).then(function(ok) {
       if (!ok || !dirty) {
         return ok;
@@ -353,8 +353,8 @@
     if (paneLoaderSvgHtml) {
       return paneLoaderSvgHtml;
     }
-    if (window.cpMankaiLoader && window.cpMankaiLoader.logo) {
-      paneLoaderSvgHtml = window.cpMankaiLoader.logo();
+    if (window.mankaiLoaderApi && window.mankaiLoaderApi.logo) {
+      paneLoaderSvgHtml = window.mankaiLoaderApi.logo();
     }
     return paneLoaderSvgHtml;
   }
@@ -529,7 +529,12 @@
       if (editTitle) {
         setChromeTitle(editTitle.textContent || "");
       } else if (opts.title) {
-        setChromeTitle("Editing: " + opts.title);
+        setChromeTitle(
+          (i18n.editingTitle || "Editing: %s").replace(
+            "%s",
+            opts.title
+          )
+        );
       }
       if (hoistControls) {
         primary.innerHTML = "";
@@ -1539,7 +1544,7 @@
     }
     return null;
   }
-  window.cpSvGetEntityCtx = getEntityCtx;
+  window.mankaiSvGetEntityCtx = getEntityCtx;
   function lockBodyScroll() {
     if (window.matchMedia && window.matchMedia("(min-width: 1025px)").matches) {
       return;
@@ -1567,7 +1572,8 @@
     if (p.title) {
       p.title.textContent = t;
     }
-    p.body.innerHTML = '<div class="cp-sv-side-panel__loading">' + (i18n.loading || "Loading\u2026") + "</div>";
+    p.body.innerHTML = '<div class="cp-sv-side-panel__loading"></div>';
+    p.body.firstChild.textContent = i18n.loading || "Loading\u2026";
     p.panel.classList.add("is-open");
     p.panel.setAttribute("aria-hidden", "false");
     if (p.backdrop) {
@@ -1639,7 +1645,7 @@
     if (p.body) {
       p.body.innerHTML = "";
     }
-    window.cpPortalUnsavedGuard.reset(p.panel);
+    window.mankaiPortalUnsavedGuard.reset(p.panel);
   }
   function cpWsPanelErrorHtml(message, trigger) {
     const esc = function(t) {
@@ -1673,7 +1679,7 @@
         return;
       }
       e.preventDefault();
-      window.cpPortalUnsavedGuard.confirmLeave(panelEls().panel).then(function(ok) {
+      window.mankaiPortalUnsavedGuard.confirmLeave(panelEls().panel).then(function(ok) {
         if (ok) {
           openPanel(key, tr);
         }
@@ -1845,7 +1851,7 @@
       }
       btn.disabled = true;
       const orig = btn.innerHTML;
-      btn.innerHTML = i18n.delivering || "Delivering\u2026";
+      btn.textContent = i18n.delivering || "Delivering\u2026";
       const f = new FormData();
       f.append("action", "mankai_portal_session_deliver_gallery");
       f.append("session_id", sid);
@@ -1943,7 +1949,7 @@
     resetWfPicker();
     wfDone = false;
   }
-  window.cpSvCloseWf = closeWfModal;
+  window.mankaiSvCloseWf = closeWfModal;
   document.addEventListener("click", function(e) {
     const trigger = e.target.closest("[data-cp-wf-trigger]");
     if (!trigger) {
@@ -2184,8 +2190,8 @@
   });
   function wsOpenImagePicker(opts) {
     opts = opts || {};
-    if (window.cpMediaPicker && typeof window.cpMediaPicker.available === "function" && window.cpMediaPicker.available()) {
-      return window.cpMediaPicker.open(opts);
+    if (window.mankaiMediaPicker && typeof window.mankaiMediaPicker.available === "function" && window.mankaiMediaPicker.available()) {
+      return window.mankaiMediaPicker.open(opts);
     }
     if (typeof wp === "undefined" || !wp.media) {
       return false;
@@ -2303,7 +2309,7 @@
       toast(
         "error",
         i18n.error || "Error",
-        "Media picker is not available. Please refresh and try again."
+        i18n.mediaUnavailable || "Media picker is not available. Please refresh and try again."
       );
     }
   });

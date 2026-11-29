@@ -111,6 +111,8 @@ function mankai_portal_activity_type_registry() {
 		'manual_update'                       => array( 'other', 1, 'megaphone', 'zap', 'info' ),
 		'job_retried'                         => array( 'other', 0, 'update', 'zap', 'muted' ),
 		'files_cleaned_out'                   => array( 'other', 1, 'trash', 'zap', 'warn' ),
+		// A change a connected app made through the Mankai API (src/api/run.php).
+		'api_call'                            => array( 'other', 0, 'admin-plugins', 'zap', 'muted' ),
 	) + mankai_portal_activity_retired_types();
 }
 

@@ -1,6 +1,6 @@
 <?php
 /**
- * Settings > Gallery > Uploads: the largest photo, and the Pro video module's Videos card through its hook.
+ * Settings > Gallery > Uploads: the largest photo, and the video add-on's Videos card through its hook.
  * Image protection is gallery-protection.php and gallery-watermark.php; Upselling and Print shipping are
  * gallery-sales.php. All four save in the `gallery` step of settings-save.php, each only when its own fields are
  * on the form.
@@ -88,7 +88,7 @@ function mankai_admin_portal_settings_gallery_uploads_nodes() {
 		),
 	);
 	/**
-	 * More cards on the Uploads page (the Pro Videos card), as nodes. Their fields post with the page's form.
+	 * More cards on the Uploads page (the video add-on's Videos card), as nodes. Their fields post with the page's form.
 	 *
 	 * @param array<int,array<string,mixed>> $cards Nodes, empty without a module.
 	 */

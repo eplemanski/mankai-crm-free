@@ -99,9 +99,8 @@ function mankai_portal_staff_css_bundles_enabled() {
 	if ( get_option( 'mankai_portal_disable_css_bundles' ) ) {
 		return false;
 	}
-	// A release zip ships no assets/css/dist/: the bundles are then built on the site (src/shell/staff-css-runtime-bundles.php).
-	$runtime = function_exists( 'mankai_portal_staff_css_runtime_available' ) && mankai_portal_staff_css_runtime_available();
-	if ( ! mankai_portal_get_staff_css_dist_manifest() && ! $runtime ) {
+	// A release zip ships no assets/css/dist/: its staff pages load the same files one by one.
+	if ( ! mankai_portal_get_staff_css_dist_manifest() ) {
 		return false;
 	}
 	/**
@@ -169,8 +168,8 @@ function mankai_portal_staff_css_will_use_dist_bundles( $route_slug ) {
 }
 
 /**
- * The three bundles of a route with their addresses and versions: the shipped assets/css/dist/ files, or, when the
- * release ships none, the bundles built on the site (mankai_portal_staff_css_runtime_bundles()).
+ * The three bundles of a route with their addresses and versions: the assets/css/dist/ files (the development tree
+ * has them; a release zip ships none).
  *
  * @param string $route_slug Staff route slug.
  * @param string $version    Base cache-buster.
@@ -179,17 +178,7 @@ function mankai_portal_staff_css_will_use_dist_bundles( $route_slug ) {
 function mankai_portal_staff_css_bundle_sources( $route_slug, $version ) {
 	$manifest = mankai_portal_get_staff_css_dist_manifest();
 	if ( ! $manifest ) {
-		$runtime = function_exists( 'mankai_portal_staff_css_runtime_bundles' ) ? mankai_portal_staff_css_runtime_bundles( $route_slug ) : null;
-		if ( null === $runtime ) {
-			return null;
-		}
-		foreach ( $runtime as $handle => $bundle ) {
-			$runtime[ $handle ] = array(
-				'src' => $bundle['src'],
-				'ver' => $version . '.' . $bundle['hash'],
-			);
-		}
-		return $runtime;
+		return null;
 	}
 	$key    = mankai_portal_staff_css_route_key( $route_slug );
 	$routes = ( isset( $manifest['routes'] ) && is_array( $manifest['routes'] ) ) ? $manifest['routes'] : array();
@@ -650,7 +639,7 @@ function mankai_portal_admin_assets( $hook ) {
 		}
 	}
 
-	if ( false === strpos( (string) $hook, 'cp-ledger-portal' ) ) {
+	if ( false === strpos( (string) $hook, 'mankai-crm-menu' ) ) {
 		return;
 	}
 
@@ -793,7 +782,7 @@ add_action( 'admin_head', 'mankai_portal_dialog_fallback_inline_admin', 2 );
 function mankai_portal_dialog_fallback_inline_admin() {
 	$page_slug = sanitize_key( wp_unslash( $_GET['page'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- screen identity.
 	$staff     = function_exists( 'mankai_admin_portal_is_staff_screen' ) && mankai_admin_portal_is_staff_screen();
-	$ledger    = false !== strpos( $page_slug, 'cp-ledger-portal' );
+	$ledger    = false !== strpos( $page_slug, 'mankai-crm-menu' );
 	if ( ! $staff && ! $ledger ) {
 		return;
 	}
@@ -802,13 +791,13 @@ function mankai_portal_dialog_fallback_inline_admin() {
 	}
 }
 
-add_action( 'admin_head', 'mankai_portal_upgrade_no_cache_headers', 1 );
+add_action( 'admin_head', 'mankai_portal_after_update_no_cache_headers', 1 );
 /**
  * Prints no-cache meta tags on staff screens right after an upgrade.
  *
  * @return void
  */
-function mankai_portal_upgrade_no_cache_headers() {
+function mankai_portal_after_update_no_cache_headers() {
 	$remaining = (int) get_transient( 'mankai_portal_just_upgraded' );
 	if ( ! $remaining ) {
 		return;
@@ -816,7 +805,7 @@ function mankai_portal_upgrade_no_cache_headers() {
 	$screen = get_current_screen();
 	if ( ! $screen || ( function_exists( 'mankai_admin_portal_screen_id_is_staff' )
 		? ! mankai_admin_portal_screen_id_is_staff( $screen->id )
-		: false === strpos( (string) $screen->id, 'cp-ledger-portal' ) ) ) {
+		: false === strpos( (string) $screen->id, 'mankai-crm-menu' ) ) ) {
 		return;
 	}
 	echo '<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">' . "\n";

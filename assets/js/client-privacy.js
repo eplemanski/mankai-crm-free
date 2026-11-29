@@ -1,13 +1,13 @@
 (function() {
   "use strict";
-  const cfg = window.cpClientPrivacy || {};
+  const cfg = window.mankaiClientPrivacy || {};
   const i18n = cfg.i18n || {};
   let foot = null;
   let bodyEl = null;
-  if (!cfg.ajaxUrl || window.cpClientPrivacyReady) {
+  if (!cfg.ajaxUrl || window.mankaiClientPrivacyReady) {
     return;
   }
-  window.cpClientPrivacyReady = true;
+  window.mankaiClientPrivacyReady = true;
   const ICON = {
     chevron: '<svg class="cp-bar-icon cp-more-menu__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>',
     export: '<svg class="cp-bar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',

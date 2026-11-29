@@ -58,15 +58,20 @@ function mankai_portal_email_events_studio_event_keys() {
 }
 
 /**
- * The recipient the context names: the studio for a studio notice, then an
- * override, the session's client, the client user, the client email.
+ * The recipient the context names: always the studio for a studio notice (never
+ * a client, even when the context names one, as a workflow's Send email does),
+ * else an override, the session's client, the client user, the client email.
  *
  * @param array<string,mixed> $context Send context, with event_key.
  * @return string|array<string,mixed> Address ('' when none), or a skipped result.
  */
 function mankai_portal_email_events_find_live_recipient( array $context ) {
 	$event_key = sanitize_key( (string) ( $context['event_key'] ?? '' ) );
-	if ( in_array( $event_key, mankai_portal_email_events_studio_event_keys(), true ) && ! is_email( function_exists( 'mankai_portal_studio_email' ) ? mankai_portal_studio_email() : '' ) ) {
+	if ( in_array( $event_key, mankai_portal_email_events_studio_event_keys(), true ) ) {
+		$studio = function_exists( 'mankai_portal_studio_email' ) ? (string) mankai_portal_studio_email() : '';
+		if ( is_email( $studio ) ) {
+			return sanitize_email( $studio );
+		}
 		mankai_log( 'Mankai CRM: Email not sent for event "' . $event_key . '" (no studio address).' );
 		if ( function_exists( 'mankai_mail_note_no_studio_address' ) ) {
 			mankai_mail_note_no_studio_address( $event_key ); // The log line is quiet by default: Email delivery and System Health show it.
@@ -74,7 +79,7 @@ function mankai_portal_email_events_find_live_recipient( array $context ) {
 		return array(
 			'ok'      => false,
 			'skipped' => true,
-			'message' => 'No valid live recipient email found for this event.',
+			'message' => __( 'No valid live recipient email found for this event.', 'mankai-crm' ),
 		);
 	}
 	if ( ! empty( $context['_override_recipient'] ) && is_email( (string) $context['_override_recipient'] ) ) {

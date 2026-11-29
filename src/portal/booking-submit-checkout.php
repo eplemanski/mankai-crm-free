@@ -846,6 +846,9 @@ function mankai_bf_submit_resolve_account( $user_id, $bf_pending_user, $coupon_u
 				if ( ! empty( $bf_pending_user['phone'] ) ) {
 					mankai_portal_set_user_phone( $user_id, $bf_pending_user['phone'] );
 				}
+				if ( function_exists( 'mankai_portal_client_created' ) ) {
+					mankai_portal_client_created( $user_id, 0, 'booking' ); // Its role and details are set (shared/users.php).
+				}
 				$bf_notify_new_user = true;
 				$coupon_user_id     = $user_id;
 				$user_email         = $bf_pending_user['email'];

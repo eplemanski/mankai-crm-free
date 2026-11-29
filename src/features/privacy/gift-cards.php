@@ -86,7 +86,7 @@ function mankai_privacy_export_gift_cards( $email, $page ) {
 		$card['code'] = mankai_privacy_mask_code( (string) ( $card['code'] ?? '' ) );
 		$history      = array();
 		foreach ( (array) ( $card['history'] ?? array() ) as $use ) {
-			$history[] = trim( ( $use['date'] ?? '' ) . ' ' . ( $use['amount'] ?? '' ) . ' ' . ( $use['description'] ?? '' ) );
+			$history[] = trim( ( $use['date'] ?? '' ) . ' ' . ( $use['amount'] ?? '' ) . ' ' . ( function_exists( 'mankai_gc_history_text' ) ? mankai_gc_history_text( (string) ( $use['description'] ?? '' ) ) : (string) ( $use['description'] ?? '' ) ) );
 		}
 		$card['history'] = implode( '; ', $history );
 		$items[]         = array(

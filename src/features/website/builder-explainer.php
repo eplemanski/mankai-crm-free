@@ -13,9 +13,9 @@
  * never chosen — `MANKAI_WEBSITE_BUILDER_EXPOSURE_OPTION` survives only as a silent
  * developer override (see `builder-exposure.php`), and `auto` is the only path
  * the UI knows. What the banner does instead is say exactly what to do next:
- * activate Elementor Pro if it is sitting there inactive, or go and get it.
+ * activate Elementor Pro if it is sitting there inactive, or say that a page builder is needed.
  *
- * Locked hides nothing: the card grid, the Add button and the editors all work,
+ * Needing a builder hides nothing: the card grid, the Add button and the editors all work,
  * minus the Design button and the preview iframe, which need real exposure. The
  * banner and the nav badge are the whole difference.
  *
@@ -35,26 +35,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Is a plugin's main file present on disk, whether or not it is active?
  *
  * The banner needs to tell "you own this, switch it on" apart from "you do not
- * have this yet", and those are very different next steps. `get_plugins()` is
- * the canonical answer but lives in an admin include that is not always loaded;
- * a plain file check on the known main file is enough and costs one stat.
+ * have this yet", and those are very different next steps. WordPress's own list of
+ * plugins answers it (mankai_portal_plugin_installed()).
  *
  * @param string $file Plugin file relative to the plugins directory.
  * @return bool
  */
 function mankai_website_builder_plugin_installed( $file ) {
-	$file = ltrim( (string) $file, '/' );
-
-	if ( function_exists( 'get_plugins' ) ) {
-		$plugins = get_plugins();
-		if ( is_array( $plugins ) && isset( $plugins[ $file ] ) ) {
-			return true;
-		}
-	}
-	if ( ! defined( 'WP_PLUGIN_DIR' ) ) {
-		return false;
-	}
-	return file_exists( WP_PLUGIN_DIR . '/' . $file );
+	return mankai_portal_plugin_installed( $file );
 }
 
 /**
@@ -62,7 +50,7 @@ function mankai_website_builder_plugin_installed( $file ) {
  *
  * Four outcomes, in the order a studio actually meets them:
  *
- *   `get`      — Elementor Pro is not on this install at all.
+ *   `get`      — no page builder that can design these pages is on this install.
  *   `activate` — it (and possibly Elementor itself) is installed but inactive.
  *   `full`     — a consumer is doing the work; name it, offer Theme Builder
  *                when that consumer is Elementor Pro.
@@ -73,10 +61,10 @@ function mankai_website_builder_plugin_installed( $file ) {
  * @return array{state:string,lead:string,body:string,action_label:string,action_url:string,action_external:bool}
  */
 function mankai_website_builder_banner_content( $type ) {
-	$is_portfolio = ( 'mankai_portfolio' === (string) $type );
-	$consumers    = function_exists( 'mankai_website_builder_consumers' ) ? mankai_website_builder_consumers() : array();
-	$locked       = function_exists( 'mankai_website_builder_section_state' )
-		? ( 'locked' === mankai_website_builder_section_state( $type ) )
+	$is_portfolio  = ( 'mankai_portfolio' === (string) $type );
+	$consumers     = function_exists( 'mankai_website_builder_consumers' ) ? mankai_website_builder_consumers() : array();
+	$needs_builder = function_exists( 'mankai_website_builder_section_state' )
+		? ( 'needs_builder' === mankai_website_builder_section_state( $type ) )
 		: false;
 
 	$out = array(
@@ -89,7 +77,7 @@ function mankai_website_builder_banner_content( $type ) {
 	);
 
 	// ---------------------------------------------------------- exposed.
-	if ( ! $locked ) {
+	if ( ! $needs_builder ) {
 		$named = '';
 		if ( function_exists( 'mankai_website_builder_consumer_label' ) ) {
 			foreach ( $consumers as $consumer ) {
@@ -130,17 +118,14 @@ function mankai_website_builder_banner_content( $type ) {
 		return $out;
 	}
 
-	// ----------------------------------------------------------- locked.
+	// ------------------------------------------------- needs a builder.
 	$pro_installed = mankai_website_builder_plugin_installed( 'elementor-pro/elementor-pro.php' );
 	$free_active   = defined( 'ELEMENTOR_VERSION' );
 
 	if ( ! $pro_installed ) {
 		$out['state']           = 'get';
-		$out['lead']            = __( 'Elementor Pro is needed to design these pages.', 'mankai-crm' );
-		$out['body']            = __( 'Content is edited here; the page layout needs Elementor Pro.', 'mankai-crm' );
-		$out['action_label']    = __( 'Get Elementor Pro', 'mankai-crm' );
-		$out['action_url']      = 'https://elementor.com/pro/';
-		$out['action_external'] = true;
+		$out['lead'] = __( 'A page builder is needed to design these pages.', 'mankai-crm' );
+		$out['body'] = __( 'Content is edited here; the page layout is designed in a page builder that can template custom post types, such as Elementor Pro.', 'mankai-crm' );
 		return $out;
 	}
 

@@ -376,10 +376,10 @@ function mankai_session_reassign_print_script() {
 	}
 	$picker = 'assets/js/client-picker.js';
 	mankai_portal_print_script_file_inline(
-		'cp-session-reassign',
+		'mankai-session-reassign',
 		'assets/js/session-reassign.js',
 		array(
-			'cpSessionReassign' => array(
+			'mankaiSessionReassign' => array(
 				'pickerUrl' => function_exists( 'mankai_static_url' ) ? mankai_static_url( $picker, (string) mankai_portal_get_asset_version( $picker ) ) : trailingslashit( MANKAI_PORTAL_URL ) . $picker . '?ver=' . rawurlencode( (string) mankai_portal_get_asset_version( $picker ) ),
 				'error'     => __( 'The session could not be moved. Try again.', 'mankai-crm' ),
 			),

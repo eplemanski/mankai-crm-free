@@ -18,6 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once __DIR__ . '/view-parts.php';
 require_once dirname( __DIR__ ) . '/workspace/view-frame.php';
 require_once __DIR__ . '/menu-parts.php';
+require_once __DIR__ . '/history-text.php';
 require_once __DIR__ . '/workspace-detail.php';
 require_once __DIR__ . '/workspace-writes.php';
 
@@ -211,7 +212,7 @@ function mankai_workspace_porders_header_meta( $pid ) {
 		'status_label'   => (string) ( $pill['label'] ?? $live['st'] ),
 		'status_classes' => (string) ( $pill['classes'] ?? 'cp-admin-status' ),
 		'subtitle'       => $crt_ts
-			? sprintf( /* translators: %s: date */ __( 'Placed %s', 'mankai-crm' ), date_i18n( 'M j, Y', $crt_ts ) )
+			? sprintf( /* translators: %s: date */ __( 'Placed %s', 'mankai-crm' ), mankai_portal_client_date_wall( 'short_year', $crt_ts ) )
 			: '',
 		'can_edit'       => true,
 	);

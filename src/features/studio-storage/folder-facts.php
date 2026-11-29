@@ -44,7 +44,7 @@ function mankai_studio_storage_status_pill( $kind, $slug ) {
 		),
 		'conversation' => array(
 			'open'     => array( __( 'Open', 'mankai-crm' ), 'info' ),
-			'closed'   => array( __( 'Closed', 'mankai-crm' ), 'neutral' ),
+			'closed'   => array( _x( 'Closed', 'gallery status: closed to new uploads', 'mankai-crm' ), 'neutral' ),
 			'archived' => array( __( 'Archived', 'mankai-crm' ), 'neutral' ),
 			'spam'     => array( __( 'Spam', 'mankai-crm' ), 'danger' ),
 		),

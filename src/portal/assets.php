@@ -209,8 +209,21 @@ function mankai_portal_dialog_fallback_inline() {
 	if ( function_exists( 'mankai_portal_should_enqueue_frontend_assets' ) && ! mankai_portal_should_enqueue_frontend_assets() ) {
 		return;
 	}
-	mankai_portal_print_script_file( 'mankai-portal-dialog-fallback', 'assets/js/portal-dialog-fallback.js' );
+	mankai_portal_print_script_file( 'mankai-portal-dialog-fallback', 'assets/js/portal-dialog-fallback.js', array( 'mankaiDialogFallbackLabels' => mankai_portal_dialog_fallback_labels() ) );
 }
+
+/**
+ * The words of the dialog fallback script, translated.
+ *
+ * @return array<string, string>
+ */
+function mankai_portal_dialog_fallback_labels() {
+	return array(
+		'continueQuestion' => __( 'Continue?', 'mankai-crm' ),
+		'copyThisLink'     => __( 'Copy this link:', 'mankai-crm' ),
+	);
+}
+
 /**
  * Returns the dialog fallback script markup.
  *
@@ -218,7 +231,7 @@ function mankai_portal_dialog_fallback_inline() {
  */
 function mankai_portal_dialog_fallback_script_tag() {
 	ob_start();
-	mankai_portal_print_script_file( 'mankai-portal-dialog-fallback', 'assets/js/portal-dialog-fallback.js' );
+	mankai_portal_print_script_file( 'mankai-portal-dialog-fallback', 'assets/js/portal-dialog-fallback.js', array( 'mankaiDialogFallbackLabels' => mankai_portal_dialog_fallback_labels() ) );
 	return (string) ob_get_clean();
 }
 

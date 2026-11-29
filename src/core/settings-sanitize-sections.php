@@ -209,7 +209,7 @@ function mankai_portal_sanitize_foundation_shell( $settings, $defaults ) {
  * @return array<int,array<string,mixed>> The clean menu items.
  */
 function mankai_portal_sanitize_foundation_menu_items( $shell ) {
-	$default_menu_items = mankai_portal_portal_foundation_default_shell_menu_items();
+	$default_menu_items = mankai_i18n_with( 'client', 'mankai_portal_portal_foundation_default_shell_menu_items' );
 	$menu_map           = array();
 	foreach ( $default_menu_items as $default_item ) {
 		$key = (string) ( $default_item['key'] ?? '' );

@@ -1,5 +1,5 @@
 (function() {
-  if (window.cpQuoteEditorBooted) {
+  if (window.mankaiQuoteEditorBooted) {
     return;
   }
   const root = document.getElementById("cp-doc-editor");
@@ -7,8 +7,8 @@
   if (!root || !form) {
     return;
   }
-  window.cpQuoteEditorBooted = true;
-  const cfg = window.cpQuoteEditor || {};
+  window.mankaiQuoteEditorBooted = true;
+  const cfg = window.mankaiQuoteEditor || {};
   const i18n = cfg.i18n || {};
   const locked = "1" === String(cfg.locked);
   const types = cfg.sessionTypes || {};
@@ -116,13 +116,13 @@
     heightVar: "--cp-doc-editor-h"
   };
   function fitPreview() {
-    if (window.cpInvoiceSheetFrame) {
-      window.cpInvoiceSheetFrame.fit(frame, sheetOptions);
+    if (window.mankaiInvoiceSheetFrame) {
+      window.mankaiInvoiceSheetFrame.fit(frame, sheetOptions);
     }
   }
   function measureSheet() {
-    if (window.cpInvoiceSheetFrame) {
-      window.cpInvoiceSheetFrame.measure(frame, sheetOptions);
+    if (window.mankaiInvoiceSheetFrame) {
+      window.mankaiInvoiceSheetFrame.measure(frame, sheetOptions);
     }
   }
   function requestPreview() {
@@ -586,10 +586,10 @@
     }
   }
   function bindGuard() {
-    if (locked || !window.cpPortalUnsavedGuard || "function" !== typeof window.cpPortalUnsavedGuard.init) {
+    if (locked || !window.mankaiPortalUnsavedGuard || "function" !== typeof window.mankaiPortalUnsavedGuard.init) {
       return;
     }
-    guard = window.cpPortalUnsavedGuard.init({
+    guard = window.mankaiPortalUnsavedGuard.init({
       root: form,
       exitSelector: "a.cp-nav-back",
       saveSelector: "",

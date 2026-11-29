@@ -96,15 +96,16 @@ function mankai_minibrain_celebrate_pref( $user_id ) {
 function mankai_minibrain_later_facts() {
 	$zone     = wp_timezone();
 	$now      = new DateTimeImmutable( 'now', $zone );
-	$time     = (string) get_option( 'time_format' );
-	$format   = 'D, M j, ' . ( '' !== $time ? $time : 'g:i a' );
+	$format   = static function ( $stamp ) use ( $zone ) {
+		return mankai_portal_client_date( 'weekday_short', $stamp, $zone ) . ', ' . mankai_portal_client_date( 'time', $stamp, $zone );
+	};
 	$tomorrow = mankai_minibrain_resolve_snooze_until( 'tomorrow' );
 	$monday   = mankai_minibrain_resolve_snooze_until( 'monday' );
 	return array(
 		'today'    => $now->format( 'Y-m-d' ),
 		'max'      => $now->modify( '+1 year' )->format( 'Y-m-d' ),
-		'tomorrow' => wp_date( $format, $tomorrow, $zone ),
-		'monday'   => wp_date( $format, $monday, $zone ),
+		'tomorrow' => $format( $tomorrow ),
+		'monday'   => $format( $monday ),
 	);
 }
 

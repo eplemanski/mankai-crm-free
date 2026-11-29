@@ -118,7 +118,7 @@ function mankai_website_handle_save_term() {
 	if ( ! isset( $_POST['cp_website_term_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['cp_website_term_nonce'] ) ), 'mankai_website_term_save' ) ) {
 		wp_die( esc_html__( 'Security check failed.', 'mankai-crm' ) );
 	}
-	$redirect_route = isset( $_POST['redirect_route'] ) ? mankai_website_sanitize_category_redirect_route( wp_unslash( $_POST['redirect_route'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitize_key() + route whitelist in mankai_website_sanitize_category_redirect_route().
+	$redirect_route = isset( $_POST['redirect_route'] ) ? mankai_website_sanitize_category_redirect_route( sanitize_key( wp_unslash( $_POST['redirect_route'] ) ) ) : '';
 	$taxonomy       = isset( $_POST['taxonomy'] ) ? sanitize_key( wp_unslash( $_POST['taxonomy'] ) ) : '';
 	if ( '' === $redirect_route || ! $taxonomy || ! taxonomy_exists( $taxonomy ) ) {
 		wp_die( esc_html__( 'Invalid request.', 'mankai-crm' ) );
@@ -158,7 +158,7 @@ function mankai_website_handle_delete_term() {
 	}
 	$term_id        = absint( wp_unslash( $_GET['term_id'] ) );
 	$taxonomy       = sanitize_key( wp_unslash( $_GET['taxonomy'] ) );
-	$redirect_route = mankai_website_sanitize_category_redirect_route( wp_unslash( $_GET['redirect_route'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitize_key() + route whitelist in mankai_website_sanitize_category_redirect_route().
+	$redirect_route = mankai_website_sanitize_category_redirect_route( sanitize_key( wp_unslash( $_GET['redirect_route'] ) ) );
 	if ( $term_id < 1 || ! $taxonomy || ! taxonomy_exists( $taxonomy ) || '' === $redirect_route ) {
 		wp_die( esc_html__( 'Invalid request.', 'mankai-crm' ) );
 	}

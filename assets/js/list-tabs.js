@@ -1,8 +1,8 @@
 (function() {
-  if (window.cpListTabsReady) {
+  if (window.mankaiListTabsReady) {
     return;
   }
-  window.cpListTabsReady = true;
+  window.mankaiListTabsReady = true;
   function select(nav, tab) {
     const key = tab.getAttribute("data-tab") || "";
     const target = document.getElementById(

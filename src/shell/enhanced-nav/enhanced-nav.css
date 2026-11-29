@@ -1,9 +1,9 @@
-body.cp-enhanced-nav #adminmenu .toplevel_page_cp-ledger-portal .wp-submenu li.cp-nav-section-start {
+body.cp-enhanced-nav #adminmenu .toplevel_page_mankai-crm-menu .wp-submenu li.cp-nav-section-start {
 	margin-top: 10px;
 	position: relative;
 }
 
-body.cp-enhanced-nav #adminmenu .toplevel_page_cp-ledger-portal .wp-submenu li.cp-nav-section-start::before {
+body.cp-enhanced-nav #adminmenu .toplevel_page_mankai-crm-menu .wp-submenu li.cp-nav-section-start::before {
 	content: attr(data-section-label);
 	display: block;
 	padding: 8px 12px 4px;
@@ -15,12 +15,12 @@ body.cp-enhanced-nav #adminmenu .toplevel_page_cp-ledger-portal .wp-submenu li.c
 	line-height: 1;
 }
 
-body.cp-enhanced-nav #adminmenu .toplevel_page_cp-ledger-portal .wp-submenu li.cp-nav-section-start:first-of-type::before {
+body.cp-enhanced-nav #adminmenu .toplevel_page_mankai-crm-menu .wp-submenu li.cp-nav-section-start:first-of-type::before {
 	border-top: none;
 	padding-top: 4px;
 }
 
-body.cp-enhanced-nav #adminmenu .toplevel_page_cp-ledger-portal .wp-submenu li a {
+body.cp-enhanced-nav #adminmenu .toplevel_page_mankai-crm-menu .wp-submenu li a {
 	padding-top: 5px;
 	padding-bottom: 5px;
 }

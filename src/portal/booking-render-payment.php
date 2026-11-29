@@ -151,23 +151,23 @@ function mankai_fb_render_form_payment_summary( array $settings, array $context,
 					<div class="cp-bf-payment-summary" id="cp-bf-payment-summary">
 						<div class="cp-bf-payment-row" id="cp-bf-row-original">
 							<span id="cp-bf-payment-label"><?php echo esc_html( $settings['payment_label'] ?: __( 'Fee', 'mankai-crm' ) ); // phpcs:ignore Universal.Operators.DisallowShortTernary.Found -- an empty label falls back to Fee. ?></span>
-							<strong id="cp-bf-original-amount"><?php echo esc_html( $_bf_disp_sym . number_format( $pay['pre_0'], 2 ) ); ?></strong>
+							<strong id="cp-bf-original-amount"><?php echo esc_html( mankai_portal_money_text( $pay['pre_0'], $_bf_disp_sym, 2 ) ); ?></strong>
 						</div>
 						<div class="cp-bf-payment-row cp-bf-payment-row--tax" id="cp-bf-row-tax"<?php echo $_bf_tax_0 > 0.009 ? '' : ' style="display:none;"'; ?>>
 							<span id="cp-bf-tax-label"><?php echo esc_html( $_bf_tax_label ); ?></span>
-							<span id="cp-bf-tax-amount"><?php echo esc_html( $_bf_disp_sym . number_format( $_bf_tax_0, 2 ) ); ?></span>
+							<span id="cp-bf-tax-amount"><?php echo esc_html( mankai_portal_money_text( $_bf_tax_0, $_bf_disp_sym, 2 ) ); ?></span>
 						</div>
 						<div class="cp-bf-payment-row cp-bf-coupon-row" id="cp-bf-row-discount" style="display:none;">
 							<span id="cp-bf-discount-label"><?php esc_html_e( 'Coupon discount', 'mankai-crm' ); ?></span>
-							<strong id="cp-bf-discount-amount">-<?php echo esc_html( $_bf_disp_sym ); ?>0.00</strong>
+							<strong id="cp-bf-discount-amount">-<?php echo esc_html( mankai_portal_money_text( 0, $_bf_disp_sym, 2 ) ); ?></strong>
 						</div>
 						<div class="cp-bf-payment-row cp-bf-coupon-row cp-bf-total-row" id="cp-bf-row-total">
 							<span class="cp-bf-total-label"><?php esc_html_e( 'Due today', 'mankai-crm' ); ?></span>
-							<strong id="cp-bf-final-amount"><?php echo esc_html( $_bf_disp_sym . number_format( $_bf_pay_amt_0, 2 ) . ' ' . $_bf_disp_curr ); ?></strong>
+							<strong id="cp-bf-final-amount"><?php echo esc_html( mankai_portal_money_text( $_bf_pay_amt_0, $_bf_disp_sym, 2 ) . mankai_portal_money_code_suffix( $_bf_disp_curr ) ); ?></strong>
 						</div>
 						<div class="cp-bf-payment-row cp-bf-payment-row--remaining" id="cp-bf-row-remaining"<?php echo $_bf_remain_due > 0.009 ? '' : ' style="display:none;"'; ?>>
 							<span><?php esc_html_e( 'Due before session', 'mankai-crm' ); ?></span>
-							<strong id="cp-bf-remaining-amount"><?php echo esc_html( $_bf_disp_sym . number_format( $_bf_remain_due, 2 ) ); ?></strong>
+							<strong id="cp-bf-remaining-amount"><?php echo esc_html( mankai_portal_money_text( $_bf_remain_due, $_bf_disp_sym, 2 ) ); ?></strong>
 						</div>
 						<p class="cp-bf-remaining-hint" id="cp-bf-remaining-hint"<?php echo $_bf_remain_due > 0.009 ? '' : ' style="display:none;"'; ?>><?php esc_html_e( 'This remaining balance is not charged today.', 'mankai-crm' ); ?></p>
 					</div>
@@ -251,7 +251,7 @@ function mankai_fb_render_form_payment_panel( array $pay ) {
 							<span class="cp-bf-paypanel__gw"><?php echo esc_html( $_bf_gw_name ); ?></span>
 						</div>
 						<p class="cp-bf-paypanel__kicker" id="cp-bf-panel-kicker"><?php esc_html_e( 'Due today', 'mankai-crm' ); ?></p>
-						<p class="cp-bf-paypanel__amount" id="cp-bf-panel-amount"><?php echo esc_html( $_bf_disp_sym . number_format( $_bf_pay_amt_0, 2 ) . ' ' . $_bf_disp_curr ); ?></p>
+						<p class="cp-bf-paypanel__amount" id="cp-bf-panel-amount"><?php echo esc_html( mankai_portal_money_text( $_bf_pay_amt_0, $_bf_disp_sym, 2 ) . mankai_portal_money_code_suffix( $_bf_disp_curr ) ); ?></p>
 						<p class="cp-bf-paypanel__note" id="cp-bf-panel-note"<?php echo $_bf_remain_due > 0.009 ? '' : ' style="display:none;"'; ?>><?php esc_html_e( 'The rest of your balance is due before the session, not today.', 'mankai-crm' ); ?></p>
 					</div>
 					<div class="cp-bf-paypanel__action">
@@ -265,7 +265,7 @@ function mankai_fb_render_form_payment_panel( array $pay ) {
 						 */
 						?>
 						<div class="cp-bf-paymount" id="cp-bf-pay-mount">
-							<p class="cp-bf-paymount__title" id="cp-bf-pay-mount-title"><?php echo wp_kses_post( sprintf( /* translators: %s: amount due today. */ __( 'Pay %s with', 'mankai-crm' ), '<span id="cp-bf-pay-mount-amount">' . esc_html( $_bf_disp_sym . number_format( $_bf_pay_amt_0, 2 ) ) . '</span>' ) ); ?></p>
+							<p class="cp-bf-paymount__title" id="cp-bf-pay-mount-title"><?php echo wp_kses_post( sprintf( /* translators: %s: amount due today. */ __( 'Pay %s with', 'mankai-crm' ), '<span id="cp-bf-pay-mount-amount">' . esc_html( mankai_portal_money_text( $_bf_pay_amt_0, $_bf_disp_sym, 2 ) ) . '</span>' ) ); ?></p>
 							<div id="cp-bf-paypal-container" class="cp-bf-paypal-container"></div>
 						</div>
 						<input type="hidden" id="cp-bf-payment-txn" name="_cp_bf_payment_txn" />

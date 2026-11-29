@@ -478,7 +478,7 @@ function mankai_clients_users_list_build_type_url( $base_url, $type_key, $search
  */
 function mankai_clients_get_list_data( $get_args = null ) {
 	if ( null === $get_args ) {
-		$get_args = $_GET; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- list filters and view parameters; nothing is saved here.
+		$get_args = mankai_request_get_source(); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- list filters and view parameters; nothing is saved here.
 	}
 
 	$legacy_filter = isset( $get_args['filter'] ) ? sanitize_text_field( wp_unslash( $get_args['filter'] ) ) : '';
@@ -514,7 +514,7 @@ function mankai_clients_get_list_data( $get_args = null ) {
 					return ( strpos( $hay, $q ) !== false );
 				}
 				$user = $entry['user'];
-				$name = trim( $user->first_name . ' ' . $user->last_name );
+				$name = mankai_i18n_full_name( $user->first_name, $user->last_name );
 				if ( '' === $name ) {
 					$name = $user->display_name;
 				}
@@ -524,7 +524,8 @@ function mankai_clients_get_list_data( $get_args = null ) {
 		);
 	}
 
-	// How many of the searched people each type holds (the Type filters' counts), then the type.
+	// The tag (list-filters.php), how many of the people left each type holds (the Type filters' counts), the type.
+	$classified  = mankai_admin_portal_clients_list_in_tag( $classified, $get_args );
 	$type_counts = mankai_admin_portal_clients_list_type_counts( $classified );
 	$classified  = mankai_admin_portal_clients_list_in_type( $classified, $type_filter );
 
@@ -618,12 +619,9 @@ function mankai_clients_get_list_data( $get_args = null ) {
 	);
 	$last_activity_sort_url = add_query_arg( array_map( 'rawurlencode', array_filter( $sort_query, static fn( $value ) => '' !== (string) $value ) ), $base_url );
 
-	$hub_label = __( 'Clients', 'mankai-crm' );
-	if ( 'lead' === $type_filter ) {
-		$hub_label = __( 'Leads', 'mankai-crm' );
-	}
+	$hub_label = 'lead' === $type_filter ? __( 'Leads', 'mankai-crm' ) : __( 'Clients', 'mankai-crm' );
 
-	return array(
+	$list_data = array(
 		'legacy_filter'          => $legacy_filter,
 		'type_filter'            => $type_filter,
 		'search_term'            => $search_term,
@@ -642,6 +640,7 @@ function mankai_clients_get_list_data( $get_args = null ) {
 		'last_activity_sort_url' => $last_activity_sort_url,
 		'hub_label'              => $hub_label,
 	);
+	return mankai_admin_portal_clients_list_with_tag( $list_data, $get_args );
 }
 
 /**
@@ -650,7 +649,7 @@ function mankai_clients_get_list_data( $get_args = null ) {
  * Its pieces are in users-list-sections.php.
  */
 function mankai_admin_portal_render_users_list() {
-	$list_data = mankai_clients_get_list_data( $_GET ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- list filters and view parameters; nothing is saved here.
+	$list_data = mankai_clients_get_list_data( mankai_request_get_source() ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- list filters and view parameters; nothing is saved here.
 	extract( $list_data, EXTR_SKIP ); // phpcs:ignore WordPress.PHP.DontExtract.extract_extract
 
 	mankai_admin_portal_users_list_register_command_bar( $hub_label );
@@ -731,7 +730,7 @@ function mankai_up_story_fmt_date( $raw ) {
 		return '';
 	}
 	$ts = strtotime( $raw );
-	return $ts ? date_i18n( 'M j, Y', $ts ) : '';
+	return $ts ? mankai_portal_client_date_wall( 'short_year', $ts ) : '';
 }
 
 /**
@@ -1078,7 +1077,7 @@ function mankai_up_build_entity_cards( $sessions, $payments, $mode ) {
 			? (float) mankai_portal_calc_paid_to_date( $sid )
 			: 0.0;
 		$date_raw = get_post_meta( $sid, 'mankai_session_date', true ) ? get_post_meta( $sid, 'mankai_session_date', true ) : get_the_date( 'Y-m-d', $sid );
-		$date     = $date_raw ? date_i18n( 'M j, Y', strtotime( $date_raw ) ) : '';
+		$date     = $date_raw ? mankai_portal_client_date_wall( 'short_year', strtotime( $date_raw ) ) : '';
 
 		$next_step = mankai_up_get_next_step_session( $sid, $status, $paid, $total );
 
@@ -1143,13 +1142,13 @@ function mankai_up_get_next_step_session( $sid, $status, $paid, $total ) {
 
 	$retainer = (float) get_post_meta( $sid, 'mankai_retainer_amount', true );
 	if ( $retainer > 0 && $paid < $retainer ) {
-		/* translators: %s: dollar amount remaining */
-		return sprintf( __( 'Collect retainer ($%s remaining)', 'mankai-crm' ), number_format( $retainer - $paid, 2 ) );
+		/* translators: %s: amount remaining, with currency symbol */
+		return sprintf( __( 'Collect retainer (%s remaining)', 'mankai-crm' ), mankai_portal_format_money_plain( $retainer - $paid ) );
 	}
 
 	if ( $total > 0 && $paid < $total ) {
-		/* translators: %s: dollar amount remaining */
-		return sprintf( __( 'Payment due ($%s remaining)', 'mankai-crm' ), number_format( $total - $paid, 2 ) );
+		/* translators: %s: amount remaining, with currency symbol */
+		return sprintf( __( 'Payment due (%s remaining)', 'mankai-crm' ), mankai_portal_format_money_plain( $total - $paid ) );
 	}
 
 	$gallery_id = get_post_meta( $sid, 'mankai_gallery_id', true );
@@ -1186,8 +1185,8 @@ function mankai_up_build_user_activity_log( $payments, $leads, $sessions ) {
 			'date'  => $ts,
 			'label' => sprintf(
 				/* translators: %s: formatted payment amount */
-				__( 'Payment of $%s', 'mankai-crm' ),
-				number_format( $amt, 2 )
+				__( 'Payment of %s', 'mankai-crm' ),
+				mankai_portal_format_money_plain( $amt )
 			),
 			'type'  => 'payment',
 		);
@@ -1361,7 +1360,7 @@ function mankai_admin_portal_render_user_archive_screen( $user_id, $archive_key 
 		'activity' => __( 'Activity log archive', 'mankai-crm' ),
 		'payments' => __( 'Payment history', 'mankai-crm' ),
 	);
-	$page_title = $titles[ $archive_key ] ?? __( 'Archive', 'mankai-crm' );
+	$page_title = $titles[ $archive_key ] ?? _x( 'Archive', 'name of the archive area, tab or badge', 'mankai-crm' );
 
 	$user_display_for_shell = trim( (string) $user->display_name );
 	if ( '' === $user_display_for_shell ) {
@@ -1419,7 +1418,7 @@ function mankai_admin_portal_render_user_archive_screen( $user_id, $archive_key 
 				if ( ! in_array( $type_key, array( 'payment', 'contract', 'form', 'appointment' ), true ) ) {
 					$type_key = 'default';
 				}
-				$dcell = $act['date'] ? date_i18n( 'M j, Y', $act['date'] ) : '-';
+				$dcell = $act['date'] ? mankai_portal_client_date_wall( 'short_year', $act['date'] ) : '-';
 				echo '<tr>';
 				echo '<td class="cp-admin-col-date cp-al-activity-log-table__date" data-label="' . esc_attr( $dl_date ) . '">' . esc_html( $dcell ) . '</td>';
 				echo '<td class="cp-admin-col-message cp-al-activity-log-table__event" data-label="' . esc_attr( $dl_event ) . '"><span class="cp-al-activity-log-table__event-line"><span class="cp-al-activity-log__dot cp-al-activity-log__dot--' . esc_attr( $type_key ) . '" aria-hidden="true"></span><span class="cp-al-activity-log-table__label">' . esc_html( $act['label'] ) . '</span></span></td>';
@@ -1468,7 +1467,7 @@ function mankai_admin_portal_render_user_archive_screen( $user_id, $archive_key 
 				$pid     = (int) $pay->ID;
 				$amt     = mankai_portal_payment_get_net_applied_amount( $pid );
 				$paid_at = get_post_meta( $pid, 'mankai_paid_at', true );
-				$date    = $paid_at ? date_i18n( 'M j, Y', strtotime( $paid_at ) ) : date_i18n( 'M j, Y', strtotime( $pay->post_date ) );
+				$date    = $paid_at ? mankai_portal_client_date_wall( 'short_year', strtotime( $paid_at ) ) : mankai_portal_client_date_wall( 'short_year', strtotime( $pay->post_date ) );
 				// Audit B2-09: redact any gift-card code before display.
 				$label    = mankai_gc_redact_codes_in_text( (string) ( get_post_meta( $pid, 'mankai_payment_note', true ) ? get_post_meta( $pid, 'mankai_payment_note', true ) : $pay->post_title ) );
 				$p_cur    = (string) get_post_meta( $pid, 'mankai_currency', true );
@@ -1900,7 +1899,7 @@ function mankai_clients_get_detail_data( $user_id, $get_args = null ) {
 		return null;
 	}
 	if ( null === $get_args ) {
-		$get_args = $_GET; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- list filters and view parameters; nothing is saved here.
+		$get_args = mankai_request_get_source(); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- list filters and view parameters; nothing is saved here.
 	}
 
 	$user = get_userdata( $user_id );
@@ -1980,7 +1979,7 @@ function mankai_clients_get_detail_data( $user_id, $get_args = null ) {
 
 	$first_name = get_user_meta( $user_id, 'first_name', true );
 	$last_name  = get_user_meta( $user_id, 'last_name', true );
-	$full_name  = trim( $first_name . ' ' . $last_name );
+	$full_name  = mankai_i18n_full_name( $first_name, $last_name );
 	if ( '' === $full_name ) {
 		$full_name = $user->display_name;
 	}

@@ -13,7 +13,7 @@
     );
   }
   function tipTapApi() {
-    return window2.CpDocTiptap || null;
+    return window2.MankaiDocTiptap || null;
   }
   function insertImages(items) {
     const api = tipTapApi();
@@ -88,8 +88,8 @@
     return true;
   }
   function openPicker(mode) {
-    if (window2.cpMediaPicker && typeof window2.cpMediaPicker.open === "function") {
-      const opened = window2.cpMediaPicker.open({
+    if (window2.mankaiMediaPicker && typeof window2.mankaiMediaPicker.open === "function") {
+      const opened = window2.mankaiMediaPicker.open({
         title: pickerTitleFor(mode),
         multiple: true,
         type: "image",

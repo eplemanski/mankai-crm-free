@@ -21,7 +21,6 @@ require_once __DIR__ . '/booking-request.php';
  * @return int The signed-in user id, 0 for a visitor.
  */
 function mankai_bf_pp_order_guard() {
-	mankai_bf_ajax_output_guard();
 	if ( ! mankai_bf_request_nonce_valid( 'nonce' ) ) {
 		mankai_bf_send_nonce_error();
 	}
@@ -176,7 +175,7 @@ function mankai_bf_pp_order_hold_slot( array $req, array $checkout, $token ) {
 			wp_send_json_error( array( 'message' => $slot_check->get_error_message() ) );
 		}
 		// Owned by this browser tab, so closing the PayPal window and trying
-		// again re-enters the same hold; it lapses within the hour if abandoned.
+		// again re-enters the same hold; it expires within the hour if abandoned.
 		$hold_owner = mankai_pi_slot_hold_owner_from_request( $token );
 		$acquired   = mankai_pi_slot_hold_acquire( $hold_date, $hold_time, $hold_owner, mankai_pi_slot_hold_checkout_ttl( 'paypal' ), mankai_pi_slot_hold_request_visitors() );
 		if ( is_wp_error( $acquired ) ) {

@@ -27,7 +27,8 @@ add_action( 'wp_ajax_mankai_quick_add_lead', 'mankai_clients_ajax_quick_add_lead
 function mankai_clients_quick_lead_notes( $phone, $notes ) {
 	$parts = array();
 	if ( '' !== $phone ) {
-		$parts[] = 'Phone: ' . $phone;
+		/* translators: %s: the phone number typed in the quick-add form; the line opens the lead's notes */
+		$parts[] = sprintf( __( 'Phone: %s', 'mankai-crm' ), $phone );
 	}
 	if ( '' !== $notes ) {
 		$parts[] = $notes;

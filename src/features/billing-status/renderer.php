@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * FEAT-001: this used to target the removed Bookkeeping page via
  * mankai_portal_get_admin_bookkeeping_page_url(), which resolves to the dashboard
  * — a dead redirect that stranded operators. Old URLs
- * (?page=cp-ledger-portal-billing-status, /mkportal/billing-status/) remain
+ * (?page=mankai-crm-menu-billing-status, /mkportal/billing-status/) remain
  * valid and now land on Invoices with a migration marker.
  */
 function mankai_portal_admin_billing_status_page() {
@@ -23,7 +23,7 @@ function mankai_portal_admin_billing_status_page() {
 		? mankai_portal_get_admin_invoices_page_url( array( 'cp_migrated_from' => 'billing-status' ) )
 		: add_query_arg(
 			array(
-				'page'             => 'cp-ledger-portal-invoices',
+				'page'             => 'mankai-crm-menu-invoices',
 				'cp_migrated_from' => 'billing-status',
 			),
 			admin_url( 'admin.php' )

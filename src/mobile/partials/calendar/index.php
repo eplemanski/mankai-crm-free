@@ -30,7 +30,7 @@ $mankai_month_prev  = $mankai_month_data['prev_url'] ?? '';
 $mankai_month_next  = $mankai_month_data['next_url'] ?? '';
 $mankai_dow_labels  = $mankai_month_data['dow_labels'] ?? array( 'S', 'M', 'T', 'W', 'T', 'F', 'S' );
 
-$mankai_m_cal_format_date = static function ( $mankai_ymd, $mankai_fmt ) {
+$mankai_m_cal_format_date = static function ( $mankai_ymd, $mankai_kind ) {
 	if ( ! is_string( $mankai_ymd ) || ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $mankai_ymd ) ) {
 		return (string) $mankai_ymd;
 	}
@@ -38,9 +38,7 @@ $mankai_m_cal_format_date = static function ( $mankai_ymd, $mankai_fmt ) {
 	if ( ! $mankai_ts ) {
 		return $mankai_ymd;
 	}
-	return function_exists( 'wp_date' )
-		? wp_date( $mankai_fmt, $mankai_ts )
-		: date_i18n( $mankai_fmt, $mankai_ts );
+	return mankai_portal_client_date_wall( $mankai_kind, $mankai_ts );
 };
 
 $mankai_month_date_labels = array();
@@ -48,15 +46,15 @@ $mankai_day_date_labels   = array();
 foreach ( $mankai_month_grid as $mankai_cell ) {
 	$mankai_ymd_c = isset( $mankai_cell['ymd'] ) ? (string) $mankai_cell['ymd'] : '';
 	if ( $mankai_ymd_c && ! isset( $mankai_month_date_labels[ $mankai_ymd_c ] ) ) {
-		$mankai_month_date_labels[ $mankai_ymd_c ] = $mankai_m_cal_format_date( $mankai_ymd_c, __( 'F j, Y', 'mankai-crm' ) );
-		$mankai_day_date_labels[ $mankai_ymd_c ]   = $mankai_m_cal_format_date( $mankai_ymd_c, __( 'D, F j, Y', 'mankai-crm' ) );
+		$mankai_month_date_labels[ $mankai_ymd_c ] = $mankai_m_cal_format_date( $mankai_ymd_c, 'long_fixed' );
+		$mankai_day_date_labels[ $mankai_ymd_c ]   = $mankai_m_cal_format_date( $mankai_ymd_c, 'weekday_long_year' );
 	}
 }
 foreach ( $mankai_day_groups as $mankai_g ) {
 	$mankai_ymd_g = isset( $mankai_g['date_ymd'] ) ? (string) $mankai_g['date_ymd'] : '';
 	if ( $mankai_ymd_g && ! isset( $mankai_month_date_labels[ $mankai_ymd_g ] ) ) {
-		$mankai_month_date_labels[ $mankai_ymd_g ] = $mankai_m_cal_format_date( $mankai_ymd_g, __( 'F j, Y', 'mankai-crm' ) );
-		$mankai_day_date_labels[ $mankai_ymd_g ]   = $mankai_m_cal_format_date( $mankai_ymd_g, __( 'D, F j, Y', 'mankai-crm' ) );
+		$mankai_month_date_labels[ $mankai_ymd_g ] = $mankai_m_cal_format_date( $mankai_ymd_g, 'long_fixed' );
+		$mankai_day_date_labels[ $mankai_ymd_g ]   = $mankai_m_cal_format_date( $mankai_ymd_g, 'weekday_long_year' );
 	}
 }
 
@@ -226,6 +224,7 @@ mankai_portal_print_script_file(
 			'today'      => $mankai_today_ymd,
 			'months'     => $mankai_month_labels,
 			'closedDays' => mankai_mobile_calendar_closed_weekday_indexes( $mankai_month_tiles ),
+			'weekStart'  => mankai_cal_week_start(),
 			'ghLabels'   => array(
 				'sunrise'             => __( 'Sunrise', 'mankai-crm' ),
 				'sunset'              => __( 'Sunset', 'mankai-crm' ),
@@ -253,7 +252,7 @@ mankai_portal_print_script_file(
 				'errorTitle'   => __( 'Error', 'mankai-crm' ),
 				'removeFailed' => __( 'Could not remove the blocked time.', 'mankai-crm' ),
 				'days'         => $mankai_grid_label,
-				'closed'       => __( 'Closed', 'mankai-crm' ),
+				'closed'       => _x( 'Closed', 'calendar: a day with no bookable hours', 'mankai-crm' ),
 				'monthFailed'  => __( 'Could not load that month.', 'mankai-crm' ),
 			),
 		),

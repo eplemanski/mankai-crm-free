@@ -78,7 +78,7 @@ function mankai_gallery_editor_held_when_text( $gallery_id, array $gallery, $cou
 		return sprintf( _n( 'Removed from the gallery and kept on this site. The gallery has been closed for more than %d days, so it is deleted within a few hours unless you give the gallery more time.', 'Removed from the gallery and kept on this site. The gallery has been closed for more than %d days, so they are deleted within a few hours unless you give the gallery more time.', $count, 'mankai-crm' ), MANKAI_GALLERY_HELD_DAYS );
 	}
 	/* translators: 1: a date, e.g. "December 14, 2026", 2: number of days */
-	return sprintf( _n( 'Removed from the gallery and kept on this site. It is deleted by itself on %1$s, %2$d days after the gallery closes, unless you give the gallery more time.', 'Removed from the gallery and kept on this site. They are deleted by themselves on %1$s, %2$d days after the gallery closes, unless you give the gallery more time.', $count, 'mankai-crm' ), wp_date( (string) get_option( 'date_format', 'F j, Y' ), $at ), MANKAI_GALLERY_HELD_DAYS );
+	return sprintf( _n( 'Removed from the gallery and kept on this site. It is deleted by itself on %1$s, %2$d days after the gallery closes, unless you give the gallery more time.', 'Removed from the gallery and kept on this site. They are deleted by themselves on %1$s, %2$d days after the gallery closes, unless you give the gallery more time.', $count, 'mankai-crm' ), mankai_portal_client_date( 'long', $at ), MANKAI_GALLERY_HELD_DAYS );
 }
 
 /**
@@ -105,7 +105,7 @@ function mankai_gallery_editor_held_html( $gallery_id, array $gallery ) {
 	$html .= '<h3 class="cp-g-held__title">' . esc_html( $title ) . '</h3>';
 	$html .= '<p class="cp-g-held__desc">' . esc_html( mankai_gallery_editor_held_when_text( $gallery_id, $gallery, $count ) ) . '</p>';
 	$html .= '</div><div class="cp-g-held__acts">';
-	$html .= '<button type="button" class="crm-btn crm-btn--secondary crm-btn--sm" data-cp-g-proofs="put_back">' . esc_html( 1 === $count ? __( 'Put back', 'mankai-crm' ) : __( 'Put all back', 'mankai-crm' ) ) . '</button>';
+	$html .= '<button type="button" class="crm-btn crm-btn--secondary crm-btn--sm" data-cp-g-proofs="put_back">' . esc_html( _n( 'Put back', 'Put all back', $count, 'mankai-crm' ) ) . '</button>';
 	if ( $delivered ) {
 		$html .= '<button type="button" class="crm-btn crm-btn--danger crm-btn--sm" data-cp-g-proofs="delete_held">' . esc_html__( 'Delete held photos', 'mankai-crm' ) . '</button>';
 	}
@@ -189,7 +189,7 @@ function mankai_gallery_editor_proofs_enqueue( $gallery_id, $ajax_nonce ) {
 	wp_enqueue_script( 'mankai-gallery-editor-proofs', trailingslashit( MANKAI_PORTAL_URL ) . $js, array(), mankai_portal_get_asset_version( $js ), true );
 	wp_localize_script(
 		'mankai-gallery-editor-proofs',
-		'cpGalleryEditorProofs',
+		'mankaiGalleryEditorProofs',
 		array(
 			'ajaxUrl'   => admin_url( 'admin-ajax.php' ),
 			'nonce'     => (string) $ajax_nonce,
@@ -200,7 +200,7 @@ function mankai_gallery_editor_proofs_enqueue( $gallery_id, $ajax_nonce ) {
 				'proof'       => __( 'Proof', 'mankai-crm' ),
 				'added'       => __( 'New', 'mankai-crm' ),
 				'cancel'      => __( 'Cancel', 'mankai-crm' ),
-				'ok'          => __( 'OK', 'mankai-crm' ),
+				'ok'          => _x( 'OK', 'button: close the message', 'mankai-crm' ),
 				'done'        => __( 'Done', 'mankai-crm' ),
 				'error'       => __( 'Not done', 'mankai-crm' ),
 				'failed'      => __( 'Couldn’t reach the site. Check your connection and try again.', 'mankai-crm' ),

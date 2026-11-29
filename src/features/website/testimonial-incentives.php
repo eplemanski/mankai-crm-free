@@ -1281,7 +1281,7 @@ function mankai_portal_svp_testimonial_submit_script() {
 		'mankai-portal-testimonial-review',
 		'assets/js/portal-testimonial-review.js',
 		array(
-			'cpTmReview' => array(
+			'mankaiTmReview' => array(
 				'i18n' => array(
 					'reviewed'         => __( 'Session reviewed', 'mankai-crm' ),
 					'thanksForSharing' => __( 'Thanks for sharing', 'mankai-crm' ),
@@ -1423,7 +1423,7 @@ function mankai_portal_ajax_submit_testimonial() {
  */
 function mankai_website_testimonial_incentive_posted_settings( $raw = null ) {
 	if ( ! is_array( $raw ) ) {
-		$raw = isset( $_POST ) && is_array( $_POST ) ? wp_unslash( $_POST ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		$raw = mankai_request_post_all( array( 'url' => array( 'google_review_url' ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- the callers verify the nonce first.
 	}
 	// Only the keys this page posted, so saving one page keeps the other's. Switches become booleans.
 	$switches = array( 'enabled', 'once_per_client' );

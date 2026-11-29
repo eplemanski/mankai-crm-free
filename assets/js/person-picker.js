@@ -1,8 +1,8 @@
 (function() {
-  if (window.cpPersonPickerReady) {
+  if (window.mankaiPersonPickerReady) {
     return;
   }
-  window.cpPersonPickerReady = true;
+  window.mankaiPersonPickerReady = true;
   const ROOT = "[data-cp-person-picker]";
   function rootOf(node) {
     return node instanceof Element ? node.closest(ROOT) : null;

@@ -86,6 +86,9 @@ function mankai_conv_quick_response_templates() {
 	if ( ! is_array( $rows ) ) {
 		return array();
 	}
+	if ( function_exists( 'mankai_comm_quick_emails_follow_stock' ) ) {
+		$rows = mankai_comm_quick_emails_follow_stock( $rows );
+	}
 	$out = array();
 	foreach ( $rows as $row ) {
 		if ( ! is_array( $row ) ) {
@@ -147,8 +150,8 @@ function mankai_conv_quick_response_context_for_conversation( $conversation_id )
 	if ( function_exists( 'home_url' ) ) {
 		$ctx['site_url'] = (string) home_url( '/' );
 	}
-	$ctx['date']           = function_exists( 'wp_date' ) ? (string) wp_date( 'F j, Y' ) : gmdate( 'F j, Y' );
-	$ctx['time']           = function_exists( 'wp_date' ) ? (string) wp_date( 'g:i a' ) : gmdate( 'H:i' );
+	$ctx['date']           = mankai_portal_client_date( 'long_fixed' );
+	$ctx['time']           = mankai_portal_client_date( 'time' );
 	$ctx['thread_subject'] = sanitize_text_field( (string) ( $conversation['subject'] ?? '' ) );
 
 	$uid = function_exists( 'get_current_user_id' ) ? absint( get_current_user_id() ) : 0;

@@ -45,6 +45,7 @@ function mankai_portal_build_shell_nav_items_from_menu( $menu_items, $routes, $a
 
 		$default_label = sanitize_text_field( (string) ( $routes[ $route_key ]['title'] ?? ucfirst( str_replace( '_', ' ', $menu_key ) ) ) );
 		$label         = sanitize_text_field( (string) ( $item['label'] ?? $default_label ) );
+		$label         = mankai_portal_menu_label_for_client( $menu_key, $label );
 		if ( '' === $label ) {
 			$label = $default_label;
 		}

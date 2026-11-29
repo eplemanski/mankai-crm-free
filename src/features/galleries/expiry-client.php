@@ -173,7 +173,7 @@ function mankai_portal_gallery_more_time_block( array $gallery ) {
 	$asked = mankai_portal_gallery_more_time_asked_at( $gallery_id );
 	if ( $asked && time() - $asked < DAY_IN_SECONDS ) {
 		/* translators: %s: date the client asked, e.g. "Oct 29" */
-		return '<p class="cp-g-ask__note" role="status">' . esc_html( sprintf( __( 'You asked for more time on %s. Your photographer will be in touch.', 'mankai-crm' ), wp_date( 'M j', $asked ) ) ) . '</p>';
+		return '<p class="cp-g-ask__note" role="status">' . esc_html( sprintf( __( 'You asked for more time on %s. Your photographer will be in touch.', 'mankai-crm' ), mankai_portal_client_date( 'short', $asked ) ) ) . '</p>';
 	}
 	$html = '';
 	// The request's redirect names the gallery it failed for; a page can show several galleries.
@@ -287,15 +287,12 @@ function mankai_portal_gallery_more_time_email_studio( array $gallery, $client )
 	if ( is_email( $client->user_email ) ) {
 		$headers[] = 'Reply-To: ' . sanitize_email( $client->user_email );
 	}
-	if ( function_exists( 'mankai_mail' ) ) {
-		$args = array(
-			'event_key'    => 'gallery_more_time_request',
-			'context_type' => 'gallery',
-			'context_id'   => $gallery_id,
-			'headers'      => $headers,
-			'retry'        => false,
-		);
-		return mankai_mail( $to, $subject, $html, $args );
-	}
-	return wp_mail( $to, $subject, $html, $headers );
+	$args = array(
+		'event_key'    => 'gallery_more_time_request',
+		'context_type' => 'gallery',
+		'context_id'   => $gallery_id,
+		'headers'      => $headers,
+		'retry'        => false,
+	);
+	return mankai_mail( $to, $subject, $html, $args );
 }

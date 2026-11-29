@@ -121,7 +121,7 @@ function mankai_portal_onboarding_newly_completed_tasks( array $payload ) {
  */
 function mankai_portal_onboarding_render_fab( array $p, $panel_title ) {
 	echo '<button type="button" class="cp-ob-fab" id="cp-ob-fab" aria-label="' . esc_attr__( 'Open setup guide', 'mankai-crm' ) . '" title="' . esc_attr( $panel_title ) . '">';
-	echo mankai_portal_onboarding_ring_svg( (int) $p['pct'], 'cp-ob-ring--fab' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	echo mankai_portal_onboarding_ring_svg( (int) $p['pct'], 'cp-ob-ring--fab' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- mankai_portal_onboarding_ring_svg() escapes the class and the percentage; the rest is fixed markup.
 	echo '</button>';
 }
 
@@ -134,7 +134,7 @@ function mankai_portal_onboarding_render_fab( array $p, $panel_title ) {
 function mankai_portal_onboarding_render_card( array $p ) {
 	echo '<div class="cp-ob-card" id="cp-ob-card" role="complementary" aria-label="' . esc_attr__( 'Setup progress', 'mankai-crm' ) . '">';
 	echo '<div class="cp-ob-card__body">';
-	echo mankai_portal_onboarding_ring_svg( (int) $p['pct'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	echo mankai_portal_onboarding_ring_svg( (int) $p['pct'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- mankai_portal_onboarding_ring_svg() escapes the class and the percentage; the rest is fixed markup.
 	echo '<div class="cp-ob-card__text">';
 	echo '<span class="cp-ob-card__count">';
 	printf(

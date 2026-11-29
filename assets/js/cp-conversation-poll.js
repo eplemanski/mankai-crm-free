@@ -8,6 +8,10 @@
   const HEARTBEAT_MS = 2e4;
   const READ_VISIBLE_MS = 1e3;
   const running = {};
+  function cw(key, fallback) {
+    const words = window.mankaiConversationWords || {};
+    return words[key] || fallback;
+  }
   function bootCfg() {
     return window.mankaiConversationPoll || {};
   }
@@ -739,7 +743,7 @@
     li.innerHTML = "";
     const span = document.createElement("span");
     span.className = "cp-conv-msg__unavailable";
-    span.textContent = isImage ? "Image unavailable" : "File unavailable";
+    span.textContent = isImage ? cw("imageGone", "Image unavailable") : cw("fileGone", "File unavailable");
     li.appendChild(span);
   }
   function appendAttachment(list, att) {
@@ -900,7 +904,7 @@
     const header = document.createElement("header");
     header.className = "cp-conv-msg__meta";
     const authorName = String(
-      msg && msg.author_label || (type === "staff" ? "Staff" : type === "client" ? "Client" : "System")
+      msg && msg.author_label || (type === "staff" ? cw("staff", "Staff") : type === "client" ? cw("client", "Client") : cw("system", "System"))
     );
     if (type !== "system" && type !== "automation") {
       header.appendChild(buildMessageAvatar(authorName, msg));
@@ -927,7 +931,10 @@
     if (kind === "note") {
       const flag = document.createElement("span");
       flag.className = "cp-conv-msg__note-flag";
-      flag.textContent = "Internal note, not visible to the client";
+      flag.textContent = cw(
+        "noteFlag",
+        "Internal note, not visible to the client"
+      );
       header.appendChild(flag);
     }
     article.appendChild(header);
@@ -978,8 +985,8 @@
     return article;
   }
   function bindStaffThread(root) {
-    if (window.CpConvThreadPops) {
-      window.CpConvThreadPops.bind();
+    if (window.MankaiConvThreadPops) {
+      window.MankaiConvThreadPops.bind();
     }
     root = root || document.querySelector("[data-cp-conv-thread]");
     if (!root) {
@@ -1122,7 +1129,10 @@
           return;
         }
         if (!window.confirm(
-          "Remove this image? It will show as unavailable."
+          cw(
+            "removeImage",
+            "Remove this image? It will show as unavailable."
+          )
         )) {
           return;
         }
@@ -1224,7 +1234,7 @@
         if (pct < 0) {
           li.classList.add("is-indeterminate");
           if (pctEl) {
-            pctEl.textContent = "Uploading\u2026";
+            pctEl.textContent = cw("uploading", "Uploading\u2026");
           }
           return;
         }
@@ -1235,7 +1245,7 @@
           fill.style.width = String(pct) + "%";
         }
         if (pctEl) {
-          pctEl.textContent = pct >= 100 ? "Finishing\u2026" : String(pct) + "%";
+          pctEl.textContent = pct >= 100 ? cw("finishing", "Finishing\u2026") : String(pct) + "%";
         }
       }, renderPending = function() {
         if (!pendingList) {
@@ -1287,7 +1297,7 @@
             if (uploading) {
               const pct = document.createElement("span");
               pct.className = "cp-conv-reply__pending-pct";
-              pct.textContent = item.indeterminate ? "Uploading\u2026" : (item.progress || 0) >= 100 ? "Finishing\u2026" : String(item.progress || 0) + "%";
+              pct.textContent = item.indeterminate ? cw("uploading", "Uploading\u2026") : (item.progress || 0) >= 100 ? cw("finishing", "Finishing\u2026") : String(item.progress || 0) + "%";
               li.appendChild(pct);
               const track = document.createElement("span");
               track.className = "cp-conv-reply__pending-bar";
@@ -1308,9 +1318,12 @@
               const rm = document.createElement("button");
               rm.type = "button";
               rm.className = "cp-conv-reply__pending-remove";
-              rm.textContent = isImage ? "\xD7" : "Remove";
+              rm.textContent = isImage ? "\xD7" : cw("remove", "Remove");
               if (isImage) {
-                rm.setAttribute("aria-label", "Remove");
+                rm.setAttribute(
+                  "aria-label",
+                  cw("remove", "Remove")
+                );
               }
               rm.addEventListener("click", function() {
                 showErr("");
@@ -1391,7 +1404,10 @@
                 showErr(
                   restMessage(
                     data,
-                    "That file could not be attached."
+                    cw(
+                      "attachFail",
+                      "That file could not be attached."
+                    )
                   )
                 );
                 renderPending();
@@ -1421,7 +1437,12 @@
                 return true;
               });
               renderPending();
-              showErr("That file could not be attached.");
+              showErr(
+                cw(
+                  "attachFail",
+                  "That file could not be attached."
+                )
+              );
             }
           );
         });
@@ -1531,7 +1552,12 @@
           return;
         }
         if (uploadingCount()) {
-          showErr("Please wait for the files to finish uploading.");
+          showErr(
+            cw(
+              "waitUploads",
+              "Please wait for the files to finish uploading."
+            )
+          );
           return;
         }
         showErr("");
@@ -1572,7 +1598,10 @@
               showErr(
                 restMessage(
                   data,
-                  "Could not send that message. Please try again."
+                  cw(
+                    "sendFail",
+                    "Could not send that message. Please try again."
+                  )
                 )
               );
               return;
@@ -1601,7 +1630,10 @@
               buttons[b].disabled = false;
             }
             showErr(
-              "Could not send that message. Please try again."
+              cw(
+                "sendFail",
+                "Could not send that message. Please try again."
+              )
             );
           }
         );
@@ -1672,7 +1704,10 @@
               if (!got || !got.data || !got.data.ok) {
                 lifeBtn.title = got && got.data && (got.data.message || got.data.reason) ? String(
                   got.data.message || got.data.reason
-                ) : "Could not update that task.";
+                ) : cw(
+                  "taskFail",
+                  "Could not update that task."
+                );
                 return;
               }
               refreshCardCopies(log, got.data);
@@ -1750,10 +1785,8 @@
     if (state.hidden) {
       return HIDDEN_MS;
     }
-    if (state.active) {
-      return FAST_MS;
-    }
-    return IDLE_MS;
+    const calm = window.mankaiConvCalm ? window.mankaiConvCalm.ms() : 0;
+    return calm || (state.active ? FAST_MS : IDLE_MS);
   }
   function presenceFromClient(state) {
     state = state || {};
@@ -1766,8 +1799,8 @@
     return "visible";
   }
   function releaseGlobals() {
-    if (window.CpConvThreadPops) {
-      window.CpConvThreadPops.release();
+    if (window.MankaiConvThreadPops) {
+      window.MankaiConvThreadPops.release();
     }
   }
   window.mankaiConversationPoller = {
@@ -1779,14 +1812,12 @@
         running[id].refresh(tokens);
       });
     },
-    persist: { key: persistKeyFor, read: persistRead, merge: persistMerge },
-    intervals: {
-      FAST_MS,
-      IDLE_MS,
-      HIDDEN_MS,
-      ACTIVITY_MS,
-      HEARTBEAT_MS
+    // The staff change file moved (guided-chat-staff.js): every open thread asks now.
+    pokeAll() {
+      Object.keys(running).forEach((id) => running[id].poke());
     },
+    persist: { key: persistKeyFor, read: persistRead, merge: persistMerge },
+    intervals: { FAST_MS, IDLE_MS, HIDDEN_MS, ACTIVITY_MS, HEARTBEAT_MS },
     delayForState,
     presenceFromClient
   };

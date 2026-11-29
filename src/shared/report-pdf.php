@@ -162,6 +162,8 @@ function mankai_portal_report_pdf_css( array $brand ) {
 		$raw  = trim( (string) preg_replace( '#/\*.*?\*/#s', '', $raw ) );
 	}
 	$css = str_ireplace( array( '#1d4ed8', '#e8eefc', '#b9cbf5' ), array( $brand['accent'], $brand['tint'], $brand['soft'] ), $raw );
+	require_once __DIR__ . '/pdf-fonts.php';
+	$css = mankai_pdf_css_with_font( $css );
 	// It is printed inside a style element, so nothing in it may close that early.
 	return str_replace( '<', '', $css );
 }
@@ -184,7 +186,7 @@ function mankai_portal_report_pdf_cover( array $brand, $kicker, $title, $range_t
 		$logo .= '<p class="rp-top__legal">' . implode( '<br>', array_map( 'esc_html', (array) $brand['legal'] ) ) . '</p>';
 	}
 	/* translators: %s: date the report was made */
-	$made  = sprintf( __( 'Made %s', 'mankai-crm' ), wp_date( get_option( 'date_format' ) ) );
+	$made  = sprintf( __( 'Made %s', 'mankai-crm' ), mankai_portal_client_date( 'long' ) );
 	$html  = '<table class="rp-top"><tr><td>' . $logo . '</td><td class="rp-top__made">' . esc_html( $made ) . '</td></tr></table>';
 	$html .= '<div class="rp-cover"><p class="rp-cover__kicker">' . esc_html( $kicker ) . '</p><h1>' . esc_html( $title ) . '</h1><p class="rp-cover__range">' . esc_html( $range_text ) . '</p></div>';
 	if ( '' !== $recap_html ) {
@@ -252,7 +254,7 @@ function mankai_portal_report_pdf_dates( $start, $end ) {
 	}
 	$same_year = substr( (string) $start, 0, 4 ) === substr( (string) $end, 0, 4 );
 	/* translators: 1: first day, 2: last day */
-	return sprintf( __( '%1$s to %2$s', 'mankai-crm' ), mankai_portal_deck_day( $start, $same_year ? 'F j' : 'F j, Y' ), mankai_portal_deck_day( $end, 'F j, Y' ) );
+	return sprintf( _x( '%1$s to %2$s', 'a range from a start to an end', 'mankai-crm' ), mankai_portal_deck_day( $start, $same_year ? 'F j' : 'F j, Y' ), mankai_portal_deck_day( $end, 'F j, Y' ) );
 }
 
 /**
@@ -399,10 +401,12 @@ function mankai_portal_report_pdf_render( $html, $foot_left ) {
 	require_once trailingslashit( MANKAI_PORTAL_DIR ) . 'src/features/private-media/pdf-security.php';
 	try {
 		$dompdf = new \Dompdf\Dompdf( function_exists( 'mankai_pdf_safe_dompdf_options' ) ? mankai_pdf_safe_dompdf_options() : array() );
+		$html = mankai_pdf_prepare_html( $html );
+		mankai_pdf_register_fonts( $dompdf );
 		$dompdf->loadHtml( $html );
 		$dompdf->render();
 		$canvas = $dompdf->getCanvas();
-		$font   = $dompdf->getFontMetrics()->getFont( 'Helvetica' );
+		$font   = $dompdf->getFontMetrics()->getFont( mankai_pdf_canvas_font_name( 'Helvetica', false ) );
 		$grey   = array( 0.58, 0.64, 0.72 );
 		$canvas->page_text( 42, $canvas->get_height() - 34, (string) $foot_left, $font, 7.5, $grey );
 		/* translators: 1: page number placeholder, 2: page count placeholder (keep both as they are) */

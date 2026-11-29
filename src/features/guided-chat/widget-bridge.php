@@ -15,8 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * URL of one of the guided chat's assets, with the file's version on it: its copy under a path that changes with
- * the file when those copies are in use (src/core/static-mirror.php).
+ * URL of one of the guided chat's assets, with the file's version on it.
  *
  * @param string $rel Path inside the plugin.
  * @return string
@@ -26,8 +25,7 @@ function mankai_gchat_asset_url( $rel ) {
 	if ( function_exists( 'mankai_portal_get_asset_version' ) ) {
 		$ver = mankai_portal_get_asset_version( $rel, $ver );
 	}
-	$url = add_query_arg( 'ver', rawurlencode( (string) $ver ), plugins_url( $rel, MANKAI_PORTAL_FILE ) );
-	return function_exists( 'mankai_static_mirror_src' ) ? mankai_static_mirror_src( $url ) : $url;
+	return add_query_arg( 'ver', rawurlencode( (string) $ver ), plugins_url( $rel, MANKAI_PORTAL_FILE ) );
 }
 
 /**
@@ -80,6 +78,8 @@ function mankai_gchat_chrome_strings() {
 		'send'          => __( 'Send message', 'mankai-crm' ),
 		'sending'       => __( 'Sending', 'mankai-crm' ),
 		'cancel'        => __( 'Cancel', 'mankai-crm' ),
+		'connecting'    => __( 'Connecting…', 'mankai-crm' ),
+		'requestFailed' => __( 'Request failed', 'mankai-crm' ),
 		'bookNow'       => __( 'Book now', 'mankai-crm' ),
 		'held'          => __( 'Held for', 'mankai-crm' ),
 		/* translators: %s: the held time as a day and a time, e.g. "Thu, Nov 13 at 12:00 pm"; the countdown follows it, e.g. "Thu, Nov 13 at 12:00 pm, held for 9:50". */

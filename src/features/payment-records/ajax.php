@@ -30,10 +30,10 @@ function mankai_portal_admin_payment_detail_is_finance_screen() {
 	}
 
 	$finance_page_slugs = array(
-		'cp-ledger-portal-bookkeeping',
-		'cp-ledger-portal-expenses',
-		'cp-ledger-portal-invoices',
-		'cp-ledger-portal-payment-records',
+		'mankai-crm-menu-bookkeeping',
+		'mankai-crm-menu-expenses',
+		'mankai-crm-menu-invoices',
+		'mankai-crm-menu-payment-records',
 	);
 
 	// wp-admin: `$_GET['page']` is set before `get_current_screen()` in some loads; without this,
@@ -56,10 +56,10 @@ function mankai_portal_admin_payment_detail_is_finance_screen() {
 		$screen = get_current_screen();
 		if ( $screen && isset( $screen->id ) ) {
 			$sid = (string) $screen->id;
-			if ( false !== strpos( $sid, 'cp-ledger-portal-bookkeeping' )
-				|| false !== strpos( $sid, 'cp-ledger-portal-expenses' )
-				|| false !== strpos( $sid, 'cp-ledger-portal-invoices' )
-				|| false !== strpos( $sid, 'cp-ledger-portal-payment-records' ) ) {
+			if ( false !== strpos( $sid, 'mankai-crm-menu-bookkeeping' )
+				|| false !== strpos( $sid, 'mankai-crm-menu-expenses' )
+				|| false !== strpos( $sid, 'mankai-crm-menu-invoices' )
+				|| false !== strpos( $sid, 'mankai-crm-menu-payment-records' ) ) {
 				return true;
 			}
 		}
@@ -136,7 +136,7 @@ function mankai_portal_admin_payment_detail_enqueue() {
 	);
 	wp_localize_script(
 		'mankai-admin-payment-detail',
-		'cpAdminPaymentDetail',
+		'mankaiAdminPaymentDetail',
 		array(
 			'ajaxUrl'           => admin_url( 'admin-ajax.php' ),
 			'nonce'             => wp_create_nonce( 'mankai_admin_payment_detail' ),
@@ -144,16 +144,27 @@ function mankai_portal_admin_payment_detail_enqueue() {
 			'refundNonce'       => wp_create_nonce( 'mankai_portal_stripe_admin_refund' ),
 			'paypalRefundNonce' => wp_create_nonce( 'mankai_portal_paypal_admin_refund' ),
 			'i18n'              => array(
-				'loading'             => __( 'Loading…', 'mankai-crm' ),
-				'error'               => __( 'Unable to load this payment.', 'mankai-crm' ),
-				'expenseError'        => __( 'Unable to load this expense.', 'mankai-crm' ),
-				'close'               => __( 'Close', 'mankai-crm' ),
-				'refundSubmit'        => __( 'Refund via Stripe', 'mankai-crm' ),
-				'paypalRefundSubmit'  => __( 'Refund via PayPal', 'mankai-crm' ),
-				'refundWorking'       => __( 'Processing…', 'mankai-crm' ),
-				'refundOk'            => __( 'Refund applied.', 'mankai-crm' ),
-				'refundFail'          => __( 'Refund failed.', 'mankai-crm' ),
-				'paypalRefundConfirm' => __( 'Refund the full amount through PayPal? This cannot be undone.', 'mankai-crm' ),
+				'loading'              => __( 'Loading…', 'mankai-crm' ),
+				'error'                => __( 'Unable to load this payment.', 'mankai-crm' ),
+				'expenseError'         => __( 'Unable to load this expense.', 'mankai-crm' ),
+				'close'                => __( 'Close', 'mankai-crm' ),
+				'refundSubmit'         => __( 'Refund via Stripe', 'mankai-crm' ),
+				'paypalRefundSubmit'   => __( 'Refund via PayPal', 'mankai-crm' ),
+				'refundWorking'        => __( 'Processing…', 'mankai-crm' ),
+				'refundOk'             => __( 'Refund applied.', 'mankai-crm' ),
+				'refundFail'           => __( 'Refund failed.', 'mankai-crm' ),
+				'paypalRefundConfirm'  => __( 'Refund the full amount through PayPal? This cannot be undone.', 'mankai-crm' ),
+				'stripeRefundConfirm'  => __( 'Process this refund through Stripe? This cannot be undone.', 'mankai-crm' ),
+				'refundTitle'          => __( 'Refund', 'mankai-crm' ),
+				'refundVerify'         => __( 'Refresh the page and try again. The refund form could not be verified.', 'mankai-crm' ),
+				'refundMissingId'      => __( 'Missing payment or request id.', 'mankai-crm' ),
+				'refundProcessedTitle' => __( 'Refund processed', 'mankai-crm' ),
+				'refundDone'           => __( 'Refund completed successfully.', 'mankai-crm' ),
+				'refundFailedTitle'    => __( 'Refund failed', 'mankai-crm' ),
+				'refundTryAgain'       => __( 'Try again or contact support.', 'mankai-crm' ),
+				'refundOffline'        => __( 'Check your connection and try again.', 'mankai-crm' ),
+				'refundConfirm'        => __( 'Process refund', 'mankai-crm' ),
+				'refundCancel'         => __( 'Cancel', 'mankai-crm' ),
 			),
 		)
 	);
@@ -383,6 +394,17 @@ function mankai_portal_admin_get_expense_post_for_detail( $expense_id ) {
 }
 
 /**
+ * When an expense was added, as the staff language writes a date and a time.
+ *
+ * @param int $expense_id Expense post ID.
+ * @return string '' when the post has no date.
+ */
+function mankai_portal_admin_expense_added_text( $expense_id ) {
+	$stamp = (int) get_post_timestamp( $expense_id );
+	return $stamp > 0 ? mankai_portal_client_date( 'long', $stamp ) . ' ' . mankai_portal_client_date( 'time', $stamp ) : '';
+}
+
+/**
  * Build escaped HTML for the expense detail modal body.
  *
  * @param int $expense_id Valid expense post ID.
@@ -394,7 +416,7 @@ function mankai_portal_admin_render_expense_detail_html( $expense_id ) {
 	$amt        = get_post_meta( $expense_id, MANKAI_PORTAL_EXPENSE_META_AMOUNT, true );
 	$amt_f      = mankai_portal_to_float( $amt );
 	$edate      = sanitize_text_field( (string) get_post_meta( $expense_id, MANKAI_PORTAL_EXPENSE_META_EXPENSE_DATE, true ) );
-	$edate_disp = $edate ? date_i18n( get_option( 'date_format' ), strtotime( $edate . ' 12:00:00' ) ) : '-';
+	$edate_disp = $edate ? mankai_portal_client_date_wall( 'long', (int) strtotime( $edate . ' 12:00:00' ) ) : '-';
 	$cat        = sanitize_key( (string) get_post_meta( $expense_id, MANKAI_PORTAL_EXPENSE_META_CATEGORY, true ) );
 	$notes      = (string) get_post_meta( $expense_id, MANKAI_PORTAL_EXPENSE_META_NOTES, true );
 	$title      = get_the_title( $expense_id );
@@ -410,9 +432,9 @@ function mankai_portal_admin_render_expense_detail_html( $expense_id ) {
 	$raw_json = get_post_meta( $expense_id, MANKAI_PORTAL_EXPENSE_META_RECEIPT_IDS, true );
 	$rids     = array();
 	if ( is_string( $raw_json ) ) {
-		$rids = json_decode( $raw_json, true );
+		$decoded = json_decode( $raw_json, true );
+		$rids    = is_array( $decoded ) ? array_map( 'absint', $decoded ) : array(); // Receipt ids: whole numbers as they are decoded.
 	}
-	$rids = is_array( $rids ) ? array_map( 'absint', $rids ) : array();
 
 	$account_html = '-';
 	if ( $acc && $acc_title ) {
@@ -467,7 +489,7 @@ function mankai_portal_admin_render_expense_detail_html( $expense_id ) {
 		}
 		echo '</dd>';
 	}
-	$post_local = get_post_time( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), false, $expense_id, true );
+	$post_local = mankai_portal_admin_expense_added_text( $expense_id );
 	echo '<dt>' . esc_html__( 'Added', 'mankai-crm' ) . '</dt><dd>' . esc_html( $post_local ? $post_local : '-' ) . '</dd>';
 	echo '</dl>';
 
@@ -496,7 +518,7 @@ function mankai_portal_admin_render_expense_detail_html( $expense_id ) {
 		? mankai_portal_get_admin_expenses_page_url( array( 'cp_ex_edit' => (string) $expense_id ) )
 		: add_query_arg(
 			array(
-				'page'       => 'cp-ledger-portal-expenses',
+				'page'       => 'mankai-crm-menu-expenses',
 				'cp_ex_edit' => (string) $expense_id,
 			),
 			admin_url( 'admin.php' )

@@ -68,7 +68,7 @@
   }
   function notesCard(o) {
     const text = o.text ? String(o.text).trim() : "";
-    return '<section class="cp-cal-detail__section cp-cal-detail__notes-card" id="cp-cal-notes-section"><div class="cp-cal-detail__section-head"><h4 class="cp-cal-detail__section-title">' + esc(o.title) + '</h4><button type="button" class="crm-btn crm-btn--secondary crm-btn--sm cp-cal-detail__notes-edit-btn" onclick="cpCalOpenNotesModal()">' + esc(o.edit) + '</button></div><div class="cp-cal-detail__notes" id="cp-cal-notes-display">' + (text ? esc(text) : '<span class="cp-cal-detail__notes-empty-inline">' + esc(o.empty) + "</span>") + "</div></section>";
+    return '<section class="cp-cal-detail__section cp-cal-detail__notes-card" id="cp-cal-notes-section"><div class="cp-cal-detail__section-head"><h4 class="cp-cal-detail__section-title">' + esc(o.title) + '</h4><button type="button" class="crm-btn crm-btn--secondary crm-btn--sm cp-cal-detail__notes-edit-btn" onclick="mankaiCalOpenNotesModal()">' + esc(o.edit) + '</button></div><div class="cp-cal-detail__notes" id="cp-cal-notes-display">' + (text ? esc(text) : '<span class="cp-cal-detail__notes-empty-inline">' + esc(o.empty) + "</span>") + "</div></section>";
   }
   function paperworkCard(fb, o) {
     let rows = "";
@@ -105,7 +105,7 @@
     (o.facts || []).forEach(function(f) {
       h += '<p class="cp-cal-detail__conflicts-v">' + esc(f) + "</p>";
     });
-    h += overlapLinks(window.cpCalDetailEv);
+    h += overlapLinks(window.mankaiCalDetailEv);
     if (o.steps && o.steps.length) {
       h += '<p class="cp-cal-detail__conflicts-fix">' + esc(o.how) + '</p><ol class="cp-cal-detail__conflicts-steps">';
       o.steps.forEach(function(s) {
@@ -136,7 +136,7 @@
     });
     return h + "</div>";
   }
-  window.CpCalDetailPane = {
+  window.MankaiCalDetailPane = {
     pill,
     titleHtml,
     ghRow,

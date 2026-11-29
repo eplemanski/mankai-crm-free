@@ -226,9 +226,7 @@ function mankai_portal_health_test_smtp() {
 	}
 
 	if ( ! class_exists( 'PHPMailer\\PHPMailer\\SMTP' ) ) {
-		require_once ABSPATH . WPINC . '/PHPMailer/PHPMailer.php';
-		require_once ABSPATH . WPINC . '/PHPMailer/SMTP.php';
-		require_once ABSPATH . WPINC . '/PHPMailer/Exception.php';
+		require_once ABSPATH . WPINC . '/PHPMailer/SMTP.php'; // The SMTP class stands alone; the probe uses nothing else from PHPMailer.
 	}
 
 	$smtp          = new \PHPMailer\PHPMailer\SMTP();

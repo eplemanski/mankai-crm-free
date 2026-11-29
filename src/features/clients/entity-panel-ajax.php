@@ -35,7 +35,7 @@ function mankai_portal_entity_panel_expense_return_url( $entity_type, $entity_id
 			array_merge(
 				$ctx,
 				array(
-					'page'          => 'cp-ledger-portal-sessions',
+					'page'          => 'mankai-crm-menu-sessions',
 					'cp_session_id' => $entity_id,
 				)
 			),
@@ -98,10 +98,10 @@ function mankai_portal_entity_panel_render_expense_form( $entity_type, $entity_i
  */
 function mankai_portal_print_session_questionnaire_attach_script( $rid ) {
 	mankai_portal_print_script_file_inline(
-		'cp-session-questionnaire-attach',
+		'mankai-session-questionnaire-attach',
 		'assets/js/session-questionnaire-attach.js',
 		array(
-			'cpSessionQAttach' => array(
+			'mankaiSessionQAttach' => array(
 				'rootId'       => $rid,
 				'pick'         => __( 'Please choose a questionnaire.', 'mankai-crm' ),
 				'attachFailed' => __( 'Could not attach.', 'mankai-crm' ),
@@ -138,7 +138,7 @@ function mankai_portal_render_session_questionnaire_attach_panel( int $session_i
 
 	$forms_url = ( defined( 'MANKAI_ADMIN_PORTAL_ACTIVE' ) && MANKAI_ADMIN_PORTAL_ACTIVE && function_exists( 'mankai_admin_portal_url' ) )
 		? mankai_admin_portal_url( 'forms' )
-		: admin_url( 'admin.php?page=cp-ledger-portal-forms' );
+		: admin_url( 'admin.php?page=mankai-crm-menu-forms' );
 
 	echo '<div id="' . esc_attr( $rid ) . '" class="cp-sv-q-attach-root" data-cp-attach-ajax="' . esc_url( $ajax_u ) . '">';
 
@@ -613,7 +613,10 @@ function mankai_portal_ajax_save_internal_notes() {
 
 	$entity_type = sanitize_key( (string) wp_unslash( $_POST['entity_type'] ?? '' ) );
 	$entity_id   = absint( wp_unslash( $_POST['entity_id'] ?? 0 ) );
-	$notes_raw   = isset( $_POST['notes'] ) ? wp_unslash( (string) $_POST['notes'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized per destination below: wp_kses_post() for session notes, sanitize_textarea_field() for client and print-order notes.
+	$notes_raw   = ''; // Session notes keep their HTML (wp_kses_post()); a client's notes are plain text.
+	if ( isset( $_POST['notes'] ) ) {
+		$notes_raw = 'session' === $entity_type ? wp_kses_post( wp_unslash( (string) $_POST['notes'] ) ) : sanitize_textarea_field( wp_unslash( (string) $_POST['notes'] ) );
+	}
 	$result      = mankai_portal_save_internal_notes( $entity_type, $entity_id, $notes_raw );
 	if ( $result['ok'] ) {
 		wp_send_json_success( array( 'message' => $result['message'] ) );
@@ -794,7 +797,7 @@ function mankai_portal_render_lead_status_panel( $lead_id ) {
 	}
 	$action = function_exists( 'mankai_admin_portal_url' )
 		? mankai_admin_portal_url( 'users', array( 'cp_view_lead' => $lead_id ) )
-		: admin_url( 'admin.php?page=cp-ledger-portal-leads&cp_view_lead=' . $lead_id );
+		: admin_url( 'admin.php?page=mankai-crm-menu-leads&cp_view_lead=' . $lead_id );
 
 	echo '<div class="cp-entity-panel-embed cp-entity-panel-embed--lead-status">';
 	echo '<div class="cp-pu-update-shell cp-pu-update-shell--embed">';
@@ -806,10 +809,8 @@ function mankai_portal_render_lead_status_panel( $lead_id ) {
 	echo '<div class="cp-ep-field">';
 	echo '<label class="cp-ep-field__label" for="cp-lead-status-select">' . esc_html__( 'Status', 'mankai-crm' ) . '</label>';
 	echo '<select name="cp_new_status" id="cp-lead-status-select" class="cp-ep-input">';
-	if ( defined( 'MANKAI_LEAD_STATUSES' ) ) {
-		foreach ( MANKAI_LEAD_STATUSES as $sk => $sl ) {
-			echo '<option value="' . esc_attr( $sk ) . '"' . selected( $status, $sk, false ) . '>' . esc_html( $sl ) . '</option>';
-		}
+	foreach ( mankai_fb_lead_status_labels() as $sk => $sl ) {
+		echo '<option value="' . esc_attr( $sk ) . '"' . selected( $status, $sk, false ) . '>' . esc_html( $sl ) . '</option>';
 	}
 	echo '</select></div>';
 	echo '<div class="cp-pu-form-actions cp-ep-panel-footer cp-lead-form-actions">';
@@ -830,7 +831,7 @@ function mankai_portal_render_lead_notes_panel( $lead_id ) {
 	$notes   = (string) get_post_meta( $lead_id, 'mankai_notes', true );
 	$action  = function_exists( 'mankai_admin_portal_url' )
 		? mankai_admin_portal_url( 'users', array( 'cp_view_lead' => $lead_id ) )
-		: admin_url( 'admin.php?page=cp-ledger-portal-leads&cp_view_lead=' . $lead_id );
+		: admin_url( 'admin.php?page=mankai-crm-menu-leads&cp_view_lead=' . $lead_id );
 
 	echo '<div class="cp-entity-panel-embed cp-entity-panel-embed--notes">';
 	echo '<div class="cp-ep-notes-panel">';
@@ -880,7 +881,7 @@ function mankai_portal_render_lead_appointment_panel( $lead_id ) {
 
 	$action = function_exists( 'mankai_admin_portal_url' )
 		? mankai_admin_portal_url( 'users', array( 'cp_view_lead' => $lead_id ) )
-		: admin_url( 'admin.php?page=cp-ledger-portal-leads&cp_view_lead=' . $lead_id );
+		: admin_url( 'admin.php?page=mankai-crm-menu-leads&cp_view_lead=' . $lead_id );
 
 	echo '<div class="cp-entity-panel-embed cp-entity-panel-embed--lead-appt">';
 	echo '<div class="cp-pu-update-shell cp-pu-update-shell--embed">';

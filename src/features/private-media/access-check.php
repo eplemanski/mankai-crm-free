@@ -33,32 +33,24 @@ if ( function_exists( 'add_action' ) ) {
 }
 
 /**
- * The address a visitor would use for a file inside the uploads folder, the content folder or the WordPress folder.
+ * The address a visitor would use for a file inside the uploads folder (wp_upload_dir()), the only place the plugin
+ * writes the test file.
  *
  * @param string $path Absolute path.
- * @return string '' when the path is not below any of them (nothing there has an address).
+ * @return string '' when the path is not below it.
  */
 function mankai_private_media_access_url_for( $path ) {
 	$path = wp_normalize_path( (string) $path );
-	$maps = array();
 	$up   = function_exists( 'wp_upload_dir' ) ? wp_upload_dir( null, false ) : array();
-	if ( ! empty( $up['basedir'] ) && ! empty( $up['baseurl'] ) ) {
-		$maps[] = array( (string) $up['basedir'], (string) $up['baseurl'] );
+	if ( empty( $up['basedir'] ) || empty( $up['baseurl'] ) ) {
+		return '';
 	}
-	if ( defined( 'WP_CONTENT_DIR' ) && function_exists( 'content_url' ) ) {
-		$maps[] = array( (string) WP_CONTENT_DIR, content_url() );
+	$dir = rtrim( wp_normalize_path( (string) $up['basedir'] ), '/' );
+	if ( '' === $dir || 0 !== strpos( $path . '/', $dir . '/' ) ) {
+		return '';
 	}
-	if ( function_exists( 'site_url' ) ) {
-		$maps[] = array( ABSPATH, site_url() );
-	}
-	foreach ( $maps as $map ) {
-		$dir = rtrim( wp_normalize_path( $map[0] ), '/' );
-		if ( '' !== $dir && 0 === strpos( $path . '/', $dir . '/' ) ) {
-			$rel = ltrim( substr( $path, strlen( $dir ) ), '/' );
-			return rtrim( $map[1], '/' ) . '/' . implode( '/', array_map( 'rawurlencode', explode( '/', $rel ) ) );
-		}
-	}
-	return '';
+	$rel = ltrim( substr( $path, strlen( $dir ) ), '/' );
+	return rtrim( (string) $up['baseurl'], '/' ) . '/' . implode( '/', array_map( 'rawurlencode', explode( '/', $rel ) ) );
 }
 
 /**
@@ -96,12 +88,17 @@ function mankai_private_media_access_base( $destination = false ) {
 }
 
 /**
- * Whether the folder in use can be fetched from the web at all.
+ * Whether the folder the older files are in (the old folder outside uploads while there is one, else the folder in use)
+ * can be fetched from the web at all.
  *
- * @return string 'uploads' (in the plugin's uploads folder), 'web' (elsewhere with an address) or 'outside'.
+ * @return string 'uploads' (in the plugin's uploads folder), 'web' (elsewhere, inside the web root) or 'outside'.
  */
 function mankai_private_media_access_reach() {
-	$root = (string) mankai_private_media_storage_root();
+	$root = function_exists( 'mankai_private_media_legacy_root' ) ? mankai_private_media_legacy_root() : '';
+	if ( '' !== $root && mankai_private_media_root_is_fallback( $root ) ) {
+		return 'web'; // The random-named folder older versions made in wp-content, which has an address by design.
+	}
+	$root = '' !== $root ? $root : (string) mankai_private_media_storage_root();
 	if ( '' !== $root && mankai_private_media_root_in_uploads( $root ) ) {
 		return 'uploads';
 	}

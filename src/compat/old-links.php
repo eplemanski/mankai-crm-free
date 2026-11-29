@@ -4,22 +4,21 @@
  *
  * Before 1.1.0 every AJAX and admin-post action name began with cp_. Three kinds of link carry that name and
  * outlive the request that made them: they sit in emails already sent, in post and page content, and in calendar
- * apps. Renaming the actions would turn each into a dead "0" response, so the old names stay registered here, on
- * the same handlers. A handler does its own check (an HMAC signature, a token, a hash), and none of them reads the
- * action name, so an old link is held to exactly the rule a new one is.
+ * apps. No hook is registered under an old name. On a site that had the plugin before 1.1.0, a request that arrives
+ * at admin-ajax.php or admin-post.php with one of these old action names is answered as the prefixed action, on
+ * admin_init (both files read the action name after admin_init): the request is renamed, the same handler runs, and
+ * it does its own check (an HMAC signature, a token, a hash), so an old link is held to exactly the rule a new one is.
+ * When anything else on the site handles the old name itself, the request is left alone.
  *
  *  - cp_private_media: signed private-media URLs in post content, emails and galleries (the signature scheme
  *    kept its name, so they still verify; see mankai_private_media_sign()).
  *  - cp_email_optout: the unsubscribe link and RFC 8058 one-click POST target of every email sent before.
  *  - cp_cal_ics_feed: the secret calendar feed URL subscribed in Google, Apple and Outlook calendars.
  *
- * Permanent, not a one-release shim, and part of the free build, on a site that had the plugin before 1.1.0 (a new
- * install never sent such a link, so it registers none of them). Nothing else is listed on purpose: any other
- * action name was only ever in a page, a button or a nonce link that is drawn again on the next visit (the
- * premium build also rewrites every other old action name, see legacy-names-actions__premium_only.php).
+ * A new install never sent such a link, so nothing is renamed there. Nothing else is listed on purpose: any other
+ * action name was only ever in a page, a button or a nonce link that is drawn again on the next visit.
  *
- * Loaded from mankai-crm.php after the module bootstrap. Each handler is registered by its own module, so the
- * callbacks below exist whenever one of these actions runs.
+ * Loaded from mankai-crm.php after the module bootstrap.
  *
  * @package Mankai_CRM
  */
@@ -28,13 +27,45 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( function_exists( 'mankai_portal_prefixed_names_legacy_site' ) && mankai_portal_prefixed_names_legacy_site() ) {
-	add_action( 'wp_ajax_cp_private_media', 'mankai_private_media_serve' );
-	add_action( 'wp_ajax_nopriv_cp_private_media', 'mankai_private_media_serve' );
-
-	add_action( 'admin_post_cp_email_optout', 'mankai_portal_email_events_handle_optout' );
-	add_action( 'admin_post_nopriv_cp_email_optout', 'mankai_portal_email_events_handle_optout' );
-
-	add_action( 'wp_ajax_cp_cal_ics_feed', 'mankai_cal_ajax_ics_feed' );
-	add_action( 'wp_ajax_nopriv_cp_cal_ics_feed', 'mankai_cal_ajax_ics_feed' );
+/**
+ * The old action names links already sent may carry => the prefixed action that answers them.
+ *
+ * @return array<string,string>
+ */
+function mankai_portal_old_link_actions() {
+	return array(
+		'cp_private_media' => 'mankai_private_media',
+		'cp_email_optout'  => 'mankai_email_optout',
+		'cp_cal_ics_feed'  => 'mankai_cal_ics_feed',
+	);
 }
+
+/**
+ * On an older site, an AJAX or admin-post request under an old action name is answered as its prefixed action.
+ *
+ * @return void
+ */
+function mankai_portal_old_link_rename_action() {
+	// phpcs:disable WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing -- routing only: the request is renamed, and the handler it reaches checks its own signature or token as before.
+	if ( ! isset( $_REQUEST['action'] ) || ! is_string( $_REQUEST['action'] ) ) {
+		return;
+	}
+	$old = sanitize_key( wp_unslash( $_REQUEST['action'] ) );
+	// phpcs:enable WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing
+	$map = mankai_portal_old_link_actions();
+	if ( ! isset( $map[ $old ] ) || ! function_exists( 'mankai_portal_prefixed_names_legacy_site' ) || ! mankai_portal_prefixed_names_legacy_site() ) {
+		return;
+	}
+	$door = wp_doing_ajax() ? 'wp_ajax_' : 'admin_post_';
+	if ( has_action( $door . $old ) || has_action( $door . 'nopriv_' . $old ) ) {
+		return; // Something else on this site answers the old name itself: it stays theirs.
+	}
+	$_REQUEST['action'] = $map[ $old ];
+	if ( isset( $_GET['action'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- see above.
+		$_GET['action'] = $map[ $old ];
+	}
+	if ( isset( $_POST['action'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- see above.
+		$_POST['action'] = $map[ $old ];
+	}
+}
+add_action( 'admin_init', 'mankai_portal_old_link_rename_action', 0 );

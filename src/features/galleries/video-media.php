@@ -2,8 +2,8 @@
 /**
  * A gallery's videos: their files behind the gallery proxy (the stream and the download, the poster's thumb and
  * view) and their facts (length, codec, picture size, poster). Free on purpose (2026-11-12): videos a studio
- * already put in a gallery keep playing for its clients with or without the Pro plugin. Adding videos (the video
- * upload types, the size limit, the upload check, the poster tools) is the Pro video module's (src/pro/gallery-video/).
+ * already put in a gallery keep playing for its clients with or without an add-on. Adding videos (the video
+ * upload types, the size limit, the upload check, the poster tools) is the video add-on's.
  *
  * @package Mankai_CRM
  */

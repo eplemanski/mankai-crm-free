@@ -2,14 +2,10 @@
 /**
  * MkPortal workspace switcher registry (Rev 2.1).
  *
- * Source of truth for route → workspace / treatment / settings grouping.
+ * Source of truth for route → area / workspace / treatment / settings grouping.
  * Contribution rules: docs/WORKSPACE-REGISTRY-CONTRIBUTION.md
  * Authority: docs/WORKSPACE-SWITCHER-IA.md (Revision 2.1),
  * docs/WORKSPACE-SWITCHER-IMPL-MAP.md, docs/DESIGN-SYSTEM-NAVIGATION.md.
- *
- * Dual-chrome: when MANKAI_PORTAL_WORKSPACE_SWITCHER_UI is false (opt-out),
- * nav-builder.php still renders the Phase 1 Finance/Automations/Library path.
- * Do not delete that path until the flag defaults ON after soak + PO approval.
  *
  * @package Mankai
  */
@@ -60,12 +56,14 @@ function mankai_admin_portal_get_settings_panel_groups() {
  * Destination ids:
  * - Route slugs for mkportal routes ('' for dashboard stored as empty string key — use 'dashboard' alias via route field).
  * - `cps_tab:{tab}` for Settings tabs.
- * - Non-routed tokens: `bookkeeping`, `help-center`, `licensing`.
+ * - Non-routed tokens: `bookkeeping`, `help-center`.
  *
  * Entry shape:
  * - route (string|null): mkportal route slug when applicable
  * - cps_tab (string|null): settings tab when applicable
- * - workspace (string): studio|store|money|website|tools|global
+ * - workspace (string): studio|store|money|website|tools|global (kept for add-ons that read the slot)
+ * - area (string): studio|marketing|files, the shell's area (area-resolve.php); '' for a global row, which
+ *   keeps the current area
  * - treatment (string): direct|nested|tab|filter|contextual|settings|global|hidden|redirect|alias|removed
  * - parent (string|null): group or parent page key
  * - modes (string[]): photographer|developer|hybrid|both|theme
@@ -92,6 +90,7 @@ function mankai_admin_portal_get_workspace_registry() {
 			'route'             => null,
 			'cps_tab'           => null,
 			'workspace'         => 'global',
+			'area'              => '',
 			'treatment'         => 'direct',
 			'parent'            => null,
 			'modes'             => array( 'both' ),
@@ -183,26 +182,6 @@ function mankai_admin_portal_get_workspace_registry_entry_for_route( $route ) {
 		}
 	}
 	return null;
-}
-
-/**
- * Resolve workspace id for a route.
- *
- * Route → workspace mapping is mode-agnostic in Rev 2.1 (hard-blocks / list filtering
- * are separate). `$mode_context` is accepted for API symmetry with state helpers and
- * reserved for future entitlement-aware overrides.
- *
- * @param string      $route         Route slug.
- * @param string|null $mode_context  photographer|developer|hybrid|null (optional).
- * @return string Workspace id or 'global'.
- */
-function mankai_admin_portal_resolve_workspace_for_route( $route, $mode_context = null ) {
-	unset( $mode_context );
-	$entry = mankai_admin_portal_get_workspace_registry_entry_for_route( $route );
-	if ( ! $entry ) {
-		return 'global';
-	}
-	return isset( $entry['workspace'] ) ? (string) $entry['workspace'] : 'global';
 }
 
 /**
@@ -309,23 +288,23 @@ function mankai_admin_portal_website_offerings_visible( $mods = null, $website_a
 }
 
 /**
- * Whether a Website section (Offerings / Portfolio) is locked behind a
- * "Elementor Pro" badge because no page builder is exposing it.
+ * Whether a Website section (Offerings / Portfolio) carries the "Needs a page
+ * builder" badge because no page builder is exposing it.
  *
- * D15 §1.6. Delegates to the WP-1 gate; defaults to not-locked (no badge) when
- * that gate is not loaded, so nothing changes on a partial boot. Legacy theme
- * mode is never locked — the gate itself returns `full` there before any
- * consumer check runs.
+ * D15 §1.6. Delegates to the WP-1 gate; defaults to no badge when that gate is
+ * not loaded, so nothing changes on a partial boot. Legacy theme mode never
+ * needs a builder — the gate itself returns `full` there before any consumer
+ * check runs.
  *
- * "Locked" only means the public pages are not published yet: the editors, the
- * card grid and the Add button all work either way.
+ * "Needs a builder" only means the public pages are not published yet: the
+ * editors, the card grid and the Add button all work either way.
  *
  * @param string $post_type `mankai_session` or `mankai_portfolio`.
  * @return bool
  */
-function mankai_admin_portal_website_builder_section_locked( $post_type ) {
+function mankai_admin_portal_website_builder_section_needs_builder( $post_type ) {
 	if ( ! function_exists( 'mankai_website_builder_section_state' ) ) {
 		return false;
 	}
-	return 'locked' === mankai_website_builder_section_state( (string) $post_type );
+	return 'needs_builder' === mankai_website_builder_section_state( (string) $post_type );
 }

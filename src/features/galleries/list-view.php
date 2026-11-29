@@ -284,7 +284,7 @@ function mankai_portal_galleries_list_filter_menu( array $ctx ) {
 			),
 		),
 		array(
-			'label'   => __( 'Order', 'mankai-crm' ),
+			'label'   => _x( 'Order', 'sort order', 'mankai-crm' ),
 			'layout'  => 'pills',
 			'options' => array(
 				$order( __( 'Newest', 'mankai-crm' ), '' ),
@@ -530,7 +530,7 @@ function mankai_portal_galleries_list_card_row( array $item, array $st_map ) {
 		'gstatus'      => (string) $g['gallery_status'],
 		'gstage'       => $item['stage'],
 		'gimg_count'   => count( $item['images'] ),
-		'gimg_text'    => mankai_gallery_media_count_text( $item['images'] ), // "8 photos and 4 videos"; hidden videos (no Pro) aren't counted.
+		'gimg_text'    => mankai_gallery_media_count_text( $item['images'] ), // "8 photos and 4 videos"; hidden videos (no video add-on) aren't counted.
 		'gcover_src'   => mankai_portal_galleries_list_cover_src( $g, $item['images'] ),
 		'gstype_label' => $gstype_label,
 		'gstype_color' => $gstype_color,

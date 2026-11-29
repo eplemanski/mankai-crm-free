@@ -4,7 +4,7 @@
  *
  * Edit Session, its reschedule panel and the phone's quick sheet post the
  * date, start time and status they were opened with, changed or not. With
- * Pro, a client can move or cancel the session while such a form is open, and
+ * an add-on, a client can move or cancel the session while such a form is open, and
  * saving a note on it would quietly undo that: the session back on its old
  * date (the client emailed a "rescheduled" message to it, their move used
  * up), or a cancelled session booked again.

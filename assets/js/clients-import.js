@@ -1,5 +1,5 @@
 (function() {
-  const CFG = window.cpClientsImport;
+  const CFG = window.mankaiClientsImport;
   const app = document.getElementById("cp-import-app");
   if (!app) {
     return;

@@ -165,7 +165,7 @@
         });
       };
       var pickScrollEl = pickScrollEl2, bindInnerScroll = bindInnerScroll2, scrollY = scrollY2, m = m2, clr = clr2, setSpacer = setSpacer2, go = go2, sync = sync2, tick = tick2;
-      const ctx = b.getAttribute("data-cp-shell-context") || "", ok = window.cpShellCommandBar.workModeContexts;
+      const ctx = b.getAttribute("data-cp-shell-context") || "", ok = window.mankaiShellCommandBar.workModeContexts;
       if (!ok[ctx]) {
         return unbind;
       }
@@ -208,7 +208,7 @@
       });
     }
   }
-  window.cpShellCommandBarBind = bind;
+  window.mankaiShellCommandBarBind = bind;
   const bar = document.getElementById("cp-ap-context-command-bar");
   if (bar) {
     bind(bar);

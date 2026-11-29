@@ -260,7 +260,8 @@ function mankai_gc_alert_refund_shortfall( string $txn_id, string $refund_id, fl
 			'gateway' => 'gift_card',
 			'txn_id'  => $txn_id,
 			'amount'  => $shortfall,
-			'note'    => 'Gift card ' . mankai_gc_mask_code( $code ) . ' was refunded after this much of it was spent. The card is turned off; the spent part could not be taken back.',
+			/* translators: %s: the gift card's code with most characters hidden */
+			'note'    => sprintf( __( 'Gift card %s was refunded after this much of it was spent. The card is turned off; the spent part could not be taken back.', 'mankai-crm' ), mankai_gc_mask_code( $code ) ),
 		),
 		__( 'A refunded gift card had already been partly spent.', 'mankai-crm' )
 	);

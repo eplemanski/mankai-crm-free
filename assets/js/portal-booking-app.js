@@ -1,6 +1,9 @@
 (function() {
   "use strict";
-  if (window.mkBookingApp && window.mkBookingApp.__mkba) {
+  function bookingLang() {
+    return window.MANKAI_BF && window.MANKAI_BF.lang || void 0;
+  }
+  if (window.mankaiBookingApp && window.mankaiBookingApp.__mkba) {
     return;
   }
   const FOCUSABLE = 'a[href],area[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select:not([disabled]),textarea:not([disabled]),summary,iframe,object,embed,[tabindex]:not([tabindex="-1"]),[contenteditable="true"]';
@@ -50,7 +53,7 @@
       return ymd;
     }
     try {
-      return d.toLocaleDateString(void 0, {
+      return d.toLocaleDateString(bookingLang(), {
         weekday: "short",
         month: "short",
         day: "numeric"
@@ -75,9 +78,11 @@
       return hhmm;
     }
     try {
-      return d.toLocaleTimeString(void 0, {
-        hour: "numeric",
-        minute: "2-digit"
+      const fmt = (window.MANKAI_BF || {}).timeFormat || "";
+      return d.toLocaleTimeString(bookingLang(), {
+        hour: /H/.test(fmt) ? "2-digit" : "numeric",
+        minute: "2-digit",
+        hour12: "" === fmt || /a/i.test(fmt)
       });
     } catch (e) {
       return hhmm;
@@ -655,7 +660,7 @@
   function boot() {
     const api = init(document.querySelector("[data-mk-ba]"));
     if (api) {
-      window.mkBookingApp = api;
+      window.mankaiBookingApp = api;
     }
   }
   if (document.readyState === "loading") {

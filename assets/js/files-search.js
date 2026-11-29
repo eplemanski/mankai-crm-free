@@ -1,8 +1,8 @@
 (function() {
-  if (window.cpFilesSearchReady) {
+  if (window.mankaiFilesSearchReady) {
     return;
   }
-  window.cpFilesSearchReady = true;
+  window.mankaiFilesSearchReady = true;
   function bind(form) {
     const input = form.querySelector(".cp-files-search__input");
     const clear = form.querySelector(".cp-files-search__clear");

@@ -101,9 +101,7 @@ function mankai_cal_slot_clock_label( $hhmm ) {
 	if ( ! preg_match( '/^(\d{1,2}):(\d{2})/', (string) $hhmm, $m ) ) {
 		return '';
 	}
-	$hour = (int) $m[1] % 24;
-	$h12  = $hour % 12;
-	return ( 0 === $h12 ? 12 : $h12 ) . ':' . $m[2] . ' ' . ( $hour >= 12 ? 'PM' : 'AM' );
+	return mankai_portal_client_date_wall( 'time_fixed', gmmktime( (int) $m[1] % 24, (int) $m[2], 0, 1, 1, 2000 ) );
 }
 
 /**

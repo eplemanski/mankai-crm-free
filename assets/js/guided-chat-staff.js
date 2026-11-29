@@ -18,6 +18,7 @@
   const BEACON_FAILS = 3;
   const BEACON_OFF_MS = 6e5;
   const BEACON_MAX_AGE_S = 20;
+  const CALM_MS = 2e4;
   const boot = window.mankaiGchatStaff || {};
   const text = boot.strings || {};
   const cards = /* @__PURE__ */ new Map();
@@ -386,8 +387,16 @@
     if (waiting) {
       return FAST_MS;
     }
-    return onMessagesPage() && !userIdle() ? FAST_MS : IDLE_MS;
+    return onMessagesPage() && !userIdle() && !beaconTrusted() ? FAST_MS : IDLE_MS;
   }
+  function beaconTrusted() {
+    return !!boot.beaconUrl && beaconSeen !== null && Date.now() >= beaconOffUntil;
+  }
+  window.mankaiConvCalm = {
+    ms() {
+      return beaconTrusted() ? CALM_MS : 0;
+    }
+  };
   function userIdle() {
     return Date.now() - lastInputAt >= USER_IDLE_AFTER_MS;
   }
@@ -508,6 +517,10 @@
       beaconFails = 0;
       if (beaconSeen !== null && n !== beaconSeen) {
         pollNow();
+        const threads = window.mankaiConversationPoller;
+        if (threads && "function" === typeof threads.pokeAll) {
+          threads.pokeAll();
+        }
       }
       beaconSeen = n;
     }).catch(function() {

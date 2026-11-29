@@ -49,11 +49,7 @@ function mankai_portal_analytics_connected() {
  * @return bool
  */
 function mankai_portal_analytics_plugin_installed( $plugin_file ) {
-	$plugin_file = ltrim( (string) $plugin_file, '/' );
-	if ( '' === $plugin_file || false !== strpos( $plugin_file, '..' ) ) {
-		return false;
-	}
-	return defined( 'WP_PLUGIN_DIR' ) && file_exists( trailingslashit( WP_PLUGIN_DIR ) . $plugin_file );
+	return mankai_portal_plugin_installed( $plugin_file );
 }
 
 /**

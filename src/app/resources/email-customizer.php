@@ -6,7 +6,7 @@
  * `list` reads through the page's own functions (list-data.php, list-filters.php, list-rows.php), so the types, the
  * Enabled filter and its counts, the search, the tabs, the words of the empty states and the pages are the page's for the
  * same address. Its arguments are the page's address arguments (ec_tab, cp_ec_enabled, cp_ec_search, cp_ec_page) and the
- * remembered view applies as on the page. What the Pro module that edits emails adds arrives as data: the New email
+ * remembered view applies as on the page. What the add-on that edits emails adds arrives as data: the New email
  * template and Email design addresses (the mankai_portal_email_customizer_list_urls filter) and each row's buttons (the
  * mankai_portal_email_customizer_row_links filter), both only where emails can be edited.
  *
@@ -50,7 +50,7 @@ function mankai_app_email_customizer_may( array $args ) {
  */
 function mankai_app_email_customizer_version( array $args = array() ) {
 	unset( $args );
-	return mankai_app_version_of( array( mankai_admin_portal_email_list_all_rows(), mankai_portal_email_can_customize_templates() ) );
+	return mankai_app_version_of( array( mankai_admin_portal_email_list_all_rows(), mankai_portal_email_editor_module_present() ) );
 }
 
 /**
@@ -64,7 +64,7 @@ function mankai_app_email_customizer_row_version( array $row ) {
 }
 
 /**
- * The buttons the Pro module that edits emails puts on a row, as data.
+ * The buttons the add-on that edits emails puts on a row, as data.
  *
  * @param array<string,mixed> $row A row (mankai_admin_portal_email_list_rows()).
  * @return array<int,array<string,mixed>> Each: label, url, variant, confirm (title, message, ok) or null.
@@ -72,7 +72,7 @@ function mankai_app_email_customizer_row_version( array $row ) {
 function mankai_app_email_customizer_row_links( array $row ) {
 	$links = array();
 	/**
-	 * The buttons on one row of the Emails list, as data. The Pro module that edits emails answers it (Edit, and Delete
+	 * The buttons on one row of the Emails list, as data. The add-on that edits emails answers it (Edit, and Delete
 	 * on a studio email).
 	 *
 	 * @param array<int,array<string,mixed>> $links Links so far.
@@ -127,6 +127,8 @@ function mankai_app_shape_email_row( array $row, $can_customize ) {
 		),
 		'enabled'      => ! empty( $row['enabled'] ),
 		'locked'       => (string) $row['locked'],
+		// "Sent by <add-on> now" on an email an add-on sends in Mankai's place (src/features/email-events/takeover.php).
+		'taken'        => 'wp' !== $row['toggle'] && function_exists( 'mankai_email_takeover_note' ) ? mankai_email_takeover_note( $key ) : '',
 		/* translators: %s: Email template name. */
 		'switch_label' => sprintf( __( 'Enable email: %s', 'mankai-crm' ), (string) $row['label'] ),
 		'actions'      => $can_customize ? mankai_app_email_customizer_row_links( $row ) : array(),
@@ -149,6 +151,17 @@ function mankai_app_email_customizer_view( array $args ) {
 		$enabled = '';
 	}
 	$base = mankai_admin_portal_url( 'email-customizer' );
+	$all  = mankai_admin_portal_email_list_all_rows();
+	$can  = mankai_portal_email_editor_module_present();
+	$hide = mankai_admin_portal_email_list_custom_tab_hidden(
+		array(
+			'can_customize' => $can,
+			'all_rows'      => $all,
+		)
+	);
+	if ( 'custom' === $tab && $hide ) {
+		$tab = 'system'; // The tab is not shown: nothing of the studio's own, nothing to make one with.
+	}
 	return array(
 		'search_action'  => $base,
 		'base_url'       => $base,
@@ -156,8 +169,8 @@ function mankai_app_email_customizer_view( array $args ) {
 		'search'         => (string) ( $args['cp_ec_search'] ?? '' ),
 		'tab'            => $tab,
 		'enabled'        => $enabled,
-		'all_rows'       => mankai_admin_portal_email_list_all_rows(),
-		'can_customize'  => mankai_portal_email_can_customize_templates(),
+		'all_rows'       => $all,
+		'can_customize'  => $can,
 	);
 }
 
@@ -300,7 +313,7 @@ function mankai_app_email_customizer_op_toggle( array $args ) {
 		return mankai_app_fail( 'invalid', '', array( 'version' => __( 'Reload the page and try again.', 'mankai-crm' ) ) );
 	}
 	if ( mankai_app_email_customizer_row_version( $row ) !== $version ) {
-		return mankai_app_fail( 'conflict', '', array(), array( 'current' => mankai_app_shape_email_row( $row, mankai_portal_email_can_customize_templates() ) ) );
+		return mankai_app_fail( 'conflict', '', array(), array( 'current' => mankai_app_shape_email_row( $row, mankai_portal_email_editor_module_present() ) ) );
 	}
 	$enabled = ! empty( $args['enabled'] ) ? 1 : 0;
 	$refused = mankai_admin_portal_ec_set_enabled( $key, $enabled, $is_wp );
@@ -309,7 +322,7 @@ function mankai_app_email_customizer_op_toggle( array $args ) {
 	}
 	$now = mankai_app_email_customizer_find_row( $key, $is_wp );
 	return mankai_app_ok(
-		mankai_app_shape_email_row( (array) $now, mankai_portal_email_can_customize_templates() ),
+		mankai_app_shape_email_row( (array) $now, mankai_portal_email_editor_module_present() ),
 		array( 'message' => mankai_app_shown_text( $row['label'] ) )
 	);
 }

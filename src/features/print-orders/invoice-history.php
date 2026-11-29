@@ -191,9 +191,9 @@ function mankai_portal_invoice_print_order_rows_from_ids( array $ids, $entity_id
 
 		$date_display = '';
 		if ( '' !== $paid_at && function_exists( 'mysql2date' ) && function_exists( 'get_option' ) ) {
-			$date_display = (string) mysql2date( get_option( 'date_format' ), $paid_at );
+			$date_display = mankai_portal_client_date_wall( 'long', (int) mysql2date( 'U', $paid_at ) );
 		} elseif ( function_exists( 'get_the_date' ) && function_exists( 'get_option' ) ) {
-			$date_display = (string) get_the_date( get_option( 'date_format' ), $pid );
+			$date_display = mankai_portal_client_date( 'long', (int) get_post_timestamp( $pid ) );
 		}
 
 		$rows[] = array(

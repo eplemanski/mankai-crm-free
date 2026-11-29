@@ -85,7 +85,7 @@ function mankai_workspace_invoices_render_detail( $pid ) {
 function mankai_workspace_invoices_render_sheet( array $model ) {
 	$sheet = mankai_portal_invoice_sheet_html( $model, 'screen' );
 	/* translators: %s: invoice number */
-	$title = trim( sprintf( __( 'Invoice %s', 'mankai-crm' ), (string) ( $model['inv_no'] ?? '' ) ) );
+	$title = '' !== (string) ( $model['inv_no'] ?? '' ) ? sprintf( __( 'Invoice #%s', 'mankai-crm' ), (string) $model['inv_no'] ) : __( 'Invoice', 'mankai-crm' );
 
 	echo '<iframe class="cp-ws-invd__frame" data-cp-invoice-sheet-frame title="' . esc_attr( $title ) . '" sandbox="allow-same-origin" srcdoc="' . esc_attr( htmlspecialchars( $sheet, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8' ) ) . '"></iframe>';
 }

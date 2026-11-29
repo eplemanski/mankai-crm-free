@@ -581,7 +581,7 @@ function mankai_portal_invoice_editor_register_bar( array $ctx ) {
 }
 
 /**
- * Data for assets/js/invoice-editor.js (window.cpInvoiceEditor).
+ * Data for assets/js/invoice-editor.js (window.mankaiInvoiceEditor).
  *
  * @param array<string,mixed> $ctx mankai_portal_invoice_editor_context().
  * @return array<string,mixed>
@@ -634,7 +634,7 @@ function mankai_portal_invoice_editor_enqueue( array $ctx ) {
 		}
 	}
 	wp_enqueue_script( 'mankai-invoice-editor', plugins_url( $rel, MANKAI_PORTAL_FILE ), $deps, $ver, true );
-	wp_localize_script( 'mankai-invoice-editor', 'cpInvoiceEditor', mankai_portal_invoice_editor_script_data( $ctx ) );
+	wp_localize_script( 'mankai-invoice-editor', 'mankaiInvoiceEditor', mankai_portal_invoice_editor_script_data( $ctx ) );
 }
 
 /**

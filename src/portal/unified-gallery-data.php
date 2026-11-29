@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Everything the client gallery page reads before it prints: the request, then the gate (status, expiry,
- * password), then the photos, flags, upsell, picks, print shop, layout and hero values.
+ * password), then the photos, flags, extra-photo prices, picks, print shop, layout and hero values.
  *
  * @param array<string,mixed> $req  mankai_portal_ug_resolve_request().
  * @param array<string,mixed> $gate mankai_portal_ug_gate().

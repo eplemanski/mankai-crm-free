@@ -199,6 +199,26 @@ function mankai_mobile_dock_place( array $place ) {
 }
 
 /**
+ * The word a bar place shows under its icon. A place is about 72 px wide on a phone, so the bar has its own short
+ * word for each of its places ("Sessioner" where the page itself is "Fotograferinger"); the full name stays in the
+ * place's aria-label and everywhere else. A label a module or the studio changed is shown as it is.
+ *
+ * @param string $route The place's route.
+ * @param string $label Its full label.
+ * @return string
+ */
+function mankai_mobile_dock_short_label( $route, $label ) {
+	$places = array(
+		''               => array( __( 'Home', 'mankai-crm' ), _x( 'Home', 'phone tab bar: one short word under an icon', 'mankai-crm' ) ),
+		'sessions'       => array( __( 'Sessions', 'mankai-crm' ), _x( 'Sessions', 'phone tab bar: one short word under an icon', 'mankai-crm' ) ),
+		'communications' => array( __( 'Messages', 'mankai-crm' ), _x( 'Messages', 'phone tab bar: one short word under an icon', 'mankai-crm' ) ),
+		'calendar'       => array( __( 'Calendar', 'mankai-crm' ), _x( 'Calendar', 'phone tab bar: one short word under an icon', 'mankai-crm' ) ),
+	);
+	$route = (string) $route;
+	return isset( $places[ $route ] ) && (string) $label === $places[ $route ][0] ? $places[ $route ][1] : (string) $label;
+}
+
+/**
  * One of the shell's bar items (Home, Sessions, Messages, Calendar) as a place of the phone bar.
  *
  * @param array<string,mixed> $item   An item from mankai_admin_portal_get_dock_nav_items().
@@ -224,7 +244,7 @@ function mankai_mobile_dock_link( array $item, $active ) {
 	return mankai_mobile_dock_place(
 		array(
 			'url'       => (string) ( $item['url'] ?? '' ),
-			'label'     => $label,
+			'label'     => mankai_mobile_dock_short_label( $route, $label ),
 			'aria'      => $aria,
 			'icon_html' => $icon,
 			'badge'     => $badge,

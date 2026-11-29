@@ -449,6 +449,6 @@ function mankai_bf_claim_notice_html( $post_id ) {
 	}
 	$text  = mankai_bf_claim_text();
 	$html  = '<p class="cp-bf-claim-note"><strong>' . esc_html( $text['title'] ) . '.</strong> ' . esc_html( $text['lede'] );
-	$html .= ' <a href="' . esc_url( add_query_arg( 'action', 'cp-code', wp_login_url() ) ) . '">' . esc_html__( 'Enter the code', 'mankai-crm' ) . '</a>';
+	$html .= ' <a href="' . esc_url( add_query_arg( 'action', 'mankai-code', wp_login_url() ) ) . '">' . esc_html__( 'Enter the code', 'mankai-crm' ) . '</a>';
 	return $html . '</p>';
 }

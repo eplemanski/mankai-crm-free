@@ -131,11 +131,11 @@ function mankai_render_quick_create_client_modal( $open_on_load = false ) {
 		</div>
 	</div>
 	<?php
-	mankai_portal_print_script_file( 'mankai-quick-create-client', 'assets/js/quick-create-client.js', array( 'cpQuickCreateClient' => mankai_quick_create_client_script_data( $open_on_load ) ) );
+	mankai_portal_print_script_file( 'mankai-quick-create-client', 'assets/js/quick-create-client.js', array( 'mankaiQuickCreateClient' => mankai_quick_create_client_script_data( $open_on_load ) ) );
 }
 
 /**
- * What the modal's script reads (window.cpQuickCreateClient): the AJAX URL and nonces, whether it opens
+ * What the modal's script reads (window.mankaiQuickCreateClient): the AJAX URL and nonces, whether it opens
  * at once, and its strings.
  *
  * @param bool $open_on_load Open the modal as soon as it prints.

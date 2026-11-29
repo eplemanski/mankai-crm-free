@@ -64,10 +64,10 @@ function mankai_portal_money_review_csv_rows( array $period ) {
 		array( __( 'Refunded', 'mankai-crm' ), (float) $f['refunded'] ),
 		array( __( 'Sales tax collected', 'mankai-crm' ), (float) $f['tax'] ),
 		array( __( 'Money out', 'mankai-crm' ), (float) $f['out']['total'] ),
-		array( __( 'Kept', 'mankai-crm' ), (float) $f['kept'] ),
+		array( _x( 'Kept', 'money kept after expenses', 'mankai-crm' ), (float) $f['kept'] ),
 		array(),
 		array( __( 'Payments', 'mankai-crm' ) ),
-		array( __( 'Date', 'mankai-crm' ), __( 'Payment', 'mankai-crm' ), __( 'Client', 'mankai-crm' ), __( 'For', 'mankai-crm' ), __( 'Method', 'mankai-crm' ), __( 'Paid', 'mankai-crm' ), __( 'Refunded', 'mankai-crm' ), __( 'Kept', 'mankai-crm' ), __( 'Sales tax', 'mankai-crm' ), __( 'Currency', 'mankai-crm' ) ),
+		array( __( 'Date', 'mankai-crm' ), __( 'Payment', 'mankai-crm' ), __( 'Client', 'mankai-crm' ), __( 'For', 'mankai-crm' ), __( 'Method', 'mankai-crm' ), __( 'Paid', 'mankai-crm' ), __( 'Refunded', 'mankai-crm' ), _x( 'Kept', 'money kept after expenses', 'mankai-crm' ), __( 'Sales tax', 'mankai-crm' ), __( 'Currency', 'mankai-crm' ) ),
 	);
 	foreach ( mankai_portal_money_review_sorted( $f['payments'] ) as $p ) {
 		$rows[] = array( (string) $p['date'], (int) $p['id'], (string) $p['client_name'], (string) $p['type'], mankai_portal_money_review_method_label( (string) $p['method'] ), (float) $p['gross'], (float) $p['refunded'], (float) $p['net'], (float) $p['tax'], (string) $p['cur'] );
@@ -80,7 +80,7 @@ function mankai_portal_money_review_csv_rows( array $period ) {
 		$rows[] = array( (string) $e['date'], (int) $e['id'], $cat[1], (string) $e['title'], (float) $e['amount'], (string) $e['cur'] );
 	}
 	$rows[] = array();
-	$rows[] = array( __( 'Month', 'mankai-crm' ), __( 'Money in', 'mankai-crm' ), __( 'Money out', 'mankai-crm' ), __( 'Kept', 'mankai-crm' ) );
+	$rows[] = array( __( 'Month', 'mankai-crm' ), __( 'Money in', 'mankai-crm' ), __( 'Money out', 'mankai-crm' ), _x( 'Kept', 'money kept after expenses', 'mankai-crm' ) );
 	foreach ( mankai_portal_money_review_months( $f ) as $m ) {
 		$rows[] = array( substr( (string) $m['start'], 0, 7 ), (float) $m['in'], (float) $m['out'], round( (float) $m['in'] - (float) $m['out'], 2 ) );
 	}

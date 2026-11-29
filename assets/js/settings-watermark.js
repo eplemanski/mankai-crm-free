@@ -147,7 +147,7 @@
       input.addEventListener("input", syncLivePreview);
       input.addEventListener("change", syncLivePreview);
     });
-    window.cpSettingsSetWmMarkUrl = function(url) {
+    window.mankaiSettingsSetWmMarkUrl = function(url) {
       studio.setAttribute("data-wm-mark", url || "");
       syncLivePreview();
     };
@@ -162,9 +162,9 @@
       }
     };
   }
-  (window.cpPageScripts = window.cpPageScripts || {}).settingsWatermark = start;
-  if (!window.cpSettingsWatermarkBooted && window.cpSettingsWatermark) {
-    window.cpSettingsWatermarkBooted = true;
+  (window.mankaiPageScripts = window.mankaiPageScripts || {}).settingsWatermark = start;
+  if (!window.mankaiSettingsWatermarkBooted && window.mankaiSettingsWatermark) {
+    window.mankaiSettingsWatermarkBooted = true;
     start();
   }
 })();

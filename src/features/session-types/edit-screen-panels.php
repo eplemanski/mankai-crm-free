@@ -219,7 +219,7 @@ function mankai_portal_admin_session_type_edit_pricing_work( $item, array $view 
 	$money         = mankai_portal_admin_session_type_edit_money_format();
 	$pricing_facts = mankai_portal_admin_session_type_edit_pricing_facts( $view, $money['fmt_money_short'] );
 
-	// Upsell / scheduling / package values prepared for summaries + drawers.
+	// Extra-photo / scheduling / package values prepared for summaries + drawers.
 	$upsell       = mankai_portal_admin_session_type_edit_upsell_values( $item, $money['fmt_money_short'] );
 	$extras_facts = mankai_portal_admin_session_type_edit_extras_facts( $upsell, $money['fmt_money_short'] );
 	$sched_facts  = mankai_portal_admin_session_type_edit_schedule_facts( $view );
@@ -256,7 +256,7 @@ function mankai_portal_admin_session_type_edit_pricing_work( $item, array $view 
 }
 
 /**
- * Summary row that opens a slide-in edit drawer. While the browser's resource collects the rows a paid module adds
+ * Summary row that opens a slide-in edit drawer. While the browser's resource collects the rows an add-on adds
  * through the editor's hooks (mankai_portal_admin_session_type_module_rows_sink()), the row is kept as data
  * instead of printed.
  *
@@ -384,13 +384,11 @@ function mankai_portal_admin_session_type_edit_pricing_facts( array $view, calla
 		$phase_n         = count( $st_milestones );
 		$pricing_facts[] = array(
 			'icon' => 'list-view',
-			'text' => ( 1 === $phase_n )
-				? __( '1 phase', 'mankai-crm' )
-				: sprintf(
-					/* translators: %d: phase count */
-					__( '%d phases', 'mankai-crm' ),
-					$phase_n
-				),
+			'text' => sprintf(
+				/* translators: %d: phase count */
+				_n( '%d phase', '%d phases', $phase_n, 'mankai-crm' ),
+				$phase_n
+			),
 		);
 	} elseif ( $deposit_is_full ) {
 		$pricing_facts[] = array(
@@ -483,7 +481,7 @@ function mankai_portal_admin_session_type_edit_extras_facts( array $upsell, call
 }
 
 /**
- * The Scheduling module row's facts: the availability mode, slot length and buffers. The paid availability module
+ * The Scheduling module row's facts: the availability mode, slot length and buffers. The availability add-on
  * adds its weekdays, hours and offered dates in place of the studio calendar fact (filter
  * `mankai_portal_session_type_edit_schedule_facts`).
  *
@@ -550,7 +548,7 @@ function mankai_portal_admin_session_type_edit_package_facts( $item, array $view
 		'icon' => 'format-gallery',
 		'text' => (int) $included_images_val > 0
 			/* translators: %d: included image count */
-			? sprintf( __( '%d images', 'mankai-crm' ), (int) $included_images_val )
+			? sprintf( _n( '%d image', '%d images', (int) $included_images_val, 'mankai-crm' ), (int) $included_images_val )
 			: __( 'Unlimited images', 'mankai-crm' ),
 	);
 	$pkg_facts[]         = array(
@@ -681,8 +679,8 @@ function mankai_portal_admin_session_type_edit_more_modules( array $view, array 
 /**
  * Fires one of the two hooks a module adds More settings rows through.
  *
- * @param string               $which `after_client` (after Client experience: the Pro Client changes row) or
- *                                    `more_rows` (after the last row: the Pro To-do checklist row).
+ * @param string               $which `after_client` (after Client experience: an add-on's Client changes row) or
+ *                                    `more_rows` (after the last row: an add-on's To-do checklist row).
  * @param array<string, mixed> $item  Stored session type row.
  * @param array<string, mixed> $view  Editor values.
  * @return void
@@ -690,7 +688,7 @@ function mankai_portal_admin_session_type_edit_more_modules( array $view, array 
 function mankai_portal_admin_session_type_edit_more_hook( $which, $item, array $view ) {
 	if ( 'after_client' === $which ) {
 		/**
-		 * Module rows after Client experience (the Pro Client changes row). Each opens its drawer from
+		 * Module rows after Client experience (an add-on's Client changes row). Each opens its drawer from
 		 * mankai_portal_session_type_edit_after_client_drawer.
 		 *
 		 * @param array<string, mixed> $item Stored session type row.
@@ -700,7 +698,7 @@ function mankai_portal_admin_session_type_edit_more_hook( $which, $item, array $
 		return;
 	}
 	/**
-	 * Fires after the More settings module rows, for a row a module adds (the Pro checklists'
+	 * Fires after the More settings module rows, for a row a module adds (the add-on checklists'
 	 * "To-do checklist" row). Its drawer goes through mankai_portal_session_type_editor_drawers.
 	 *
 	 * @param string               $key  The type's key ('' on the add screen).
@@ -802,7 +800,7 @@ function mankai_portal_admin_session_type_edit_automation_facts( array $presets 
 }
 
 /**
- * The Appearance & status module row's facts: color, active, offer window (the paid availability module adds the
+ * The Appearance & status module row's facts: color, active, offer window (the availability add-on adds the
  * offer dates when they are limited) and featured image.
  *
  * @param array<string, mixed> $view    Editor values.

@@ -1,7 +1,7 @@
 /**
  * The New coupon and Edit coupon dialog (renderer.php, mankai_portal_admin_coupons_render_modal_embed() and
- * _render_modal_fields()), filled and opened as the page's own script does it (coupons.js, cpCpnOpen() and
- * cpCpnEdit()): New empties it (10%, Retainer only, unlimited, Anyone, active), Edit fills it from the row. Save goes
+ * _render_modal_fields()), filled and opened as the page's own script does it (coupons.js, mankaiCpnOpen() and
+ * mankaiCpnEdit()): New empties it (10%, Retainer only, unlimited, Anyone, active), Edit fills it from the row. Save goes
  * through the resource; ×, Cancel, the overlay and Escape ask first when a field was changed (the page's unsaved
  * guard, compare mode: changed means different from when it opened).
  */
@@ -232,7 +232,7 @@ export function createEditor( ctx, meta, onSave ) {
 	} );
 
 	/**
-	 * Fills the dialog for a coupon, or empties it for a new one (coupons.js, cpCpnEdit() and cpCpnOpen()).
+	 * Fills the dialog for a coupon, or empties it for a new one (coupons.js, mankaiCpnEdit() and mankaiCpnOpen()).
 	 *
 	 * @param {Object|null} row The coupon, or null.
 	 */

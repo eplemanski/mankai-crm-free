@@ -94,7 +94,7 @@ function mankai_conv_staff_drawer_client_links( $contact_id ) {
 		} elseif ( $client_id && function_exists( 'admin_url' ) ) {
 			$profile_url = add_query_arg(
 				array(
-					'page'       => 'cp-ledger-portal-users',
+					'page'       => 'mankai-crm-menu-users',
 					'cp_user_id' => $client_id,
 				),
 				admin_url( 'admin.php' )
@@ -289,7 +289,7 @@ function mankai_conv_staff_drawer_echo_manage( $conversation, $conversation_id, 
 		$lifecycle_action = 'end';
 		if ( function_exists( 'mankai_conv_is_guest_chat' ) && mankai_conv_is_guest_chat( $conversation ) ) {
 			$lifecycle_label = __( 'Archive chat', 'mankai-crm' );
-			$lifecycle_short = __( 'Archive', 'mankai-crm' );
+			$lifecycle_short = _x( 'Archive', 'button: archive it', 'mankai-crm' );
 			$lifecycle_path  = 'M4 4.5h16v3.5H4zM5.5 8v10.5A1.5 1.5 0 0 0 7 20h10a1.5 1.5 0 0 0 1.5-1.5V8M10 12h4';
 		} else {
 			$lifecycle_label = __( 'Close conversation', 'mankai-crm' );

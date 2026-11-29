@@ -1,5 +1,5 @@
 (function() {
-  if (window.CpConvThreadPops) {
+  if (window.MankaiConvThreadPops) {
     return;
   }
   let ctxPopBound = false;
@@ -255,7 +255,7 @@
       }
     });
   }
-  window.CpConvThreadPops = {
+  window.MankaiConvThreadPops = {
     bind() {
       bindImageLightbox();
       bindContextPops();

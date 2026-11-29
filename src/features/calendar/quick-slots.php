@@ -20,8 +20,31 @@ function mankai_cal_quick_schedule_tz_bootstrap_js() {
 	$tz_string = function_exists( 'wp_timezone_string' ) ? (string) wp_timezone_string() : '';
 	$today_ymd = function_exists( 'current_time' ) ? (string) current_time( 'Y-m-d' ) : gmdate( 'Y-m-d' );
 	// One assignment per line: an in-place arrival on the Calendar reads each as data (mankai_app_pane_data_only()).
-	return 'window.cpCalSiteTz=' . wp_json_encode( $tz_string ) . ";\n"
-		. 'window.cpCalSiteTodayYmd=' . wp_json_encode( $today_ymd ) . ';';
+	return 'window.mankaiCalSiteTz=' . wp_json_encode( $tz_string ) . ";\n"
+		. 'window.mankaiCalSiteTodayYmd=' . wp_json_encode( $today_ymd ) . ";\n"
+		. 'window.mankaiQsMonths=' . wp_json_encode( mankai_cal_quick_schedule_month_names() ) . ";\n"
+		. 'window.mankaiQsDayHeads=' . wp_json_encode( mankai_cal_quick_schedule_day_heads() ) . ";\n"
+		. 'window.mankaiCalWeekStart=' . wp_json_encode( mankai_cal_week_start() ) . ";\n"
+		. 'window.mankaiCalClock24=' . wp_json_encode( mankai_cal_clock_is_24_hour() ) . ';';
+}
+
+/**
+ * The twelve month names the mini calendar heads its grid with, in the language in force (the calendar page hands
+ * its own through window.mankaiCalMonths; every other page's scheduler reads these).
+ *
+ * @return string[]
+ */
+function mankai_cal_quick_schedule_month_names() {
+	return array( __( 'January', 'mankai-crm' ), __( 'February', 'mankai-crm' ), __( 'March', 'mankai-crm' ), __( 'April', 'mankai-crm' ), __( 'May', 'mankai-crm' ), __( 'June', 'mankai-crm' ), __( 'July', 'mankai-crm' ), __( 'August', 'mankai-crm' ), __( 'September', 'mankai-crm' ), __( 'October', 'mankai-crm' ), __( 'November', 'mankai-crm' ), __( 'December', 'mankai-crm' ) );
+}
+
+/**
+ * The seven short weekday heads over the mini calendar's grid, Sunday first.
+ *
+ * @return string[]
+ */
+function mankai_cal_quick_schedule_day_heads() {
+	return array( __( 'Su', 'mankai-crm' ), __( 'Mo', 'mankai-crm' ), __( 'Tu', 'mankai-crm' ), __( 'We', 'mankai-crm' ), __( 'Th', 'mankai-crm' ), __( 'Fr', 'mankai-crm' ), __( 'Sa', 'mankai-crm' ) );
 }
 
 /**
@@ -567,12 +590,7 @@ function mankai_cal_compute_quick_slots_session( $date, $session_type_key, $sess
  */
 function mankai_cal_quick_format_ampm_range( $h, $mi, $eh, $emi ) {
 	$fmt = function ( $hour, $min ) {
-		$ampm = $hour >= 12 ? 'PM' : 'AM';
-		$h12  = $hour % 12;
-		if ( 0 === $h12 ) {
-			$h12 = 12;
-		}
-		return $h12 . ':' . str_pad( (string) $min, 2, '0', STR_PAD_LEFT ) . ' ' . $ampm;
+		return mankai_portal_client_date_wall( 'time_fixed', gmmktime( (int) $hour, (int) $min, 0, 1, 1, 2000 ) );
 	};
 	return $fmt( $h, $mi ) . ' - ' . $fmt( $eh, $emi );
 }
@@ -847,89 +865,74 @@ add_action( 'wp_ajax_mankai_cal_quick_slots', 'mankai_cal_ajax_quick_slots' );
  * @return void
  */
 function mankai_cal_ajax_quick_slots() {
-	if ( function_exists( 'ob_get_level' ) && ob_get_level() < 50 ) {
-		ob_start();
-	}
 	mankai_cal_ajax_require_nonce_json();
-	if ( ! current_user_can( 'manage_options' ) ) {
-		if ( ob_get_level() ) {
-			ob_end_clean();
-		}
-		wp_send_json_error( array( 'message' => __( 'Permission denied.', 'mankai-crm' ) ), 403 );
-	}
-	mankai_cal_maybe_create_tables();
-
-	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- the nonce is verified by mankai_cal_ajax_require_nonce_json() earlier in this function.
-	$date = sanitize_text_field( wp_unslash( $_POST['date'] ?? '' ) );
-	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- the nonce is verified by mankai_cal_ajax_require_nonce_json() earlier in this function.
-	$mode = sanitize_key( wp_unslash( $_POST['mode'] ?? 'session' ) );
-	if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $date ) ) {
-		if ( ob_get_level() ) {
-			ob_end_clean();
-		}
-		wp_send_json_error( array( 'message' => __( 'Invalid date.', 'mankai-crm' ) ), 400 );
-	}
-
-	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- the nonce is verified by mankai_cal_ajax_require_nonce_json() earlier in this function.
-	$pick_lead = absint( wp_unslash( $_POST['pick_lead_id'] ?? 0 ) );
-
-	if ( 'appointment' === $mode ) {
-		if ( ( function_exists( 'mankai_portal_module_enabled' ) && mankai_portal_module_enabled( 'sessions' ) ) || ! function_exists( 'mankai_fb_create_lead' ) ) {
-			if ( ob_get_level() ) {
-				ob_end_clean();
+	// The work runs in its own output buffer, closed before the JSON is sent, so anything printed on the way is dropped.
+	mankai_ajax_send_buffered(
+		static function () {
+			if ( ! current_user_can( 'manage_options' ) ) {
+				return mankai_ajax_answer( false, array( 'message' => __( 'Permission denied.', 'mankai-crm' ) ), 403 );
 			}
-			wp_send_json_error( array( 'message' => __( 'Appointments are only available in developer mode.', 'mankai-crm' ) ), 400 );
-		}
-		$configured = function_exists( 'mankai_portal_get_appointment_types' ) ? mankai_portal_get_appointment_types() : array();
-		$has_types  = ! empty( $configured );
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- the nonce is verified by mankai_cal_ajax_require_nonce_json() earlier in this function.
-		$atype = sanitize_key( (string) wp_unslash( $_POST['appointment_type_id'] ?? '' ) );
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- the nonce is verified by mankai_cal_ajax_require_nonce_json() earlier in this function.
-		$legacy_dur = absint( wp_unslash( $_POST['appointment_duration'] ?? 60 ) );
-		$legacy_dur = max( 15, min( 24 * 60, $legacy_dur ) );
-		if ( $has_types && '' === $atype ) {
-			if ( ob_get_level() ) {
-				ob_end_clean();
+			mankai_cal_maybe_create_tables();
+
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- the nonce is verified by mankai_cal_ajax_require_nonce_json() earlier in this function.
+			$date = sanitize_text_field( wp_unslash( $_POST['date'] ?? '' ) );
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- the nonce is verified by mankai_cal_ajax_require_nonce_json() earlier in this function.
+			$mode = sanitize_key( wp_unslash( $_POST['mode'] ?? 'session' ) );
+			if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $date ) ) {
+				return mankai_ajax_answer( false, array( 'message' => __( 'Invalid date.', 'mankai-crm' ) ), 400 );
 			}
-			wp_send_json_success(
-				array(
-					'slots'        => array(),
-					'needs_type'   => true,
-					'date'         => $date,
-					'message_code' => 'need_type',
+
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- the nonce is verified by mankai_cal_ajax_require_nonce_json() earlier in this function.
+			$pick_lead = absint( wp_unslash( $_POST['pick_lead_id'] ?? 0 ) );
+
+			if ( 'appointment' === $mode ) {
+				if ( ( function_exists( 'mankai_portal_module_enabled' ) && mankai_portal_module_enabled( 'sessions' ) ) || ! function_exists( 'mankai_fb_create_lead' ) ) {
+					return mankai_ajax_answer( false, array( 'message' => __( 'Appointments are only available in developer mode.', 'mankai-crm' ) ), 400 );
+				}
+				$configured = function_exists( 'mankai_portal_get_appointment_types' ) ? mankai_portal_get_appointment_types() : array();
+				$has_types  = ! empty( $configured );
+				// phpcs:ignore WordPress.Security.NonceVerification.Missing -- the nonce is verified by mankai_cal_ajax_require_nonce_json() earlier in this function.
+				$atype = sanitize_key( (string) wp_unslash( $_POST['appointment_type_id'] ?? '' ) );
+				// phpcs:ignore WordPress.Security.NonceVerification.Missing -- the nonce is verified by mankai_cal_ajax_require_nonce_json() earlier in this function.
+				$legacy_dur = absint( wp_unslash( $_POST['appointment_duration'] ?? 60 ) );
+				$legacy_dur = max( 15, min( 24 * 60, $legacy_dur ) );
+				if ( $has_types && '' === $atype ) {
+					return mankai_ajax_answer(
+						true,
+						array(
+							'slots'        => array(),
+							'needs_type'   => true,
+							'date'         => $date,
+							'message_code' => 'need_type',
+						)
+					);
+				}
+				$slots = mankai_cal_compute_quick_slots_appointment( $date, $atype, $legacy_dur, $pick_lead, $has_types );
+			} else {
+				if ( ! function_exists( 'mankai_portal_module_enabled' ) || ! mankai_portal_module_enabled( 'sessions' ) ) {
+					return mankai_ajax_answer( false, array( 'message' => __( 'Sessions are not enabled.', 'mankai-crm' ) ), 400 );
+				}
+				// phpcs:disable WordPress.Security.NonceVerification.Missing -- the nonce is verified by mankai_cal_ajax_require_nonce_json() earlier in this function.
+				$stype    = sanitize_key( wp_unslash( $_POST['session_type'] ?? '' ) );
+				$sess_dur = absint( wp_unslash( $_POST['session_duration'] ?? 0 ) );
+				$exclude  = absint( wp_unslash( $_POST['exclude_session_id'] ?? 0 ) );
+				// phpcs:enable WordPress.Security.NonceVerification.Missing
+				// Only times in the studio's hours that nothing collides with. The day's own words say why there are none, and
+				// whether staff may still choose a time themselves (quick-chosen-time.php).
+				$slots = mankai_cal_staff_session_slots( $date, $stype, $sess_dur, $exclude, $pick_lead );
+				$day   = mankai_cal_staff_day_answer( $date, $stype, $sess_dur, $exclude, $pick_lead, array() !== $slots );
+			}
+
+			return mankai_ajax_answer(
+				true,
+				array_merge(
+					array(
+						'slots' => $slots,
+						'date'  => $date,
+					),
+					isset( $day ) ? $day : array()
 				)
 			);
-			return;
 		}
-		$slots = mankai_cal_compute_quick_slots_appointment( $date, $atype, $legacy_dur, $pick_lead, $has_types );
-	} else {
-		if ( ! function_exists( 'mankai_portal_module_enabled' ) || ! mankai_portal_module_enabled( 'sessions' ) ) {
-			if ( ob_get_level() ) {
-				ob_end_clean();
-			}
-			wp_send_json_error( array( 'message' => __( 'Sessions are not enabled.', 'mankai-crm' ) ), 400 );
-		}
-		// phpcs:disable WordPress.Security.NonceVerification.Missing -- the nonce is verified by mankai_cal_ajax_require_nonce_json() earlier in this function.
-		$stype    = sanitize_key( wp_unslash( $_POST['session_type'] ?? '' ) );
-		$sess_dur = absint( wp_unslash( $_POST['session_duration'] ?? 0 ) );
-		$exclude  = absint( wp_unslash( $_POST['exclude_session_id'] ?? 0 ) );
-		// phpcs:enable WordPress.Security.NonceVerification.Missing
-		// Only times in the studio's hours that nothing collides with. The day's own words say why there are none, and
-		// whether staff may still choose a time themselves (quick-chosen-time.php).
-		$slots = mankai_cal_staff_session_slots( $date, $stype, $sess_dur, $exclude, $pick_lead );
-		$day   = mankai_cal_staff_day_answer( $date, $stype, $sess_dur, $exclude, $pick_lead, array() !== $slots );
-	}
-
-	if ( ob_get_level() ) {
-		ob_end_clean();
-	}
-	wp_send_json_success(
-		array_merge(
-			array(
-				'slots' => $slots,
-				'date'  => $date,
-			),
-			isset( $day ) ? $day : array()
-		)
 	);
 }

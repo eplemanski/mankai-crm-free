@@ -7,7 +7,7 @@
     cancel: "Keep editing"
   };
   function copy(key) {
-    const labels = window.mankaiPortalUnsavedGuardLabels || window.cpPortalUnsavedGuardLabels || {};
+    const labels = window.mankaiPortalUnsavedGuardLabels || {};
     return labels[key] || FALLBACK[key];
   }
   function getDialog() {
@@ -659,7 +659,7 @@
   } else {
     autoInit();
   }
-  window.cpPortalUnsavedGuard = {
+  window.mankaiPortalUnsavedGuard = {
     init,
     autoInit,
     ask,

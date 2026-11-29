@@ -197,7 +197,7 @@ function mankai_admin_portal_get_comm_settings_redirect_url() {
 
 /**
  * Whether this request may print the Settings rail and its layout. Never on the phone surface: Settings has no
- * phone page there, only the "Best on a bigger screen" card, and a phone never shows any of the desktop CRM.
+ * phone page there, only the "Best on a bigger screen" card; its "Open the full page" link opens the desktop CRM, with the rail.
  *
  * @return bool
  */
@@ -535,17 +535,12 @@ function mankai_admin_portal_render_side_panel_html( array $args ) {
 }
 
 /**
- * Render the combined Settings rail for the `settings` route (empty when the
- * switcher UI flag is off).
+ * Render the combined Settings rail for the `settings` route.
  *
  * @param string $active_route Current mkportal route.
  * @return string
  */
 function mankai_admin_portal_render_settings_panel_html( $active_route = '' ) {
-	if ( ! function_exists( 'mankai_admin_portal_is_workspace_switcher_ui_enabled' )
-		|| ! mankai_admin_portal_is_workspace_switcher_ui_enabled() ) {
-		return '';
-	}
 	if ( ! mankai_admin_portal_settings_rail_available() || ! mankai_admin_portal_is_settings_panel_route( $active_route ) ) {
 		return '';
 	}
@@ -850,10 +845,6 @@ function mankai_admin_portal_get_combined_settings_panel_active_id( $active_rout
  * @return string
  */
 function mankai_admin_portal_render_website_settings_panel_html( $active_route = '' ) {
-	if ( ! function_exists( 'mankai_admin_portal_is_workspace_switcher_ui_enabled' )
-		|| ! mankai_admin_portal_is_workspace_switcher_ui_enabled() ) {
-		return '';
-	}
 	if ( ! mankai_admin_portal_settings_rail_available() || ! mankai_admin_portal_is_website_settings_panel_route( $active_route ) ) {
 		return '';
 	}

@@ -75,7 +75,7 @@ function mankai_portal_pwa_is_guest_messages_request() {
 			return true;
 		}
 	}
-	foreach ( array_keys( (array) $_COOKIE ) as $name ) {
+	foreach ( mankai_request_cookie_names() as $name ) {
 		if ( preg_match( '/^mankai_conv_(\d+)$/', (string) $name, $m ) && (int) $m[1] > 0 ) {
 			return true;
 		}
@@ -265,7 +265,7 @@ function mankai_portal_pwa_get_surface_script() {
 		'mankai-portal-surface',
 		'assets/js/portal-surface.js',
 		array(
-			'cpPortalSurface' => array(
+			'mankaiPortalSurface' => array(
 				'cookie'   => mankai_portal_pwa_surface_cookie_name(),
 				'pwaClass' => mankai_portal_pwa_surface_class(),
 			),
@@ -406,18 +406,15 @@ function mankai_portal_pwa_gallery_view_parent() {
 		}
 	}
 
-	$url = '';
-	if ( function_exists( 'mankai_portal_get_portal_route_url' ) ) {
-		$url = (string) mankai_portal_get_portal_route_url( 'galleries' );
-	}
+	$url = function_exists( 'mankai_portal_get_overview_url' ) ? (string) mankai_portal_get_overview_url( $gallery_id ) : '';
 	if ( '' === $url ) {
 		return array();
 	}
 
 	return array(
-		'route' => 'galleries',
+		'route' => 'dashboard',
 		'url'   => $url,
-		'label' => __( 'Galleries', 'mankai-crm' ),
+		'label' => __( 'Overview', 'mankai-crm' ),
 	);
 }
 
@@ -596,7 +593,7 @@ function mankai_portal_pwa_referrer_parent_override( $current_route, $referrer =
 
 	// Only surfaces that still render a list of their own. Coming from the hub
 	// falls through to the slide-aware default parent instead.
-	$hubs     = array( 'messages', 'notifications', 'settings', 'transactions', 'galleries' );
+	$hubs     = array( 'messages', 'notifications', 'settings', 'transactions' );
 	$best     = array();
 	$best_len = 0;
 	foreach ( $hubs as $hub ) {

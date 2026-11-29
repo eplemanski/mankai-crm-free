@@ -110,12 +110,12 @@
     }
     return { availDays, nativeAvailMap };
   }
-  window.cpBfAvailability = {
+  window.mankaiBfAvailability = {
     /**
      * The picker's rules for one session type, or null when the type books on the studio hours and has
      * nothing of its own to add.
      *
-     * @param {Object} st     The session type row (window.CP_BF.sessionType).
+     * @param {Object} st     The session type row (window.MANKAI_BF.sessionType).
      * @param {Object} studio The studio side: { calAvail, availDays, nativeAvailMap }.
      * @return {?{offerStart: string, offerEnd: string, dayOffered: Function, hoursForDate: Function}} The rules.
      */

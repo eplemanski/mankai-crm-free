@@ -35,7 +35,8 @@ function mankai_portal_activity_sentence( array $c ) {
 	// Someone other than the client did it, and the client is known: sentences then name both.
 	$c['with']  = $c['has_client'] && 'client' !== $c['by_kind'];
 	$c['staff'] = 'staff' === $c['by_kind'];
-	return isset( $kinds[ $info['kind'] ] ) ? call_user_func( $kinds[ $info['kind'] ], $c ) : mankai_portal_activity_sentence_people( $c );
+	$said = isset( $kinds[ $info['kind'] ] ) ? call_user_func( $kinds[ $info['kind'] ], $c ) : mankai_portal_activity_sentence_people( $c );
+	return is_array( $said ) ? $said : mankai_portal_activity_sentence_more( $c );
 }
 
 /**
@@ -584,7 +585,7 @@ function mankai_portal_activity_sentence_email( array $c ) {
 		return mankai_portal_activity_said( '%s', array( $label ), '' );
 	}
 	/* translators: 1: what was emailed, e.g. "Session reminder emailed", 2: client name */
-	return mankai_portal_activity_said( __( '%1$s to %2$s', 'mankai-crm' ), array( $label, $c['client'] ), 'client', 1 );
+	return mankai_portal_activity_said( _x( '%1$s to %2$s', 'an email sent to a client', 'mankai-crm' ), array( $label, $c['client'] ), 'client', 1 );
 }
 
 /**
@@ -597,6 +598,8 @@ function mankai_portal_activity_sentence_task( array $c ) {
 	$card = ( 'task' === $c['object_type'] && function_exists( 'mankai_conv_card_get' ) ) ? mankai_conv_card_get( (int) $c['object_id'] ) : null;
 	$task = is_array( $card ) ? mankai_portal_activity_plain( $card['title'] ?? '' ) : '';
 	$task = '' !== $task ? $task : mankai_portal_activity_title_tail( $c['title'] );
+	// A title the plugin gave the task ("Select photos") was stored in the language of the day: read it in today's.
+	$task = function_exists( 'mankai_stored_text_word' ) && '' !== $task ? mankai_stored_text_word( 'card_title', $task ) : $task;
 	$task = '' !== $task ? $task : __( 'a task', 'mankai-crm' );
 	$by   = $c['by'];
 	$who  = $c['has_client'] ? $c['client'] : __( 'a client', 'mankai-crm' );

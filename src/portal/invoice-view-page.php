@@ -290,7 +290,7 @@ function mankai_portal_iv_settle_html( $opts ) {
 	$pay_lbl   = $is_stripe ? __( 'Pay via Stripe', 'mankai-crm' ) : __( 'Pay via PayPal', 'mankai-crm' );
 	$gw_name   = $is_stripe ? __( 'Stripe', 'mankai-crm' ) : __( 'PayPal', 'mankai-crm' );
 
-	// A panel of its own in place of this one (src/pro/tips/: the tip page, ?cp_pay=tip).
+	// A panel of its own in place of this one (an add-on's tip page, ?cp_pay=tip).
 	$custom = (string) apply_filters( 'mankai_portal_invoice_pay_panel_override', '', $opts );
 	if ( '' !== $custom || $paid || ! $can_pay ) {
 		return '' !== $custom ? $custom : mankai_portal_iv_settle_closed_html( $paid, $blocked );
@@ -443,7 +443,7 @@ function mankai_portal_iv_panel_end_html( $gw_name = '' ) {
 }
 
 /**
- * The page's script and its data (window.cpPortalInvoicePay), with the
+ * The page's script and its data (window.mankaiPortalInvoicePay), with the
  * document frame's own (sheet-page.php). The route renders before wp_head(),
  * so they are registered here; the `cp-portal-` prefix keeps them through
  * mankai_portal_strip_theme_assets().
@@ -459,7 +459,7 @@ function mankai_portal_iv_enqueue( array $opts ) {
 	wp_enqueue_script( 'mankai-portal-invoice-pay', trailingslashit( MANKAI_PORTAL_URL ) . $js, array(), mankai_portal_get_asset_version( $js, MANKAI_PORTAL_VERSION ), true );
 	wp_localize_script(
 		'mankai-portal-invoice-pay',
-		'cpPortalInvoicePay',
+		'mankaiPortalInvoicePay',
 		array(
 			'ajaxUrl'   => (string) ( $opts['ajax_url'] ?? '' ),
 			'nonce'     => (string) ( $opts['nonce'] ?? '' ),
@@ -485,10 +485,10 @@ function mankai_portal_iv_enqueue( array $opts ) {
  * @return string
  */
 function mankai_portal_iv_name( $entity_id, array $model ) {
-	$no    = (string) ( $model['inv_no'] ?? ( '#' . $entity_id ) );
+	$no    = (string) ( $model['inv_no'] ?? $entity_id );
 	$title = trim( (string) ( $model['inv_title'] ?? '' ) );
-	/* translators: %s: invoice number, e.g. #512 */
-	$name = sprintf( __( 'Invoice %s', 'mankai-crm' ), $no );
+	/* translators: %s: invoice number, e.g. 512 */
+	$name = sprintf( __( 'Invoice #%s', 'mankai-crm' ), $no );
 	return '' !== $title ? $name . ' · ' . $title : $name;
 }
 
@@ -578,7 +578,7 @@ function mankai_portal_render_invoice_view( $entity_id, $user_id, $opts = array(
 	$opts['user_id']   = $user_id;
 	$due_ymd           = mankai_portal_iv_due_ymd( $entity_id );
 	$due_ts            = $due_ymd ? strtotime( $due_ymd . ' 12:00:00' ) : 0;
-	$opts['due_label'] = $due_ts ? wp_date( 'M j', $due_ts ) : '';
+	$opts['due_label'] = $due_ts ? mankai_portal_client_date( 'short', $due_ts ) : '';
 
 	// Every payment, as on the PDF the client can download from the header (a client's own-payments filter would make the page disagree with it).
 	$model = mankai_portal_invoice_sheet_model( $entity_id, 0 );

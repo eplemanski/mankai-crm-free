@@ -79,7 +79,7 @@ function mankai_phone_app_privacy_export( $email_address, $page = 1 ) {
 			'done' => true,
 		);
 	}
-	return mankai_portal_pro_privacy_export_push( (string) $email_address, max( 1, (int) $page ) );
+	return mankai_phone_privacy_export_push( (string) $email_address, max( 1, (int) $page ) );
 }
 
 /**
@@ -98,7 +98,7 @@ function mankai_phone_app_privacy_erase( $email_address, $page = 1 ) {
 			'done'           => true,
 		);
 	}
-	return mankai_portal_pro_privacy_erase_push( (string) $email_address, max( 1, (int) $page ) );
+	return mankai_phone_privacy_erase_push( (string) $email_address, max( 1, (int) $page ) );
 }
 
 /**
@@ -112,6 +112,6 @@ function mankai_phone_app_privacy_erase( $email_address, $page = 1 ) {
  */
 function mankai_phone_app_privacy_forget_user( $user_id ) {
 	if ( mankai_phone_app_privacy_ready() ) {
-		mankai_portal_pro_privacy_delete_devices( (int) $user_id );
+		mankai_phone_privacy_delete_devices( (int) $user_id );
 	}
 }

@@ -66,7 +66,7 @@ function mankai_portal_mileage_csv_table( array $rows, array $settings, $start, 
 	$out  = array(
 		array( __( 'Mileage log', 'mankai-crm' ), (string) $start, (string) $end, (string) $settings['currency'] ),
 		array(),
-		array( __( 'Date', 'mankai-crm' ), __( 'From', 'mankai-crm' ), __( 'To', 'mankai-crm' ), __( 'Purpose', 'mankai-crm' ), __( 'One way', 'mankai-crm' ), __( 'Round trip', 'mankai-crm' ), __( 'Distance', 'mankai-crm' ), __( 'Unit', 'mankai-crm' ), __( 'Rate', 'mankai-crm' ), __( 'Deduction', 'mankai-crm' ), __( 'Session', 'mankai-crm' ), __( 'Notes', 'mankai-crm' ) ),
+		array( __( 'Date', 'mankai-crm' ), __( 'From', 'mankai-crm' ), _x( 'To', 'trip destination', 'mankai-crm' ), __( 'Purpose', 'mankai-crm' ), __( 'One way', 'mankai-crm' ), __( 'Round trip', 'mankai-crm' ), __( 'Distance', 'mankai-crm' ), __( 'Unit', 'mankai-crm' ), _x( 'Rate', 'mileage rate per distance unit', 'mankai-crm' ), __( 'Deduction', 'mankai-crm' ), __( 'Session', 'mankai-crm' ), __( 'Notes', 'mankai-crm' ) ),
 	);
 	foreach ( $rows as $row ) {
 		$session = (int) $row['session_id'];

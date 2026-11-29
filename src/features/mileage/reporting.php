@@ -244,7 +244,7 @@ function mankai_portal_mileage_review_log( array $rows, array $totals, $cur, $un
 		/* translators: 1: number of trips, 2: distance driven */
 		'headline' => sprintf( _n( '%1$s trip came to %2$s', '%1$s trips came to %2$s', (int) $totals['count'], 'mankai-crm' ), number_format_i18n( (int) $totals['count'] ), $dist ),
 		'line'     => __( 'The date, where you drove, why and how far: the record a tax office asks you to keep.', 'mankai-crm' ),
-		'heads'    => array( __( 'Date', 'mankai-crm' ), __( 'From', 'mankai-crm' ), __( 'To', 'mankai-crm' ), __( 'Purpose', 'mankai-crm' ), __( 'Distance', 'mankai-crm' ), __( 'Deduction', 'mankai-crm' ) ),
+		'heads'    => array( __( 'Date', 'mankai-crm' ), __( 'From', 'mankai-crm' ), _x( 'To', 'trip destination', 'mankai-crm' ), __( 'Purpose', 'mankai-crm' ), __( 'Distance', 'mankai-crm' ), __( 'Deduction', 'mankai-crm' ) ),
 		'rows'     => $table,
 		'classes'  => array( 'muted', '', '', '', 'num', 'num' ),
 		'total'    => array( __( 'Total', 'mankai-crm' ), '', '', '', $dist, mankai_portal_mileage_money( (float) $totals['amount'], $cur, true ) ),
@@ -267,7 +267,7 @@ function mankai_portal_mileage_review_csv( array $rows, array $totals, $cur, $un
 		array( __( 'Mileage', 'mankai-crm' ), (int) $totals['count'], (float) $totals['distance'], (string) $unit, (float) $totals['amount'], (string) $cur ),
 		array(),
 		array( __( 'Mileage log', 'mankai-crm' ) ),
-		array( __( 'Date', 'mankai-crm' ), __( 'From', 'mankai-crm' ), __( 'To', 'mankai-crm' ), __( 'Purpose', 'mankai-crm' ), __( 'Distance', 'mankai-crm' ), __( 'Unit', 'mankai-crm' ), __( 'Round trip', 'mankai-crm' ), __( 'Rate', 'mankai-crm' ), __( 'Deduction', 'mankai-crm' ) ),
+		array( __( 'Date', 'mankai-crm' ), __( 'From', 'mankai-crm' ), _x( 'To', 'trip destination', 'mankai-crm' ), __( 'Purpose', 'mankai-crm' ), __( 'Distance', 'mankai-crm' ), __( 'Unit', 'mankai-crm' ), __( 'Round trip', 'mankai-crm' ), _x( 'Rate', 'mileage rate per distance unit', 'mankai-crm' ), __( 'Deduction', 'mankai-crm' ) ),
 	);
 	foreach ( $rows as $row ) {
 		$out[] = array( (string) $row['date'], (string) $row['from'], (string) $row['to'], (string) $row['purpose'], (float) $row['total'], (string) $unit, empty( $row['round_trip'] ) ? __( 'No', 'mankai-crm' ) : __( 'Yes', 'mankai-crm' ), null === $row['rate'] ? '' : (float) $row['rate'], (float) $row['amount'] );

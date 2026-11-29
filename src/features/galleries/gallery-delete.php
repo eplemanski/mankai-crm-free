@@ -291,9 +291,9 @@ function mankai_gallery_delete_rows( array $facts ) {
 	$goes  = mankai_gallery_join_words( $parts );
 	if ( $facts['clients'] ) {
 		/* translators: %s: the client's first name, or first names, e.g. "Jane and Omar" */
-		$opens = mankai_gallery_confirm_row( 'hidden', 'amber', sprintf( $one ? __( '%s can no longer open it', 'mankai-crm' ) : __( '%s can no longer open theirs', 'mankai-crm' ), $who ) );
+		$opens = mankai_gallery_confirm_row( 'hidden', 'amber', sprintf( _n( '%s can no longer open it', '%s can no longer open theirs', $facts['galleries'], 'mankai-crm' ), $who ) );
 	} else {
-		$opens = mankai_gallery_confirm_row( 'hidden', 'grey', $one ? __( 'No client can open it now', 'mankai-crm' ) : __( 'No client can open them now', 'mankai-crm' ) );
+		$opens = mankai_gallery_confirm_row( 'hidden', 'grey', _n( 'No client can open it now', 'No client can open them now', $facts['galleries'], 'mankai-crm' ) );
 	}
 	$link = null;
 	if ( $facts['links'] ) {
@@ -305,7 +305,7 @@ function mankai_gallery_delete_rows( array $facts ) {
 			/* translators: 1: what is deleted, e.g. "212 photos, 2 videos and 40 held proofs", 2: their size, e.g. "14.2 GB" */
 			? mankai_gallery_confirm_row( 'trash', 'red', __( 'Deleted from this site for good', 'mankai-crm' ), sprintf( __( '%1$s (%2$s).', 'mankai-crm' ), $goes, mankai_gallery_size_text( $facts['bytes'] ) ) )
 			: mankai_gallery_confirm_row( 'images-alt2', 'grey', __( 'There are no photos to delete', 'mankai-crm' ) ),
-		$facts['picks'] ? mankai_gallery_confirm_row( 'heart', 'amber', $one ? __( 'The client’s picks go with it', 'mankai-crm' ) : __( 'The clients’ picks go with them', 'mankai-crm' ) ) : null,
+		$facts['picks'] ? mankai_gallery_confirm_row( 'heart', 'amber', _n( 'The client’s picks go with it', 'The clients’ picks go with them', $facts['galleries'], 'mankai-crm' ) ) : null,
 		$opens,
 		mankai_gallery_confirm_row( 'email', 'grey', __( 'Nobody is emailed', 'mankai-crm' ) ),
 		$link,
@@ -336,7 +336,7 @@ function mankai_gallery_delete_confirm( array $gallery_ids ) {
 		'title'   => $one ? sprintf( __( 'Delete “%s”?', 'mankai-crm' ), $facts['titles'][0] ) : sprintf( /* translators: %d: how many galleries */ __( 'Delete %d galleries?', 'mankai-crm' ), $facts['galleries'] ),
 		'message' => mankai_gallery_confirm_rows_text( $rows ),
 		'rows'    => $rows,
-		'confirm' => $one ? __( 'Delete gallery', 'mankai-crm' ) : __( 'Delete galleries', 'mankai-crm' ),
+		'confirm' => _n( 'Delete gallery', 'Delete galleries', $facts['galleries'], 'mankai-crm' ),
 	);
 }
 

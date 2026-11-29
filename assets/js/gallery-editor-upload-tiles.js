@@ -79,7 +79,7 @@
     cover.setAttribute("aria-label", T.setCover || "");
     cover.addEventListener(
       "click",
-      () => window.cpGSetCover && window.cpGSetCover(cfg.galleryId, 0, cover, blobId)
+      () => window.mankaiGSetCover && window.mankaiGSetCover(cfg.galleryId, 0, cover, blobId)
     );
     const view = li.querySelector(".cp-g-thumb__tool--view");
     view.href = data.view_url || data.preview_url || "#";
@@ -91,7 +91,7 @@
     remove.setAttribute("aria-label", T.removeImage || "");
     remove.addEventListener(
       "click",
-      () => window.cpGRemoveImage && window.cpGRemoveImage(cfg.galleryId, 0, remove, blobId)
+      () => window.mankaiGRemoveImage && window.mankaiGRemoveImage(cfg.galleryId, 0, remove, blobId)
     );
     return li;
   }
@@ -124,7 +124,7 @@
       rail.textContent = String(tiles.length);
     }
   }
-  window.cpGalleryUploadTiles = (env) => ({
+  window.mankaiGalleryUploadTiles = (env) => ({
     addTile: (data) => addTile(env, data),
     recount: () => recount(env)
   });

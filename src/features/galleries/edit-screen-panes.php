@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * The page script's strings (window.cpGalI18n).
+ * The page script's strings (window.mankaiGalI18n).
  *
  * @param string $cur_status Gallery status.
  * @return array<string,string>

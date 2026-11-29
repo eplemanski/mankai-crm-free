@@ -60,6 +60,22 @@ function mankai_portal_quote_pdf_available() {
  * @return array{bytes:string,filename:string}|null Null when dompdf is missing or rendering fails.
  */
 function mankai_quote_pdf_render( $quote_id ) {
+	return mankai_i18n_with(
+		'client',
+		static function () use ( $quote_id ) {
+			return mankai_quote_pdf_render_sheet( $quote_id );
+		},
+		mankai_i18n_record_client_id( $quote_id )
+	);
+}
+
+/**
+ * Render a quote to PDF bytes, in the words the studio's clients read (mankai_quote_pdf_render()).
+ *
+ * @param int $quote_id Quote post ID.
+ * @return array{bytes:string,filename:string}|null Null when dompdf is missing or rendering fails.
+ */
+function mankai_quote_pdf_render_sheet( $quote_id ) {
 	$model = mankai_quote_sheet_model( absint( $quote_id ) );
 	if ( empty( $model ) || ! mankai_portal_quote_pdf_available() ) {
 		return null;
@@ -71,6 +87,8 @@ function mankai_quote_pdf_render( $quote_id ) {
 
 	try {
 		$dompdf = new \Dompdf\Dompdf( mankai_pdf_safe_dompdf_options() );
+		$html = mankai_pdf_prepare_html( $html );
+		mankai_pdf_register_fonts( $dompdf );
 		$dompdf->loadHtml( $html );
 		$dompdf->render();
 		mankai_portal_doc_sheet_pdf_page_numbers( $dompdf );

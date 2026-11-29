@@ -359,7 +359,7 @@ function mankai_website_cpt_list_filter_menu_spec( array $ctx ) {
 				'options' => $categories,
 			),
 			array(
-				'label'   => __( 'Order', 'mankai-crm' ),
+				'label'   => _x( 'Order', 'sort order', 'mankai-crm' ),
 				'layout'  => 'pills',
 				'options' => $orders,
 			),

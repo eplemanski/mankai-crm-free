@@ -65,7 +65,7 @@ function mankai_bf_slot_weekday_name( $sel_ymd ) {
 /**
  * Checks whether the session type is closed on a weekday.
  *
- * A session type follows the studio's open days. The paid availability module can give a type its own weekdays
+ * A session type follows the studio's open days. The availability add-on can give a type its own weekdays
  * or dates instead (filter `mankai_bf_slot_day_rejected`).
  *
  * @param string                    $day_name Lowercase weekday name.
@@ -114,7 +114,7 @@ function mankai_bf_slot_notice_error( $sel_ymd, $st_data ) {
 			$earliest_ymd = mankai_portal_local_ymd_plus_days( $notice_days );
 		}
 		if ( strcmp( $sel_ymd, $earliest_ymd ) < 0 ) {
-			return new WP_Error( 'too_soon', sprintf( /* translators: %d: number of days of advance notice required. */ __( 'Bookings require at least %d days advance notice.', 'mankai-crm' ), $notice_days ) );
+			return new WP_Error( 'too_soon', sprintf( /* translators: %d: number of days of advance notice required. */ _n( 'Bookings require at least %d day advance notice.', 'Bookings require at least %d days advance notice.', $notice_days, 'mankai-crm' ), $notice_days ) );
 		}
 	}
 	return null;
@@ -194,7 +194,7 @@ function mankai_bf_slot_time_conflict( $sel_ymd, $time, $st_data, $session_durat
  * Checks a start time against the hours the booking page offers on that date.
  *
  * The page lists a session type's times from its hours that day: the studio's open hours (the type's own weekly
- * hours or limited dates when the paid availability module is loaded), cut into slots of the type's length with
+ * hours or limited dates when the availability add-on is loaded), cut into slots of the type's length with
  * its buffers between them. Only those starts are bookable, so a request that was not made from the page cannot
  * book 3 AM, the minutes before closing that do not fit a whole slot, or a start between two slots. The grid is
  * the one the page's times are cut from (mankai_cal_quick_session_day_grid()); sessions and blocked time are checked

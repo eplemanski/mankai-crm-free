@@ -314,12 +314,10 @@ body.cp-admin-portal.cp-admin-portal--studio-storage .cp-files-card__title {
 
 body.cp-admin-portal.cp-admin-portal--studio-storage .cp-files-card__desc {
 	margin: 3px 0 0;
-	overflow: hidden;
 	color: #64748b;
 	font-size: 13px;
 	line-height: 1.4;
-	text-overflow: ellipsis;
-	white-space: nowrap;
+	overflow-wrap: anywhere;
 }
 
 body.cp-admin-portal.cp-admin-portal--studio-storage .cp-files-pill {

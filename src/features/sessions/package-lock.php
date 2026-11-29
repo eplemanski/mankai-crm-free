@@ -241,7 +241,7 @@ function mankai_portal_session_package_on_type_set( $meta_id, $object_id, $meta_
 		return;
 	}
 	mankai_portal_session_lock_package( $object_id, true );
-	do_action( 'mankai_portal_session_type_set', (int) $object_id ); // Every path that gives a session a type; the Pro checklists copy its to-do list.
+	do_action( 'mankai_portal_session_type_set', (int) $object_id ); // Every path that gives a session a type; the add-on checklists copy its to-do list.
 }
 add_action( 'added_post_meta', 'mankai_portal_session_package_on_type_set', 10, 3 );
 add_action( 'updated_post_meta', 'mankai_portal_session_package_on_type_set', 10, 3 );

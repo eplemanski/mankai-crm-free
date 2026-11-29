@@ -221,7 +221,7 @@ function mankai_website_legacy_redirect_request() {
 	if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
 		return;
 	}
-	$uri = isset( $_SERVER['REQUEST_URI'] ) ? (string) $_SERVER['REQUEST_URI'] : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- path only, parsed below.
+	$uri = mankai_request_server_uri(); // Path only, parsed below.
 	if ( '' === $uri ) {
 		return;
 	}

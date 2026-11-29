@@ -37,7 +37,7 @@ function mankai_portal_login_screen_action() {
  * @return array{0:string,1:string} Heading, line.
  */
 function mankai_portal_login_screen_heading( $cfg ) {
-	if ( 'cp-code' === mankai_portal_login_screen_action() && function_exists( 'mankai_portal_login_code_heading' ) ) {
+	if ( 'mankai-code' === mankai_portal_login_screen_action() && function_exists( 'mankai_portal_login_code_heading' ) ) {
 		return mankai_portal_login_code_heading();
 	}
 	$screens = array(
@@ -124,8 +124,22 @@ function mankai_portal_login_close_shell() {
 	// The credit has its own choice (Settings > General), off on every site: off, the login page carries no Mankai line.
 	if ( mankai_portal_login_credit_enabled() ) {
 		$mankai = '<a href="https://mankaicrm.com/" target="_blank" rel="noopener noreferrer"><img src="' . esc_url( trailingslashit( MANKAI_PORTAL_URL ) . 'assets/branding/mankai-logo-black.svg' ) . '" alt="" width="14" height="14">Mankai CRM</a>';
+		$allowed = array(
+			'a'   => array(
+				'href'   => true,
+				'target' => true,
+				'rel'    => true,
+			),
+			'img' => array(
+				'src'    => true,
+				'alt'    => true,
+				'width'  => true,
+				'height' => true,
+				'class'  => true,
+			),
+		);
 		/* translators: %s: "Mankai CRM", linked to mankaicrm.com. */
-		echo '<p class="epl-powered">' . sprintf( esc_html__( 'Powered by %s', 'mankai-crm' ), $mankai ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $mankai is built above from a literal and an escaped URL.
+		echo '<p class="epl-powered">' . wp_kses( sprintf( esc_html__( 'Powered by %s', 'mankai-crm' ), $mankai ), $allowed ) . '</p>';
 	}
 	echo '</main>';
 	echo '<div class="epl-right"><div class="epl-credit" hidden>' . esc_html__( 'Photo by', 'mankai-crm' ) . ' <a href="#" target="_blank" rel="noopener noreferrer"></a></div></div>';

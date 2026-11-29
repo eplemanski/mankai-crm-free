@@ -261,7 +261,7 @@ if ( $mankai_is_photo && $mankai_sid && function_exists( 'mankai_cal_forms_billi
 		</section>
 		<?php endif; ?>
 
-		<?php do_action( 'mankai_portal_mobile_session_detail_after_details', $mankai_sid ); // A section a module adds above the notes (the Pro checklists' To do). ?>
+		<?php do_action( 'mankai_portal_mobile_session_detail_after_details', $mankai_sid ); // A section a module adds above the notes (the add-on checklists' To do). ?>
 
 		<!-- Notes -->
 		<?php if ( $mankai_notes ) : ?>
@@ -576,9 +576,18 @@ if ( $mankai_is_photo && $mankai_sid && function_exists( 'mankai_cal_forms_billi
 				'mankaiMobileSessionReschedule' => array(
 					'ajaxUrl'  => admin_url( 'admin-ajax.php' ),
 					'calNonce' => wp_create_nonce( 'mankai_cal_nonce' ),
-					'i18n'     => array(
-						'saving'  => __( 'Saving…', 'mankai-crm' ),
-						'confirm' => __( 'Confirm reschedule', 'mankai-crm' ),
+					'i18n'     => array_merge(
+						mankai_mobile_short_date_names(),
+						array(
+							'saving'      => __( 'Saving…', 'mankai-crm' ),
+							'confirm'     => __( 'Confirm reschedule', 'mankai-crm' ),
+							'rescheduled' => __( 'Rescheduled!', 'mankai-crm' ),
+							'saveFailed'  => __( 'Could not save. Try again.', 'mankai-crm' ),
+							'loading'     => __( 'Loading…', 'mankai-crm' ),
+							'noSlots'     => __( 'No available times for this day.', 'mankai-crm' ),
+							'slotsFailed' => __( 'Could not load slots.', 'mankai-crm' ),
+							'pickDay'     => __( 'Pick a day to see available times', 'mankai-crm' ),
+						)
 					),
 				),
 			)

@@ -36,7 +36,7 @@ function mankai_portal_admin_payment_records_row_data( $pay_id ) {
 		}
 	}
 	if ( '' === $date_txt ) {
-		$date_txt = get_the_date( get_option( 'date_format' ), $pay_id );
+		$date_txt = mankai_portal_client_date( 'long', (int) get_post_timestamp( $pay_id ) );
 	}
 
 	$cur = mankai_portal_get_default_currency();
@@ -49,7 +49,7 @@ function mankai_portal_admin_payment_records_row_data( $pay_id ) {
 	}
 	$cur = mankai_portal_admin_effective_display_currency( $cur );
 
-	$src_lbl  = ( $eid && function_exists( 'mankai_portal_admin_bookkeeping_invoice_entity_label' ) )
+	$src_lbl   = ( $eid && function_exists( 'mankai_portal_admin_bookkeeping_invoice_entity_label' ) )
 		? mankai_portal_admin_bookkeeping_invoice_entity_label( $eid )
 		: '-';
 	$etitle    = $eid ? get_the_title( $eid ) : '';

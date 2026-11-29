@@ -179,7 +179,7 @@ function mankai_print_img_find_line( $order_id, $line_id ) {
  * @return array<string,mixed>|null Null when this is not a print-image request.
  */
 function mankai_print_img_evaluate_request( $req = null ) {
-	$req = is_array( $req ) ? $req : $_GET; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$req = is_array( $req ) ? $req : mankai_request_get_source(); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	if ( empty( $req['cp_print_img'] ) ) {
 		return null;
 	}

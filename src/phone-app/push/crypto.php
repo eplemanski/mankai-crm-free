@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param string $bin Raw bytes.
  * @return string
  */
-function mankai_portal_pro_push_base64( $bin ) {
+function mankai_phone_push_base64( $bin ) {
 	// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- Web Push base64url, not obfuscation.
 	return base64_encode( $bin );
 }
@@ -28,7 +28,7 @@ function mankai_portal_pro_push_base64( $bin ) {
  * @param string $encoded Encoded text.
  * @return string|false
  */
-function mankai_portal_pro_push_base64_decode( $encoded ) {
+function mankai_phone_push_base64_decode( $encoded ) {
 	// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- Web Push base64url, not obfuscation.
 	return base64_decode( $encoded, true );
 }
@@ -39,11 +39,11 @@ function mankai_portal_pro_push_base64_decode( $encoded ) {
  * @param string $bin Raw bytes.
  * @return string
  */
-function mankai_portal_pro_push_b64url_encode( $bin ) {
+function mankai_phone_push_b64url_encode( $bin ) {
 	if ( ! is_string( $bin ) ) {
 		return '';
 	}
-	return rtrim( strtr( mankai_portal_pro_push_base64( $bin ), '+/', '-_' ), '=' );
+	return rtrim( strtr( mankai_phone_push_base64( $bin ), '+/', '-_' ), '=' );
 }
 
 /**
@@ -52,7 +52,7 @@ function mankai_portal_pro_push_b64url_encode( $bin ) {
  * @param string $str Encoded text.
  * @return string|false
  */
-function mankai_portal_pro_push_b64url_decode( $str ) {
+function mankai_phone_push_b64url_decode( $str ) {
 	if ( ! is_string( $str ) || 1 === strlen( $str ) % 4 ) {
 		return false;
 	}
@@ -63,7 +63,7 @@ function mankai_portal_pro_push_b64url_decode( $str ) {
 	if ( 0 !== $pad ) {
 		$str .= str_repeat( '=', 4 - $pad );
 	}
-	$bin = mankai_portal_pro_push_base64_decode( strtr( $str, '-_', '+/' ) );
+	$bin = mankai_phone_push_base64_decode( strtr( $str, '-_', '+/' ) );
 	return is_string( $bin ) ? $bin : false;
 }
 
@@ -74,8 +74,8 @@ function mankai_portal_pro_push_b64url_decode( $str ) {
  * @param string $label PEM label, without BEGIN/END.
  * @return string
  */
-function mankai_portal_pro_push_pem_wrap( $der, $label ) {
-	$body = chunk_split( mankai_portal_pro_push_base64( $der ), 64, "\n" );
+function mankai_phone_push_pem_wrap( $der, $label ) {
+	$body = chunk_split( mankai_phone_push_base64( $der ), 64, "\n" );
 	return '-----BEGIN ' . $label . "-----\n" . $body . '-----END ' . $label . "-----\n";
 }
 
@@ -85,9 +85,9 @@ function mankai_portal_pro_push_pem_wrap( $der, $label ) {
  * @param string $raw65 65-byte point, 0x04 || X || Y.
  * @return string
  */
-function mankai_portal_pro_push_public_pem( $raw65 ) {
+function mankai_phone_push_public_pem( $raw65 ) {
 	$der = hex2bin( '3059301306072a8648ce3d020106082a8648ce3d030107034200' ) . $raw65;
-	return mankai_portal_pro_push_pem_wrap( $der, 'PUBLIC KEY' );
+	return mankai_phone_push_pem_wrap( $der, 'PUBLIC KEY' );
 }
 
 /**
@@ -97,10 +97,10 @@ function mankai_portal_pro_push_public_pem( $raw65 ) {
  * @param string $raw65 65-byte public point.
  * @return string
  */
-function mankai_portal_pro_push_private_pem( $d32, $raw65 ) {
+function mankai_phone_push_private_pem( $d32, $raw65 ) {
 	$der  = hex2bin( '30770201010420' ) . $d32;
 	$der .= hex2bin( 'a00a06082a8648ce3d030107a144034200' ) . $raw65;
-	return mankai_portal_pro_push_pem_wrap( $der, 'EC PRIVATE KEY' );
+	return mankai_phone_push_pem_wrap( $der, 'EC PRIVATE KEY' );
 }
 
 /**
@@ -109,7 +109,7 @@ function mankai_portal_pro_push_private_pem( $d32, $raw65 ) {
  * @param string $bin Integer bytes.
  * @return string Empty when the value does not fit.
  */
-function mankai_portal_pro_push_pad32( $bin ) {
+function mankai_phone_push_pad32( $bin ) {
 	if ( ! is_string( $bin ) ) {
 		return '';
 	}
@@ -127,7 +127,7 @@ function mankai_portal_pro_push_pad32( $bin ) {
  *
  * @return string
  */
-function mankai_portal_pro_push_openssl_conf() {
+function mankai_phone_push_openssl_conf() {
 	return implode(
 		"\n",
 		array(
@@ -147,13 +147,13 @@ function mankai_portal_pro_push_openssl_conf() {
  *
  * @return string Empty when the temp directory cannot be used.
  */
-function mankai_portal_pro_push_openssl_conf_path() {
+function mankai_phone_push_openssl_conf_path() {
 	$dir = get_temp_dir();
 	if ( ! is_string( $dir ) || '' === $dir ) {
 		return '';
 	}
 	$dir = rtrim( $dir, '/\\' ) . DIRECTORY_SEPARATOR;
-	return $dir . 'cp-push-openssl-' . bin2hex( random_bytes( 8 ) ) . '.cnf';
+	return $dir . 'mankai-push-openssl-' . bin2hex( random_bytes( 8 ) ) . '.cnf';
 }
 
 /**
@@ -165,7 +165,7 @@ function mankai_portal_pro_push_openssl_conf_path() {
  * @param int    $errline Line.
  * @return bool
  */
-function mankai_portal_pro_push_swallow_warning( $errno, $errstr, $errfile = '', $errline = 0 ) {
+function mankai_phone_push_swallow_warning( $errno, $errstr, $errfile = '', $errline = 0 ) {
 	unset( $errno, $errstr, $errfile, $errline );
 	return true;
 }
@@ -175,7 +175,7 @@ function mankai_portal_pro_push_swallow_warning( $errno, $errstr, $errfile = '',
  *
  * @return void
  */
-function mankai_portal_pro_push_drain_openssl_errors() {
+function mankai_phone_push_drain_openssl_errors() {
 	$message = openssl_error_string();
 	while ( is_string( $message ) ) {
 		$message = openssl_error_string();
@@ -188,15 +188,15 @@ function mankai_portal_pro_push_drain_openssl_errors() {
  * @param array $args Key arguments.
  * @return OpenSSLAsymmetricKey|false
  */
-function mankai_portal_pro_push_pkey_new( array $args ) {
+function mankai_phone_push_pkey_new( array $args ) {
 	// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_set_error_handler -- swallows the openssl_pkey_new warning, text is not logged.
-	set_error_handler( 'mankai_portal_pro_push_swallow_warning' );
+	set_error_handler( 'mankai_phone_push_swallow_warning' );
 	try {
 		$key = openssl_pkey_new( $args );
 	} finally {
 		restore_error_handler();
 	}
-	mankai_portal_pro_push_drain_openssl_errors();
+	mankai_phone_push_drain_openssl_errors();
 	return $key;
 }
 
@@ -205,16 +205,16 @@ function mankai_portal_pro_push_pkey_new( array $args ) {
  *
  * @return OpenSSLAsymmetricKey|WP_Error
  */
-function mankai_portal_pro_push_ec_pkey() {
+function mankai_phone_push_ec_pkey() {
 	$args = array(
 		'curve_name'       => 'prime256v1',
 		'private_key_type' => OPENSSL_KEYTYPE_EC,
 	);
-	$key  = mankai_portal_pro_push_pkey_new( $args );
+	$key  = mankai_phone_push_pkey_new( $args );
 	if ( false !== $key ) {
 		return $key;
 	}
-	return mankai_portal_pro_push_ec_pkey_with_config( $args );
+	return mankai_phone_push_ec_pkey_with_config( $args );
 }
 
 /**
@@ -223,22 +223,22 @@ function mankai_portal_pro_push_ec_pkey() {
  * @param array $args Key arguments.
  * @return OpenSSLAsymmetricKey|WP_Error
  */
-function mankai_portal_pro_push_ec_pkey_with_config( array $args ) {
-	$path = mankai_portal_pro_push_openssl_conf_path();
+function mankai_phone_push_ec_pkey_with_config( array $args ) {
+	$path = mankai_phone_push_openssl_conf_path();
 	if ( '' === $path ) {
 		return new WP_Error( 'cp_push_keygen', __( 'The server could not create a push signing key.', 'mankai-crm' ) );
 	}
 	// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- one-request OpenSSL config.
-	$written = file_put_contents( $path, mankai_portal_pro_push_openssl_conf() );
+	$written = file_put_contents( $path, mankai_phone_push_openssl_conf() );
 	if ( false === $written ) {
-		mankai_portal_pro_push_delete_file( $path );
+		mankai_phone_push_delete_file( $path );
 		return new WP_Error( 'cp_push_keygen', __( 'The server could not create a push signing key.', 'mankai-crm' ) );
 	}
 	$args['config'] = $path;
 	try {
-		$key = mankai_portal_pro_push_pkey_new( $args );
+		$key = mankai_phone_push_pkey_new( $args );
 	} finally {
-		mankai_portal_pro_push_delete_file( $path );
+		mankai_phone_push_delete_file( $path );
 	}
 	if ( false === $key ) {
 		return new WP_Error( 'cp_push_keygen', __( 'The server could not create a push signing key.', 'mankai-crm' ) );
@@ -252,7 +252,7 @@ function mankai_portal_pro_push_ec_pkey_with_config( array $args ) {
  * @param string $path Absolute path.
  * @return void
  */
-function mankai_portal_pro_push_delete_file( $path ) {
+function mankai_phone_push_delete_file( $path ) {
 	if ( is_string( $path ) && is_file( $path ) ) {
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink -- removes the one-request OpenSSL config.
 		unlink( $path );
@@ -264,8 +264,8 @@ function mankai_portal_pro_push_delete_file( $path ) {
  *
  * @return array|WP_Error Keys public (65 bytes) and private (32 bytes).
  */
-function mankai_portal_pro_push_ec_generate() {
-	$key = mankai_portal_pro_push_ec_pkey();
+function mankai_phone_push_ec_generate() {
+	$key = mankai_phone_push_ec_pkey();
 	if ( $key instanceof WP_Error ) {
 		return $key;
 	}
@@ -273,9 +273,9 @@ function mankai_portal_pro_push_ec_generate() {
 	if ( ! is_array( $details ) || ! isset( $details['ec']['d'], $details['ec']['x'], $details['ec']['y'] ) ) {
 		return new WP_Error( 'cp_push_keygen', __( 'The server could not create a push signing key.', 'mankai-crm' ) );
 	}
-	$d = mankai_portal_pro_push_pad32( $details['ec']['d'] );
-	$x = mankai_portal_pro_push_pad32( $details['ec']['x'] );
-	$y = mankai_portal_pro_push_pad32( $details['ec']['y'] );
+	$d = mankai_phone_push_pad32( $details['ec']['d'] );
+	$x = mankai_phone_push_pad32( $details['ec']['x'] );
+	$y = mankai_phone_push_pad32( $details['ec']['y'] );
 	if ( '' === $d || '' === $x || '' === $y ) {
 		return new WP_Error( 'cp_push_keygen', __( 'The server could not create a push signing key.', 'mankai-crm' ) );
 	}
@@ -291,21 +291,21 @@ function mankai_portal_pro_push_ec_generate() {
  * @param mixed $stored Option value.
  * @return array|WP_Error
  */
-function mankai_portal_pro_push_vapid_from_stored( $stored ) {
+function mankai_phone_push_vapid_from_stored( $stored ) {
 	if ( ! is_array( $stored ) || ! isset( $stored['public'], $stored['private'] ) || ! is_string( $stored['public'] ) || ! is_string( $stored['private'] ) ) {
 		return new WP_Error( 'cp_push_vapid_stored', __( 'The stored push signing key is not valid.', 'mankai-crm' ) );
 	}
-	$public  = mankai_portal_pro_push_b64url_decode( $stored['public'] );
-	$private = mankai_portal_pro_push_b64url_decode( $stored['private'] );
+	$public  = mankai_phone_push_b64url_decode( $stored['public'] );
+	$private = mankai_phone_push_b64url_decode( $stored['private'] );
 	if ( ! is_string( $public ) || 65 !== strlen( $public ) || "\x04" !== $public[0] ) {
 		return new WP_Error( 'cp_push_vapid_stored', __( 'The stored push signing key is not valid.', 'mankai-crm' ) );
 	}
 	if ( ! is_string( $private ) || 32 !== strlen( $private ) ) {
 		return new WP_Error( 'cp_push_vapid_stored', __( 'The stored push signing key is not valid.', 'mankai-crm' ) );
 	}
-	$key = openssl_pkey_get_private( mankai_portal_pro_push_private_pem( $private, $public ) );
+	$key = openssl_pkey_get_private( mankai_phone_push_private_pem( $private, $public ) );
 	if ( false === $key ) {
-		mankai_portal_pro_push_drain_openssl_errors();
+		mankai_phone_push_drain_openssl_errors();
 		return new WP_Error( 'cp_push_vapid_stored', __( 'The stored push signing key is not valid.', 'mankai-crm' ) );
 	}
 	return array(
@@ -322,14 +322,14 @@ function mankai_portal_pro_push_vapid_from_stored( $stored ) {
  *
  * @return array|WP_Error Keys public (65 bytes) and private (32 bytes).
  */
-function mankai_portal_pro_push_vapid_keys() {
+function mankai_phone_push_vapid_keys() {
 	global $wpdb;
 
 	$stored = get_option( 'mankai_portal_push_vapid', false );
 	if ( false !== $stored && null !== $stored && '' !== $stored ) {
-		return mankai_portal_pro_push_vapid_from_stored( $stored );
+		return mankai_phone_push_vapid_from_stored( $stored );
 	}
-	$pair = mankai_portal_pro_push_ec_generate();
+	$pair = mankai_phone_push_ec_generate();
 	if ( $pair instanceof WP_Error ) {
 		return $pair;
 	}
@@ -338,8 +338,8 @@ function mankai_portal_pro_push_vapid_keys() {
 	}
 
 	$payload = array(
-		'public'  => mankai_portal_pro_push_b64url_encode( $pair['public'] ),
-		'private' => mankai_portal_pro_push_b64url_encode( $pair['private'] ),
+		'public'  => mankai_phone_push_b64url_encode( $pair['public'] ),
+		'private' => mankai_phone_push_b64url_encode( $pair['private'] ),
 		'created' => gmdate( 'c' ),
 	);
 	$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- WordPress core's WP_Upgrader::create_lock() uses the same INSERT IGNORE pattern.
@@ -367,7 +367,7 @@ function mankai_portal_pro_push_vapid_keys() {
 	if ( ! is_string( $raw ) || '' === $raw ) {
 		return new WP_Error( 'cp_push_vapid_store', __( 'The server could not store the push signing key.', 'mankai-crm' ) );
 	}
-	return mankai_portal_pro_push_vapid_from_stored( maybe_unserialize( $raw ) );
+	return mankai_phone_push_vapid_from_stored( maybe_unserialize( $raw ) );
 }
 
 /**
@@ -375,12 +375,12 @@ function mankai_portal_pro_push_vapid_keys() {
  *
  * @return string Empty when the key is unavailable.
  */
-function mankai_portal_pro_push_vapid_public_b64() {
-	$keys = mankai_portal_pro_push_vapid_keys();
+function mankai_phone_push_vapid_public_b64() {
+	$keys = mankai_phone_push_vapid_keys();
 	if ( $keys instanceof WP_Error || ! isset( $keys['public'] ) || ! is_string( $keys['public'] ) ) {
 		return '';
 	}
-	return mankai_portal_pro_push_b64url_encode( $keys['public'] );
+	return mankai_phone_push_b64url_encode( $keys['public'] );
 }
 
 /**
@@ -389,7 +389,7 @@ function mankai_portal_pro_push_vapid_public_b64() {
  * @param string $endpoint Push service URL.
  * @return string|WP_Error
  */
-function mankai_portal_pro_push_vapid_audience( $endpoint ) {
+function mankai_phone_push_vapid_audience( $endpoint ) {
 	if ( ! is_string( $endpoint ) || '' === $endpoint ) {
 		return new WP_Error( 'cp_push_endpoint', __( 'The push service address is not valid.', 'mankai-crm' ) );
 	}
@@ -425,7 +425,7 @@ function mankai_portal_pro_push_vapid_audience( $endpoint ) {
  * @param int    $pos Offset, passed by reference.
  * @return string|false
  */
-function mankai_portal_pro_push_der_int( $der, &$pos ) {
+function mankai_phone_push_der_int( $der, &$pos ) {
 	if ( ! isset( $der[ $pos ] ) || "\x02" !== $der[ $pos ] ) {
 		return false;
 	}
@@ -440,7 +440,7 @@ function mankai_portal_pro_push_der_int( $der, &$pos ) {
 	}
 	$int  = substr( $der, $pos, $len );
 	$pos += $len;
-	$int  = mankai_portal_pro_push_pad32( $int );
+	$int  = mankai_phone_push_pad32( $int );
 	if ( '' === $int ) {
 		return false;
 	}
@@ -453,7 +453,7 @@ function mankai_portal_pro_push_der_int( $der, &$pos ) {
  * @param string $der DER signature.
  * @return string|false
  */
-function mankai_portal_pro_push_es256_raw( $der ) {
+function mankai_phone_push_es256_raw( $der ) {
 	if ( ! is_string( $der ) || strlen( $der ) < 8 || "\x30" !== $der[0] ) {
 		return false;
 	}
@@ -461,8 +461,8 @@ function mankai_portal_pro_push_es256_raw( $der ) {
 		return false;
 	}
 	$pos = 2;
-	$r   = mankai_portal_pro_push_der_int( $der, $pos );
-	$s   = mankai_portal_pro_push_der_int( $der, $pos );
+	$r   = mankai_phone_push_der_int( $der, $pos );
+	$s   = mankai_phone_push_der_int( $der, $pos );
 	if ( ! is_string( $r ) || ! is_string( $s ) ) {
 		return false;
 	}
@@ -477,19 +477,19 @@ function mankai_portal_pro_push_es256_raw( $der ) {
  * @param string $public65  Public point.
  * @return string|false
  */
-function mankai_portal_pro_push_es256_sign( $data, $private32, $public65 ) {
-	$key = openssl_pkey_get_private( mankai_portal_pro_push_private_pem( $private32, $public65 ) );
+function mankai_phone_push_es256_sign( $data, $private32, $public65 ) {
+	$key = openssl_pkey_get_private( mankai_phone_push_private_pem( $private32, $public65 ) );
 	if ( false === $key ) {
-		mankai_portal_pro_push_drain_openssl_errors();
+		mankai_phone_push_drain_openssl_errors();
 		return false;
 	}
 	$der = '';
 	$ok  = openssl_sign( $data, $der, $key, OPENSSL_ALGO_SHA256 );
 	if ( ! $ok || ! is_string( $der ) ) {
-		mankai_portal_pro_push_drain_openssl_errors();
+		mankai_phone_push_drain_openssl_errors();
 		return false;
 	}
-	return mankai_portal_pro_push_es256_raw( $der );
+	return mankai_phone_push_es256_raw( $der );
 }
 
 /**
@@ -500,12 +500,12 @@ function mankai_portal_pro_push_es256_sign( $data, $private32, $public65 ) {
  * @param int|null $now      Unix time, or null for the current time.
  * @return string|WP_Error
  */
-function mankai_portal_pro_push_vapid_jwt( $endpoint, $subject, $now = null ) {
-	$keys = mankai_portal_pro_push_vapid_keys();
+function mankai_phone_push_vapid_jwt( $endpoint, $subject, $now = null ) {
+	$keys = mankai_phone_push_vapid_keys();
 	if ( $keys instanceof WP_Error ) {
 		return $keys;
 	}
-	$aud = mankai_portal_pro_push_vapid_audience( $endpoint );
+	$aud = mankai_phone_push_vapid_audience( $endpoint );
 	if ( $aud instanceof WP_Error ) {
 		return $aud;
 	}
@@ -529,12 +529,12 @@ function mankai_portal_pro_push_vapid_jwt( $endpoint, $subject, $now = null ) {
 	if ( ! is_string( $head_json ) || ! is_string( $body_json ) ) {
 		return new WP_Error( 'cp_push_sign', __( 'The server could not sign the push token.', 'mankai-crm' ) );
 	}
-	$signing = mankai_portal_pro_push_b64url_encode( $head_json ) . '.' . mankai_portal_pro_push_b64url_encode( $body_json );
-	$sig     = mankai_portal_pro_push_es256_sign( $signing, $keys['private'], $keys['public'] );
+	$signing = mankai_phone_push_b64url_encode( $head_json ) . '.' . mankai_phone_push_b64url_encode( $body_json );
+	$sig     = mankai_phone_push_es256_sign( $signing, $keys['private'], $keys['public'] );
 	if ( ! is_string( $sig ) || 64 !== strlen( $sig ) ) {
 		return new WP_Error( 'cp_push_sign', __( 'The server could not sign the push token.', 'mankai-crm' ) );
 	}
-	return $signing . '.' . mankai_portal_pro_push_b64url_encode( $sig );
+	return $signing . '.' . mankai_phone_push_b64url_encode( $sig );
 }
 
 /**
@@ -544,12 +544,12 @@ function mankai_portal_pro_push_vapid_jwt( $endpoint, $subject, $now = null ) {
  * @param string $subject  Contact for the application server.
  * @return string|WP_Error
  */
-function mankai_portal_pro_push_vapid_header( $endpoint, $subject ) {
-	$jwt = mankai_portal_pro_push_vapid_jwt( $endpoint, $subject );
+function mankai_phone_push_vapid_header( $endpoint, $subject ) {
+	$jwt = mankai_phone_push_vapid_jwt( $endpoint, $subject );
 	if ( $jwt instanceof WP_Error ) {
 		return $jwt;
 	}
-	$public = mankai_portal_pro_push_vapid_public_b64();
+	$public = mankai_phone_push_vapid_public_b64();
 	if ( '' === $public ) {
 		return new WP_Error( 'cp_push_vapid', __( 'The server could not read the push signing key.', 'mankai-crm' ) );
 	}
@@ -562,14 +562,14 @@ function mankai_portal_pro_push_vapid_header( $endpoint, $subject ) {
  * @param string $ua_public_b64 Base64url uncompressed P-256 point.
  * @return string|WP_Error
  */
-function mankai_portal_pro_push_ua_key( $ua_public_b64 ) {
-	$ua = is_string( $ua_public_b64 ) ? mankai_portal_pro_push_b64url_decode( $ua_public_b64 ) : false;
+function mankai_phone_push_ua_key( $ua_public_b64 ) {
+	$ua = is_string( $ua_public_b64 ) ? mankai_phone_push_b64url_decode( $ua_public_b64 ) : false;
 	if ( ! is_string( $ua ) || 65 !== strlen( $ua ) || "\x04" !== $ua[0] ) {
 		return new WP_Error( 'cp_push_ua_public', __( 'The subscription key is not a valid P-256 public key.', 'mankai-crm' ) );
 	}
-	$loaded = openssl_pkey_get_public( mankai_portal_pro_push_public_pem( $ua ) );
+	$loaded = openssl_pkey_get_public( mankai_phone_push_public_pem( $ua ) );
 	if ( false === $loaded ) {
-		mankai_portal_pro_push_drain_openssl_errors();
+		mankai_phone_push_drain_openssl_errors();
 		return new WP_Error( 'cp_push_ua_public', __( 'The subscription key is not a valid P-256 public key.', 'mankai-crm' ) );
 	}
 	return $ua;
@@ -581,8 +581,8 @@ function mankai_portal_pro_push_ua_key( $ua_public_b64 ) {
  * @param string $auth_b64 Base64url auth secret.
  * @return string|WP_Error
  */
-function mankai_portal_pro_push_auth_secret( $auth_b64 ) {
-	$auth = is_string( $auth_b64 ) ? mankai_portal_pro_push_b64url_decode( $auth_b64 ) : false;
+function mankai_phone_push_auth_secret( $auth_b64 ) {
+	$auth = is_string( $auth_b64 ) ? mankai_phone_push_b64url_decode( $auth_b64 ) : false;
 	if ( ! is_string( $auth ) || 16 !== strlen( $auth ) ) {
 		return new WP_Error( 'cp_push_auth', __( 'The authentication secret must be 16 bytes.', 'mankai-crm' ) );
 	}
@@ -595,9 +595,9 @@ function mankai_portal_pro_push_auth_secret( $auth_b64 ) {
  * @param array $test Optional as_private, as_public, and salt.
  * @return array|WP_Error
  */
-function mankai_portal_pro_push_ephemeral( array $test ) {
+function mankai_phone_push_ephemeral( array $test ) {
 	if ( ! isset( $test['as_private'], $test['as_public'], $test['salt'] ) ) {
-		$pair = mankai_portal_pro_push_ec_generate();
+		$pair = mankai_phone_push_ec_generate();
 		if ( $pair instanceof WP_Error ) {
 			return $pair;
 		}
@@ -631,16 +631,16 @@ function mankai_portal_pro_push_ephemeral( array $test ) {
  * @param string $as_public  65-byte ephemeral point.
  * @return string Empty on failure.
  */
-function mankai_portal_pro_push_ecdh( $ua_public, $as_private, $as_public ) {
-	$pub  = openssl_pkey_get_public( mankai_portal_pro_push_public_pem( $ua_public ) );
-	$priv = openssl_pkey_get_private( mankai_portal_pro_push_private_pem( $as_private, $as_public ) );
+function mankai_phone_push_ecdh( $ua_public, $as_private, $as_public ) {
+	$pub  = openssl_pkey_get_public( mankai_phone_push_public_pem( $ua_public ) );
+	$priv = openssl_pkey_get_private( mankai_phone_push_private_pem( $as_private, $as_public ) );
 	if ( false === $pub || false === $priv ) {
-		mankai_portal_pro_push_drain_openssl_errors();
+		mankai_phone_push_drain_openssl_errors();
 		return '';
 	}
 	$secret = openssl_pkey_derive( $pub, $priv, 32 );
 	if ( ! is_string( $secret ) ) {
-		mankai_portal_pro_push_drain_openssl_errors();
+		mankai_phone_push_drain_openssl_errors();
 		return '';
 	}
 	return $secret;
@@ -657,8 +657,8 @@ function mankai_portal_pro_push_ecdh( $ua_public, $as_private, $as_public ) {
  * @param string $salt       16-byte salt.
  * @return string|WP_Error
  */
-function mankai_portal_pro_push_encrypt_seal( $plaintext, $ua_public, $auth, $as_private, $as_public, $salt ) {
-	$secret = mankai_portal_pro_push_ecdh( $ua_public, $as_private, $as_public );
+function mankai_phone_push_encrypt_seal( $plaintext, $ua_public, $auth, $as_private, $as_public, $salt ) {
+	$secret = mankai_phone_push_ecdh( $ua_public, $as_private, $as_public );
 	if ( 32 !== strlen( $secret ) ) {
 		return new WP_Error( 'cp_push_ecdh', __( 'The server could not encrypt that message.', 'mankai-crm' ) );
 	}
@@ -682,21 +682,21 @@ function mankai_portal_pro_push_encrypt_seal( $plaintext, $ua_public, $auth, $as
  * @param array  $test            Optional raw as_private, as_public, and salt.
  * @return string|WP_Error Raw aes128gcm body.
  */
-function mankai_portal_pro_push_encrypt( $plaintext, $ua_public_b64, $auth_b64, array $test = array() ) {
-	$ua = mankai_portal_pro_push_ua_key( $ua_public_b64 );
+function mankai_phone_push_encrypt( $plaintext, $ua_public_b64, $auth_b64, array $test = array() ) {
+	$ua = mankai_phone_push_ua_key( $ua_public_b64 );
 	if ( $ua instanceof WP_Error ) {
 		return $ua;
 	}
-	$auth = mankai_portal_pro_push_auth_secret( $auth_b64 );
+	$auth = mankai_phone_push_auth_secret( $auth_b64 );
 	if ( $auth instanceof WP_Error ) {
 		return $auth;
 	}
 	if ( ! is_string( $plaintext ) || strlen( $plaintext ) > 3993 ) {
 		return new WP_Error( 'cp_push_plaintext', __( 'That message is too long to encrypt.', 'mankai-crm' ) );
 	}
-	$local = mankai_portal_pro_push_ephemeral( $test );
+	$local = mankai_phone_push_ephemeral( $test );
 	if ( $local instanceof WP_Error ) {
 		return $local;
 	}
-	return mankai_portal_pro_push_encrypt_seal( $plaintext, $ua, $auth, $local['private'], $local['public'], $local['salt'] );
+	return mankai_phone_push_encrypt_seal( $plaintext, $ua, $auth, $local['private'], $local['public'], $local['salt'] );
 }

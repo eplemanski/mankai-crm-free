@@ -1,7 +1,7 @@
 /**
  * The three-pane workspace's work chrome (mankai_workspace_render_sessions_work_chrome(),
  * src/features/workspace/workspace-shell.php): the bar above the open record with its title, its status pill and
- * its controls. The controls are the record's own, server-made (they hold rows paid modules add): when a pane
+ * its controls. The controls are the record's own, server-made (they hold rows add-ons add): when a pane
  * arrives they are moved out of its hidden toolbar into the bar, with the record's panel context, as
  * cp-workspace.js syncUnifiedChrome() moves them on the PHP page.
  *

@@ -54,7 +54,7 @@ function mankai_conv_card_staff_distinct_labels( array $objects, $action_type ) 
 			$day  = (string) get_post_meta( $id, 'mankai_session_date', true );
 			$name = mankai_conv_card_staff_object_name( $id, __( 'session', 'mankai-crm' ) );
 			/* translators: 1: a document's title, 2: the session it is waiting on, with its day when it has one */
-			$objects[ $i ]['label'] = sprintf( __( '%1$s (%2$s)', 'mankai-crm' ), $obj['label'], '' !== $day ? $name . ', ' . wp_date( 'M j', (int) strtotime( $day . ' 12:00:00' ) ) : $name );
+			$objects[ $i ]['label'] = sprintf( __( '%1$s (%2$s)', 'mankai-crm' ), $obj['label'], '' !== $day ? $name . ', ' . mankai_portal_client_date( 'short', (int) strtotime( $day . ' 12:00:00' ) ) : $name );
 		}
 	}
 	return $objects;

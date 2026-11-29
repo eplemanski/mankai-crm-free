@@ -340,15 +340,13 @@ function mankai_fu_upload_request() {
 	if ( ! check_ajax_referer( MANKAI_FU_NONCE_ACTION, 'nonce', false ) ) {
 		mankai_fu_nonce_failure();
 	}
-	$file = null;
-	if ( isset( $_FILES['file']['name'], $_FILES['file']['tmp_name'], $_FILES['file']['size'] ) && is_string( $_FILES['file']['name'] ) && is_string( $_FILES['file']['tmp_name'] ) ) {
-		$file = array(
-			'name'     => sanitize_text_field( wp_unslash( $_FILES['file']['name'] ) ),
-			'size'     => absint( $_FILES['file']['size'] ),
-			'error'    => absint( $_FILES['file']['error'] ?? 0 ),
-			// PHP's own temporary path, used exactly as given once is_uploaded_file() confirms PHP made it for this request.
-			'tmp_name' => is_uploaded_file( $_FILES['file']['tmp_name'] ) ? $_FILES['file']['tmp_name'] : '', // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- A path: is_uploaded_file() validates it, and a text cleaner could change it (two spaces become one).
-		);
+	$file = mankai_request_file( 'file' ); // Name, size, error code and path cleaned as they are read (core/request-input.php).
+	if ( array() === $file ) {
+		$file = null;
+	} else {
+		unset( $file['type'] );
+		// PHP's own temporary path, used exactly as given once is_uploaded_file() confirms PHP made it for this request.
+		$file['tmp_name'] = is_uploaded_file( $file['tmp_name'] ) ? $file['tmp_name'] : '';
 	}
 	return array(
 		'context'             => sanitize_key( (string) wp_unslash( $_POST['context'] ?? '' ) ),
@@ -415,9 +413,7 @@ function mankai_fu_ajax_upload() {
 	}
 	mankai_fu_charge_upload( (int) $file['size'] ); // Only a file that passed its checks uses up the site-wide budget.
 
-	require_once ABSPATH . 'wp-admin/includes/file.php';
-	require_once ABSPATH . 'wp-admin/includes/media.php';
-	require_once ABSPATH . 'wp-admin/includes/image.php';
+	mankai_portal_require_media_upload_api(); // media_handle_upload() and the two core files it uses (src/shared/media-upload-api.php).
 
 	$original = $file['name'];
 	// A guest's file is stored as it arrived: no thumbnails, no PDF or HEIC preview (those parsers are not for anonymous input).

@@ -33,7 +33,7 @@ require_once __DIR__ . '/edit-screen-cover.php';
 function mankai_portal_gallery_editor_handle_post( $gallery_id, $gallery, $msg, $gal_notice_ok ) {
 	if ( isset( $_POST['cp_gallery_save'] ) ) {
 		check_admin_referer( 'mankai_portal_gallery_save_' . $gallery_id, 'cp_gallery_save_nonce' );
-		$raw     = wp_unslash( $_POST );
+		$raw     = mankai_request_post_all( array( 'raw' => array( 'gallery_password_new' ) ) ); // The nonce is checked above; a new gallery password is kept exactly as typed.
 		$section = sanitize_key( (string) ( $raw['cp_gallery_save'] ?? '' ) );
 		if ( mankai_portal_admin_save_gallery_section( $gallery_id, $section, $raw ) ) {
 			$gallery = mankai_portal_get_gallery( $gallery_id );

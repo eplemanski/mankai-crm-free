@@ -8,7 +8,7 @@
     if (window.matchMedia) {
       standalone = window.matchMedia("(display-mode: standalone)").matches || window.matchMedia("(display-mode: minimal-ui)").matches;
     }
-    const cfg = window.cpMankaiChrome || {};
+    const cfg = window.mankaiChrome || {};
     const locked = params.get("mankai_pwa") === "1" || standalone || !!cfg.pwaLocked;
     if (!locked) {
       return;
@@ -39,7 +39,7 @@
   if (!forms.length) {
     return;
   }
-  const cfg = window.cpMankaiChrome || {};
+  const cfg = window.mankaiChrome || {};
   const ajaxUrl = cfg.ajaxUrl || "";
   function closeMankaiOverlay() {
     const sidebar = document.getElementById("cp-admin-portal-sidebar");

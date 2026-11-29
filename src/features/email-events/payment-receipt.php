@@ -175,8 +175,8 @@ function mankai_portal_email_events_payment_receipt_merge_context( array $contex
 		? mankai_portal_email_events_invoice_number( $billable )
 		: ( $billable ? '#' . $billable : '' );
 	$context['payment_receipt_for'] = '' !== $number
-		/* translators: %s: invoice number as printed on the bill (e.g. #42). */
-		? sprintf( __( 'for invoice %s', 'mankai-crm' ), $number )
+		/* translators: %s: invoice number as printed on the bill (e.g. 42). */
+		? sprintf( __( 'for invoice #%s', 'mankai-crm' ), ltrim( $number, '#' ) )
 		: '';
 	return $context;
 }
@@ -250,7 +250,7 @@ add_action( 'mankai_portal_automation_cron', 'mankai_portal_email_events_process
  * {{tip_amount}} on a receipt: the tip paid together with this payment,
  * formatted like the receipt's other amounts and net of refunds; '' for a
  * payment without one. The default receipt keeps its four rows, so the tip
- * shows where a studio adds a {{tip_amount}} row; Pro's tip_thank_you email
+ * shows where a studio adds a {{tip_amount}} row; an add-on's tip_thank_you email
  * thanks the client for every tip either way.
  *
  * @param int    $payment_post_id The balance payment.
@@ -275,7 +275,7 @@ function mankai_portal_email_events_receipt_tip_amount( $payment_post_id, $curre
 
 /**
  * Make {{tip_amount}} a merge tag every template can use. Free code, so a
- * template that uses it keeps rendering after a Pro licence lapses.
+ * template that uses it keeps rendering when the add-on that sends tip emails is not active.
  *
  * @param string[] $tags Merge tags.
  * @return string[]
@@ -302,7 +302,8 @@ function mankai_portal_email_events_receipt_test_data( $data ) {
 		$data['tip_amount'] = '$25.00';
 	}
 	if ( ! isset( $data['payment_receipt_for'] ) ) {
-		$data['payment_receipt_for'] = 'for invoice #123';
+		/* translators: %s: invoice number as printed on the bill (e.g. 42). */
+		$data['payment_receipt_for'] = sprintf( __( 'for invoice #%s', 'mankai-crm' ), '123' );
 	}
 	return $data;
 }

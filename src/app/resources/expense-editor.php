@@ -147,7 +147,7 @@ function mankai_app_expenses_op_editor( array $args ) {
  */
 function mankai_app_expense_picker( array $payload ) {
 	return array(
-		'payload' => (string) wp_json_encode( $payload, JSON_UNESCAPED_UNICODE ),
+		'payload' => (string) wp_json_encode( $payload, JSON_HEX_TAG | JSON_HEX_AMP ),
 		'people'  => (string) wp_json_encode( mankai_portal_finance_user_account_picker_people( $payload ) ),
 		'strings' => (string) wp_json_encode( mankai_admin_portal_client_picker_strings() ),
 		'pick'    => isset( $payload['strings']['pickAccount'] ) ? (string) $payload['strings']['pickAccount'] : __( '- Select invoice account -', 'mankai-crm' ),

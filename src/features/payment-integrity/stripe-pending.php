@@ -324,6 +324,10 @@ function mankai_pi_stripe_pending_reconcile() {
 					}
 				}
 			}
+			// Still unpaid an hour on (PayPal, or a Stripe row nothing released): abandoned, once (abandoned-checkouts.php).
+			if ( function_exists( 'mankai_abandoned_checkout_on_reconcile' ) ) {
+				mankai_abandoned_checkout_on_reconcile( $token, $age );
+			}
 			continue;
 		}
 		if ( ! in_array( $status, array( 'paid', 'completed' ), true ) ) {
@@ -367,3 +371,138 @@ function mankai_pi_stripe_pending_reconcile() {
 }
 
 add_action( 'mankai_portal_webhook_cron', 'mankai_pi_stripe_pending_reconcile' );
+
+/**
+ * The pending checkouts about a person, of every kind (booking, gift_card, sel_extras, ucart), for WordPress's privacy
+ * tools (src/features/privacy/pending-checkouts.php): those started by their account, and those that carry their
+ * address (a booking's form, a gift card's recipient). Read a page of rows at a time.
+ *
+ * @param string $email   Address ('' for none).
+ * @param int    $user_id Their account, 0 for none.
+ * @return array<string,array<string,mixed>> option name => row.
+ */
+function mankai_pi_stripe_pending_of( $email, $user_id ) {
+	global $wpdb;
+	$email   = strtolower( trim( (string) $email ) );
+	$user_id = absint( $user_id );
+	$found   = array();
+	if ( ( '' === $email && ! $user_id ) || ! isset( $wpdb ) || ! is_object( $wpdb ) || empty( $wpdb->options ) ) {
+		return $found;
+	}
+	$after = 0;
+	for ( $page = 0; $page < 200; $page++ ) {
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- the checkout rows are options under one prefix, read in pages for a privacy request.
+		$rows = (array) $wpdb->get_results( $wpdb->prepare( "SELECT option_id, option_name, option_value FROM {$wpdb->options} WHERE option_name LIKE %s AND option_id > %d ORDER BY option_id ASC LIMIT %d", $wpdb->esc_like( 'mankai_stp_' ) . '%', $after, 500 ), ARRAY_A );
+		foreach ( $rows as $r ) {
+			$after = (int) $r['option_id'];
+			$row   = maybe_unserialize( $r['option_value'] );
+			if ( is_array( $row ) && mankai_pi_stripe_pending_is_about( $row, $email, $user_id ) ) {
+				$found[ (string) $r['option_name'] ] = $row;
+			}
+		}
+		if ( count( $rows ) < 500 ) {
+			break;
+		}
+	}
+	return $found;
+}
+
+/**
+ * Whether a pending checkout is about a person: started by their account (`user_id`, a gift card's `buyer_id`), or
+ * carrying their address (a booking form's `client_email`, a gift card's `recipient`).
+ *
+ * @param array<string,mixed> $row     The pending row.
+ * @param string              $email   Lower-cased address ('' for none).
+ * @param int                 $user_id Their account, 0 for none.
+ * @return bool
+ */
+function mankai_pi_stripe_pending_is_about( array $row, $email, $user_id ) {
+	$post = is_array( $row['post_data'] ?? null ) ? $row['post_data'] : array();
+	if ( $user_id > 0 && in_array( $user_id, array( absint( $row['user_id'] ?? 0 ), absint( $row['buyer_id'] ?? 0 ) ), true ) ) {
+		return true;
+	}
+	foreach ( array( $post['client_email'] ?? '', $row['recipient'] ?? '' ) as $address ) {
+		if ( '' !== $email && is_scalar( $address ) && strtolower( trim( (string) $address ) ) === $email ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/**
+ * Deletes the pending checkouts about a person (mankai_pi_stripe_pending_of()) that can no longer be paid: cancelled,
+ * refunded, or waiting longer than a checkout stays open (mankai_pi_stripe_pending_may_be_paid()), with the short-lived
+ * copies the checkout keeps. A paid one is kept: it is a payment Mankai still has to record (the reconcile finishes it),
+ * and recording it deletes the row. One still open is kept too (`open`): the client may be paying it now, and the
+ * payment needs the row to become a booking or an order. A refunded booking leaves only its status behind, so a
+ * replayed return or webhook still stops at "refunded" instead of booking a payment that was given back.
+ *
+ * @param string $email   Address ('' for none).
+ * @param int    $user_id Their account, 0 for none.
+ * @return array{removed:int,kept:int,open:int}
+ */
+function mankai_pi_stripe_pending_forget( $email, $user_id ) {
+	$done = array(
+		'removed' => 0,
+		'kept'    => 0,
+		'open'    => 0,
+	);
+	$now  = time();
+	foreach ( mankai_pi_stripe_pending_of( $email, $user_id ) as $name => $row ) {
+		$status = sanitize_key( (string) ( $row['status'] ?? 'pending_payment' ) );
+		if ( in_array( $status, array( 'paid', 'completed' ), true ) ) {
+			++$done['kept'];
+			continue;
+		}
+		if ( 'pending_payment' === $status && mankai_pi_stripe_pending_may_be_paid( $row, $now ) ) {
+			++$done['open'];
+			continue;
+		}
+		mankai_pi_stripe_pending_forget_row( (string) $name, $row, $status );
+		++$done['removed'];
+	}
+	return $done;
+}
+
+/**
+ * Whether an unpaid checkout may still be paid: it was started or last changed less than a day ago. A Stripe Checkout
+ * session lasts at most 24 hours (a booking's 35 minutes) and a PayPal order is approved in minutes; after that the
+ * row is only the person's details.
+ *
+ * @param array<string,mixed> $row The pending row.
+ * @param int                 $now Unix time now.
+ * @return bool
+ */
+function mankai_pi_stripe_pending_may_be_paid( array $row, $now ) {
+	$last = max( (int) ( $row['_created'] ?? 0 ), (int) ( $row['_updated'] ?? 0 ) );
+	return (int) $now - $last < ( defined( 'DAY_IN_SECONDS' ) ? DAY_IN_SECONDS : 86400 );
+}
+
+/**
+ * Deletes one pending checkout that can no longer be paid, with its short-lived copies (a booking's form and its paid
+ * copy, a gift card's). A refunded booking keeps a row with only its status, kind, token and dates.
+ *
+ * @param string              $name   Option name.
+ * @param array<string,mixed> $row    The pending row.
+ * @param string              $status Its status.
+ * @return void
+ */
+function mankai_pi_stripe_pending_forget_row( $name, array $row, $status ) {
+	$kind  = sanitize_key( (string) ( $row['_kind'] ?? '' ) );
+	$token = sanitize_text_field( (string) ( $row['_token'] ?? '' ) );
+	if ( 'booking' === $kind && 'refunded' === $status && '' !== $token ) {
+		$keep = array_intersect_key( $row, array_flip( array( '_v', '_kind', '_token', '_created' ) ) );
+		update_option( $name, array( 'status' => 'refunded' ) + $keep + array( '_updated' => time() ), false );
+	} else {
+		delete_option( $name );
+	}
+	if ( '' === $token ) {
+		return;
+	}
+	if ( 'booking' === $kind ) {
+		delete_transient( 'mankai_stripe_booking_' . $token );
+		delete_transient( 'mankai_stripe_booking_payment_' . $token );
+	} elseif ( 'gift_card' === $kind ) {
+		delete_transient( 'mankai_gc_stripe_' . $token );
+	}
+}

@@ -126,12 +126,10 @@ function mankai_portal_storage_index_install() {
 		) {$charset};",
 	);
 
-	if ( ! function_exists( 'dbDelta' ) && file_exists( ABSPATH . 'wp-admin/includes/upgrade.php' ) ) {
+	if ( ! function_exists( 'dbDelta' ) ) {
 		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 	}
-	if ( function_exists( 'dbDelta' ) ) {
-		dbDelta( $sql );
-	}
+	dbDelta( $sql );
 	update_option( MANKAI_PORTAL_STORAGE_DB_VERSION_OPT, MANKAI_PORTAL_STORAGE_DB_VERSION, false );
 }
 

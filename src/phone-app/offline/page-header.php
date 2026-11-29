@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @return string
  */
-function mankai_portal_pro_offline_user_key() {
+function mankai_phone_offline_user_key() {
 	if ( ! is_user_logged_in() ) {
 		return '';
 	}
@@ -34,11 +34,11 @@ function mankai_portal_pro_offline_user_key() {
  *
  * @return void
  */
-function mankai_portal_pro_offline_send_page_header() {
-	if ( ! mankai_portal_pro_offline_request_may_cache() ) {
+function mankai_phone_offline_send_page_header() {
+	if ( ! mankai_phone_offline_request_may_cache() ) {
 		return;
 	}
-	$key = mankai_portal_pro_offline_user_key();
+	$key = mankai_phone_offline_user_key();
 	if ( 1 !== preg_match( '/^[A-Za-z0-9]{16}$/', $key ) ) {
 		return;
 	}
@@ -56,8 +56,8 @@ function mankai_portal_pro_offline_send_page_header() {
  *
  * @return bool
  */
-function mankai_portal_pro_offline_request_may_cache() {
-	if ( ! mankai_portal_pro_offline_is_get() ) {
+function mankai_phone_offline_request_may_cache() {
+	if ( ! mankai_phone_offline_is_get() ) {
 		return false;
 	}
 	if ( ! function_exists( 'mankai_admin_portal_is_mankai_admin_request' ) || ! mankai_admin_portal_is_mankai_admin_request() ) {
@@ -70,25 +70,25 @@ function mankai_portal_pro_offline_request_may_cache() {
 		return false;
 	}
 
-	$route = mankai_portal_pro_offline_current_route();
-	$base  = mankai_portal_pro_offline_route_base( $route );
-	if ( ! mankai_portal_pro_offline_base_is_phone_route( $base ) ) {
+	$route = mankai_phone_offline_current_route();
+	$base  = mankai_phone_offline_route_base( $route );
+	if ( ! mankai_phone_offline_base_is_phone_route( $base ) ) {
 		return false;
 	}
-	if ( ! mankai_portal_pro_offline_has_renderer( $route ) ) {
+	if ( ! mankai_phone_offline_has_renderer( $route ) ) {
 		return false;
 	}
 
-	if ( mankai_portal_pro_offline_is_interstitial( $base ) ) {
+	if ( mankai_phone_offline_is_interstitial( $base ) ) {
 		return false;
 	}
-	if ( mankai_portal_pro_offline_query_refuses_save() ) {
+	if ( mankai_phone_offline_query_refuses_save() ) {
 		return false;
 	}
-	if ( ! mankai_portal_pro_offline_query_is_plain( $route ) ) {
+	if ( ! mankai_phone_offline_query_is_plain( $route ) ) {
 		return false;
 	}
-	if ( mankai_portal_pro_offline_list_is_narrowed( $route ) ) {
+	if ( mankai_phone_offline_list_is_narrowed( $route ) ) {
 		return false;
 	}
 	return true;
@@ -97,7 +97,7 @@ function mankai_portal_pro_offline_request_may_cache() {
 /**
  * The only query keys the address of a saved page may carry: the ones the worker files it under,
  * and the three that only say which app is asking. A list also keeps its own filter tab key
- * (mankai_portal_pro_offline_list_filters()).
+ * (mankai_phone_offline_list_filters()).
  *
  * Two readers, one rule. A page is stored only when its address carries nothing else (below), and
  * the worker answers an address from a saved page only when it carries nothing else
@@ -107,7 +107,7 @@ function mankai_portal_pro_offline_request_may_cache() {
  *
  * @return string[]
  */
-function mankai_portal_pro_offline_saved_keys() {
+function mankai_phone_offline_saved_keys() {
 	return array( 'page', 'route', 'cp_surface', 'mankai_pwa', 'cp_pwa_allow_local', 'conversation', 'cp_session_id', 'cp_user_id', 'cp_view_lead' );
 }
 
@@ -117,11 +117,11 @@ function mankai_portal_pro_offline_saved_keys() {
  * @param string $route Route slug, slashes included.
  * @return bool
  */
-function mankai_portal_pro_offline_query_is_plain( $route ) {
-	$keys    = mankai_portal_pro_offline_saved_keys();
+function mankai_phone_offline_query_is_plain( $route ) {
+	$keys    = mankai_phone_offline_saved_keys();
 	$parts   = explode( '/', strtolower( trim( (string) $route, '/' ) ) );
 	$base    = 'conversations' === (string) $parts[0] ? 'communications' : (string) $parts[0];
-	$filters = function_exists( 'mankai_portal_pro_offline_list_filters' ) ? mankai_portal_pro_offline_list_filters() : array();
+	$filters = function_exists( 'mankai_phone_offline_list_filters' ) ? mankai_phone_offline_list_filters() : array();
 	if ( isset( $filters[ $base ]['param'] ) ) {
 		$keys[] = (string) $filters[ $base ]['param'];
 	}
@@ -143,7 +143,7 @@ function mankai_portal_pro_offline_query_is_plain( $route ) {
  *
  * @return string[]
  */
-function mankai_portal_pro_offline_unsaved_keys() {
+function mankai_phone_offline_unsaved_keys() {
 	return array( 'cp_search', 'csearch', 'cp_conv_search', 'cp_filter_action', 'cp_clients_paged', 'cp_comm_page', 'cp_users_sort', 'inbox', 'filter', 'cp_cal_month' );
 }
 
@@ -152,12 +152,12 @@ function mankai_portal_pro_offline_unsaved_keys() {
  * a later page, a sort, another month, or a filter that has no saved page of its own.
  *
  * The worker files every such page under its own address or one of its filter tabs
- * (mankai_portal_pro_offline_list_filters()). A narrowed list stored there would replace the real one.
+ * (mankai_phone_offline_list_filters()). A narrowed list stored there would replace the real one.
  *
  * @param string $route Route slug, slashes included.
  * @return bool
  */
-function mankai_portal_pro_offline_list_is_narrowed( $route ) {
+function mankai_phone_offline_list_is_narrowed( $route ) {
 	$parts = explode( '/', strtolower( trim( (string) $route, '/' ) ) );
 	if ( isset( $parts[1] ) && absint( $parts[1] ) > 0 ) {
 		return false;
@@ -167,13 +167,13 @@ function mankai_portal_pro_offline_list_is_narrowed( $route ) {
 			return false;
 		}
 	}
-	foreach ( mankai_portal_pro_offline_unsaved_keys() as $key ) {
+	foreach ( mankai_phone_offline_unsaved_keys() as $key ) {
 		if ( '' !== mankai_request_get_text( $key ) ) {
 			return true;
 		}
 	}
 	$base    = 'conversations' === (string) $parts[0] ? 'communications' : (string) $parts[0];
-	$filters = function_exists( 'mankai_portal_pro_offline_list_filters' ) ? mankai_portal_pro_offline_list_filters() : array();
+	$filters = function_exists( 'mankai_phone_offline_list_filters' ) ? mankai_phone_offline_list_filters() : array();
 	if ( ! isset( $filters[ $base ] ) ) {
 		return false;
 	}
@@ -186,7 +186,7 @@ function mankai_portal_pro_offline_list_is_narrowed( $route ) {
  *
  * @return bool
  */
-function mankai_portal_pro_offline_is_get() {
+function mankai_phone_offline_is_get() {
 	return 'GET' === mankai_request_method();
 }
 
@@ -195,7 +195,7 @@ function mankai_portal_pro_offline_is_get() {
  *
  * @return string
  */
-function mankai_portal_pro_offline_current_route() {
+function mankai_phone_offline_current_route() {
 	if ( ! isset( $GLOBALS['mankai_admin_portal_current_route'] ) ) {
 		return '';
 	}
@@ -208,7 +208,7 @@ function mankai_portal_pro_offline_current_route() {
  * @param string $route Route slug.
  * @return string
  */
-function mankai_portal_pro_offline_route_base( $route ) {
+function mankai_phone_offline_route_base( $route ) {
 	$route = strtolower( trim( (string) $route, '/' ) );
 	if ( '' === $route ) {
 		return '';
@@ -223,7 +223,7 @@ function mankai_portal_pro_offline_route_base( $route ) {
  * @param string $base First route segment.
  * @return bool
  */
-function mankai_portal_pro_offline_base_is_phone_route( $base ) {
+function mankai_phone_offline_base_is_phone_route( $base ) {
 	$allowed = array( '', 'sessions', 'users', 'communications', 'conversations', 'calendar', 'more' );
 	return in_array( (string) $base, $allowed, true );
 }
@@ -234,7 +234,7 @@ function mankai_portal_pro_offline_base_is_phone_route( $base ) {
  * @param string $route Route slug.
  * @return bool
  */
-function mankai_portal_pro_offline_has_renderer( $route ) {
+function mankai_phone_offline_has_renderer( $route ) {
 	if ( function_exists( 'mankai_admin_portal_maybe_load_mobile_bootstrap' ) ) {
 		mankai_admin_portal_maybe_load_mobile_bootstrap();
 	}
@@ -251,17 +251,17 @@ function mankai_portal_pro_offline_has_renderer( $route ) {
  * @param string $base First route segment.
  * @return bool
  */
-function mankai_portal_pro_offline_is_interstitial( $base ) {
+function mankai_phone_offline_is_interstitial( $base ) {
 	if ( 'sessions' === $base ) {
-		return mankai_portal_pro_offline_sessions_interstitial();
+		return mankai_phone_offline_sessions_interstitial();
 	}
 	if ( '' === $base ) {
 		// Session edit links land on home and would be stored as the home page.
-		return mankai_portal_pro_offline_sessions_interstitial()
+		return mankai_phone_offline_sessions_interstitial()
 			|| '' !== mankai_request_get_text( 'cp_quick_session' );
 	}
 	if ( 'users' === $base ) {
-		return mankai_portal_pro_offline_users_interstitial();
+		return mankai_phone_offline_users_interstitial();
 	}
 	return false;
 }
@@ -271,7 +271,7 @@ function mankai_portal_pro_offline_is_interstitial( $base ) {
  *
  * @return bool
  */
-function mankai_portal_pro_offline_sessions_interstitial() {
+function mankai_phone_offline_sessions_interstitial() {
 	if ( '' !== mankai_request_get_text( 'cp_add_session' ) ) {
 		return true;
 	}
@@ -304,7 +304,7 @@ function mankai_portal_pro_offline_sessions_interstitial() {
  *
  * @return bool
  */
-function mankai_portal_pro_offline_users_interstitial() {
+function mankai_phone_offline_users_interstitial() {
 	if ( '' !== mankai_request_get_text( 'cp_edit_user' ) ) {
 		return true;
 	}
@@ -327,7 +327,7 @@ function mankai_portal_pro_offline_users_interstitial() {
  *
  * @return bool
  */
-function mankai_portal_pro_offline_query_refuses_save() {
+function mankai_phone_offline_query_refuses_save() {
 	foreach ( mankai_request_get_names() as $key ) {
 		$name = (string) $key;
 		if ( '_wpnonce' === $name || 'action' === $name || 0 === strpos( $name, 'cp_delete_' ) ) {
@@ -340,4 +340,4 @@ function mankai_portal_pro_offline_query_refuses_save() {
 	return false;
 }
 
-add_action( 'admin_init', 'mankai_portal_pro_offline_send_page_header', 1 );
+add_action( 'admin_init', 'mankai_phone_offline_send_page_header', 1 );

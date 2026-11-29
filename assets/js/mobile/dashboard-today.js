@@ -16,21 +16,8 @@
   function failureText(resp) {
     return resp && resp.data && resp.data.message ? resp.data.message : i18n.saveFailed;
   }
-  const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-  const MONTH_NAMES = [
-    "Jan",
-    "Feb",
-    "Mar",
-    "Apr",
-    "May",
-    "Jun",
-    "Jul",
-    "Aug",
-    "Sep",
-    "Oct",
-    "Nov",
-    "Dec"
-  ];
+  const DAY_NAMES = i18n.dayNames || "Sun,Mon,Tue,Wed,Thu,Fri,Sat".split(",");
+  const MONTH_NAMES = i18n.monthNames || "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec".split(",");
   function pad(n) {
     return n < 10 ? "0" + n : "" + n;
   }
@@ -44,7 +31,9 @@
   }
   function startOfWeek(d) {
     const r = new Date(d);
-    r.setDate(r.getDate() - r.getDay());
+    r.setDate(
+      r.getDate() - (r.getDay() - (i18n.weekStart || 0) + 7) % 7
+    );
     return r;
   }
   function firstDay(rs, today) {

@@ -903,7 +903,7 @@ function mankai_conv_attachment_path( $attachment_id ) {
 		if ( '' === $dir ) {
 			return '';
 		}
-		$path = mankai_conv_fs_path( $dir . '/' . $parsed['name'] );
+		$path = mankai_conv_fs_path( function_exists( 'mankai_private_media_pull_legacy' ) ? mankai_private_media_pull_legacy( $dir . '/' . $parsed['name'] ) : $dir . '/' . $parsed['name'] );
 		if ( ! is_file( $path ) || ! mankai_conv_path_is_safe( $path ) ) {
 			return '';
 		}

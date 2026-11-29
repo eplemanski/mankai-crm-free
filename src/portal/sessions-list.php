@@ -56,7 +56,7 @@ function mankai_portal_sess_list_date_face( $date_ts, $today_start ) {
 
 	$day_len = defined( 'DAY_IN_SECONDS' ) ? (int) DAY_IN_SECONDS : 86400;
 	$diff    = (int) floor( ( $date_ts - $today_start ) / $day_len );
-	$day     = function_exists( 'date_i18n' ) ? date_i18n( 'j', $date_ts ) : gmdate( 'j', $date_ts );
+	$day     = mankai_portal_client_date_wall( 'day_number', $date_ts );
 	$iso     = function_exists( 'wp_date' ) ? wp_date( 'Y-m-d', $date_ts ) : gmdate( 'Y-m-d', $date_ts );
 
 	if ( 0 === $diff ) {
@@ -70,7 +70,7 @@ function mankai_portal_sess_list_date_face( $date_ts, $today_start ) {
 	if ( $diff >= 1 && $diff <= 6 ) {
 		return array(
 			'tone'  => 'soon',
-			'month' => function_exists( 'date_i18n' ) ? date_i18n( 'D', $date_ts ) : gmdate( 'D', $date_ts ),
+			'month' => mankai_portal_client_date_wall( 'weekday_abbr', $date_ts ),
 			'day'   => $day,
 			'iso'   => $iso,
 		);
@@ -78,7 +78,7 @@ function mankai_portal_sess_list_date_face( $date_ts, $today_start ) {
 
 	return array(
 		'tone'  => $diff < 0 ? 'past' : '',
-		'month' => function_exists( 'date_i18n' ) ? date_i18n( 'M', $date_ts ) : gmdate( 'M', $date_ts ),
+		'month' => mankai_portal_client_date_wall( 'month_abbr', $date_ts ),
 		'day'   => $day,
 		'iso'   => $iso,
 	);
@@ -190,7 +190,7 @@ function mankai_portal_sess_list_row_data( $session_id, $today_start ) {
 	$image      = (string) ( $type['image'] ?? '' );
 	$month_chip = '';
 	if ( $date_ts ) {
-		$month_chip = function_exists( 'date_i18n' ) ? date_i18n( 'M', $date_ts ) : gmdate( 'M', $date_ts );
+		$month_chip = mankai_portal_client_date_wall( 'month_abbr', $date_ts );
 	}
 
 	return array(

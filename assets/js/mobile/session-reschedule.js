@@ -2,24 +2,18 @@
   const ajaxUrl = window.mankaiMobileSessionReschedule.ajaxUrl;
   const calNonce = window.mankaiMobileSessionReschedule.calNonce;
   const i18n = window.mankaiMobileSessionReschedule.i18n;
+  function setNote(el, cls, text) {
+    el.innerHTML = "";
+    const p = document.createElement("p");
+    p.className = cls;
+    p.textContent = text;
+    el.appendChild(p);
+  }
   function setLabel(btn, text) {
     (btn.querySelector(".cpm-action__label") || btn).textContent = text;
   }
-  const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-  const MONTH_NAMES = [
-    "Jan",
-    "Feb",
-    "Mar",
-    "Apr",
-    "May",
-    "Jun",
-    "Jul",
-    "Aug",
-    "Sep",
-    "Oct",
-    "Nov",
-    "Dec"
-  ];
+  const DAY_NAMES = i18n.dayNames || "Sun,Mon,Tue,Wed,Thu,Fri,Sat".split(",");
+  const MONTH_NAMES = i18n.monthNames || "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec".split(",");
   function pad(n) {
     return n < 10 ? "0" + n : "" + n;
   }
@@ -33,7 +27,9 @@
   }
   function startOfWeek(d) {
     const r = new Date(d);
-    r.setDate(r.getDate() - r.getDay());
+    r.setDate(
+      r.getDate() - (r.getDay() - (i18n.weekStart || 0) + 7) % 7
+    );
     return r;
   }
   function firstDay(rs2, today) {
@@ -93,7 +89,7 @@
     if (!day.slots.length) {
       const none = document.createElement("p");
       none.className = "cpm-resched__slots-empty";
-      none.textContent = day.note || "No available times for this day.";
+      none.textContent = day.note || i18n.noSlots || "No available times for this day.";
       slotsEl.appendChild(none);
       return;
     }
@@ -188,7 +184,11 @@
       grayFullDays(rs2, daysEl);
     }
     function loadSlots(dateStr) {
-      slotsEl.innerHTML = '<p class="cpm-resched__slots-loading">Loading\u2026</p>';
+      setNote(
+        slotsEl,
+        "cpm-resched__slots-loading",
+        i18n.loading || "Loading\u2026"
+      );
       if (confirmEl) {
         confirmEl.hidden = true;
       }
@@ -222,7 +222,11 @@
           renderSlots(day, dateStr);
         }
       }).catch(function() {
-        slotsEl.innerHTML = '<p class="cpm-resched__slots-empty">Could not load slots.</p>';
+        setNote(
+          slotsEl,
+          "cpm-resched__slots-empty",
+          i18n.slotsFailed || "Could not load slots."
+        );
       });
     }
     function renderSlots(day, dateStr) {
@@ -266,7 +270,11 @@
       selected = null;
       chosenSlot = null;
       renderWeek();
-      slotsEl.innerHTML = '<p class="cpm-resched__slots-empty">Pick a day to see available times</p>';
+      setNote(
+        slotsEl,
+        "cpm-resched__slots-empty",
+        i18n.pickDay || "Pick a day to see available times"
+      );
       if (confirmEl) {
         confirmEl.hidden = true;
       }
@@ -367,7 +375,7 @@
             ".cpm-ev-sheet__feedback-text"
           );
           if (t) {
-            t.textContent = resp && resp.success ? "Rescheduled!" : "Could not save. Try again.";
+            t.textContent = resp && resp.success ? i18n.rescheduled || "Rescheduled!" : i18n.saveFailed || "Could not save. Try again.";
           }
         }
         const conf = sheet.querySelector(

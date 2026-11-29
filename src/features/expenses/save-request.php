@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function mankai_portal_expense_request_fields() {
 	// phpcs:disable WordPress.Security.NonceVerification.Missing -- read by the save handler after its own nonce check.
-	$receipts = isset( $_POST['cp_expense_receipt_ids'] ) ? wp_unslash( $_POST['cp_expense_receipt_ids'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- IDs (array or comma list); every one is absint()-ed on the next lines.
+	$receipts = isset( $_POST['cp_expense_receipt_ids'] ) ? map_deep( wp_unslash( $_POST['cp_expense_receipt_ids'] ), 'sanitize_text_field' ) : array(); // IDs (array or comma list); every one is absint()-ed on the next lines.
 	if ( ! is_array( $receipts ) ) {
 		$receipts = array_filter( array_map( 'absint', explode( ',', (string) $receipts ) ) );
 	}

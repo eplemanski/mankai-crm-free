@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @return void
  */
-function mankai_portal_pro_offline_pack_ajax() {
+function mankai_phone_offline_pack_ajax() {
 	check_ajax_referer( 'mankai_offline_pack', 'nonce' );
 	if ( ! current_user_can( 'manage_options' ) ) {
 		wp_send_json_error(
@@ -30,8 +30,8 @@ function mankai_portal_pro_offline_pack_ajax() {
 	wp_send_json_success(
 		array(
 			'generated_at' => time(),
-			'key'          => mankai_portal_pro_offline_user_key(),
-			'urls'         => mankai_portal_pro_offline_pack_urls(),
+			'key'          => mankai_phone_offline_user_key(),
+			'urls'         => mankai_phone_offline_pack_urls(),
 		)
 	);
 }
@@ -45,20 +45,20 @@ function mankai_portal_pro_offline_pack_ajax() {
  * @param int|null $now Unix timestamp. Null means now.
  * @return string[]
  */
-function mankai_portal_pro_offline_pack_urls( $now = null ) {
+function mankai_phone_offline_pack_urls( $now = null ) {
 	if ( null === $now ) {
 		$now = time();
 	}
-	$entries = mankai_portal_pro_offline_pack_entries( (int) $now );
-	$tabs    = mankai_portal_pro_offline_pack_filter_urls();
-	$urls    = array_merge( mankai_portal_pro_offline_pack_fixed_urls(), $tabs );
+	$entries = mankai_phone_offline_pack_entries( (int) $now );
+	$tabs    = mankai_phone_offline_pack_filter_urls();
+	$urls    = array_merge( mankai_phone_offline_pack_fixed_urls(), $tabs );
 	foreach ( $entries as $row ) {
 		$urls[] = $row['url'];
 	}
-	foreach ( mankai_portal_pro_offline_pack_client_urls( $entries ) as $url ) {
+	foreach ( mankai_phone_offline_pack_client_urls( $entries ) as $url ) {
 		$urls[] = $url;
 	}
-	foreach ( mankai_portal_pro_offline_pack_conversation_urls() as $url ) {
+	foreach ( mankai_phone_offline_pack_conversation_urls() as $url ) {
 		$urls[] = $url;
 	}
 	return array_slice( array_values( array_unique( $urls ) ), 0, 150 + count( $tabs ) );
@@ -73,18 +73,18 @@ function mankai_portal_pro_offline_pack_urls( $now = null ) {
  *
  * @return array<string,array{param:string,values:string[],fallback:string}>
  */
-function mankai_portal_pro_offline_list_filters() {
+function mankai_phone_offline_list_filters() {
 	$filters = array();
-	if ( mankai_portal_pro_offline_pack_sessions_on() && function_exists( 'mankai_workspace_sessions_provider' ) ) {
+	if ( mankai_phone_offline_pack_sessions_on() && function_exists( 'mankai_workspace_sessions_provider' ) ) {
 		$provider            = mankai_workspace_sessions_provider();
 		$views               = ( isset( $provider['views'] ) && is_array( $provider['views'] ) ) ? array_keys( $provider['views'] ) : array();
-		$filters['sessions'] = mankai_portal_pro_offline_list_filter( 'cp_view', $views, (string) ( $provider['default_view'] ?? '' ) );
+		$filters['sessions'] = mankai_phone_offline_list_filter( 'cp_view', $views, (string) ( $provider['default_view'] ?? '' ) );
 	}
 	if ( function_exists( 'mankai_conv_staff_workspace_buckets' ) && function_exists( 'mankai_conv_staff_bucket_normalize' ) ) {
-		$filters['communications'] = mankai_portal_pro_offline_list_filter( 'bucket', array_keys( mankai_conv_staff_workspace_buckets() ), mankai_conv_staff_bucket_normalize( '' ) );
+		$filters['communications'] = mankai_phone_offline_list_filter( 'bucket', array_keys( mankai_conv_staff_workspace_buckets() ), mankai_conv_staff_bucket_normalize( '' ) );
 	}
 	// The Clients list's type tabs (mankai_mobile_data_users()). All is the list itself.
-	$filters['users'] = mankai_portal_pro_offline_list_filter( 'cp_type', array( 'client', 'lead' ), '' );
+	$filters['users'] = mankai_phone_offline_list_filter( 'cp_type', array( 'client', 'lead' ), '' );
 	return $filters;
 }
 
@@ -96,7 +96,7 @@ function mankai_portal_pro_offline_list_filters() {
  * @param string   $fallback Value the list shows without the key.
  * @return array{param:string,values:string[],fallback:string}
  */
-function mankai_portal_pro_offline_list_filter( $param, array $values, $fallback ) {
+function mankai_phone_offline_list_filter( $param, array $values, $fallback ) {
 	$slugs = array();
 	foreach ( $values as $value ) {
 		$slug = sanitize_key( (string) $value );
@@ -116,14 +116,14 @@ function mankai_portal_pro_offline_list_filter( $param, array $values, $fallback
  *
  * @return string[]
  */
-function mankai_portal_pro_offline_pack_filter_urls() {
+function mankai_phone_offline_pack_filter_urls() {
 	$urls = array();
-	foreach ( mankai_portal_pro_offline_list_filters() as $route => $filter ) {
+	foreach ( mankai_phone_offline_list_filters() as $route => $filter ) {
 		foreach ( $filter['values'] as $value ) {
 			if ( $value === $filter['fallback'] ) {
 				continue;
 			}
-			$urls[] = mankai_portal_pro_offline_canonical_url(
+			$urls[] = mankai_phone_offline_canonical_url(
 				array(
 					'route'          => (string) $route,
 					$filter['param'] => $value,
@@ -140,14 +140,14 @@ function mankai_portal_pro_offline_pack_filter_urls() {
  *
  * @return string[]
  */
-function mankai_portal_pro_offline_pack_fixed_urls() {
+function mankai_phone_offline_pack_fixed_urls() {
 	return array(
-		mankai_portal_pro_offline_canonical_url( array() ),
-		mankai_portal_pro_offline_canonical_url( array( 'route' => 'sessions' ) ),
-		mankai_portal_pro_offline_canonical_url( array( 'route' => 'calendar' ) ),
-		mankai_portal_pro_offline_canonical_url( array( 'route' => 'communications' ) ),
-		mankai_portal_pro_offline_canonical_url( array( 'route' => 'users' ) ),
-		mankai_portal_pro_offline_canonical_url( array( 'route' => 'more' ) ),
+		mankai_phone_offline_canonical_url( array() ),
+		mankai_phone_offline_canonical_url( array( 'route' => 'sessions' ) ),
+		mankai_phone_offline_canonical_url( array( 'route' => 'calendar' ) ),
+		mankai_phone_offline_canonical_url( array( 'route' => 'communications' ) ),
+		mankai_phone_offline_canonical_url( array( 'route' => 'users' ) ),
+		mankai_phone_offline_canonical_url( array( 'route' => 'more' ) ),
 	);
 }
 
@@ -156,7 +156,7 @@ function mankai_portal_pro_offline_pack_fixed_urls() {
  *
  * @return string
  */
-function mankai_portal_pro_offline_pack_admin_base() {
+function mankai_phone_offline_pack_admin_base() {
 	$parts  = wp_parse_url( admin_url( 'admin.php' ) );
 	$scheme = 'http';
 	$host   = '';
@@ -181,12 +181,12 @@ function mankai_portal_pro_offline_pack_admin_base() {
 
 /**
  * One canonical admin URL. Only the phone query keys are kept, sorted: the record ids, and the key of a
- * list's filter tab (mankai_portal_pro_offline_list_filters()).
+ * list's filter tab (mankai_phone_offline_list_filters()).
  *
  * @param array<string,mixed> $query Query keys.
  * @return string
  */
-function mankai_portal_pro_offline_canonical_url( array $query ) {
+function mankai_phone_offline_canonical_url( array $query ) {
 	$keep = array( 'route', 'cp_session_id', 'cp_user_id', 'cp_view_lead', 'conversation', 'cp_view', 'bucket', 'cp_type' );
 	$q    = array( 'page' => 'mankai' );
 	foreach ( $keep as $key ) {
@@ -200,7 +200,7 @@ function mankai_portal_pro_offline_canonical_url( array $query ) {
 		$q[ $key ] = $value;
 	}
 	ksort( $q, SORT_STRING );
-	return mankai_portal_pro_offline_pack_admin_base() . '?' . http_build_query( $q, '', '&' );
+	return mankai_phone_offline_pack_admin_base() . '?' . http_build_query( $q, '', '&' );
 }
 
 /**
@@ -208,7 +208,7 @@ function mankai_portal_pro_offline_canonical_url( array $query ) {
  *
  * @return bool
  */
-function mankai_portal_pro_offline_pack_sessions_on() {
+function mankai_phone_offline_pack_sessions_on() {
 	return function_exists( 'mankai_portal_module_enabled' ) && mankai_portal_module_enabled( 'sessions' );
 }
 
@@ -218,7 +218,7 @@ function mankai_portal_pro_offline_pack_sessions_on() {
  * @param bool $sessions_on Sessions module.
  * @return string
  */
-function mankai_portal_pro_offline_pack_post_type( $sessions_on ) {
+function mankai_phone_offline_pack_post_type( $sessions_on ) {
 	if ( $sessions_on ) {
 		return defined( 'MANKAI_PORTAL_SESSION_CPT' ) ? MANKAI_PORTAL_SESSION_CPT : 'mankai_crm_session';
 	}
@@ -231,7 +231,7 @@ function mankai_portal_pro_offline_pack_post_type( $sessions_on ) {
  * @param int $now Unix timestamp.
  * @return array{today:string,from:string,to:string}
  */
-function mankai_portal_pro_offline_pack_window( $now ) {
+function mankai_phone_offline_pack_window( $now ) {
 	$today = wp_date( 'Y-m-d', $now );
 	if ( ! is_string( $today ) || 1 !== preg_match( '/^(\d{4})-(\d{2})-(\d{2})$/', $today, $match ) ) {
 		$today = gmdate( 'Y-m-d', $now );
@@ -255,7 +255,7 @@ function mankai_portal_pro_offline_pack_window( $now ) {
  * @param string $to   Y-m-d.
  * @return array<string,mixed>
  */
-function mankai_portal_pro_offline_pack_date_clause( $key, $from, $to ) {
+function mankai_phone_offline_pack_date_clause( $key, $from, $to ) {
 	return array(
 		'key'     => mankai_portal_meta_key( $key ),
 		'value'   => array( $from, $to . ' 23:59:59' ),
@@ -271,7 +271,7 @@ function mankai_portal_pro_offline_pack_date_clause( $key, $from, $to ) {
  * @param string[] $blocked Blocked status slugs.
  * @return array<string,mixed>
  */
-function mankai_portal_pro_offline_pack_status_clause( $key, array $blocked ) {
+function mankai_phone_offline_pack_status_clause( $key, array $blocked ) {
 	return array(
 		'relation' => 'OR',
 		array(
@@ -293,13 +293,13 @@ function mankai_portal_pro_offline_pack_status_clause( $key, array $blocked ) {
  * @param bool                                      $sessions_on Sessions module.
  * @return int[]
  */
-function mankai_portal_pro_offline_pack_query_ids( array $window, $sessions_on ) {
+function mankai_phone_offline_pack_query_ids( array $window, $sessions_on ) {
 	$date_key   = $sessions_on ? 'mankai_session_date' : 'mankai_appointment_date';
 	$status_key = $sessions_on ? 'mankai_session_status' : 'mankai_appointment_status';
 	$blocked    = $sessions_on ? array( 'cancelled', 'canceled', 'archived' ) : array( 'cancelled', 'canceled' );
 	$ids        = get_posts(
 		array(
-			'post_type'      => mankai_portal_pro_offline_pack_post_type( $sessions_on ),
+			'post_type'      => mankai_phone_offline_pack_post_type( $sessions_on ),
 			'post_status'    => 'publish',
 			'fields'         => 'ids',
 			'posts_per_page' => 300, // phpcs:ignore WordPress.WP.PostsPerPage.posts_per_page_posts_per_page -- Pack keeps 80 after a PHP re-check; the query asks for 300.
@@ -310,8 +310,8 @@ function mankai_portal_pro_offline_pack_query_ids( array $window, $sessions_on )
 			),
 			'meta_query'     => array(
 				'relation'        => 'AND',
-				'cp_offline_date' => mankai_portal_pro_offline_pack_date_clause( $date_key, $window['from'], $window['to'] ),
-				mankai_portal_pro_offline_pack_status_clause( $status_key, $blocked ),
+				'cp_offline_date' => mankai_phone_offline_pack_date_clause( $date_key, $window['from'], $window['to'] ),
+				mankai_phone_offline_pack_status_clause( $status_key, $blocked ),
 			),
 		)
 	);
@@ -324,7 +324,7 @@ function mankai_portal_pro_offline_pack_query_ids( array $window, $sessions_on )
  * @param mixed $raw Meta value.
  * @return string
  */
-function mankai_portal_pro_offline_pack_ymd( $raw ) {
+function mankai_phone_offline_pack_ymd( $raw ) {
 	$text = substr( (string) $raw, 0, 10 );
 	if ( 1 !== preg_match( '/^\d{4}-\d{2}-\d{2}$/', $text ) ) {
 		return '';
@@ -340,7 +340,7 @@ function mankai_portal_pro_offline_pack_ymd( $raw ) {
  * @param string $to   Y-m-d.
  * @return bool
  */
-function mankai_portal_pro_offline_pack_in_window( $date, $from, $to ) {
+function mankai_phone_offline_pack_in_window( $date, $from, $to ) {
 	return '' !== $date && $from <= $date && $to >= $date;
 }
 
@@ -351,7 +351,7 @@ function mankai_portal_pro_offline_pack_in_window( $date, $from, $to ) {
  * @param string[] $blocked Blocked slugs.
  * @return bool
  */
-function mankai_portal_pro_offline_pack_status_blocked( $raw, array $blocked ) {
+function mankai_phone_offline_pack_status_blocked( $raw, array $blocked ) {
 	return in_array( sanitize_key( (string) $raw ), $blocked, true );
 }
 
@@ -363,12 +363,12 @@ function mankai_portal_pro_offline_pack_status_blocked( $raw, array $blocked ) {
  * @param string $to   Y-m-d.
  * @return array{id:int,date:string,time:string,client:int,url:string}|null
  */
-function mankai_portal_pro_offline_pack_session_row( $id, $from, $to ) {
-	$date = mankai_portal_pro_offline_pack_ymd( get_post_meta( $id, 'mankai_session_date', true ) );
-	if ( ! mankai_portal_pro_offline_pack_in_window( $date, $from, $to ) ) {
+function mankai_phone_offline_pack_session_row( $id, $from, $to ) {
+	$date = mankai_phone_offline_pack_ymd( get_post_meta( $id, 'mankai_session_date', true ) );
+	if ( ! mankai_phone_offline_pack_in_window( $date, $from, $to ) ) {
 		return null;
 	}
-	if ( mankai_portal_pro_offline_pack_status_blocked( get_post_meta( $id, 'mankai_session_status', true ), array( 'cancelled', 'canceled', 'archived' ) ) ) {
+	if ( mankai_phone_offline_pack_status_blocked( get_post_meta( $id, 'mankai_session_status', true ), array( 'cancelled', 'canceled', 'archived' ) ) ) {
 		return null;
 	}
 	$post_id = absint( $id );
@@ -377,7 +377,7 @@ function mankai_portal_pro_offline_pack_session_row( $id, $from, $to ) {
 		'date'   => $date,
 		'time'   => (string) get_post_meta( $id, 'mankai_session_time', true ),
 		'client' => absint( get_post_meta( $id, 'mankai_client_user_id', true ) ),
-		'url'    => mankai_portal_pro_offline_canonical_url(
+		'url'    => mankai_phone_offline_canonical_url(
 			array(
 				'route'         => 'sessions',
 				'cp_session_id' => (string) $post_id,
@@ -394,12 +394,12 @@ function mankai_portal_pro_offline_pack_session_row( $id, $from, $to ) {
  * @param string $to   Y-m-d.
  * @return array{id:int,date:string,time:string,client:int,url:string}|null
  */
-function mankai_portal_pro_offline_pack_lead_row( $id, $from, $to ) {
-	$date = mankai_portal_pro_offline_pack_ymd( get_post_meta( $id, 'mankai_appointment_date', true ) );
-	if ( ! mankai_portal_pro_offline_pack_in_window( $date, $from, $to ) ) {
+function mankai_phone_offline_pack_lead_row( $id, $from, $to ) {
+	$date = mankai_phone_offline_pack_ymd( get_post_meta( $id, 'mankai_appointment_date', true ) );
+	if ( ! mankai_phone_offline_pack_in_window( $date, $from, $to ) ) {
 		return null;
 	}
-	if ( mankai_portal_pro_offline_pack_status_blocked( get_post_meta( $id, 'mankai_appointment_status', true ), array( 'cancelled', 'canceled' ) ) ) {
+	if ( mankai_phone_offline_pack_status_blocked( get_post_meta( $id, 'mankai_appointment_status', true ), array( 'cancelled', 'canceled' ) ) ) {
 		return null;
 	}
 	if ( 'archived' === sanitize_key( (string) get_post_meta( $id, 'mankai_lead_status', true ) ) ) {
@@ -411,7 +411,7 @@ function mankai_portal_pro_offline_pack_lead_row( $id, $from, $to ) {
 		'date'   => $date,
 		'time'   => (string) get_post_meta( $id, 'mankai_appointment_time', true ),
 		'client' => absint( get_post_meta( $id, 'mankai_client_user_id', true ) ),
-		'url'    => mankai_portal_pro_offline_canonical_url(
+		'url'    => mankai_phone_offline_canonical_url(
 			array(
 				'route'        => 'users',
 				'cp_view_lead' => (string) $post_id,
@@ -429,10 +429,10 @@ function mankai_portal_pro_offline_pack_lead_row( $id, $from, $to ) {
  * @param bool   $sessions_on Sessions module.
  * @return array<int,array{id:int,date:string,time:string,client:int,url:string}>
  */
-function mankai_portal_pro_offline_pack_rows( array $ids, $from, $to, $sessions_on ) {
+function mankai_phone_offline_pack_rows( array $ids, $from, $to, $sessions_on ) {
 	$rows = array();
 	foreach ( $ids as $id ) {
-		$row = $sessions_on ? mankai_portal_pro_offline_pack_session_row( $id, $from, $to ) : mankai_portal_pro_offline_pack_lead_row( $id, $from, $to );
+		$row = $sessions_on ? mankai_phone_offline_pack_session_row( $id, $from, $to ) : mankai_phone_offline_pack_lead_row( $id, $from, $to );
 		if ( is_array( $row ) ) {
 			$rows[] = $row;
 		}
@@ -446,7 +446,7 @@ function mankai_portal_pro_offline_pack_rows( array $ids, $from, $to, $sessions_
  * @param string $ymd Y-m-d.
  * @return int
  */
-function mankai_portal_pro_offline_pack_day_stamp( $ymd ) {
+function mankai_phone_offline_pack_day_stamp( $ymd ) {
 	if ( 1 !== preg_match( '/^(\d{4})-(\d{2})-(\d{2})$/', (string) $ymd, $match ) ) {
 		return 0;
 	}
@@ -460,9 +460,9 @@ function mankai_portal_pro_offline_pack_day_stamp( $ymd ) {
  * @param string $today Y-m-d.
  * @return int
  */
-function mankai_portal_pro_offline_pack_day_distance( $date, $today ) {
-	$one = mankai_portal_pro_offline_pack_day_stamp( $date );
-	$two = mankai_portal_pro_offline_pack_day_stamp( $today );
+function mankai_phone_offline_pack_day_distance( $date, $today ) {
+	$one = mankai_phone_offline_pack_day_stamp( $date );
+	$two = mankai_phone_offline_pack_day_stamp( $today );
 	if ( ! $one || ! $two ) {
 		return 99999;
 	}
@@ -476,7 +476,7 @@ function mankai_portal_pro_offline_pack_day_distance( $date, $today ) {
  * @param array{distance:int,date:string,time:string,id:int} $b Row.
  * @return int
  */
-function mankai_portal_pro_offline_pack_compare_rows( $a, $b ) {
+function mankai_phone_offline_pack_compare_rows( $a, $b ) {
 	$distance = (int) $a['distance'] - (int) $b['distance'];
 	if ( 0 !== $distance ) {
 		return $distance;
@@ -499,13 +499,13 @@ function mankai_portal_pro_offline_pack_compare_rows( $a, $b ) {
  * @param string                                                                 $today Y-m-d.
  * @return array<int,array{id:int,date:string,time:string,client:int,url:string,distance:int}>
  */
-function mankai_portal_pro_offline_pack_sort_rows( array $rows, $today ) {
+function mankai_phone_offline_pack_sort_rows( array $rows, $today ) {
 	$out = array();
 	foreach ( $rows as $row ) {
-		$row['distance'] = mankai_portal_pro_offline_pack_day_distance( $row['date'], $today );
+		$row['distance'] = mankai_phone_offline_pack_day_distance( $row['date'], $today );
 		$out[]           = $row;
 	}
-	usort( $out, 'mankai_portal_pro_offline_pack_compare_rows' );
+	usort( $out, 'mankai_phone_offline_pack_compare_rows' );
 	return $out;
 }
 
@@ -515,12 +515,12 @@ function mankai_portal_pro_offline_pack_sort_rows( array $rows, $today ) {
  * @param int $now Unix timestamp.
  * @return array<int,array{id:int,date:string,time:string,client:int,url:string,distance:int}>
  */
-function mankai_portal_pro_offline_pack_entries( $now ) {
-	$window = mankai_portal_pro_offline_pack_window( $now );
-	$on     = mankai_portal_pro_offline_pack_sessions_on();
-	$ids    = mankai_portal_pro_offline_pack_query_ids( $window, $on );
-	$rows   = mankai_portal_pro_offline_pack_rows( $ids, $window['from'], $window['to'], $on );
-	return array_slice( mankai_portal_pro_offline_pack_sort_rows( $rows, $window['today'] ), 0, 80 );
+function mankai_phone_offline_pack_entries( $now ) {
+	$window = mankai_phone_offline_pack_window( $now );
+	$on     = mankai_phone_offline_pack_sessions_on();
+	$ids    = mankai_phone_offline_pack_query_ids( $window, $on );
+	$rows   = mankai_phone_offline_pack_rows( $ids, $window['from'], $window['to'], $on );
+	return array_slice( mankai_phone_offline_pack_sort_rows( $rows, $window['today'] ), 0, 80 );
 }
 
 /**
@@ -529,7 +529,7 @@ function mankai_portal_pro_offline_pack_entries( $now ) {
  * @param array<int,array{client:int}> $entries Entries.
  * @return string[]
  */
-function mankai_portal_pro_offline_pack_client_urls( array $entries ) {
+function mankai_phone_offline_pack_client_urls( array $entries ) {
 	$urls = array();
 	$seen = array();
 	foreach ( $entries as $row ) {
@@ -538,7 +538,7 @@ function mankai_portal_pro_offline_pack_client_urls( array $entries ) {
 			continue;
 		}
 		$seen[ $id ] = true;
-		$urls[]      = mankai_portal_pro_offline_canonical_url(
+		$urls[]      = mankai_phone_offline_canonical_url(
 			array(
 				'route'      => 'users',
 				'cp_user_id' => (string) $id,
@@ -553,7 +553,7 @@ function mankai_portal_pro_offline_pack_client_urls( array $entries ) {
  *
  * @return string[]
  */
-function mankai_portal_pro_offline_pack_conversation_urls() {
+function mankai_phone_offline_pack_conversation_urls() {
 	if ( ! function_exists( 'mankai_conv_staff_query_list' ) ) {
 		return array();
 	}
@@ -569,7 +569,7 @@ function mankai_portal_pro_offline_pack_conversation_urls() {
 		if ( $id < 1 ) {
 			continue;
 		}
-		$urls[] = mankai_portal_pro_offline_canonical_url(
+		$urls[] = mankai_phone_offline_canonical_url(
 			array(
 				'route'        => 'communications',
 				'conversation' => (string) $id,
@@ -585,7 +585,7 @@ function mankai_portal_pro_offline_pack_conversation_urls() {
  * @param string $path Absolute path.
  * @return string
  */
-function mankai_portal_pro_offline_asset_ver( $path ) {
+function mankai_phone_offline_asset_ver( $path ) {
 	return is_readable( $path ) ? (string) filemtime( $path ) : '1';
 }
 
@@ -594,7 +594,7 @@ function mankai_portal_pro_offline_asset_ver( $path ) {
  *
  * @return array<string,string>
  */
-function mankai_portal_pro_offline_strings() {
+function mankai_phone_offline_strings() {
 	return array(
 		/* translators: %s: time the pages were saved. */
 		'offline'        => __( 'You\'re offline. Showing what was saved at %s.', 'mankai-crm' ),
@@ -622,15 +622,15 @@ function mankai_portal_pro_offline_strings() {
  *
  * @return array<string,mixed>
  */
-function mankai_portal_pro_offline_script_data() {
+function mankai_phone_offline_script_data() {
 	return array(
 		'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
 		'packNonce'   => wp_create_nonce( 'mankai_offline_pack' ),
 		'renderedAt'  => time(),
-		'key'         => mankai_portal_pro_offline_user_key(),
-		'strings'     => mankai_portal_pro_offline_strings(),
+		'key'         => mankai_phone_offline_user_key(),
+		'strings'     => mankai_phone_offline_strings(),
 		// A search, a later page, another month: nothing is saved for these, so offline they say so.
-		'unsavedKeys' => function_exists( 'mankai_portal_pro_offline_unsaved_keys' ) ? mankai_portal_pro_offline_unsaved_keys() : array(),
+		'unsavedKeys' => function_exists( 'mankai_phone_offline_unsaved_keys' ) ? mankai_phone_offline_unsaved_keys() : array(),
 	);
 }
 
@@ -639,16 +639,16 @@ function mankai_portal_pro_offline_script_data() {
  *
  * @return void
  */
-function mankai_portal_pro_offline_enqueue_assets() {
+function mankai_phone_offline_enqueue_assets() {
 	if ( ! wp_style_is( 'mankai-mobile-render', 'enqueued' ) || ! defined( 'MANKAI_PORTAL_URL' ) || ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
 	$base = trailingslashit( (string) MANKAI_PORTAL_URL ) . 'src/phone-app/offline/';
 	$css  = __DIR__ . '/offline-phone.css';
 	$js   = __DIR__ . '/offline-status.js';
-	wp_enqueue_style( 'mankai-phone-offline-phone', $base . 'offline-phone.css', array( 'mankai-mobile-render' ), mankai_portal_pro_offline_asset_ver( $css ) );
-	wp_enqueue_script( 'mankai-phone-offline-status', $base . 'offline-status.js', array(), mankai_portal_pro_offline_asset_ver( $js ), true );
-	$json = wp_json_encode( mankai_portal_pro_offline_script_data(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
+	wp_enqueue_style( 'mankai-phone-offline-phone', $base . 'offline-phone.css', array( 'mankai-mobile-render' ), mankai_phone_offline_asset_ver( $css ) );
+	wp_enqueue_script( 'mankai-phone-offline-status', $base . 'offline-status.js', array(), mankai_phone_offline_asset_ver( $js ), true );
+	$json = wp_json_encode( mankai_phone_offline_script_data(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
 	if ( is_string( $json ) ) {
 		wp_add_inline_script( 'mankai-phone-offline-status', 'window.mankaiOfflineStatus = ' . $json . ';', 'before' );
 	}
@@ -660,7 +660,7 @@ function mankai_portal_pro_offline_enqueue_assets() {
  * @param mixed $user WP_User or user id. Unused: the section is this device.
  * @return void
  */
-function mankai_portal_pro_offline_account_section( $user ) {
+function mankai_phone_offline_account_section( $user ) {
 	unset( $user );
 	if ( ! function_exists( 'mankai_admin_portal_is_mobile_surface' ) || ! mankai_admin_portal_is_mobile_surface() || ! function_exists( 'mankai_mobile_button_inner' ) || ! function_exists( 'mankai_mobile_account_section_open' ) ) {
 		return;
@@ -680,6 +680,6 @@ function mankai_portal_pro_offline_account_section( $user ) {
 	echo wp_kses( mankai_mobile_account_section_close(), mankai_phone_app_allowed_html() );
 }
 
-add_action( 'wp_ajax_mankai_offline_pack', 'mankai_portal_pro_offline_pack_ajax' );
-add_action( 'admin_enqueue_scripts', 'mankai_portal_pro_offline_enqueue_assets', 30 );
-add_action( 'mankai_mobile_account_settings_sections', 'mankai_portal_pro_offline_account_section' );
+add_action( 'wp_ajax_mankai_offline_pack', 'mankai_phone_offline_pack_ajax' );
+add_action( 'admin_enqueue_scripts', 'mankai_phone_offline_enqueue_assets', 30 );
+add_action( 'mankai_mobile_account_settings_sections', 'mankai_phone_offline_account_section' );

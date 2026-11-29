@@ -56,8 +56,8 @@ function mankai_gallery_ajax_request_gallery() {
  * @return string[]
  */
 function mankai_gallery_ajax_request_keys() {
-	// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- the caller checked the nonce; each key is matched against a strict pattern below.
-	$raw  = isset( $_POST['keys'] ) ? (array) wp_unslash( $_POST['keys'] ) : array();
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- the caller checked the nonce; each key is matched against a strict pattern below.
+	$raw  = isset( $_POST['keys'] ) ? array_map( 'sanitize_text_field', (array) wp_unslash( $_POST['keys'] ) ) : array();
 	$keys = array();
 	foreach ( $raw as $key ) {
 		if ( is_scalar( $key ) && preg_match( '/^[ab][1-9][0-9]*$/', (string) $key ) ) {

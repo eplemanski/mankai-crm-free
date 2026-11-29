@@ -54,5 +54,15 @@ function mankai_portal_session_panel_scripts_enqueue() {
 	}
 	foreach ( $scripts as $handle => $js ) {
 		wp_enqueue_script( $handle, trailingslashit( MANKAI_PORTAL_URL ) . $js, array(), mankai_portal_get_asset_version( $js ), true );
+		if ( 'mankai-session-status-pick' === $handle ) {
+			wp_localize_script(
+				$handle,
+				'mankaiSessionStatusWords',
+				array(
+					'failed'  => __( 'Could not update status', 'mankai-crm' ),
+					'updated' => __( 'Status updated', 'mankai-crm' ),
+				)
+			);
+		}
 	}
 }

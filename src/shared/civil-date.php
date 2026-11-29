@@ -104,13 +104,20 @@ function mankai_portal_local_to_unix( $local ) {
  * A stored site-local date or date and time formatted for display.
  *
  * @param mixed  $local    Site-local date text.
- * @param string $format   wp_date() format.
+ * @param string $format   A date kind of mankai_portal_client_date_format(), or a wp_date() format ('M j, Y' is written as its kind).
  * @param string $fallback Shown when the value is not a readable date.
  * @return string The fallback (empty by default) when the value is not a readable date.
  */
 function mankai_portal_local_date_label( $local, $format, $fallback = '' ) {
 	$ts = mankai_portal_local_to_unix( $local );
-	return $ts ? (string) wp_date( $format, $ts ) : $fallback;
+	if ( ! $ts ) {
+		return $fallback;
+	}
+	$kind = 'M j, Y' === $format ? 'short_year' : $format;
+	if ( in_array( $kind, array( 'long', 'time', 'short', 'short_year', 'long_fixed', 'datetime', 'short_year_at' ), true ) ) {
+		return mankai_portal_client_date( $kind, $ts );
+	}
+	return (string) wp_date( $format, $ts );
 }
 
 /**

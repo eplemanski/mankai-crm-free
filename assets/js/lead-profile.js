@@ -8,11 +8,11 @@
   const pTitle = document.getElementById("cp-lead-side-panel-title");
   const pBody = document.getElementById("cp-lead-side-panel-body");
   const pClose = panel ? panel.querySelector(".cp-sv-side-panel__close") : null;
-  const statusTitle = window.cpLeadProfile.i18n.statusTitle;
-  const notesTitle = window.cpLeadProfile.i18n.notesTitle;
-  const iframeTitle = window.cpLeadProfile.i18n.composeTitle;
-  const emailTitle = window.cpLeadProfile.i18n.emailTitle;
-  const apptTitle = window.cpLeadProfile.i18n.appointmentTitle;
+  const statusTitle = window.mankaiLeadProfile.i18n.statusTitle;
+  const notesTitle = window.mankaiLeadProfile.i18n.notesTitle;
+  const iframeTitle = window.mankaiLeadProfile.i18n.composeTitle;
+  const emailTitle = window.mankaiLeadProfile.i18n.emailTitle;
+  const apptTitle = window.mankaiLeadProfile.i18n.appointmentTitle;
   function cpSvPanelLockBodyScroll() {
     if (window.matchMedia && window.matchMedia("(min-width: 1025px)").matches) {
       return;
@@ -20,8 +20,8 @@
     document.body.style.overflow = "hidden";
   }
   function dismissActionSheet() {
-    if (typeof window.cpCloseApActionSheet === "function") {
-      window.cpCloseApActionSheet({ restoreFocus: false });
+    if (typeof window.mankaiCloseApActionSheet === "function") {
+      window.mankaiCloseApActionSheet({ restoreFocus: false });
       return;
     }
     const sheet = document.getElementById("cp-ap-action-sheet");
@@ -50,7 +50,7 @@
     }
     pBody.innerHTML = "";
     document.body.style.overflow = "";
-    window.cpPortalUnsavedGuard.reset(panel);
+    window.mankaiPortalUnsavedGuard.reset(panel);
   }
   function openEmailPanel(el) {
     if (!panel || !pBody || !el) {

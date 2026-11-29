@@ -1,6 +1,6 @@
 /**
  * The form builder (route `forms`, `cp_edit_form`). The builder already draws itself in the browser, from a data
- * object, with its own scripts (assets/js/forms-builder.js and the scripts paid modules add): this screen draws the
+ * object, with its own scripts (assets/js/forms-builder.js and the scripts add-ons add): this screen draws the
  * frame the PHP page prints around it (frame.js), starts those scripts on it with the data the resource answers,
  * saves through the data door (save.js: the version the tab opened the form at, a request id), and stops them when the
  * person leaves. The PHP page it replaces is src/features/forms/form-builder-page.php. An editor has a shell of its

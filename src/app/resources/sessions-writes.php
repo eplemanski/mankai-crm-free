@@ -147,7 +147,7 @@ function mankai_app_sessions_op_workflow( array $args ) {
 
 /**
  * Permission for `bill`: what the admin-post handler asks before it bills (an administrator with money rights
- * who may open this session; mankai_portal_user_can_bill_session_addons()). Licensing is not asked: this is who may.
+ * who may open this session; mankai_portal_user_can_bill_session_addons()). This is only about who may.
  *
  * @param array<string,mixed> $args The operation's arguments (`id`).
  * @return bool

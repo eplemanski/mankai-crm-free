@@ -55,8 +55,7 @@ function mankai_portal_email_date_label( $raw ) {
 	if ( ! $day || $day->format( 'Y-m-d' ) !== $ymd ) {
 		return '';
 	}
-	$format = (string) get_option( 'date_format', '' );
-	return (string) wp_date( '' !== $format ? $format : 'F j, Y', $day->getTimestamp() );
+	return (string) mankai_portal_client_date( 'long', $day->getTimestamp() );
 }
 
 /**

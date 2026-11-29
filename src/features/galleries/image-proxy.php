@@ -36,6 +36,8 @@ function mankai_portal_gallery_build_image_context( $gallery_id, $gallery, $is_p
 		'public_token' => $is_public_access ? sanitize_text_field( (string) $public_token ) : '',
 		'is_delivered' => ( 'delivered' === $status ),
 		'watermark_on' => is_array( $gallery ) ? (bool) ( $gallery['watermark_enabled'] ?? false ) : false,
+		// The same address for six hours, so the browser keeps the photos it has already shown (see the expiry function).
+		'window'       => true,
 	);
 }
 
@@ -440,6 +442,9 @@ function mankai_portal_gallery_client_image_url( $gallery_id, $attachment_id, $v
 	if ( function_exists( 'is_admin' ) && ! is_admin() && current_user_can( 'manage_options' ) ) {
 		$signed['cv'] = '1';
 	}
+	if ( function_exists( 'mankai_gallery_variant_is_preview' ) && mankai_gallery_variant_is_preview( $variant ) ) {
+		$signed['lk'] = mankai_portal_gallery_image_look( $context );
+	}
 
 	return add_query_arg(
 		array_merge(
@@ -448,6 +453,29 @@ function mankai_portal_gallery_client_image_url( $gallery_id, $attachment_id, $v
 		),
 		home_url( '/' )
 	);
+}
+
+/**
+ * A short tag for how a preview looks to the viewer it is signed for: delivered or not, and the watermark's design
+ * when the mark goes on. A windowed address stays the same for hours and the browser keeps the file it names, so when
+ * the look changes (the mark is turned off or redesigned, the gallery is delivered) the address changes with it. Not
+ * signed: like `w`, it only decides which copy the browser keeps, never what may be sent.
+ *
+ * @param array<string,mixed> $context Signing context (is_delivered, watermark_on).
+ * @return string 8 hex characters.
+ */
+function mankai_portal_gallery_image_look( array $context ) {
+	static $mark_key = null;
+	$parts = array( ! empty( $context['is_delivered'] ) ? 'delivered' : 'open' );
+	if ( ! empty( $context['watermark_on'] ) ) {
+		if ( null === $mark_key ) {
+			$mark     = function_exists( 'mankai_gallery_wm_mark' ) ? (array) mankai_gallery_wm_mark() : array();
+			$path     = (string) ( $mark['path'] ?? '' );
+			$mark_key = implode( '|', array( (string) ( $mark['state'] ?? 'none' ), $path, '' !== $path && is_file( $path ) ? (int) filemtime( $path ) : 0, (string) wp_json_encode( $mark['settings'] ?? array() ) ) );
+		}
+		$parts[] = $mark_key;
+	}
+	return substr( md5( implode( '|', $parts ) ), 0, 8 );
 }
 
 /**

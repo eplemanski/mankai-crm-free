@@ -57,6 +57,6 @@ if ( ! empty( $mankai_tile['blocked_all_day'] ) ) {
 			<span class="cpm-cal-grid__more" hidden></span>
 		</span>
 	<?php elseif ( ! empty( $mankai_tile['closed'] ) ) : ?>
-		<span class="cpm-cal-grid__closed"><?php esc_html_e( 'Closed', 'mankai-crm' ); ?></span>
+		<span class="cpm-cal-grid__closed"><?php echo esc_html_x( 'Closed', 'calendar: a day with no bookable hours', 'mankai-crm' ); ?></span>
 	<?php endif; ?>
 </div>

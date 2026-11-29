@@ -1,14 +1,14 @@
-if (!window.cpUsersAddClientBooted) {
-  window.cpUsersAddClientBooted = true;
+if (!window.mankaiUsersAddClientBooted) {
+  window.mankaiUsersAddClientBooted = true;
   (function() {
     const overlay = document.getElementById("cp-add-client-overlay");
     if (!overlay) {
       return;
     }
-    const ajaxUrl = window.cpUsersAddClient.ajaxUrl;
-    const clientNonce = window.cpUsersAddClient.clientNonce;
-    const leadNonce = window.cpUsersAddClient.leadNonce;
-    const autoOpen = window.cpUsersAddClient.autoOpen;
+    const ajaxUrl = window.mankaiUsersAddClient.ajaxUrl;
+    const clientNonce = window.mankaiUsersAddClient.clientNonce;
+    const leadNonce = window.mankaiUsersAddClient.leadNonce;
+    const autoOpen = window.mankaiUsersAddClient.autoOpen;
     const paneType = document.getElementById("cp-add-client-pane-type");
     const paneClient = document.getElementById(
       "cp-add-client-pane-client"
@@ -200,14 +200,14 @@ if (!window.cpUsersAddClientBooted) {
         const em = inEmail && inEmail.value ? inEmail.value.trim() : "";
         if (!fn) {
           if (errClient) {
-            errClient.textContent = window.cpUsersAddClient.i18n.pleaseEnterFirstName;
+            errClient.textContent = window.mankaiUsersAddClient.i18n.pleaseEnterFirstName;
             errClient.hidden = false;
           }
           return;
         }
         if (!em) {
           if (errClient) {
-            errClient.innerHTML = window.cpUsersAddClient.i18n.pleaseEnterValidEmail;
+            errClient.innerHTML = window.mankaiUsersAddClient.i18n.pleaseEnterValidEmail;
             errClient.hidden = false;
           }
           return;
@@ -236,8 +236,8 @@ if (!window.cpUsersAddClientBooted) {
             if (window.mankaiPortalToast) {
               window.mankaiPortalToast.show({
                 variant: "success",
-                title: window.cpUsersAddClient.i18n.toastTitleDone,
-                message: window.cpUsersAddClient.i18n.clientAdded
+                title: window.mankaiUsersAddClient.i18n.toastTitleDone,
+                message: window.mankaiUsersAddClient.i18n.clientAdded
               });
             }
             setTimeout(function() {
@@ -245,11 +245,11 @@ if (!window.cpUsersAddClientBooted) {
             }, 400);
             return;
           }
-          const msg = d.data && d.data.message ? d.data.message : d.message || window.cpUsersAddClient.i18n.couldNotCreateAccount;
+          const msg = d.data && d.data.message ? d.data.message : d.message || window.mankaiUsersAddClient.i18n.couldNotCreateAccount;
           if (window.mankaiPortalToast) {
             window.mankaiPortalToast.show({
               variant: "error",
-              title: window.cpUsersAddClient.i18n.toastTitleError,
+              title: window.mankaiUsersAddClient.i18n.toastTitleError,
               message: msg
             });
           }
@@ -262,12 +262,12 @@ if (!window.cpUsersAddClientBooted) {
           if (window.mankaiPortalToast) {
             window.mankaiPortalToast.show({
               variant: "error",
-              title: window.cpUsersAddClient.i18n.toastTitleError,
-              message: window.cpUsersAddClient.i18n.requestFailed
+              title: window.mankaiUsersAddClient.i18n.toastTitleError,
+              message: window.mankaiUsersAddClient.i18n.requestFailed
             });
           }
           if (errClient) {
-            errClient.textContent = window.cpUsersAddClient.i18n.requestFailed;
+            errClient.textContent = window.mankaiUsersAddClient.i18n.requestFailed;
             errClient.hidden = false;
           }
         });
@@ -280,14 +280,14 @@ if (!window.cpUsersAddClientBooted) {
         const em = lnEmail && lnEmail.value ? lnEmail.value.trim() : "";
         if (!nm) {
           if (errLead) {
-            errLead.textContent = window.cpUsersAddClient.i18n.pleaseEnterName;
+            errLead.textContent = window.mankaiUsersAddClient.i18n.pleaseEnterName;
             errLead.hidden = false;
           }
           return;
         }
         if (!em) {
           if (errLead) {
-            errLead.textContent = window.cpUsersAddClient.i18n.pleaseEnterEmail;
+            errLead.textContent = window.mankaiUsersAddClient.i18n.pleaseEnterEmail;
             errLead.hidden = false;
           }
           return;
@@ -319,8 +319,8 @@ if (!window.cpUsersAddClientBooted) {
             if (window.mankaiPortalToast) {
               window.mankaiPortalToast.show({
                 variant: "success",
-                title: window.cpUsersAddClient.i18n.toastTitleDone,
-                message: window.cpUsersAddClient.i18n.leadAdded
+                title: window.mankaiUsersAddClient.i18n.toastTitleDone,
+                message: window.mankaiUsersAddClient.i18n.leadAdded
               });
             }
             setTimeout(function() {
@@ -328,7 +328,7 @@ if (!window.cpUsersAddClientBooted) {
             }, 400);
             return;
           }
-          let msg = window.cpUsersAddClient.i18n.couldNotCreateLead;
+          let msg = window.mankaiUsersAddClient.i18n.couldNotCreateLead;
           if (d.data && d.data.message) {
             msg = d.data.message;
           } else if (typeof d.data === "string") {
@@ -337,7 +337,7 @@ if (!window.cpUsersAddClientBooted) {
           if (window.mankaiPortalToast) {
             window.mankaiPortalToast.show({
               variant: "error",
-              title: window.cpUsersAddClient.i18n.toastTitleError,
+              title: window.mankaiUsersAddClient.i18n.toastTitleError,
               message: typeof msg === "string" ? msg : String(msg)
             });
           }
@@ -350,12 +350,12 @@ if (!window.cpUsersAddClientBooted) {
           if (window.mankaiPortalToast) {
             window.mankaiPortalToast.show({
               variant: "error",
-              title: window.cpUsersAddClient.i18n.toastTitleError,
-              message: window.cpUsersAddClient.i18n.requestFailed
+              title: window.mankaiUsersAddClient.i18n.toastTitleError,
+              message: window.mankaiUsersAddClient.i18n.requestFailed
             });
           }
           if (errLead) {
-            errLead.textContent = window.cpUsersAddClient.i18n.requestFailed;
+            errLead.textContent = window.mankaiUsersAddClient.i18n.requestFailed;
             errLead.hidden = false;
           }
         });

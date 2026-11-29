@@ -5,8 +5,8 @@
  * Saving the email settings rebuilds the email events option from the
  * defaults of the events registered at that moment
  * (mankai_portal_email_events_sanitize_posted_config(), mankai-crm-email-events.php).
- * An event added by a Pro module is not registered while its licence has
- * lapsed, so a save then would drop the studio's wording and on/off choice
+ * An event added by an add-on is not registered while that add-on
+ * is not active, so a save then would drop the studio's wording and on/off choice
  * for it. This keeps those rows as they were saved, for when the event is
  * back.
  *

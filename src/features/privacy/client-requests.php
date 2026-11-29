@@ -107,7 +107,7 @@ function mankai_privacy_client_subject( $kind, $client_id ) {
 		if ( mankai_privacy_user_is_staff( $client_id ) ) {
 			return new WP_Error( 'staff', mankai_privacy_client_staff_message() );
 		}
-		$name  = trim( (string) get_user_meta( $client_id, 'first_name', true ) . ' ' . (string) get_user_meta( $client_id, 'last_name', true ) );
+		$name  = mankai_i18n_full_name( (string) get_user_meta( $client_id, 'first_name', true ), (string) get_user_meta( $client_id, 'last_name', true ) );
 		$name  = '' !== $name ? $name : (string) $user->display_name;
 		$email = mankai_privacy_clean_email( (string) $user->user_email );
 	}

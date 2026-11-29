@@ -11,21 +11,8 @@
   const addNonce = window.mankaiMobileNewSession.addNonce;
   const hasTypes = window.mankaiMobileNewSession.hasTypes;
   const i18n = window.mankaiMobileNewSession.i18n;
-  const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-  const MONTH_NAMES = [
-    "Jan",
-    "Feb",
-    "Mar",
-    "Apr",
-    "May",
-    "Jun",
-    "Jul",
-    "Aug",
-    "Sep",
-    "Oct",
-    "Nov",
-    "Dec"
-  ];
+  const DAY_NAMES = i18n.dayNames || "Sun,Mon,Tue,Wed,Thu,Fri,Sat".split(",");
+  const MONTH_NAMES = i18n.monthNames || "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec".split(",");
   let step = 1;
   let activeDuration = 60;
   let slotLabel = "";
@@ -191,6 +178,9 @@
     }
     const h = parseInt(m[1], 10);
     const mins = m[2];
+    if (i18n.clock24) {
+      return (h < 10 ? "0" : "") + h + ":" + mins;
+    }
     const ap = h >= 12 ? "PM" : "AM";
     let h12 = h % 12;
     if (!h12) {
@@ -556,7 +546,9 @@
   }
   function startOfWeek(d) {
     const r = new Date(d);
-    r.setDate(r.getDate() - r.getDay());
+    r.setDate(
+      r.getDate() - (r.getDay() - (i18n.weekStart || 0) + 7) % 7
+    );
     return r;
   }
   const today = /* @__PURE__ */ new Date();

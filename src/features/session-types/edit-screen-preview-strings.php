@@ -1,7 +1,7 @@
 <?php
 /**
  * Session type editor (route session-types, ?cp_edit_st=): the strings and settings its live preview script reads
- * (window.cpStEditor.strings, printed by mankai_portal_admin_session_type_print_editor_script()).
+ * (window.mankaiStEditor.strings, printed by mankai_portal_admin_session_type_print_editor_script()).
  *
  * @package Mankai_CRM
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * The live preview's strings and settings (window.cpStEditor.strings), in the order the script has always
+ * The live preview's strings and settings (window.mankaiStEditor.strings), in the order the script has always
  * received them.
  *
  * @param array<string, mixed> $view Editor values, with what the summary panels worked out.
@@ -65,8 +65,8 @@ function mankai_portal_admin_session_type_edit_preview_sentence_strings() {
 		'reqY'          => __( 'required', 'mankai-crm' ),
 		'reqN'          => __( 'optional', 'mankai-crm' ),
 		'payFull'       => __( 'the full amount', 'mankai-crm' ),
-		/* translators: %s: deposit amount */
-		'payDep'        => __( 'a $%s deposit', 'mankai-crm' ),
+		/* translators: %s: deposit amount, with currency symbol */
+		'payDep'        => __( 'a %s deposit', 'mankai-crm' ),
 		'payNone'       => __( 'nothing up front', 'mankai-crm' ),
 		'addon0'        => __( 'No add-ons', 'mankai-crm' ),
 		/* translators: %d: add-on count */
@@ -156,6 +156,7 @@ function mankai_portal_admin_session_type_edit_preview_fact_strings( array $view
 		// currency the saved page will render instead of a hardcoded '$'.
 		'curSym'             => $st_ed_sym,
 		'curDec'             => $st_ed_dec,
+		'lang'               => function_exists( 'mankai_portal_document_lang_tag' ) ? mankai_portal_document_lang_tag() : 'en-US',
 		'availStudio'        => __( 'Studio calendar', 'mankai-crm' ),
 		/* translators: %d: minutes */
 		'slotMins'           => __( '%d min slots', 'mankai-crm' ),

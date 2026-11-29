@@ -171,7 +171,7 @@ function mankai_admin_portal_users_list_render_email_lead_row( $entry ) {
 						<td class="cp-admin-col-email" data-label="<?php echo esc_attr__( 'Email', 'mankai-crm' ); ?>"><?php echo esc_html( $email ); ?></td>
 						<td class="cp-admin-col-type" data-label="<?php echo esc_attr__( 'Client Type', 'mankai-crm' ); ?>">
 							<div class="cp-users-type-cell cp-users-type-cell--email-lead">
-								<?php echo mankai_admin_portal_get_client_segment_badge_html( $ctype_key ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+								<?php echo mankai_admin_portal_get_client_segment_badge_html( $ctype_key ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- mankai_admin_portal_get_client_segment_badge_html() escapes its label and class. ?>
 								<span class="cp-users-email-lead-hint"><?php echo esc_html__( 'No account', 'mankai-crm' ); ?></span>
 							</div>
 						</td>
@@ -198,7 +198,7 @@ function mankai_admin_portal_users_list_render_email_lead_row( $entry ) {
 function mankai_admin_portal_users_list_render_user_row( $entry, $list_profile_args, $metrics_by_uid ) {
 	$user = $entry['user'];
 	$uid  = $user->ID;
-	$name = trim( $user->first_name . ' ' . $user->last_name );
+	$name = mankai_i18n_full_name( $user->first_name, $user->last_name );
 	if ( '' === $name ) {
 		$name = $user->display_name;
 	}
@@ -349,7 +349,7 @@ function mankai_admin_portal_users_list_print_add_client_script( $add_client_non
 		'mankai-users-add-client',
 		'assets/js/users-add-client.js',
 		array(
-			'cpUsersAddClient' => array(
+			'mankaiUsersAddClient' => array(
 				'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
 				'clientNonce' => $add_client_nonce,
 				'leadNonce'   => wp_create_nonce( 'mankai_quick_add_lead' ),

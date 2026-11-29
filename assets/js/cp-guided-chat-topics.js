@@ -1,6 +1,6 @@
 (function() {
   "use strict";
-  const PARTS = window.cpGuidedChatParts = window.cpGuidedChatParts || {};
+  const PARTS = window.mankaiGuidedChatParts = window.mankaiGuidedChatParts || {};
   const BLOCK_PARTS = {
     cards: "blocks",
     list: "blocks",

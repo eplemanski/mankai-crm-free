@@ -1,1 +1,0 @@
-import{d as t,e as n,k as r,r as e}from"./chunk-NOQ6AQ27.js";function a(o){return r(o)}function u(o){t(o)}function f(o){return n(o)}function c(o){return e(o)}function p(o){t({variant:"error",title:o.text,actionLabel:o.reload,onAction:o.onReload,durationMs:0})}export{a,u as b,f as c,c as d,p as e};

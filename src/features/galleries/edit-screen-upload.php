@@ -2,7 +2,7 @@
 /**
  * The gallery editor's Add photos button and its uploader: the button, the hidden file input
  * (every type galleries take, so videos too when the video module adds them), and
- * assets/js/gallery-editor-upload.js with its data (window.cpGalleryUpload). The script uploads one
+ * assets/js/gallery-editor-upload.js with its data (window.mankaiGalleryUpload). The script uploads one
  * file after another, big ones in resumable pieces (ingest-chunked.php), and shows them in a tray
  * with a progress bar, Pause and Cancel.
  *
@@ -34,7 +34,7 @@ function mankai_portal_gallery_editor_enqueue_upload( $gallery_id ) {
 	$tiles_ver  = file_exists( $tiles_path ) ? (string) filemtime( $tiles_path ) : $ver;
 	wp_enqueue_script( 'mankai-gallery-editor-upload-tiles', plugins_url( $tiles_rel, MANKAI_PORTAL_FILE ), array(), $tiles_ver, true );
 	wp_enqueue_script( 'mankai-gallery-editor-upload', plugins_url( $rel, MANKAI_PORTAL_FILE ), array( 'mankai-gallery-editor-upload-tiles' ), $ver, true );
-	wp_add_inline_script( 'mankai-gallery-editor-upload', 'window.cpGalleryUpload = ' . wp_json_encode( mankai_portal_gallery_editor_upload_data( $gallery_id ) ) . ';', 'before' );
+	wp_add_inline_script( 'mankai-gallery-editor-upload', 'window.mankaiGalleryUpload = ' . wp_json_encode( mankai_portal_gallery_editor_upload_data( $gallery_id ) ) . ';', 'before' );
 	// The video module queues its poster maker here (it listens for cp-gallery-uploaded).
 	do_action( 'mankai_gallery_editor_upload_ready', (int) $gallery_id );
 }

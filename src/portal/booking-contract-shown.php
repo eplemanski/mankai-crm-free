@@ -149,13 +149,12 @@ function mankai_bf_contract_booking_values( $st_row, $addon_validation, array $i
 	}
 	$day = '' !== $in['date'] ? strtotime( $in['date'] ) : false;
 	if ( $day ) {
-		$values['session_date'] = date_i18n( get_option( 'date_format' ), $day );
+		$values['session_date'] = mankai_portal_client_date_wall( 'long', $day );
 	}
 	$start = '' !== $in['time'] ? strtotime( $in['time'] ) : false;
 	if ( $start ) {
-		$format                       = get_option( 'time_format' );
-		$values['session_time']       = date_i18n( $format, $start );
-		$values['session_time_range'] = $minutes > 0 ? $values['session_time'] . ' - ' . date_i18n( $format, $start + $minutes * 60 ) : $values['session_time'];
+		$values['session_time']       = mankai_portal_client_date_wall( 'time', $start );
+		$values['session_time_range'] = $minutes > 0 ? $values['session_time'] . ' - ' . mankai_portal_client_date_wall( 'time', $start + $minutes * 60 ) : $values['session_time'];
 	}
 	return $values;
 }
@@ -236,7 +235,6 @@ function mankai_bf_contract_shown_for_request() {
  * @return void
  */
 function mankai_bf_ajax_contract_preview() {
-	mankai_bf_ajax_output_guard();
 	if ( ! mankai_bf_request_nonce_valid( 'nonce' ) ) {
 		mankai_bf_send_nonce_error();
 	}

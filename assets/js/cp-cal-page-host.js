@@ -1,27 +1,27 @@
 (function() {
-  if (window.CpCalPageHost) {
+  if (window.MankaiCalPageHost) {
     return;
   }
   const GLOBALS = [
-    "cpCalPage",
-    "cpQsStrSelectType",
-    "cpQsStrNoSlots",
-    "cpQsStrPickTime",
-    "cpQsStrPickSlot",
-    "cpQsStrLoadFailed",
-    "cpQsStrNetworkError",
-    "cpQsStrPrevMonth",
-    "cpQsStrNextMonth",
-    "cpCalMonths",
-    "cpCalDays",
-    "cpCalAfterBlockedDelete",
-    "cpCalOpenNotesModal",
-    "cpCalCloseNotesModal",
-    "cpCalSaveNotesModal",
-    "cpCalSaveApptFollowup",
-    "cpCalDetailEv",
-    "cpCalReschedule",
-    "__cpCalAvailSavePending"
+    "mankaiCalPage",
+    "mankaiQsStrSelectType",
+    "mankaiQsStrNoSlots",
+    "mankaiQsStrPickTime",
+    "mankaiQsStrPickSlot",
+    "mankaiQsStrLoadFailed",
+    "mankaiQsStrNetworkError",
+    "mankaiQsStrPrevMonth",
+    "mankaiQsStrNextMonth",
+    "mankaiCalMonths",
+    "mankaiCalDays",
+    "mankaiCalAfterBlockedDelete",
+    "mankaiCalOpenNotesModal",
+    "mankaiCalCloseNotesModal",
+    "mankaiCalSaveNotesModal",
+    "mankaiCalSaveApptFollowup",
+    "mankaiCalDetailEv",
+    "mankaiCalReschedule",
+    "__mankaiCalAvailSavePending"
   ];
   let running = null;
   function readGlobals() {
@@ -81,8 +81,8 @@
       if (!fresh || running !== run) {
         return;
       }
-      if (window.cpCalPage) {
-        window.cpCalPage.NONCE = fresh;
+      if (window.mankaiCalPage) {
+        window.mankaiCalPage.NONCE = fresh;
       }
       if (run.hooks.nonce) {
         run.hooks.nonce(fresh);
@@ -120,7 +120,7 @@
   }
   function start(data, options) {
     stop();
-    if ("function" !== typeof window.cpCalPageBoot) {
+    if ("function" !== typeof window.mankaiCalPageBoot) {
       return;
     }
     const run = {
@@ -130,7 +130,7 @@
       kept: readGlobals()
     };
     running = run;
-    window.cpCalPage = data;
+    window.mankaiCalPage = data;
     if (window.jQuery) {
       const tick = onHeartbeat(run);
       window.jQuery(document).on("heartbeat-tick", tick);
@@ -138,17 +138,17 @@
         window.jQuery(document).off("heartbeat-tick", tick);
       });
     }
-    window.cpCalPageBoot(hostFor(run, options || {}));
-    if (options && options.app && window.CpCalQuickWizard?.init) {
-      window.CpCalQuickWizard.init();
+    window.mankaiCalPageBoot(hostFor(run, options || {}));
+    if (options && options.app && window.MankaiCalQuickWizard?.init) {
+      window.MankaiCalQuickWizard.init();
     }
   }
   function auto() {
-    if (!running && window.cpCalPage && document.getElementById("cp-cal-app") && !document.querySelector("[data-mankai-app]")) {
-      start(window.cpCalPage);
+    if (!running && window.mankaiCalPage && document.getElementById("cp-cal-app") && !document.querySelector("[data-mankai-app]")) {
+      start(window.mankaiCalPage);
     }
   }
-  window.CpCalPageHost = {
+  window.MankaiCalPageHost = {
     start,
     stop,
     auto,

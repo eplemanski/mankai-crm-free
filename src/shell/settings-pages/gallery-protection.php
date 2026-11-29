@@ -100,7 +100,7 @@ function mankai_admin_portal_settings_gallery_expiry_node() {
 					$mode,
 					array(
 						'closed'    => array(
-							'title' => __( 'Closed', 'mankai-crm' ),
+							'title' => _x( 'Closed', 'expired gallery mode: the page is closed', 'mankai-crm' ),
 							'desc'  => __( 'Clients see a closed page and can ask you for more time. The photos stay in your storage.', 'mankai-crm' ),
 						),
 						'view_only' => array(

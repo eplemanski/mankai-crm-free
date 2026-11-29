@@ -237,6 +237,29 @@ function mankai_portal_transactions_th_filter( $key, $label, $all_label, array $
 }
 
 /**
+ * The "all of them" choice of the record column's filter, one whole phrase per kind of record.
+ *
+ * @param string $context_label Record column label.
+ * @return string
+ */
+function mankai_portal_transactions_all_records_label( $context_label ) {
+	if ( __( 'Session', 'mankai-crm' ) === $context_label ) {
+		return __( 'All sessions', 'mankai-crm' );
+	}
+	if ( __( 'Invoice', 'mankai-crm' ) === $context_label ) {
+		return __( 'All invoices', 'mankai-crm' );
+	}
+	if ( __( 'Account', 'mankai-crm' ) === $context_label ) {
+		return __( 'All accounts', 'mankai-crm' );
+	}
+	if ( __( 'Record', 'mankai-crm' ) === $context_label ) {
+		return __( 'All records', 'mankai-crm' );
+	}
+	/* translators: %s: the name of the record column, such as "Booking" */
+	return sprintf( __( 'All: %s', 'mankai-crm' ), $context_label );
+}
+
+/**
  * Transactions table: column labels are the filters, rows open a detail popup.
  *
  * @param int[]  $payment_ids   Payment post IDs.
@@ -249,7 +272,7 @@ function mankai_portal_render_transactions_table( array $payment_ids, $context_l
 		$context_label = __( 'Record', 'mankai-crm' );
 	}
 	$opts    = mankai_portal_transactions_filter_options( $payment_ids );
-	$all_rec = sprintf( /* translators: %s: Record / Session / Invoice */ __( 'All %ss', 'mankai-crm' ), strtolower( $context_label ) );
+	$all_rec = mankai_portal_transactions_all_records_label( $context_label );
 	$html    = '<div class="cp-txn-table-wrap">';
 	$html   .= '<table class="cp-txn-table">';
 	$html   .= '<thead><tr>';
@@ -392,11 +415,11 @@ function mankai_portal_render_all_transactions_page_sessions( $user_id ) {
 			if ( $dt ) {
 				$date_display = esc_html( mankai_portal_date_i18n( $dt ) );
 			} else {
-				$date_display = esc_html( mysql2date( get_option( 'date_format' ), $paid_at_raw ) );
+				$date_display = esc_html( mankai_portal_client_date_wall( 'long', (int) strtotime( $paid_at_raw ) ) );
 			}
 		}
 		if ( '' === $date_display ) {
-			$date_display = esc_html( get_the_date( get_option( 'date_format' ), $payment_id ) );
+			$date_display = esc_html( mankai_portal_client_date( 'long', (int) get_post_timestamp( $payment_id ) ) );
 		}
 
 		$method = sanitize_text_field( (string) get_post_meta( $payment_id, 'mankai_payment_method', true ) );

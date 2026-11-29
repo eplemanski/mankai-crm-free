@@ -109,7 +109,7 @@ function mankai_portal_parse_date_ymd( $date_string ) {
  * @return string Localized date string.
  */
 function mankai_portal_date_i18n( DateTimeInterface $dt ) {
-	return (string) wp_date( get_option( 'date_format' ), $dt->getTimestamp(), $dt->getTimezone() );
+	return (string) mankai_portal_client_date( 'long', $dt->getTimestamp(), $dt->getTimezone() );
 }
 
 /**
@@ -119,7 +119,7 @@ function mankai_portal_date_i18n( DateTimeInterface $dt ) {
  * @return string Localized date and time string.
  */
 function mankai_portal_datetime_i18n( DateTimeInterface $dt ) {
-	return (string) wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $dt->getTimestamp(), $dt->getTimezone() );
+	return (string) mankai_portal_client_date( 'long', $dt->getTimestamp(), $dt->getTimezone() ) . ' ' . mankai_portal_client_date( 'time', $dt->getTimestamp(), $dt->getTimezone() );
 }
 
 /**
@@ -203,239 +203,239 @@ function mankai_portal_get_all_known_currencies() {
 	if ( null === $all ) {
 		$all = array(
 			'USD' => array(
-				'name'     => 'US Dollar',
+				'name'     => __( 'US Dollar', 'mankai-crm' ),
 				'symbol'   => '$',
 				'decimals' => 2,
 			),
 			'EUR' => array(
-				'name'     => 'Euro',
+				'name'     => __( 'Euro', 'mankai-crm' ),
 				'symbol'   => '€',
 				'decimals' => 2,
 			),
 			'GBP' => array(
-				'name'     => 'British Pound',
+				'name'     => __( 'British Pound', 'mankai-crm' ),
 				'symbol'   => '£',
 				'decimals' => 2,
 			),
 			'CAD' => array(
-				'name'     => 'Canadian Dollar',
+				'name'     => __( 'Canadian Dollar', 'mankai-crm' ),
 				'symbol'   => 'CA$',
 				'decimals' => 2,
 			),
 			'AUD' => array(
-				'name'     => 'Australian Dollar',
+				'name'     => __( 'Australian Dollar', 'mankai-crm' ),
 				'symbol'   => 'A$',
 				'decimals' => 2,
 			),
 			'NZD' => array(
-				'name'     => 'New Zealand Dollar',
+				'name'     => __( 'New Zealand Dollar', 'mankai-crm' ),
 				'symbol'   => 'NZ$',
 				'decimals' => 2,
 			),
 			'CHF' => array(
-				'name'     => 'Swiss Franc',
+				'name'     => __( 'Swiss Franc', 'mankai-crm' ),
 				'symbol'   => 'CHF',
 				'decimals' => 2,
 			),
 			'JPY' => array(
-				'name'     => 'Japanese Yen',
+				'name'     => __( 'Japanese Yen', 'mankai-crm' ),
 				'symbol'   => '¥',
 				'decimals' => 0,
 			),
 			'CNY' => array(
-				'name'     => 'Chinese Yuan',
+				'name'     => __( 'Chinese Yuan', 'mankai-crm' ),
 				'symbol'   => '¥',
 				'decimals' => 2,
 			),
 			'INR' => array(
-				'name'     => 'Indian Rupee',
+				'name'     => __( 'Indian Rupee', 'mankai-crm' ),
 				'symbol'   => '₹',
 				'decimals' => 2,
 			),
 			'MXN' => array(
-				'name'     => 'Mexican Peso',
+				'name'     => __( 'Mexican Peso', 'mankai-crm' ),
 				'symbol'   => 'MX$',
 				'decimals' => 2,
 			),
 			'BRL' => array(
-				'name'     => 'Brazilian Real',
+				'name'     => __( 'Brazilian Real', 'mankai-crm' ),
 				'symbol'   => 'R$',
 				'decimals' => 2,
 			),
 			'ZAR' => array(
-				'name'     => 'South African Rand',
+				'name'     => __( 'South African Rand', 'mankai-crm' ),
 				'symbol'   => 'R',
 				'decimals' => 2,
 			),
 			'SEK' => array(
-				'name'     => 'Swedish Krona',
+				'name'     => __( 'Swedish Krona', 'mankai-crm' ),
 				'symbol'   => 'kr',
 				'decimals' => 2,
 			),
 			'NOK' => array(
-				'name'     => 'Norwegian Krone',
+				'name'     => __( 'Norwegian Krone', 'mankai-crm' ),
 				'symbol'   => 'kr',
 				'decimals' => 2,
 			),
 			'DKK' => array(
-				'name'     => 'Danish Krone',
+				'name'     => __( 'Danish Krone', 'mankai-crm' ),
 				'symbol'   => 'kr',
 				'decimals' => 2,
 			),
 			'PLN' => array(
-				'name'     => 'Polish Zloty',
+				'name'     => __( 'Polish Zloty', 'mankai-crm' ),
 				'symbol'   => 'zł',
 				'decimals' => 2,
 			),
 			'CZK' => array(
-				'name'     => 'Czech Koruna',
+				'name'     => __( 'Czech Koruna', 'mankai-crm' ),
 				'symbol'   => 'Kč',
 				'decimals' => 2,
 			),
 			'HUF' => array(
-				'name'               => 'Hungarian Forint',
+				'name'               => __( 'Hungarian Forint', 'mankai-crm' ),
 				'symbol'             => 'Ft',
 				'decimals'           => 2,
 				'stripe_whole_units' => 'payouts',
 			),
 			'ILS' => array(
-				'name'     => 'Israeli Shekel',
+				'name'     => __( 'Israeli Shekel', 'mankai-crm' ),
 				'symbol'   => '₪',
 				'decimals' => 2,
 			),
 			'SGD' => array(
-				'name'     => 'Singapore Dollar',
+				'name'     => __( 'Singapore Dollar', 'mankai-crm' ),
 				'symbol'   => 'S$',
 				'decimals' => 2,
 			),
 			'HKD' => array(
-				'name'     => 'Hong Kong Dollar',
+				'name'     => __( 'Hong Kong Dollar', 'mankai-crm' ),
 				'symbol'   => 'HK$',
 				'decimals' => 2,
 			),
 			'TWD' => array(
-				'name'               => 'Taiwan Dollar',
+				'name'               => __( 'Taiwan Dollar', 'mankai-crm' ),
 				'symbol'             => 'NT$',
 				'decimals'           => 2,
 				'stripe_whole_units' => 'payouts',
 			),
 			'THB' => array(
-				'name'     => 'Thai Baht',
+				'name'     => __( 'Thai Baht', 'mankai-crm' ),
 				'symbol'   => '฿',
 				'decimals' => 2,
 			),
 			'PHP' => array(
-				'name'     => 'Philippine Peso',
+				'name'     => __( 'Philippine Peso', 'mankai-crm' ),
 				'symbol'   => '₱',
 				'decimals' => 2,
 			),
 			'MYR' => array(
-				'name'     => 'Malaysian Ringgit',
+				'name'     => __( 'Malaysian Ringgit', 'mankai-crm' ),
 				'symbol'   => 'RM',
 				'decimals' => 2,
 			),
 			'KRW' => array(
-				'name'     => 'South Korean Won',
+				'name'     => __( 'South Korean Won', 'mankai-crm' ),
 				'symbol'   => '₩',
 				'decimals' => 0,
 			),
 			'AED' => array(
-				'name'     => 'UAE Dirham',
+				'name'     => __( 'UAE Dirham', 'mankai-crm' ),
 				'symbol'   => 'د.إ',
 				'decimals' => 2,
 			),
 			'SAR' => array(
-				'name'     => 'Saudi Riyal',
+				'name'     => __( 'Saudi Riyal', 'mankai-crm' ),
 				'symbol'   => '﷼',
 				'decimals' => 2,
 			),
 			'TRY' => array(
-				'name'     => 'Turkish Lira',
+				'name'     => __( 'Turkish Lira', 'mankai-crm' ),
 				'symbol'   => '₺',
 				'decimals' => 2,
 			),
 			'RON' => array(
-				'name'     => 'Romanian Leu',
+				'name'     => __( 'Romanian Leu', 'mankai-crm' ),
 				'symbol'   => 'lei',
 				'decimals' => 2,
 			),
 			'BGN' => array(
-				'name'     => 'Bulgarian Lev',
+				'name'     => __( 'Bulgarian Lev', 'mankai-crm' ),
 				'symbol'   => 'лв',
 				'decimals' => 2,
 			),
 			'HRK' => array(
-				'name'     => 'Croatian Kuna',
+				'name'     => __( 'Croatian Kuna', 'mankai-crm' ),
 				'symbol'   => 'kn',
 				'decimals' => 2,
 			),
 			'COP' => array(
-				'name'     => 'Colombian Peso',
+				'name'     => __( 'Colombian Peso', 'mankai-crm' ),
 				'symbol'   => 'COL$',
 				'decimals' => 2,
 			),
 			'ARS' => array(
-				'name'     => 'Argentine Peso',
+				'name'     => __( 'Argentine Peso', 'mankai-crm' ),
 				'symbol'   => 'AR$',
 				'decimals' => 2,
 			),
 			'CLP' => array(
-				'name'     => 'Chilean Peso',
+				'name'     => __( 'Chilean Peso', 'mankai-crm' ),
 				'symbol'   => 'CL$',
 				'decimals' => 0,
 			),
 			'PEN' => array(
-				'name'     => 'Peruvian Sol',
+				'name'     => __( 'Peruvian Sol', 'mankai-crm' ),
 				'symbol'   => 'S/',
 				'decimals' => 2,
 			),
 			'EGP' => array(
-				'name'     => 'Egyptian Pound',
+				'name'     => __( 'Egyptian Pound', 'mankai-crm' ),
 				'symbol'   => 'E£',
 				'decimals' => 2,
 			),
 			'NGN' => array(
-				'name'     => 'Nigerian Naira',
+				'name'     => __( 'Nigerian Naira', 'mankai-crm' ),
 				'symbol'   => '₦',
 				'decimals' => 2,
 			),
 			'KES' => array(
-				'name'     => 'Kenyan Shilling',
+				'name'     => __( 'Kenyan Shilling', 'mankai-crm' ),
 				'symbol'   => 'KSh',
 				'decimals' => 2,
 			),
 			'GHS' => array(
-				'name'     => 'Ghanaian Cedi',
+				'name'     => __( 'Ghanaian Cedi', 'mankai-crm' ),
 				'symbol'   => 'GH₵',
 				'decimals' => 2,
 			),
 			'PKR' => array(
-				'name'     => 'Pakistani Rupee',
+				'name'     => __( 'Pakistani Rupee', 'mankai-crm' ),
 				'symbol'   => '₨',
 				'decimals' => 2,
 			),
 			'BDT' => array(
-				'name'     => 'Bangladeshi Taka',
+				'name'     => __( 'Bangladeshi Taka', 'mankai-crm' ),
 				'symbol'   => '৳',
 				'decimals' => 2,
 			),
 			'VND' => array(
-				'name'     => 'Vietnamese Dong',
+				'name'     => __( 'Vietnamese Dong', 'mankai-crm' ),
 				'symbol'   => '₫',
 				'decimals' => 0,
 			),
 			'IDR' => array(
-				'name'     => 'Indonesian Rupiah',
+				'name'     => __( 'Indonesian Rupiah', 'mankai-crm' ),
 				'symbol'   => 'Rp',
 				'decimals' => 2,
 			),
 			'UAH' => array(
-				'name'     => 'Ukrainian Hryvnia',
+				'name'     => __( 'Ukrainian Hryvnia', 'mankai-crm' ),
 				'symbol'   => '₴',
 				'decimals' => 2,
 			),
 			'RUB' => array(
-				'name'     => 'Russian Ruble',
+				'name'     => __( 'Russian Ruble', 'mankai-crm' ),
 				'symbol'   => '₽',
 				'decimals' => 2,
 			),
@@ -451,7 +451,7 @@ function mankai_portal_get_all_known_currencies() {
  * ({@see mankai_portal_launch_2_decimal_currencies_only()}) but NOT by the USD-only lock.
  * The two flags gate different things: the allowlist is a correctness gate (this
  * codebase mis-converts zero and three decimal minor units, so such a code must never
- * be persisted), while {@see mankai_portal_launch_usd_only()} is a commercial gate on what
+ * be persisted), while {@see mankai_portal_launch_usd_only()} is a site policy on what
  * a site may *offer* for new transactions. Persistence-layer validation answers to the
  * first only - see {@see mankai_portal_sanitize_currency_meta()}.
  *
@@ -726,6 +726,10 @@ function mankai_portal_currency_symbol_needs_space( $symbol ) {
  */
 function mankai_portal_format_money( $amount, $currency = '' ) {
 	$parts = mankai_portal_format_money_parts( $amount, $currency );
+	if ( ! empty( $parts['after'] ) ) {
+		// The language puts the symbol after the figure ("1.234,56 €"): the symbol stays bold.
+		return '<span class="cp-money">' . esc_html( $parts['number'] ) . '<strong>' . esc_html( $parts['unit'] ) . '</strong></span>';
+	}
 	return '<span class="cp-money"><strong>' . esc_html( $parts['symbol'] ) . '</strong>' . esc_html( $parts['figure'] ) . '</span>';
 }
 
@@ -735,17 +739,33 @@ function mankai_portal_format_money( $amount, $currency = '' ) {
  *
  * @param float  $amount   Amount to format.
  * @param string $currency Currency code. Empty uses the site default.
- * @return array{symbol:string,figure:string}
+ * A language that writes the symbol after the figure ("1.234,56 €", money-locale.php) gets an empty `symbol` and the
+ * whole text in `figure`, so a screen that prints `symbol` then `figure` still reads right; `after` is then true and
+ * `unit` and `number` hold the two halves for markup that bolds the symbol.
+ *
+ * @return array{symbol:string,figure:string,after:bool,unit:string,number:string}
  */
 function mankai_portal_format_money_parts( $amount, $currency = '' ) {
 	$currency = $currency ? strtoupper( $currency ) : mankai_portal_get_default_currency();
 	$decimals = mankai_portal_get_currency_decimals( $currency );
 	$amount   = round( mankai_portal_round_money( $amount ), $decimals );
 	$symbol   = mankai_portal_get_currency_symbol( $currency );
-	$sep      = mankai_portal_currency_symbol_needs_space( $symbol ) ? ' ' : '';
+	$text     = mankai_portal_money_text_parts( $amount, $symbol, $decimals );
+	if ( $text['after'] ) {
+		return array(
+			'symbol' => '',
+			'figure' => $text['figure'] . $text['space'] . $text['symbol'],
+			'after'  => true,
+			'unit'   => $text['space'] . $text['symbol'],
+			'number' => $text['figure'],
+		);
+	}
 	return array(
 		'symbol' => (string) $symbol,
-		'figure' => $sep . number_format_i18n( $amount, $decimals ),
+		'figure' => $text['space'] . $text['figure'],
+		'after'  => false,
+		'unit'   => (string) $symbol,
+		'number' => $text['figure'],
 	);
 }
 
@@ -761,8 +781,7 @@ function mankai_portal_format_money_plain( $amount, $currency = '' ) {
 	$decimals = mankai_portal_get_currency_decimals( $currency );
 	$amount   = round( mankai_portal_round_money( $amount ), $decimals );
 	$symbol   = mankai_portal_get_currency_symbol( $currency );
-	$sep      = mankai_portal_currency_symbol_needs_space( $symbol ) ? ' ' : '';
-	return $symbol . $sep . number_format( (float) $amount, $decimals, '.', ',' );
+	return mankai_portal_money_text( $amount, $symbol, $decimals );
 }
 
 /**
@@ -849,7 +868,21 @@ function mankai_portal_replace_em_dashes_in_title( $title ) {
 	if ( ! is_string( $title ) ) {
 		return $title;
 	}
-	return mankai_portal_wp_changes_enabled() ? mankai_portal_replace_em_dashes( $title ) : $title;
+	return wp_kses_post( mankai_portal_wp_changes_enabled() ? mankai_portal_replace_em_dashes( $title ) : $title ); // A post title may hold the few tags a title can; core prints it as it is returned.
+}
+
+/**
+ * Strip long dashes from the admin screen's title, while the WordPress changes switch is on. The admin header
+ * prints it through esc_html(), so it comes back as plain text.
+ *
+ * @param mixed $title Admin title text.
+ * @return mixed
+ */
+function mankai_portal_replace_em_dashes_in_admin_title( $title ) {
+	if ( ! is_string( $title ) ) {
+		return $title;
+	}
+	return wp_strip_all_tags( mankai_portal_wp_changes_enabled() ? mankai_portal_replace_em_dashes( $title ) : $title );
 }
 
 /**
@@ -866,14 +899,14 @@ function mankai_portal_replace_em_dashes_in_title_parts( $parts ) {
 	$replace = mankai_portal_wp_changes_enabled();
 	foreach ( $parts as $key => $value ) {
 		if ( is_string( $value ) ) {
-			$parts[ $key ] = $replace ? mankai_portal_replace_em_dashes( $value ) : $value;
+			$parts[ $key ] = wp_strip_all_tags( $replace ? mankai_portal_replace_em_dashes( $value ) : $value ); // wp_get_document_title() escapes the parts, so they come back as plain text.
 		}
 	}
 	return $parts;
 }
 
 add_filter( 'the_title', 'mankai_portal_replace_em_dashes_in_title', 9 );
-add_filter( 'admin_title', 'mankai_portal_replace_em_dashes_in_title', 9 );
+add_filter( 'admin_title', 'mankai_portal_replace_em_dashes_in_admin_title', 9 );
 add_filter( 'document_title_parts', 'mankai_portal_replace_em_dashes_in_title_parts', 9 );
 add_filter( 'wp_insert_post_data', 'mankai_portal_replace_em_dashes_in_post_data', 9 );
 

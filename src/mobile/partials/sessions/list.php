@@ -91,7 +91,7 @@ $mankai_filter_base      = $mankai_search_action;
 	$mankai_list_today   = current_time( 'Y-m-d' );
 	$mankai_list_groups  = array();
 	$mankai_group_titles = array(
-		'upcoming' => __( 'Upcoming', 'mankai-crm' ),
+		'upcoming' => _x( 'Upcoming', 'sessions still ahead', 'mankai-crm' ),
 		'past'     => __( 'Past', 'mankai-crm' ),
 		'nodate'   => __( 'No date', 'mankai-crm' ),
 	);

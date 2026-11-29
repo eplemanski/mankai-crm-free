@@ -45,7 +45,7 @@ function mankai_portal_sel_extras_stripe_return_known_payment( $gallery_id, $use
 /**
  * Logs a paid session that did not charge the extras price and gives the money back (or queues it).
  *
- * Money moved but does not match the upsell: give it back (or queue
+ * Money moved but does not match the extra-photo price: give it back (or queue
  * durable reconciliation) instead of unlocking selections at a price
  * nobody agreed to. Same handling as the print-order return gate.
  *

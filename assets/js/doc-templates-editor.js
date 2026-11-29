@@ -1,16 +1,16 @@
-if (!window.cpDocTemplateEditorBooted && window.cpDocTemplateEditor) {
-  window.cpDocTemplateEditorBooted = true;
+if (!window.mankaiDocTemplateEditorBooted && window.mankaiDocTemplateEditor) {
+  window.mankaiDocTemplateEditorBooted = true;
   (function() {
     const shell = document.querySelector(".cp-doc-editor-shell");
     if (!shell) {
       return;
     }
-    const i18n = window.cpDocTemplateEditor.i18n;
-    const eyebrowTpl = window.cpDocTemplateEditor.eyebrowTpl;
-    const editingTpl = window.cpDocTemplateEditor.editingTpl;
-    const untitledLbl = window.cpDocTemplateEditor.untitledLbl;
-    const isNew = window.cpDocTemplateEditor.isNew;
-    window.__cpDocInsertTarget = window.__cpDocInsertTarget || "body";
+    const i18n = window.mankaiDocTemplateEditor.i18n;
+    const eyebrowTpl = window.mankaiDocTemplateEditor.eyebrowTpl;
+    const editingTpl = window.mankaiDocTemplateEditor.editingTpl;
+    const untitledLbl = window.mankaiDocTemplateEditor.untitledLbl;
+    const isNew = window.mankaiDocTemplateEditor.isNew;
+    window.__mankaiDocInsertTarget = window.__mankaiDocInsertTarget || "body";
     const tabs = shell.querySelectorAll(".cp-doc-editor-rail__tab");
     const panels = shell.querySelectorAll(".cp-doc-editor-rail__panel");
     tabs.forEach(function(tab) {
@@ -53,7 +53,7 @@ if (!window.cpDocTemplateEditorBooted && window.cpDocTemplateEditor) {
     }
     if (titleInput) {
       titleInput.addEventListener("focus", function() {
-        window.__cpDocInsertTarget = "title";
+        window.__mankaiDocInsertTarget = "title";
       });
       titleInput.addEventListener("input", syncTitle);
       titleInput.addEventListener("change", syncTitle);
@@ -75,7 +75,7 @@ if (!window.cpDocTemplateEditorBooted && window.cpDocTemplateEditor) {
       } catch {
       }
       titleInput.dispatchEvent(new Event("input", { bubbles: true }));
-      window.__cpDocInsertTarget = "title";
+      window.__mankaiDocInsertTarget = "title";
       return true;
     }
     chips.forEach(function(btn) {
@@ -89,11 +89,11 @@ if (!window.cpDocTemplateEditorBooted && window.cpDocTemplateEditor) {
           return;
         }
         let ok = false;
-        if (window.__cpDocInsertTarget === "title") {
+        if (window.__mankaiDocInsertTarget === "title") {
           ok = insertIntoTitle(m);
         }
-        if (!ok && window.CpDocTiptap && typeof window.CpDocTiptap.insertMacro === "function") {
-          ok = !!window.CpDocTiptap.insertMacro(m);
+        if (!ok && window.MankaiDocTiptap && typeof window.MankaiDocTiptap.insertMacro === "function") {
+          ok = !!window.MankaiDocTiptap.insertMacro(m);
         }
         if (!ok) {
           ok = insertIntoTitle(m);

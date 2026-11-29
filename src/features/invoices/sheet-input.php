@@ -44,7 +44,7 @@ function mankai_portal_invoice_sheet_model_from_input( array $input, int $invoic
 			'currency'         => mankai_portal_invoice_sheet_input_currency( $invoice_id ),
 			'issuer'           => mankai_portal_invoice_document_get_issuer(),
 			'to'               => mankai_portal_invoice_sheet_recipient_for_user( $fields['client_id'] ),
-			'inv_no'           => $invoice_id ? '#' . $invoice_id : '',
+			'inv_no'           => $invoice_id ? (string) $invoice_id : '',
 			'inv_title'        => $fields['title'],
 			'type_label'       => __( 'General invoice', 'mankai-crm' ),
 			'status'           => $fields['save_as_draft'] ? 'draft' : 'open',

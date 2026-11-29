@@ -278,17 +278,17 @@ function mankai_portal_print_shop_editor_echo_frame_row( $row ) {
  */
 function mankai_portal_ajax_save_print_shop() {
 	if ( ! mankai_portal_print_shop_editor_can() ) {
-		wp_send_json_error( 'Unauthorized.', 403 );
+		wp_send_json_error( __( 'Unauthorized.', 'mankai-crm' ), 403 );
 	}
 	check_ajax_referer( 'mankai_portal_print_shop_nonce', 'nonce' );
 
-	$raw_str = isset( $_POST['shop'] ) ? wp_unslash( $_POST['shop'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON; decoded below and sanitized field by field in mankai_portal_print_shop_sanitize() (via mankai_portal_print_shop_save()).
+	$raw_str = isset( $_POST['shop'] ) ? sanitize_textarea_field( wp_unslash( $_POST['shop'] ) ) : ''; // JSON of plain text and numbers; decoded below and sanitized field by field in mankai_portal_print_shop_sanitize() (via mankai_portal_print_shop_save()).
 	if ( ! is_string( $raw_str ) || '' === $raw_str ) {
-		wp_send_json_error( 'No shop data received.' );
+		wp_send_json_error( __( 'No shop data received.', 'mankai-crm' ) );
 	}
-	$raw = json_decode( $raw_str, true );
+	$raw = mankai_request_sanitize_decoded( json_decode( $raw_str, true ), true ); // Every string cleaned as it is decoded; mankai_portal_print_shop_sanitize() then shapes each field.
 	if ( ! is_array( $raw ) ) {
-		wp_send_json_error( 'Invalid shop data.' );
+		wp_send_json_error( __( 'Invalid shop data.', 'mankai-crm' ) );
 	}
 
 	$saved = mankai_portal_print_shop_save( $raw );
@@ -310,13 +310,13 @@ function mankai_portal_ajax_save_print_shop() {
  */
 function mankai_portal_ajax_delete_print_shop() {
 	if ( ! mankai_portal_print_shop_editor_can() ) {
-		wp_send_json_error( 'Unauthorized.', 403 );
+		wp_send_json_error( __( 'Unauthorized.', 'mankai-crm' ), 403 );
 	}
 	check_ajax_referer( 'mankai_portal_print_shop_nonce', 'nonce' );
 
 	$id = isset( $_POST['id'] ) ? sanitize_text_field( wp_unslash( $_POST['id'] ) ) : '';
 	if ( '' === $id || ! function_exists( 'mankai_portal_print_shop_delete' ) || ! mankai_portal_print_shop_delete( $id ) ) {
-		wp_send_json_error( 'Could not delete that print shop.' );
+		wp_send_json_error( __( 'Could not delete that print shop.', 'mankai-crm' ) );
 	}
 
 	wp_send_json_success();
@@ -418,7 +418,7 @@ function mankai_admin_portal_print_products_edit_page() {
 		);
 		wp_localize_script(
 			'mankai-print-shop-editor',
-			'cpPrintShopEditor',
+			'mankaiPrintShopEditor',
 			array(
 				'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
 				'nonce'       => wp_create_nonce( 'mankai_portal_print_shop_nonce' ),
@@ -456,7 +456,7 @@ function mankai_admin_portal_print_products_edit_page() {
 
 	echo '<div class="crm-field">';
 	echo '<label for="psp-name">' . esc_html__( 'Name', 'mankai-crm' ) . '</label>';
-	echo '<input type="text" class="crm-field__input" id="psp-name" name="name" value="' . esc_attr( $name ) . '" placeholder="' . esc_attr__( 'Print', 'mankai-crm' ) . '" />';
+	echo '<input type="text" class="crm-field__input" id="psp-name" name="name" value="' . esc_attr( $name ) . '" placeholder="' . esc_attr_x( 'Print', 'a print product', 'mankai-crm' ) . '" />';
 	echo '</div>';
 
 	echo '<div class="crm-field">';

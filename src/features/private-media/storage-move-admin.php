@@ -121,7 +121,7 @@ function mankai_private_media_move_panel() {
  */
 function mankai_private_media_move_panel_html( $error = '' ) {
 	$job   = mankai_private_media_move_state();
-	$root  = mankai_private_media_storage_root();
+	$root  = mankai_private_media_legacy_root();
 	$lines = array();
 	if ( '' !== $error ) {
 		$lines[] = mankai_private_media_move_reason_text( $error, '' );
@@ -137,12 +137,12 @@ function mankai_private_media_move_panel_html( $error = '' ) {
 		$buttons[] = empty( $job['switched'] ) ? 'cancel' : '';
 	} elseif ( 'stopped' === $status ) {
 		$lines[] = mankai_private_media_move_reason_text( (string) $job['reason'], (string) ( $job['detail'] ?? '' ) );
-		$lines[] = empty( $job['switched'] ) ? __( 'Your site still uses the old folder; nothing was switched.', 'mankai-crm' ) : '';
+		$lines[] = empty( $job['switched'] ) ? __( 'Your site still reads older files from the old folder; nothing was switched.', 'mankai-crm' ) : '';
 		$buttons = array( 'retry', empty( $job['switched'] ) ? 'cancel' : '' );
 	} elseif ( 'done' === $status ) {
 		$lines[] = mankai_private_media_move_report_text( $job );
 	} elseif ( 'cancelled' === $status ) {
-		$lines[] = __( 'The move was cancelled before the switch. Your site still uses the old folder. Copies already made stay in the new folder and are reused by the next move.', 'mankai-crm' );
+		$lines[] = __( 'The move was cancelled before the switch. Your site still reads older files from the old folder. Copies already made stay in the new folder and are reused by the next move.', 'mankai-crm' );
 	}
 	if ( ! mankai_private_media_move_is_active( $job ) && 'stopped' !== $status ) {
 		$buttons = array_merge( $buttons, mankai_private_media_move_idle_buttons( $root, $lines ) );
@@ -174,7 +174,7 @@ function mankai_private_media_move_idle_buttons( $root, array &$lines ) {
 	if ( '' === mankai_private_media_move_blocker( 'move' ) ) {
 		$lines[] = sprintf(
 			/* translators: %s: absolute folder path on the server */
-			__( 'Client files are in %s, outside the uploads folder. Move copies every file into a protected folder in uploads, checks each copy, and switches the site over only when all of them are there. The old folder is left exactly as it is, so you can undo, and delete it yourself later. Your site keeps working while it runs.', 'mankai-crm' ),
+			__( 'Older client files are still in %s, outside the uploads folder. Your site only reads them there; new files already go to the protected folder in uploads. Move copies every old file into that folder, checks each copy, and stops reading the old folder only when all of them are there. The old folder is left exactly as it is: delete it yourself later. Your site keeps working while it runs.', 'mankai-crm' ),
 			mankai_private_media_masked_path( $root )
 		);
 		return array( 'start' );

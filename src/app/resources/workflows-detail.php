@@ -1,8 +1,8 @@
 <?php
 /**
- * Resource `workflows`, its other pages and the paid module's controls: a system workflow's summary and a custom
+ * Resource `workflows`, its other pages and the add-on's controls: a system workflow's summary and a custom
  * workflow's (what the free plugin draws of a builder address, workflows-page.php, system-view.php and
- * custom-view.php), and the controls a paid module adds to the list, read from the filter
+ * custom-view.php), and the controls an add-on adds to the list, read from the filter
  * `mankai_app_workflows_actions` and cleaned here.
  *
  * @package Mankai_CRM
@@ -101,15 +101,15 @@ function mankai_app_workflows_clean_action( $raw ) {
 }
 
 /**
- * The controls a paid module adds to the list: New workflow in the bar, and, on a custom workflow's row, controls
- * before and after Run history. Free code names no module and asks no licence: the filter's answer is all there is.
+ * The controls an add-on adds to the list: New workflow in the bar, and, on a custom workflow's row, controls
+ * before and after Run history. Free code names no module: the filter's answer is all there is.
  *
  * @param array<int,array<string,mixed>> $workflows The custom workflows on the page.
  * @return array{bar:array<int,array<string,mixed>>,rows:array<string,array{before:array,after:array}>}
  */
 function mankai_app_workflows_paid_actions( array $workflows ) {
 	/**
-	 * The controls a paid module adds to the Workflows list (the browser-drawn list; the PHP list has the actions
+	 * The controls an add-on adds to the Workflows list (the browser-drawn list; the PHP list has the actions
 	 * `mankai_portal_wf_list_bar_actions` and `mankai_portal_wf_list_row_actions_before` / `_after`).
 	 *
 	 * @param array<string,mixed>            $actions   Empty until a module answers: `bar` (a list of controls) and `rows`

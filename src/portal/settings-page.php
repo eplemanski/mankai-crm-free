@@ -123,13 +123,13 @@ function mankai_portal_shortcode_settings_page() {
 	if ( ! empty( $user->user_registered ) ) {
 		$reg_ts = strtotime( $user->user_registered );
 		if ( $reg_ts ) {
-			$member_since = date_i18n( 'F Y', $reg_ts );
+			$member_since = mankai_portal_client_date_wall( 'month_year', $reg_ts );
 		}
 	}
 
 	$currency = function_exists( 'mankai_portal_get_default_currency' ) ? mankai_portal_get_default_currency() : 'USD';
 
-	$display_name = trim( $first_name . ' ' . $last_name );
+	$display_name = mankai_i18n_full_name( $first_name, $last_name );
 	if ( '' === $display_name ) {
 		$display_name = $username;
 	}
@@ -212,7 +212,7 @@ function mankai_portal_shortcode_settings_page() {
 	$html .= '<div class="cp-as-field"><label for="cp-set-fn">' . esc_html__( 'First Name', 'mankai-crm' ) . '</label><input type="text" id="cp-set-fn" name="first_name" value="' . esc_attr( $first_name ) . '" placeholder="' . esc_attr__( 'Jane', 'mankai-crm' ) . '" /></div>';
 	$html .= '<div class="cp-as-field"><label for="cp-set-ln">' . esc_html__( 'Last Name', 'mankai-crm' ) . '</label><input type="text" id="cp-set-ln" name="last_name" value="' . esc_attr( $last_name ) . '" placeholder="' . esc_attr__( 'Smith', 'mankai-crm' ) . '" /></div>';
 	$html .= '</div>';
-	$html .= '<div class="cp-as-field"><label for="cp-set-ph">' . esc_html__( 'Phone', 'mankai-crm' ) . '</label><input type="tel" id="cp-set-ph" name="phone" value="' . esc_attr( $phone ) . '" placeholder="' . esc_attr__( '(555) 123-4567', 'mankai-crm' ) . '" /></div>';
+	$html .= '<div class="cp-as-field"><label for="cp-set-ph">' . esc_html__( 'Phone', 'mankai-crm' ) . '</label><input type="tel" id="cp-set-ph" name="phone" value="' . esc_attr( $phone ) . '" placeholder="' . esc_attr__( '(555) 123-4567', 'mankai-crm' ) . '" /></div>' . mankai_i18n_portal_language_field( $user_id );
 
 	$html .= '<hr class="cp-as-divider" />';
 	$html .= '<h3 class="cp-as-h">' . esc_html__( 'Sign-in', 'mankai-crm' ) . '</h3>';
@@ -277,7 +277,7 @@ function mankai_portal_shortcode_settings_page() {
 		'mankai-portal-account-settings',
 		'assets/js/portal-account-settings.js',
 		array(
-			'cpPortalAccount' => array(
+			'mankaiPortalAccount' => array(
 				'giftNonce' => $gc_nonce,
 				'ajaxUrl'   => $ajax_url,
 				'nonce'     => $nonce,

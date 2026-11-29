@@ -98,6 +98,10 @@ $mankai_shell_modules = array(
 	'shell/staff-leftover-page.php',
 	'shell/workspace-registry.php',
 	'shell/workspace-state.php',
+	// Areas (Studio, Marketing, Files): the list, which area a route is in, and each person's last page in each.
+	'shell/areas.php',
+	'shell/area-resolve.php',
+	'shell/area-memory.php',
 	'shell/settings-panel.php',
 	'shell/pwa.php',
 	// The installable app: its manifest, its service worker and their registration on CRM pages.

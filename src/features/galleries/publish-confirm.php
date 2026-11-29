@@ -77,7 +77,7 @@ function mankai_gallery_publish_email_fact( array $gallery ) {
 	}
 	if ( '' !== $sent ) {
 		/* translators: 1: the client's first name, 2: date, e.g. "Sep 28" */
-		return array( false, sprintf( __( '%1$s was emailed on %2$s.', 'mankai-crm' ), $name, mysql2date( 'M j', $sent ) ) );
+		return array( false, sprintf( __( '%1$s was emailed on %2$s.', 'mankai-crm' ), $name, mankai_portal_client_date_wall( 'short', (int) mysql2date( 'U', $sent ) ) ) );
 	}
 	$why     = array(
 		/* translators: %s: the client's first name */
@@ -291,12 +291,12 @@ function mankai_gallery_publish_confirm_enqueue( $gallery_id ) {
 		'i18n'      => array(
 			'done'        => __( 'Done', 'mankai-crm' ),
 			'error'       => __( 'Error', 'mankai-crm' ),
-			'ok'          => __( 'OK', 'mankai-crm' ),
+			'ok'          => _x( 'OK', 'button: close the message', 'mankai-crm' ),
 			'failed'      => __( 'That didn’t work. Check your connection and try again.', 'mankai-crm' ),
 			'published'   => __( 'Published', 'mankai-crm' ),
 			'unpublished' => __( 'Unpublished', 'mankai-crm' ),
 		),
 	);
 	wp_enqueue_script( 'mankai-gallery-editor-publish', trailingslashit( MANKAI_PORTAL_URL ) . $js, array(), mankai_portal_get_asset_version( $js ), true );
-	wp_add_inline_script( 'mankai-gallery-editor-publish', 'window.cpGalleryEditorPublish = ' . wp_json_encode( $data ) . ';', 'before' );
+	wp_add_inline_script( 'mankai-gallery-editor-publish', 'window.mankaiGalleryEditorPublish = ' . wp_json_encode( $data ) . ';', 'before' );
 }

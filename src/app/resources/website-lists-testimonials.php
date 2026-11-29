@@ -323,7 +323,7 @@ function mankai_app_website_testimonials_trash( array $route, array $args ) {
 function mankai_app_website_testimonials_words() {
 	return array(
 		'col_author'    => __( 'Author', 'mankai-crm' ),
-		'col_quote'     => __( 'Quote', 'mankai-crm' ),
+		'col_quote'     => _x( 'Quote', 'testimonial: the quote text', 'mankai-crm' ),
 		'col_updated'   => __( 'Updated', 'mankai-crm' ),
 		'col_actions'   => __( 'Actions', 'mankai-crm' ),
 		'edit'          => __( 'Edit', 'mankai-crm' ),
@@ -361,7 +361,7 @@ function mankai_app_website_testimonials_form_words() {
 		'f_client_ph'      => __( 'As shown on the site', 'mankai-crm' ),
 		'f_subtitle'       => __( 'Subtitle', 'mankai-crm' ),
 		'f_subtitle_ph'    => __( 'e.g. Photographer, 2024', 'mankai-crm' ),
-		'f_quote'          => __( 'Quote', 'mankai-crm' ),
+		'f_quote'          => _x( 'Quote', 'testimonial: the quote text', 'mankai-crm' ),
 		'f_quote_ph'       => __( 'The testimonial quote…', 'mankai-crm' ),
 		'f_quote_grip'     => __( 'Resize quote field', 'mankai-crm' ),
 		'f_source'         => __( 'Source', 'mankai-crm' ),

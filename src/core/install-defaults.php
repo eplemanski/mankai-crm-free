@@ -63,7 +63,7 @@ function mankai_portal_install_kind() {
  *
  * Two kinds of site look like that. One from before the flag existed has long finished its setup. One that got
  * the plugin just now only has the settings because its first request wrote the defaults (the colour
- * migration, mankai_portal_upgrade_migrate_stale_colors(), does that on init, before admin_init reads the flag), and
+ * migration, mankai_portal_migrate_stale_colors(), does that on init, before admin_init reads the flag), and
  * its wizard has not been shown yet. The install decision, made before anything is written, tells them apart.
  *
  * @return string '0' or '1'.

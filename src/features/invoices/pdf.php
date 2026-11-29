@@ -134,6 +134,22 @@ function mankai_portal_invoice_build_pdf_html( $model ) {
  * @return array{bytes:string,filename:string}|null
  */
 function mankai_portal_invoice_generate_pdf( $entity_id ) {
+	return mankai_i18n_with(
+		'client',
+		static function () use ( $entity_id ) {
+			return mankai_portal_invoice_render_pdf( $entity_id );
+		},
+		mankai_i18n_record_client_id( $entity_id )
+	);
+}
+
+/**
+ * Render an invoice to PDF bytes, in the words the studio's clients read (mankai_portal_invoice_generate_pdf()).
+ *
+ * @param int $entity_id Invoice/project/session post ID.
+ * @return array{bytes:string,filename:string}|null
+ */
+function mankai_portal_invoice_render_pdf( $entity_id ) {
 	$entity_id = absint( $entity_id );
 	if ( ! $entity_id ) {
 		return null;
@@ -154,6 +170,8 @@ function mankai_portal_invoice_generate_pdf( $entity_id ) {
 
 	try {
 		$dompdf = new \Dompdf\Dompdf( mankai_pdf_safe_dompdf_options() );
+		$html = mankai_pdf_prepare_html( $html );
+		mankai_pdf_register_fonts( $dompdf );
 		$dompdf->loadHtml( $html );
 		$dompdf->render();
 		mankai_portal_invoice_pdf_page_numbers( $dompdf );

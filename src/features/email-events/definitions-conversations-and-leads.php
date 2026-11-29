@@ -32,63 +32,72 @@ function mankai_portal_email_events_conversation_definitions() {
 		// Customizer previews and test sends; live conversation mail uses the
 		// same card, logo, and accent.
 		'conversation_identify_verify' => array(
-			'label'              => 'Conversation - Confirm Your Email',
-			'subject_default'    => 'Confirm your email to continue your conversation with {{site_name}}',
-			'greeting_default'   => 'Hi {{contact_name}},',
-			'body_default'       => 'Thanks for reaching out to <strong>{{site_name}}</strong>. Here is your code to confirm this email address in the chat: <strong>{{conversation_code}}</strong>. Type it into the chat on our website and we will bring your conversation with you.',
+			'label'              => __( 'Conversation - Confirm Your Email', 'mankai-crm' ),
+			/* translators: {{site_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'subject_default'    => __( 'Confirm your email to continue your conversation with {{site_name}}', 'mankai-crm' ),
+			/* translators: {{contact_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'greeting_default'   => __( 'Hi {{contact_name}},', 'mankai-crm' ),
+			/* translators: {{site_name}}, {{conversation_code}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'body_default'       => __( 'Thanks for reaching out to <strong>{{site_name}}</strong>. Here is your code to confirm this email address in the chat: <strong>{{conversation_code}}</strong>. Type it into the chat on our website and we will bring your conversation with you.', 'mankai-crm' ),
 			'data_rows_default'  => mankai_portal_ee_rows(
 				array(
 					array(
-						'label' => 'Your email',
+						'label' => __( 'Your email', 'mankai-crm' ),
 						'value' => '{{contact_email}}',
 					),
 				)
 			),
-			'next_steps_default' => 'The code works once, for the next 15 minutes. If you did not start this conversation, you can ignore this email: nobody can join it without the code.',
+			'next_steps_default' => __( 'The code works once, for the next 15 minutes. If you did not start this conversation, you can ignore this email: nobody can join it without the code.', 'mankai-crm' ),
 			// No button: the code is typed into the chat. A link that confirmed on a click handed the chat to whoever typed the address.
 			'cta_label_default'  => '',
 			'cta_url_default'    => '',
-			'closing_default'    => 'Talk soon.',
+			'closing_default'    => __( 'Talk soon.', 'mankai-crm' ),
 			'merge_tags'         => array( 'site_name', 'contact_name', 'contact_email', 'conversation_code', 'portal_url', 'support_url' ),
 		),
 
 		'conversation_action_card'     => array(
-			'label'              => 'Conversation - Action Card',
-			'subject_default'    => 'Action needed: {{card_title}}',
-			'greeting_default'   => 'Hi {{contact_name}},',
-			'body_default'       => 'You have an action waiting in your conversation with <strong>{{site_name}}</strong>: <strong>{{card_title}}</strong>.',
+			'label'              => __( 'Conversation - Action Card', 'mankai-crm' ),
+			/* translators: {{card_title}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'subject_default'    => __( 'Action needed: {{card_title}}', 'mankai-crm' ),
+			/* translators: {{contact_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'greeting_default'   => __( 'Hi {{contact_name}},', 'mankai-crm' ),
+			/* translators: {{site_name}}, {{card_title}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'body_default'       => __( 'You have an action waiting in your conversation with <strong>{{site_name}}</strong>: <strong>{{card_title}}</strong>.', 'mankai-crm' ),
 			'data_rows_default'  => mankai_portal_ee_rows(
 				array(
 					array(
-						'label' => 'Details',
+						'label' => __( 'Details', 'mankai-crm' ),
 						'value' => '{{message}}',
 					),
 				)
 			),
-			'next_steps_default' => 'Open the conversation to review and complete it. This email will not sign, pay, or approve anything on its own.',
-			'cta_label_default'  => 'Open conversation',
+			'next_steps_default' => __( 'Open the conversation to review and complete it. This email will not sign, pay, or approve anything on its own.', 'mankai-crm' ),
+			'cta_label_default'  => __( 'Open conversation', 'mankai-crm' ),
 			'cta_url_default'    => '{{conversation_url}}',
-			'closing_default'    => 'If you were not expecting this, you can mute the conversation from the link in the email.',
+			'closing_default'    => __( 'If you were not expecting this, you can mute the conversation from the link in the email.', 'mankai-crm' ),
 			'merge_tags'         => array( 'site_name', 'contact_name', 'contact_email', 'card_title', 'conversation_url', 'portal_url', 'support_url' ),
 		),
 
 		'conversation_missed_messages' => array(
-			'label'              => 'Conversation - New Messages',
-			'subject_default'    => 'New message from {{sender_name}}',
-			'greeting_default'   => 'Hi {{contact_name}},',
-			'body_default'       => 'You have a new message from <strong>{{sender_name}}</strong>.',
+			'label'              => __( 'Conversation - New Messages', 'mankai-crm' ),
+			/* translators: {{sender_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'subject_default'    => __( 'New message from {{sender_name}}', 'mankai-crm' ),
+			/* translators: {{contact_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'greeting_default'   => __( 'Hi {{contact_name}},', 'mankai-crm' ),
+			/* translators: {{sender_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'body_default'       => __( 'You have a new message from <strong>{{sender_name}}</strong>.', 'mankai-crm' ),
 			'data_rows_default'  => mankai_portal_ee_rows(
 				array(
 					array(
-						'label' => 'Message',
+						'label' => __( 'Message', 'mankai-crm' ),
 						'value' => '{{message}}',
 					),
 				)
 			),
 			'next_steps_default' => '',
-			'cta_label_default'  => 'Open conversation',
+			'cta_label_default'  => __( 'Open conversation', 'mankai-crm' ),
 			'cta_url_default'    => '{{conversation_url}}',
-			'closing_default'    => 'You can mute this conversation from the link in the email.',
+			'closing_default'    => __( 'You can mute this conversation from the link in the email.', 'mankai-crm' ),
 			'merge_tags'         => array( 'site_name', 'contact_name', 'contact_email', 'sender_name', 'conversation_url', 'portal_url', 'support_url' ),
 		),
 	);
@@ -102,30 +111,32 @@ function mankai_portal_email_events_conversation_definitions() {
 function mankai_portal_email_events_lead_definitions() {
 	return array(
 		'lead_appointment_scheduled' => array(
-			'label'              => 'Lead - Appointment Scheduled',
-			'subject_default'    => 'Your appointment with {{site_name}}',
-			'greeting_default'   => 'Hey {{client_name}},',
-			'body_default'       => 'Your appointment is confirmed. Here are the details we have on file:',
+			'label'              => __( 'Lead - Appointment Scheduled', 'mankai-crm' ),
+			/* translators: {{site_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'subject_default'    => __( 'Your appointment with {{site_name}}', 'mankai-crm' ),
+			/* translators: {{client_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'greeting_default'   => __( 'Hey {{client_name}},', 'mankai-crm' ),
+			'body_default'       => __( 'Your appointment is confirmed. Here are the details we have on file:', 'mankai-crm' ),
 			'data_rows_default'  => mankai_portal_ee_rows(
 				array(
 					array(
-						'label' => 'Date',
+						'label' => __( 'Date', 'mankai-crm' ),
 						'value' => '{{appointment_date}}',
 					),
 					array(
-						'label' => 'Time',
+						'label' => __( 'Time', 'mankai-crm' ),
 						'value' => '{{appointment_time}}',
 					),
 					array(
-						'label' => 'Duration',
+						'label' => __( 'Duration', 'mankai-crm' ),
 						'value' => '{{appointment_duration}}',
 					),
 				)
 			),
 			'next_steps_default' => '',
-			'cta_label_default'  => 'View your account',
+			'cta_label_default'  => __( 'View your account', 'mankai-crm' ),
 			'cta_url_default'    => '{{account_url}}',
-			'closing_default'    => 'Need to reschedule? Reply to this email or contact us.',
+			'closing_default'    => __( 'Need to reschedule? Reply to this email or contact us.', 'mankai-crm' ),
 			'merge_tags'         => array(
 				'site_name',
 				'client_name',
@@ -141,28 +152,30 @@ function mankai_portal_email_events_lead_definitions() {
 		),
 
 		'contact_form_received'      => array(
-			'label'              => 'Contact Form - New Submission (Admin Notification)',
-			'subject_default'    => 'New contact form submission from {{client_name}}',
-			'greeting_default'   => 'Hi there,',
-			'body_default'       => 'You have a new contact form submission from <strong>{{client_name}}</strong> ({{client_email}}).',
+			'label'              => __( 'Contact Form - New Submission (Admin Notification)', 'mankai-crm' ),
+			/* translators: {{client_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'subject_default'    => __( 'New contact form submission from {{client_name}}', 'mankai-crm' ),
+			'greeting_default'   => __( 'Hi there,', 'mankai-crm' ),
+			/* translators: {{client_name}}, {{client_email}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'body_default'       => __( 'You have a new contact form submission from <strong>{{client_name}}</strong> ({{client_email}}).', 'mankai-crm' ),
 			'data_rows_default'  => mankai_portal_ee_rows(
 				array(
 					array(
-						'label' => 'Name',
+						'label' => __( 'Name', 'mankai-crm' ),
 						'value' => '{{client_name}}',
 					),
 					array(
-						'label' => 'Email',
+						'label' => __( 'Email', 'mankai-crm' ),
 						'value' => '{{client_email}}',
 					),
 					array(
-						'label' => 'Message',
+						'label' => __( 'Message', 'mankai-crm' ),
 						'value' => '{{message}}',
 					),
 				)
 			),
-			'next_steps_default' => 'This submission has been saved as a new lead in your CRM. You can view and respond from the admin portal.',
-			'cta_label_default'  => 'View in Portal',
+			'next_steps_default' => __( 'This submission has been saved as a new lead in your CRM. You can view and respond from the admin portal.', 'mankai-crm' ),
+			'cta_label_default'  => __( 'View in Portal', 'mankai-crm' ),
 			'cta_url_default'    => '{{admin_url}}',
 			'closing_default'    => '',
 			'merge_tags'         => array( 'site_name', 'client_name', 'client_email', 'message', 'admin_url' ),
@@ -178,17 +191,18 @@ function mankai_portal_email_events_lead_definitions() {
 function mankai_portal_email_events_inquiry_reply_definitions() {
 	return array(
 		'lead_auto_reply' => array(
-			'label'              => 'Inquiry Received Confirmation',
-			'subject_default'    => 'We received your inquiry!',
-			'greeting_default'   => 'Hey {{client_name}},',
-			'body_default'       => 'Thank you for reaching out! We received your inquiry and will get back to you within 24 to 48 hours.',
+			'label'              => __( 'Inquiry Received Confirmation', 'mankai-crm' ),
+			'subject_default'    => __( 'We received your inquiry!', 'mankai-crm' ),
+			/* translators: {{client_name}} are merge tags the email fills in when it is sent; keep them exactly as written. */
+			'greeting_default'   => __( 'Hey {{client_name}},', 'mankai-crm' ),
+			'body_default'       => __( 'Thank you for reaching out! We received your inquiry and will get back to you within 24 to 48 hours.', 'mankai-crm' ),
 			'data_rows_default'  => '',
-			'next_steps_default' => 'In the meantime, feel free to browse our website for more information.',
-			'cta_label_default'  => 'Visit Our Website',
+			'next_steps_default' => __( 'In the meantime, feel free to browse our website for more information.', 'mankai-crm' ),
+			'cta_label_default'  => __( 'Visit Our Website', 'mankai-crm' ),
 			'cta_url_default'    => '{{site_url}}',
-			'closing_default'    => 'We look forward to connecting with you!',
+			'closing_default'    => __( 'We look forward to connecting with you!', 'mankai-crm' ),
 			'merge_tags'         => array( 'site_name', 'client_name', 'client_email' ),
-			'to_note'            => 'Sent to the person who submitted the inquiry form.',
+			'to_note'            => __( 'Sent to the person who submitted the inquiry form.', 'mankai-crm' ),
 		),
 	);
 }

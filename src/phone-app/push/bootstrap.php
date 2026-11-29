@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @return void
  */
-function mankai_portal_pro_push_uninstall() {
+function mankai_phone_push_uninstall() {
 	global $wpdb;
 
 	if ( ! function_exists( 'get_option' ) || ! get_option( 'mankai_portal_wipe_on_uninstall' ) ) {
@@ -42,13 +42,13 @@ function mankai_portal_pro_push_uninstall() {
  *
  * @return void
  */
-function mankai_portal_pro_push_register_uninstall() {
+function mankai_phone_push_register_uninstall() {
 	if ( ! function_exists( 'mankai_fs' ) ) {
 		return;
 	}
 	$fs = mankai_fs();
 	if ( is_object( $fs ) && method_exists( $fs, 'add_action' ) ) {
-		$fs->add_action( 'after_uninstall', 'mankai_portal_pro_push_uninstall', 9 );
+		$fs->add_action( 'after_uninstall', 'mankai_phone_push_uninstall', 9 );
 	}
 }
 
@@ -57,7 +57,7 @@ function mankai_portal_pro_push_register_uninstall() {
  *
  * @return void
  */
-function mankai_portal_pro_push_load_modules() {
+function mankai_phone_push_load_modules() {
 	$files = array(
 		'crypto.php',
 		'store.php',
@@ -67,11 +67,12 @@ function mankai_portal_pro_push_load_modules() {
 		'events.php',
 		'reminders.php',
 		'events-guided-chat.php',
+		'cron-rename.php',
 	);
 	foreach ( $files as $file ) {
 		require_once __DIR__ . '/' . $file;
 	}
 }
 
-mankai_portal_pro_push_register_uninstall();
-mankai_portal_pro_push_load_modules();
+mankai_phone_push_register_uninstall();
+mankai_phone_push_load_modules();

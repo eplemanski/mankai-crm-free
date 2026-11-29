@@ -53,7 +53,7 @@ function mankai_conv_staff_thread_url( $conversation_id ) {
 	}
 	return add_query_arg(
 		array(
-			'page'         => 'cp-ledger-portal-communications',
+			'page'         => 'mankai-crm-menu-communications',
 			'conversation' => $conversation_id,
 		),
 		admin_url( 'admin.php' )
@@ -75,11 +75,7 @@ function mankai_conv_staff_format_site_time( $utc ) {
 	if ( ! $ts ) {
 		return '-';
 	}
-	$format = get_option( 'date_format', 'M j, Y' ) . ' ' . get_option( 'time_format', 'g:i a' );
-	if ( function_exists( 'wp_date' ) ) {
-		return (string) wp_date( $format, $ts );
-	}
-	return gmdate( $format, $ts );
+	return mankai_portal_client_date( 'long', $ts ) . ' ' . mankai_portal_client_date( 'time', $ts );
 }
 
 /**
@@ -106,14 +102,11 @@ function mankai_conv_staff_presence_label( $last_seen_at ) {
 	if ( $age <= $recent ) {
 		return __( 'Active recently', 'mankai-crm' );
 	}
-	if ( function_exists( 'human_time_diff' ) ) {
-		return sprintf(
-			/* translators: %s: relative time */
-			__( 'Last seen %s ago', 'mankai-crm' ),
-			human_time_diff( $ts, time() )
-		);
-	}
-	return __( 'unknown', 'mankai-crm' );
+	return sprintf(
+		/* translators: %s: how long ago, e.g. "3 hours ago" */
+		__( 'Last seen %s', 'mankai-crm' ),
+		mankai_portal_time_ago( $ts, time() )
+	);
 }
 
 /**
@@ -293,6 +286,22 @@ function mankai_conv_staff_message_author_label( array $row, array $participants
 		return __( 'Visitor', 'mankai-crm' );
 	}
 	return __( 'Client', 'mankai-crm' );
+}
+
+/**
+ * The avatar beside a message in the staff thread: the chat assistant gets the face the chat widget shows (its
+ * picture or its own mark, the same address the live poll sends), everyone else the usual photo or initials.
+ *
+ * @param string                           $author       Display name.
+ * @param array<string, mixed>             $row          Message row.
+ * @param array<int, array<string, mixed>> $participants Participants.
+ * @return string
+ */
+function mankai_conv_staff_thread_message_avatar( $author, array $row, array $participants ) {
+	if ( 'assistant' === (string) ( $row['author_type'] ?? '' ) && function_exists( 'mankai_gchat_assistant_avatar_url' ) ) {
+		return mankai_conv_ui_avatar_html( $author, 'assistant', 'sm', 'cp-conv-msg__av', mankai_gchat_assistant_avatar_url() );
+	}
+	return mankai_conv_ui_message_avatar_html( $author, $row, $participants );
 }
 
 /**
@@ -603,7 +612,7 @@ function mankai_conv_staff_echo_message_row( array $row, array $participants, $c
 	$identity = sanitize_key( (string) ( $row['_identity_state'] ?? '' ) );
 	$author   = mankai_conv_staff_message_author_label( $row, $participants, $identity );
 	$when     = mankai_conv_staff_format_site_time( (string) ( $row['created_at'] ?? '' ) );
-	$body     = (string) ( $row['body_text'] ?? '' );
+	$body     = function_exists( 'mankai_conv_stored_message_text' ) ? mankai_conv_stored_message_text( $row ) : (string) ( $row['body_text'] ?? '' ); // An inquiry or task line stored in English reads in the language in force.
 	if ( function_exists( 'mankai_portal_replace_em_dashes' ) ) {
 		$body = mankai_portal_replace_em_dashes( $body );
 	}
@@ -639,7 +648,7 @@ function mankai_conv_staff_echo_message_row( array $row, array $participants, $c
 	echo '>';
 	echo '<header class="cp-conv-msg__meta">';
 	if ( ! in_array( $type, array( 'system', 'automation' ), true ) && function_exists( 'mankai_conv_ui_message_avatar_html' ) ) {
-		echo wp_kses( mankai_conv_ui_message_avatar_html( $author, $row, $participants ), mankai_conv_allowed_html() );
+		echo wp_kses( mankai_conv_staff_thread_message_avatar( $author, $row, $participants ), mankai_conv_allowed_html() );
 	}
 	echo '<span class="cp-conv-msg__author">' . esc_html( $author ) . '</span>';
 	echo '<time class="cp-conv-msg__time" datetime="' . esc_attr( (string) ( $row['created_at'] ?? '' ) ) . '">' . esc_html( $when ) . '</time>';

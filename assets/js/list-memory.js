@@ -1,9 +1,9 @@
 (function() {
-  if (window.cpListMemoryReady || window.self !== window.top) {
+  if (window.mankaiListMemoryReady || window.self !== window.top) {
     return;
   }
-  window.cpListMemoryReady = true;
-  const cfg = window.cpListMemoryCfg || {};
+  window.mankaiListMemoryReady = true;
+  const cfg = window.mankaiListMemoryCfg || {};
   if (!cfg.route) {
     return;
   }

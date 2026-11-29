@@ -25,46 +25,50 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * The window properties a pane's data may set, by name: what the plugin's panel scripts read. Paid modules add
+ * The window properties a pane's data may set, by name: what the plugin's panel scripts read. Add-ons add
  * theirs through the `mankai_app_pane_globals` filter.
  *
  * @return string[]
  */
 function mankai_app_pane_global_names() {
 	$names = array(
-		'cpSessionQAttach',
-		'cpPrintOrderPanels',
-		'cpSessionDocSend',
-		'cpSessionPanelSave',
-		'cpSessionReassign',
-		'cpSessionReschedule',
-		'cpSessionReminders',
-		'cpSeMsCfg',
-		'cpDocInstanceDelete',
-		'cpExpenseReceipts',
-		'cpQview',
-		'cpSeI18n',
-		'cpSettingsLogin',
+		'mankaiSessionQAttach',
+		'mankaiPrintOrderPanels',
+		'mankaiSessionDocSend',
+		'mankaiSessionPanelSave',
+		'mankaiSessionReassign',
+		'mankaiSessionReschedule',
+		'mankaiSessionReminders',
+		'mankaiSeMsCfg',
+		'mankaiDocInstanceDelete',
+		'mankaiExpenseReceipts',
+		'mankaiQview',
+		'mankaiSeI18n',
+		'mankaiSettingsLogin',
 		// The reused scripts a screen loads on an in-place arrival (src/app/screen-scripts.php).
-		'cpColFilterSearch',
-		'cpClientPrivacy',
+		'mankaiColFilterSearch',
+		'mankaiClientPrivacy',
 		'mankaiConversationPoll',
-		'cpFilesThumbs',
-		'cpCalSiteTz',
-		'cpCalSiteTodayYmd',
-		'cpShellCommandBar',
+		'mankaiFilesThumbs',
+		'mankaiCalSiteTz',
+		'mankaiCalSiteTodayYmd',
+		'mankaiQsMonths',
+		'mankaiQsDayHeads',
+		'mankaiCalWeekStart',
+		'mankaiCalClock24',
+		'mankaiShellCommandBar',
 		// System Health's Move panel for the private folder (assets/js/private-storage-move.js).
 		'mankaiPrivateStorageMove',
 		// The gallery editor's scripts (assets/js/gallery-editor*.js and the pieces beside them).
-		'cpGalI18n',
-		'cpGalleryEditor',
-		'cpGalleryEditorCover',
-		'cpGalleryLightbox',
-		'cpGalleryEditorPublish',
-		'cpGalleryUpload',
-		'cpGalleryEditorProofs',
-		'cpGalleryExpiry',
-		'cpGalleryProofsReady',
+		'mankaiGalI18n',
+		'mankaiGalleryEditor',
+		'mankaiGalleryEditorCover',
+		'mankaiGalleryLightbox',
+		'mankaiGalleryEditorPublish',
+		'mankaiGalleryUpload',
+		'mankaiGalleryEditorProofs',
+		'mankaiGalleryExpiry',
+		'mankaiGalleryProofsReady',
 	);
 	return array_values( array_unique( array_map( 'strval', (array) apply_filters( 'mankai_app_pane_globals', $names ) ) ) );
 }
@@ -91,13 +95,6 @@ function mankai_app_pane_script_bases() {
 	$bases = array();
 	if ( defined( 'MANKAI_PORTAL_URL' ) ) {
 		$bases[] = trailingslashit( (string) MANKAI_PORTAL_URL );
-	}
-	if ( function_exists( 'mankai_static_mirror_base' ) && function_exists( 'admin_url' ) ) {
-		$mirror = mankai_static_mirror_base();
-		$host   = wp_parse_url( admin_url(), PHP_URL_HOST );
-		if ( ! empty( $mirror['url'] ) && wp_parse_url( (string) $mirror['url'], PHP_URL_HOST ) === $host ) {
-			$bases[] = trailingslashit( (string) $mirror['url'] );
-		}
 	}
 	return $bases;
 }
@@ -419,8 +416,8 @@ function mankai_app_pane_queued_entry( $scripts, $handle ) {
 }
 
 /**
- * The window properties a script sets when that is all it does (`var cpName = <JSON>;` as wp_localize_script()
- * prints it, `window.cpName = <JSON>;`), decoded as objects so the data round-trips exactly. Empty code sets none.
+ * The window properties a script sets when that is all it does (`var mankaiName = <JSON>;` as wp_localize_script()
+ * prints it, `window.mankaiName = <JSON>;`), decoded as objects so the data round-trips exactly. Empty code sets none.
  *
  * @param string $code The script's code.
  * @return array<string,mixed>|null Name => value, or null when the code does anything else.

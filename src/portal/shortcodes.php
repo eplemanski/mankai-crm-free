@@ -31,7 +31,6 @@ function mankai_portal_register_shortcodes() {
 	add_shortcode( 'mankai_portal_router', 'mankai_portal_shortcode_router' );
 	add_shortcode( 'mankai_route_router', 'mankai_portal_shortcode_router' );
 	add_shortcode( 'mankai_portal_route_router', 'mankai_portal_shortcode_router' );
-	add_shortcode( 'mankai_galleries_list', 'mankai_portal_shortcode_galleries_list' );
 	add_shortcode( 'mankai_gallery_view', 'mankai_portal_shortcode_gallery_view' );
 	add_shortcode( 'mankai_print_shop', 'mankai_portal_shortcode_print_shop' );
 	add_shortcode( 'mankai_gift_card', 'mankai_gc_shortcode_purchase_page' );
@@ -169,21 +168,6 @@ function mankai_portal_shortcode_router( $atts = array() ) {
 }
 
 /**
- * Renders the galleries list for a logged-in client.
- *
- * @return string Galleries markup, or an empty string.
- */
-function mankai_portal_shortcode_galleries_list() {
-	if ( ! is_user_logged_in() ) {
-		return '';
-	}
-	if ( ! function_exists( 'mankai_portal_render_galleries_list_page' ) ) {
-		return '';
-	}
-	return mankai_portal_render_galleries_list_page();
-}
-
-/**
  * Renders a gallery for a logged-in client or a visitor with a public token.
  *
  * @return string Gallery markup, or an empty string.
@@ -200,24 +184,24 @@ function mankai_portal_shortcode_gallery_view() {
 }
 
 /**
- * The client's Galleries page: every gallery they may open (gallery-list.php). The old Deliverables
- * address redirects here (retired-deliverables.php).
+ * The client's Overview: where every gallery is reached (a gallery's row on its session's slide, or its own
+ * slide). With a gallery named, the Overview opens on that gallery's slide. The old Galleries list address and
+ * the old Deliverables address redirect here (retired-deliverables.php).
  *
+ * @param int $gallery_id Gallery post ID to open on, 0 for the Overview as it opens.
  * @return string
  */
-function mankai_portal_get_galleries_list_url() {
-	if ( function_exists( 'mankai_portal_get_portal_route_url' ) ) {
-		$url = (string) mankai_portal_get_portal_route_url( 'galleries' );
-		if ( '' !== $url ) {
-			return $url;
-		}
+function mankai_portal_get_overview_url( $gallery_id = 0 ) {
+	$url = function_exists( 'mankai_portal_get_portal_route_url' ) ? (string) mankai_portal_get_portal_route_url( 'dashboard' ) : '';
+	if ( '' === $url ) {
+		$url = home_url( '/account/' );
 	}
-
-	return home_url( '/account/galleries/' );
+	$gallery_id = absint( $gallery_id );
+	return $gallery_id ? add_query_arg( 'gallery_id', $gallery_id, $url ) : $url;
 }
 
 /**
- * Back destination from a gallery: its session's slide, else Galleries.
+ * Back destination from a gallery: its session's slide, else the Overview on that gallery.
  *
  * @param array<string, mixed> $gallery Gallery record.
  * @return string
@@ -231,7 +215,7 @@ function mankai_portal_get_gallery_back_url( $gallery = array() ) {
 		}
 	}
 
-	return mankai_portal_get_galleries_list_url();
+	return mankai_portal_get_overview_url( absint( is_array( $gallery ) ? ( $gallery['ID'] ?? 0 ) : 0 ) );
 }
 
 /**

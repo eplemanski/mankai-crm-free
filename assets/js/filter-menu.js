@@ -1,8 +1,8 @@
 (function() {
-  if (window.cpFilterMenuReady) {
+  if (window.mankaiFilterMenuReady) {
     return;
   }
-  window.cpFilterMenuReady = true;
+  window.mankaiFilterMenuReady = true;
   document.addEventListener("click", function(event) {
     const button = event.target instanceof Element ? event.target.closest("[data-cp-filter-more]") : null;
     const section = button ? button.closest(".cp-filter-menu__section") : null;

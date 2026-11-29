@@ -32,7 +32,7 @@
  *   resource and its words), read when the screens or the resources are first asked for. A resource's callbacks
  *   (resources/) are read only when a request asks for one of its operations.
  *
- * Free code: nothing here asks about a licence. A paid module adds its screens and resources through the two
+ * Free code: nothing here switches a screen on or off. An add-on adds its screens and resources through the two
  * filters, from its own folder (CONTRACT.md section 5f).
  *
  * @package Mankai_CRM

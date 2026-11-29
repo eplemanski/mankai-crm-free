@@ -1,7 +1,7 @@
 <?php
 /**
  * Resource `gift-cards`, its words: everything the Gift cards page, its two dialogs and its script
- * (assets/js/gift-cards.js, whose words came from window.cpGiftCards) print that is not in the data, each the same
+ * (assets/js/gift-cards.js, whose words came from window.mankaiGiftCards) print that is not in the data, each the same
  * call the page makes. The client picker's words are the shared picker's (src/shell/client-picker.php); the unsaved
  * question is the shared guard's (src/shared/unsaved-guard.php).
  *
@@ -47,7 +47,8 @@ function mankai_app_gift_cards_op_strings( array $args ) {
 			'create_title'         => __( 'Create gift card', 'mankai-crm' ),
 			'create_lede'          => __( 'Set the amount. Add an email to send the code to the recipient.', 'mankai-crm' ),
 			'close'                => __( 'Close', 'mankai-crm' ),
-			'amount_label'         => __( 'Amount ($)', 'mankai-crm' ),
+			/* translators: %s: the currency symbol, for example $ */
+			'amount_label'         => sprintf( __( 'Amount (%s)', 'mankai-crm' ), mankai_portal_get_currency_symbol() ),
 			'email_label'          => __( 'Recipient email (optional)', 'mankai-crm' ),
 			'email_placeholder'    => __( 'recipient@email.com', 'mankai-crm' ),
 			'email_hint'           => __( 'If provided, the gift card code will be emailed to this address.', 'mankai-crm' ),

@@ -637,7 +637,7 @@ function mankai_comm_settings_log_results_html( $status = '', $event = '', $page
 	echo '<table class="crm-table crm-table--hover crm-table--responsive cp-comm-log__table">';
 	echo '<thead><tr>';
 	echo '<th scope="col" class="cp-comm-log__th-when">' . esc_html__( 'When', 'mankai-crm' ) . '</th>';
-	echo '<th scope="col" class="cp-comm-log__th-to">' . esc_html__( 'To', 'mankai-crm' ) . '</th>';
+	echo '<th scope="col" class="cp-comm-log__th-to">' . esc_html_x( 'To', 'email recipient', 'mankai-crm' ) . '</th>';
 	echo '<th scope="col" class="cp-comm-log__th-subject">' . esc_html__( 'Subject', 'mankai-crm' ) . '</th>';
 	echo '<th scope="col" class="cp-comm-log__th-kind cp-comm-log__th--filter">';
 	echo mankai_comm_settings_log_column_filter_html( 'event', $state ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped markup.
@@ -717,8 +717,8 @@ function mankai_comm_settings_log_row_parts( array $row, array $status_labels ) 
 	if ( '' !== $stamp ) {
 		// Stored with gmdate(); shown in the site timezone, the date over the time.
 		$local = strtotime( get_date_from_gmt( $stamp ) );
-		$date  = date_i18n( 'M j, Y', $local );
-		$time  = date_i18n( (string) get_option( 'time_format' ), $local );
+		$date  = mankai_portal_client_date_wall( 'short_year', $local );
+		$time  = mankai_portal_client_date_wall( 'time', $local );
 	}
 
 	$to = (string) ( $row['to_display'] ?? '' );
@@ -767,7 +767,7 @@ function mankai_comm_settings_log_echo_row( array $row, array $status_labels ) {
 
 	echo '<tr class="cp-comm-log__row cp-comm-log__row--' . esc_attr( $p['state'] ) . '">';
 	echo '<td class="cp-comm-log__when" data-label="' . esc_attr__( 'When', 'mankai-crm' ) . '">' . wp_kses( $when, array( 'span' => array( 'class' => true ) ) ) . '</td>';
-	echo '<td class="cp-comm-log__to" data-label="' . esc_attr__( 'To', 'mankai-crm' ) . '">' . esc_html( $p['to'] );
+	echo '<td class="cp-comm-log__to" data-label="' . esc_attr_x( 'To', 'email recipient', 'mankai-crm' ) . '">' . esc_html( $p['to'] );
 	if ( '' !== $p['more'] ) {
 		echo ' <span class="cp-comm-log__more">' . esc_html( $p['more'] ) . '</span>';
 	}
@@ -887,7 +887,7 @@ function mankai_comm_settings_render_log_page() {
 		return;
 	}
 
-	$state = mankai_comm_settings_log_read_state( wp_unslash( $_GET ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$state = mankai_comm_settings_log_read_state( wp_unslash( mankai_request_get_source() ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
 	echo '<div class="cp-comm-log" id="cp-comm-log">';
 	echo '<div class="cp-comm-log__head">';

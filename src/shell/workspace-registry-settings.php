@@ -78,7 +78,7 @@ function mankai_admin_portal_settings_rail_rows_studio( callable $e ) {
 				'workspace'      => 'global',
 				'treatment'      => 'settings',
 				'settings_group' => 'general',
-				'label'          => 'General',
+				'label'          => __( 'General', 'mankai-crm' ),
 			)
 		),
 		'cps_tab:access'  => $e(
@@ -89,7 +89,7 @@ function mankai_admin_portal_settings_rail_rows_studio( callable $e ) {
 				'treatment'         => 'settings',
 				'settings_group'    => 'general',
 				'settings_pageless' => true,
-				'label'             => 'Client Access',
+				'label'             => __( 'Client Access', 'mankai-crm' ),
 				'notes'             => 'Parent-only rail row: no page of its own, expands to Client portal / Login page / Links & embeds. The slug itself redirects to portal.',
 			)
 		),
@@ -101,7 +101,7 @@ function mankai_admin_portal_settings_rail_rows_studio( callable $e ) {
 				'treatment'       => 'settings',
 				'settings_group'  => 'general',
 				'settings_parent' => 'cps_tab:access',
-				'label'           => 'Client portal',
+				'label'           => __( 'Client portal', 'mankai-crm' ),
 				'notes'           => 'Who can get an account (Allow registration) and the portal menu',
 			)
 		),
@@ -113,7 +113,7 @@ function mankai_admin_portal_settings_rail_rows_studio( callable $e ) {
 				'treatment'       => 'settings',
 				'settings_group'  => 'general',
 				'settings_parent' => 'cps_tab:access',
-				'label'           => 'Login page',
+				'label'           => __( 'Login page', 'mankai-crm' ),
 			)
 		),
 		'cps_tab:routing' => $e(
@@ -124,7 +124,7 @@ function mankai_admin_portal_settings_rail_rows_studio( callable $e ) {
 				'treatment'       => 'settings',
 				'settings_group'  => 'general',
 				'settings_parent' => 'cps_tab:access',
-				'label'           => 'Links & embeds',
+				'label'           => __( 'Links & embeds', 'mankai-crm' ),
 				'notes'           => 'Portal, login and booking page addresses, plus the booking and gift card embeds',
 			)
 		),
@@ -147,7 +147,7 @@ function mankai_admin_portal_settings_rail_rows_booking( callable $e ) {
 				'treatment'         => 'settings',
 				'settings_group'    => 'general',
 				'settings_pageless' => true,
-				'label'             => 'Booking',
+				'label'             => __( 'Booking', 'mankai-crm' ),
 				'notes'             => 'Parent-only rail row (slug kept as calendar): expands to Booking page / Availability / Golden hour. The slug itself redirects to booking-page. Calendar sync is on cps_tab:payments (Integrations).',
 			)
 		),
@@ -159,7 +159,7 @@ function mankai_admin_portal_settings_rail_rows_booking( callable $e ) {
 				'treatment'       => 'settings',
 				'settings_group'  => 'general',
 				'settings_parent' => 'cps_tab:calendar',
-				'label'           => 'Booking page',
+				'label'           => __( 'Booking page', 'mankai-crm' ),
 				'notes'           => 'Booking page heading, intro and where clients go after booking',
 			)
 		),
@@ -171,7 +171,7 @@ function mankai_admin_portal_settings_rail_rows_booking( callable $e ) {
 				'treatment'       => 'settings',
 				'settings_group'  => 'general',
 				'settings_parent' => 'cps_tab:calendar',
-				'label'           => 'Availability',
+				'label'           => __( 'Availability', 'mankai-crm' ),
 				'notes'           => 'Mirror of the Calendar page weekly availability editor: same wp_mankai_calendar_availability rows, same mankai_cal_save_availability endpoint. Not a second copy.',
 			)
 		),
@@ -183,7 +183,7 @@ function mankai_admin_portal_settings_rail_rows_booking( callable $e ) {
 				'treatment'       => 'settings',
 				'settings_group'  => 'general',
 				'settings_parent' => 'cps_tab:calendar',
-				'label'           => 'Golden hour',
+				'label'           => __( 'Golden hour', 'mankai-crm' ),
 				'notes'           => 'mankai_cal_home_label / _address / _lat / _lng for sun times',
 			)
 		),
@@ -206,8 +206,8 @@ function mankai_admin_portal_settings_rail_rows_billing( callable $e ) {
 				'treatment'         => 'settings',
 				'settings_group'    => 'business',
 				'settings_pageless' => true,
-				'label'             => 'Billing & Tax',
-				'notes'             => 'Parent-only rail row: no page of its own, expands to the cps_tab:invoicing-* children (Tips only with the Pro module). The slug itself (and the retired invoicing-plans) redirects to invoicing-invoices.',
+				'label'             => __( 'Billing & Tax', 'mankai-crm' ),
+				'notes'             => 'Parent-only rail row: no page of its own, expands to the cps_tab:invoicing-* children (Tips only with the tips add-on). The slug itself (and the retired invoicing-plans) redirects to invoicing-invoices.',
 			)
 		),
 		'cps_tab:invoicing-invoices'      => $e(
@@ -218,7 +218,7 @@ function mankai_admin_portal_settings_rail_rows_billing( callable $e ) {
 				'treatment'       => 'settings',
 				'settings_group'  => 'business',
 				'settings_parent' => 'cps_tab:invoicing',
-				'label'           => 'Invoices & quotes',
+				'label'           => __( 'Invoices & quotes', 'mankai-crm' ),
 				'notes'           => 'Invoice and milestone invoice due dates, quote validity',
 			)
 		),
@@ -230,7 +230,7 @@ function mankai_admin_portal_settings_rail_rows_billing( callable $e ) {
 				'treatment'       => 'settings',
 				'settings_group'  => 'business',
 				'settings_parent' => 'cps_tab:invoicing',
-				'label'           => 'Payment plans',
+				'label'           => __( 'Payment plans', 'mankai-crm' ),
 				'notes'           => 'When the remaining balance is due, and the payment plan presets',
 			)
 		),
@@ -242,7 +242,7 @@ function mankai_admin_portal_settings_rail_rows_billing( callable $e ) {
 				'treatment'       => 'settings',
 				'settings_group'  => 'business',
 				'settings_parent' => 'cps_tab:invoicing',
-				'label'           => 'Tax & currency',
+				'label'           => __( 'Tax & currency', 'mankai-crm' ),
 				'notes'           => 'Sales tax rate/label and the default currency',
 			)
 		),
@@ -253,7 +253,7 @@ function mankai_admin_portal_settings_rail_rows_billing( callable $e ) {
 				'workspace'      => 'global',
 				'treatment'      => 'settings',
 				'settings_group' => 'business',
-				'label'          => 'Integrations',
+				'label'          => __( 'Integrations', 'mankai-crm' ),
 			)
 		),
 	);
@@ -277,7 +277,7 @@ function mankai_admin_portal_settings_rail_rows_gallery( callable $e ) {
 				'settings_pageless' => true,
 				'modes'             => array( 'both' ),
 				'module'            => 'galleries',
-				'label'             => 'Gallery',
+				'label'             => __( 'Gallery', 'mankai-crm' ),
 				'notes'             => 'Parent-only rail row: no page of its own, expands to the four cps_tab:gallery-* children. The slug itself redirects to gallery-protection.',
 			)
 		),
@@ -291,7 +291,7 @@ function mankai_admin_portal_settings_rail_rows_gallery( callable $e ) {
 				'settings_parent' => 'cps_tab:gallery',
 				'modes'           => array( 'both' ),
 				'module'          => 'galleries',
-				'label'           => 'Image protection',
+				'label'           => __( 'Image protection', 'mankai-crm' ),
 				'notes'           => 'Watermark studio plus right-click/devtools protection toggles',
 			)
 		),
@@ -305,7 +305,7 @@ function mankai_admin_portal_settings_rail_rows_gallery( callable $e ) {
 				'settings_parent' => 'cps_tab:gallery',
 				'modes'           => array( 'both' ),
 				'module'          => 'galleries',
-				'label'           => 'Upselling',
+				'label'           => __( 'Upselling', 'mankai-crm' ),
 				'notes'           => 'Global per-photo and whole-gallery unlock pricing',
 			)
 		),
@@ -319,7 +319,7 @@ function mankai_admin_portal_settings_rail_rows_gallery( callable $e ) {
 				'settings_parent' => 'cps_tab:gallery',
 				'modes'           => array( 'both' ),
 				'module'          => 'galleries',
-				'label'           => 'Print shipping',
+				'label'           => __( 'Print shipping', 'mankai-crm' ),
 				'notes'           => 'Print order fulfillment mode and client-facing shipping note',
 			)
 		),
@@ -333,8 +333,8 @@ function mankai_admin_portal_settings_rail_rows_gallery( callable $e ) {
 				'settings_parent' => 'cps_tab:gallery',
 				'modes'           => array( 'both' ),
 				'module'          => 'galleries',
-				'label'           => 'Uploads',
-				'notes'           => 'Largest photo staff may upload; the Pro video module adds its Videos card here',
+				'label'           => __( 'Uploads', 'mankai-crm' ),
+				'notes'           => 'Largest photo staff may upload; a video add-on adds its Videos card here',
 			)
 		),
 	);
@@ -356,7 +356,7 @@ function mankai_admin_portal_settings_rail_rows_messages( callable $e ) {
 				'treatment'         => 'settings',
 				'settings_group'    => 'features',
 				'settings_pageless' => true,
-				'label'             => 'Communications',
+				'label'             => __( 'Communications', 'mankai-crm' ),
 				'notes'             => 'Parent-only rail row: no page of its own, expands to the three cps_tab:comm-* children. The slug itself (and the retired comm-style) redirects to comm-smtp.',
 			)
 		),
@@ -368,7 +368,7 @@ function mankai_admin_portal_settings_rail_rows_messages( callable $e ) {
 				'treatment'       => 'settings',
 				'settings_group'  => 'features',
 				'settings_parent' => 'cps_tab:comm',
-				'label'           => 'Email delivery',
+				'label'           => __( 'Email delivery', 'mankai-crm' ),
 				'notes'           => 'Outbound SMTP connection form',
 			)
 		),
@@ -380,7 +380,7 @@ function mankai_admin_portal_settings_rail_rows_messages( callable $e ) {
 				'treatment'       => 'settings',
 				'settings_group'  => 'features',
 				'settings_parent' => 'cps_tab:comm',
-				'label'           => 'Delivery log',
+				'label'           => __( 'Delivery log', 'mankai-crm' ),
 				'notes'           => 'Paginated mankai_mail_log table',
 			)
 		),
@@ -392,7 +392,7 @@ function mankai_admin_portal_settings_rail_rows_messages( callable $e ) {
 				'treatment'       => 'settings',
 				'settings_group'  => 'features',
 				'settings_parent' => 'cps_tab:comm',
-				'label'           => 'Chat assistant',
+				'label'           => __( 'Chat assistant', 'mankai-crm' ),
 				'notes'           => 'Public chat-bubble settings',
 			)
 		),
@@ -405,7 +405,7 @@ function mankai_admin_portal_settings_rail_rows_messages( callable $e ) {
 				'settings_group'    => 'features',
 				'settings_pageless' => true,
 				'modes'             => array( 'both' ),
-				'label'             => 'Testimonials',
+				'label'             => __( 'Testimonials', 'mankai-crm' ),
 				'notes'             => 'Parent-only rail row: no page of its own, expands to Incentives and Google review. The slug itself redirects to testimonials-incentives.',
 			)
 		),
@@ -418,7 +418,7 @@ function mankai_admin_portal_settings_rail_rows_messages( callable $e ) {
 				'settings_group'  => 'features',
 				'settings_parent' => 'cps_tab:testimonials',
 				'modes'           => array( 'both' ),
-				'label'           => 'Thank-you reward',
+				'label'           => __( 'Thank-you reward', 'mankai-crm' ),
 				'notes'           => 'Portal thank-you reward after shoot complete: gift card or extra gallery photos; auto vs staff publish',
 			)
 		),
@@ -431,7 +431,7 @@ function mankai_admin_portal_settings_rail_rows_messages( callable $e ) {
 				'settings_group'  => 'features',
 				'settings_parent' => 'cps_tab:testimonials',
 				'modes'           => array( 'both' ),
-				'label'           => 'Google review',
+				'label'           => __( 'Google review', 'mankai-crm' ),
 				'notes'           => 'Optional Google review URL shown on the session page. Never a reward.',
 			)
 		),
@@ -453,7 +453,7 @@ function mankai_admin_portal_settings_rail_rows_system( callable $e ) {
 				'workspace'      => 'global',
 				'treatment'      => 'settings',
 				'settings_group' => 'system',
-				'label'          => 'Import',
+				'label'          => __( 'Import', 'mankai-crm' ),
 			)
 		),
 		'cps_tab:data-management' => $e(
@@ -464,7 +464,7 @@ function mankai_admin_portal_settings_rail_rows_system( callable $e ) {
 				'treatment'       => 'settings',
 				'settings_group'  => 'system',
 				'settings_parent' => 'system-health',
-				'label'           => 'Data management',
+				'label'           => __( 'Data management', 'mankai-crm' ),
 				'notes'           => 'Moved off General: diagnostics banner plus the delete-all-data-on-uninstall danger zone. Same cps[show_diag_banner] / cps[wipe_on_uninstall] fields.',
 			)
 		),

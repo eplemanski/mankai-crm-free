@@ -31,7 +31,7 @@ function mankai_mobile_ajax_fragment() {
 		wp_send_json_error( array( 'message' => __( 'That link cannot be loaded here.', 'mankai-crm' ) ), 400 );
 	}
 
-	$prev_get = $_GET;
+	$prev_get = mankai_request_query_raw(); // The query as the readers see it: cleaned, slashed; put back below.
 	$_GET     = $query;
 
 	if ( function_exists( 'mankai_admin_portal_maybe_load_mobile_bootstrap' ) ) {
@@ -127,7 +127,7 @@ function mankai_mobile_ajax_staff_query_from_url( $url ) {
 	}
 
 	$path  = isset( $parts['path'] ) ? (string) $parts['path'] : '';
-	$apath = isset( $admin['path'] ) ? (string) $admin['path'] : '/wp-admin/admin.php';
+	$apath = isset( $admin['path'] ) ? (string) $admin['path'] : '';
 	if ( $path && false === strpos( $path, 'admin.php' ) && $path !== $apath ) {
 		return null;
 	}
@@ -141,7 +141,7 @@ function mankai_mobile_ajax_staff_query_from_url( $url ) {
 	}
 
 	$page = isset( $query['page'] ) ? sanitize_key( (string) $query['page'] ) : '';
-	if ( 'mankai' !== $page && 0 !== strpos( $page, 'cp-ledger-portal-' ) ) {
+	if ( 'mankai' !== $page && 0 !== strpos( $page, 'mankai-crm-menu-' ) ) {
 		return null;
 	}
 
@@ -160,8 +160,8 @@ function mankai_mobile_ajax_staff_query_from_url( $url ) {
 	if ( empty( $clean['page'] ) ) {
 		$clean['page'] = 'mankai';
 	}
-	if ( empty( $clean['route'] ) && 0 === strpos( $clean['page'], 'cp-ledger-portal-' ) ) {
-		$clean['route'] = substr( $clean['page'], strlen( 'cp-ledger-portal-' ) );
+	if ( empty( $clean['route'] ) && 0 === strpos( $clean['page'], 'mankai-crm-menu-' ) ) {
+		$clean['route'] = substr( $clean['page'], strlen( 'mankai-crm-menu-' ) );
 	}
 
 	return $clean;

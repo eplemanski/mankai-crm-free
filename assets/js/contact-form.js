@@ -1,6 +1,6 @@
 (function() {
   const form = document.getElementById("cp-contact-form");
-  const D = window.cpContactForm;
+  const D = window.mankaiContactForm;
   if (!form || !D) {
     return;
   }
@@ -213,7 +213,7 @@
     const req = form.querySelectorAll("[required]");
     for (let i = 0; req.length > i; i++) {
       if (!req[i].value.trim()) {
-        errEl.textContent = "Please fill in all required fields.";
+        errEl.textContent = D.i18n.required || "Please fill in all required fields.";
         errEl.style.display = "block";
         req[i].focus();
         return;
@@ -221,7 +221,7 @@
     }
     saveDraft();
     btn.disabled = true;
-    btn.textContent = "Sending...";
+    btn.textContent = D.i18n.sending || "Sending...";
     const fd = new FormData(form);
     send(fd, false).then(function(res) {
       if (res.network) {

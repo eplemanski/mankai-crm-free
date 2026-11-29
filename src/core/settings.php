@@ -528,9 +528,9 @@ function mankai_portal_maybe_run_upgrade() {
 		update_option( 'mankai_portal_cache_notice_pending', '1', false );
 	}
 
-	mankai_portal_upgrade_bust_caches();
+	mankai_portal_refresh_asset_caches();
 
-	mankai_portal_upgrade_migrate_stale_colors();
+	mankai_portal_migrate_stale_colors();
 
 	// Updates no longer send admins back through the setup wizard; clear the
 	// flag older versions set for that.
@@ -588,14 +588,14 @@ function mankai_portal_maybe_self_heal_build() {
 	}
 
 	/*
-	 * mankai_portal_upgrade_bust_caches() regenerates the asset cache key, flushes the
+	 * mankai_portal_refresh_asset_caches() regenerates the asset cache key, flushes the
 	 * object cache, deletes cp_portal_* transients, and deletes the leftover rewrite
 	 * marker (mankai_admin_portal_rules_flushed) so mankai_admin_portal_maybe_flush_rules()
 	 * at init:99 re-flushes leftover slug rules AFTER mankai_admin_portal_register_rewrite_rules()
 	 * at init:5 re-registers them. It self-guards to run once per request.
 	 */
-	if ( function_exists( 'mankai_portal_upgrade_bust_caches' ) ) {
-		mankai_portal_upgrade_bust_caches();
+	if ( function_exists( 'mankai_portal_refresh_asset_caches' ) ) {
+		mankai_portal_refresh_asset_caches();
 	} else {
 		// Minimal fallback if the helper is unavailable for any reason.
 		delete_option( 'mankai_admin_portal_rules_flushed' );
@@ -633,12 +633,12 @@ function mankai_portal_maybe_redirect_to_wizard() {
 	$page = mankai_request_get_key( 'page' );
 
 	$on_mankai = ( 'mankai' === $page );
-	$on_ledger = ( '' !== $page && 0 === strpos( $page, 'cp-ledger-portal' ) );
+	$on_ledger = ( '' !== $page && 0 === strpos( $page, 'mankai-crm-menu' ) );
 	if ( ! $on_mankai && ! $on_ledger ) {
 		return;
 	}
 
-	if ( 'cp-ledger-portal-portal-foundation' === $page || 'cp-ledger-portal-setup' === $page ) {
+	if ( 'mankai-crm-menu-portal-foundation' === $page || 'mankai-crm-menu-setup' === $page ) {
 		return;
 	}
 
@@ -648,7 +648,7 @@ function mankai_portal_maybe_redirect_to_wizard() {
 		return;
 	}
 
-	wp_safe_redirect( admin_url( 'admin.php?page=cp-ledger-portal-setup' ) );
+	wp_safe_redirect( admin_url( 'admin.php?page=mankai-crm-menu-setup' ) );
 	exit;
 }
 
@@ -657,7 +657,7 @@ function mankai_portal_maybe_redirect_to_wizard() {
  *
  * @return void Nothing is returned.
  */
-function mankai_portal_upgrade_bust_caches() {
+function mankai_portal_refresh_asset_caches() {
 	// Run at most once per request: both the version-string upgrade check and the
 	// build-stamp self-heal can call this on the same load. Cache-busting is
 	// idempotent, so the second call is a no-op (avoids a double object-cache flush
@@ -775,7 +775,7 @@ function mankai_portal_deploy_scan_roots() {
 	}
 
 	$roots = array();
-	foreach ( array( 'src', 'includes', 'assets', 'languages', 'portal-email-templates', 'vendor/freemius', 'vendor/dompdf' ) as $rel ) {
+	foreach ( array( 'src', 'includes', 'assets', 'languages', 'vendor/freemius', 'vendor/dompdf' ) as $rel ) {
 		$path = trailingslashit( MANKAI_PORTAL_DIR ) . $rel;
 		if ( is_dir( $path ) ) {
 			$roots[] = $path;
@@ -845,7 +845,7 @@ function mankai_portal_iter_runtime_files( array $exts ) {
  * on a live host - especially where opcache.validate_timestamps=0 (managed hosts,
  * tuned VPS). We invalidate only runtime plugin PHP with force=true, which
  * works regardless of validate_timestamps and leaves every other plugin/theme
- * untouched. A full opcache_reset() is used only as a last-resort fallback.
+ * untouched. The server's whole cache is never reset: when the host does not allow opcache_invalidate(), nothing is done.
  *
  * Data-safe: OPcache holds compiled PHP, never site content. Clearing it only
  * forces a recompile on the next request; nothing is lost. The refresh lands on
@@ -854,7 +854,7 @@ function mankai_portal_iter_runtime_files( array $exts ) {
  * @return int Number of files invalidated (0 when OPcache is unavailable/disabled).
  */
 function mankai_portal_bust_opcache() {
-	if ( ! function_exists( 'opcache_invalidate' ) && ! function_exists( 'opcache_reset' ) ) {
+	if ( ! function_exists( 'opcache_invalidate' ) ) {
 		return 0;
 	}
 
@@ -868,7 +868,7 @@ function mankai_portal_bust_opcache() {
 
 	$count = 0;
 
-	if ( function_exists( 'opcache_invalidate' ) && defined( 'MANKAI_PORTAL_DIR' ) && is_dir( MANKAI_PORTAL_DIR ) ) {
+	if ( defined( 'MANKAI_PORTAL_DIR' ) && is_dir( MANKAI_PORTAL_DIR ) ) {
 		try {
 			foreach ( mankai_portal_iter_runtime_files( array( 'php' ) ) as $file ) {
 				if ( @opcache_invalidate( (string) $file, true ) ) {
@@ -877,13 +877,6 @@ function mankai_portal_bust_opcache() {
 			}
 		} catch ( \Throwable $e ) {
 			$count = 0;
-		}
-	}
-
-	// Fallback: could not target individual files - reset the whole cache.
-	if ( 0 === $count && function_exists( 'opcache_reset' ) ) {
-		if ( @opcache_reset() ) {
-			$count = 1;
 		}
 	}
 
@@ -968,8 +961,8 @@ function mankai_portal_maybe_deep_detect_deploy() {
 		return; // No file changes.
 	}
 
-	if ( function_exists( 'mankai_portal_upgrade_bust_caches' ) ) {
-		mankai_portal_upgrade_bust_caches();
+	if ( function_exists( 'mankai_portal_refresh_asset_caches' ) ) {
+		mankai_portal_refresh_asset_caches();
 	}
 	set_transient( 'mankai_portal_just_upgraded', 10, 600 );
 
@@ -1039,8 +1032,8 @@ function mankai_portal_handle_force_refresh() {
 	delete_option( 'mankai_portal_deep_build_sig' );
 	delete_option( 'mankai_portal_deep_scan_next' );
 
-	if ( function_exists( 'mankai_portal_upgrade_bust_caches' ) ) {
-		mankai_portal_upgrade_bust_caches(); // Includes mankai_portal_bust_opcache().
+	if ( function_exists( 'mankai_portal_refresh_asset_caches' ) ) {
+		mankai_portal_refresh_asset_caches(); // Includes mankai_portal_bust_opcache().
 	} elseif ( function_exists( 'mankai_portal_bust_opcache' ) ) {
 		mankai_portal_bust_opcache();
 	}
@@ -1049,13 +1042,13 @@ function mankai_portal_handle_force_refresh() {
 	if ( ! $redirect ) {
 		$redirect = function_exists( 'mankai_admin_portal_url' )
 			? mankai_admin_portal_url( 'system-health' )
-			: admin_url( 'admin.php?page=cp-ledger-portal-setup' );
+			: admin_url( 'admin.php?page=mankai-crm-menu-setup' );
 	}
 	$redirect = add_query_arg( 'cp_cache', 'flushed', remove_query_arg( 'cp_cache', $redirect ) );
 	wp_safe_redirect( $redirect );
 	exit;
 }
 
-// mankai_portal_upgrade_migrate_stale_colors() and mankai_portal_is_known_old_color(): core/settings-color-migration.php.
+// mankai_portal_migrate_stale_colors() and mankai_portal_is_known_old_color(): core/settings-color-migration.php.
 
 // The post-update cache notice and its Dismiss: core/post-update-cache-notice.php.

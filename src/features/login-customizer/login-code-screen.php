@@ -1,6 +1,6 @@
 <?php
 /**
- * The sign-in code screens (wp-login.php?action=cp-code) and the "Email me a sign-in code" button under
+ * The sign-in code screens (wp-login.php?action=mankai-code) and the "Email me a sign-in code" button under
  * the password form.
  *
  * Two steps: the email address, then the six-digit code. The email's link opens the second step with
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-add_action( 'login_form_cp-code', 'mankai_portal_login_code_screen' );
+add_action( 'login_form_mankai-code', 'mankai_portal_login_code_screen' );
 /**
  * The sign-in code screen: act on what was posted, then show the step it leads to.
  *
@@ -205,7 +205,7 @@ function mankai_portal_login_code_hidden_fields( $redirect ) {
  * @return void
  */
 function mankai_portal_login_code_form( array $view ) {
-	$action = site_url( 'wp-login.php?action=cp-code', 'login_post' );
+	$action = site_url( 'wp-login.php?action=mankai-code', 'login_post' );
 	echo '<form name="cp-codeform" id="cp-codeform" action="' . esc_url( $action ) . '" method="post">';
 	if ( 'email' === $view['step'] ) {
 		echo '<p><label for="cp-code-email">' . esc_html__( 'Email address', 'mankai-crm' ) . '</label>';
@@ -235,7 +235,7 @@ function mankai_portal_login_code_form( array $view ) {
 	echo '</form>';
 	echo '<p id="nav"><button type="submit" form="cp-code-resend" class="cp-code-resend">' . esc_html__( 'Send a new code', 'mankai-crm' ) . '</button>';
 	echo esc_html( (string) ( $GLOBALS['login_link_separator'] ?? ' | ' ) );
-	echo '<a href="' . esc_url( add_query_arg( 'action', 'cp-code', wp_login_url( $view['redirect'] ) ) ) . '">' . esc_html__( 'Use a different email', 'mankai-crm' ) . '</a></p>';
+	echo '<a href="' . esc_url( add_query_arg( 'action', 'mankai-code', wp_login_url( $view['redirect'] ) ) ) . '">' . esc_html__( 'Use a different email', 'mankai-crm' ) . '</a></p>';
 }
 
 /**
@@ -295,7 +295,7 @@ function mankai_portal_login_code_offer( $html ) {
 		return $html;
 	}
 	$redirect = isset( $_REQUEST['redirect_to'] ) ? esc_url_raw( wp_unslash( (string) $_REQUEST['redirect_to'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-	$url      = add_query_arg( 'action', 'cp-code', wp_login_url( $redirect ) );
+	$url      = add_query_arg( 'action', 'mankai-code', wp_login_url( $redirect ) );
 	$cfg      = mankai_portal_login_get_settings();
 	if ( empty( $cfg['enabled'] ) ) {
 		return '<a class="cp-code-offer" href="' . esc_url( $url ) . '">' . esc_html__( 'Email me a sign-in code', 'mankai-crm' ) . '</a>' . esc_html( (string) ( $GLOBALS['login_link_separator'] ?? ' | ' ) ) . $html;

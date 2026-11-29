@@ -97,7 +97,11 @@ export function createView( ctx, hooks ) {
 	const drawSurface = ( list ) => {
 		const has = list.ok && list.data.length > 0;
 		if ( has ) {
-			const headKey = keyOf( [ list.meta.type, list.meta.sort ] );
+			const headKey = keyOf( [
+				list.meta.type,
+				list.meta.tags,
+				list.meta.sort,
+			] );
 			if ( headKey !== keys.head ) {
 				replaceKids( thead, headRow( ctx, list.meta ) );
 				keys.head = headKey;

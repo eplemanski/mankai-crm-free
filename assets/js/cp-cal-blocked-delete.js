@@ -1,8 +1,8 @@
 (function() {
-  if (window.cpCalBlockedDeleteReady) {
+  if (window.mankaiCalBlockedDeleteReady) {
     return;
   }
-  window.cpCalBlockedDeleteReady = true;
+  window.mankaiCalBlockedDeleteReady = true;
   function toast(variant, title, message) {
     if (window.mankaiPortalToast && window.mankaiPortalToast.show) {
       window.mankaiPortalToast.show({ variant, title, message });
@@ -31,9 +31,9 @@
         );
         return;
       }
-      window.cpCalAfterBlockedDelete();
-      if (resp.data && resp.data.undo && window.cpUndo) {
-        window.cpUndo.offer(resp.data.undo);
+      window.mankaiCalAfterBlockedDelete();
+      if (resp.data && resp.data.undo && window.mankaiUndo) {
+        window.mankaiUndo.offer(resp.data.undo);
       } else {
         toast(
           "destructive",
@@ -49,8 +49,8 @@
       );
     });
   }
-  window.cpCalDeleteBlocked = function(id) {
-    const cfg = window.cpCalPage || {};
+  window.mankaiCalDeleteBlocked = function(id) {
+    const cfg = window.mankaiCalPage || {};
     if (cfg.UNDO) {
       send(id, cfg);
       return;

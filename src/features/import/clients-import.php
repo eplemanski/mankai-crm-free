@@ -77,7 +77,7 @@ function mankai_import_migration_email_default_cfg() {
  * guaranteed to render.
  *
  * @param int $user_id WP user ID.
- * @return bool True if mail handed off to wp_mail.
+ * @return bool True if mankai_mail() handed the mail to wp_mail().
  */
 function mankai_import_send_migration_email( $user_id ) {
 	$user = get_user_by( 'id', (int) $user_id );
@@ -115,7 +115,7 @@ function mankai_import_send_migration_email( $user_id ) {
 	$cfg = array_merge( mankai_import_migration_email_default_cfg(), $cfg );
 
 	$first   = get_user_meta( $user_id, 'first_name', true );
-	$name    = $first ?: ( $user->display_name ?: $user->user_email );
+	$name    = $first ? $first : ( $user->display_name ? $user->display_name : $user->user_email );
 	$support = '';
 	if ( ! empty( $global['support_email'] ) ) {
 		$support = sanitize_email( (string) $global['support_email'] );
@@ -160,12 +160,17 @@ function mankai_import_send_migration_email( $user_id ) {
 			$headers[] = 'Reply-To: ' . sanitize_email( $sender['reply_to'] );
 		}
 	}
-	if ( function_exists( 'mankai_portal_wp_email_events_log_header' ) ) {
-		// Sent by wp_mail(), not mankai_mail(): this header puts it in the delivery log (subject and masked recipient only).
-		$headers[] = mankai_portal_wp_email_events_log_header( 'client_migration_notice' );
-	}
 
-	return (bool) wp_mail( $user->user_email, $subject, $body, $headers );
+	return (bool) mankai_mail(
+		$user->user_email,
+		$subject,
+		$body,
+		array(
+			'event_key' => 'client_migration_notice',
+			'headers'   => $headers,
+			'retry'     => false,
+		)
+	);
 }
 
 /*
@@ -265,7 +270,7 @@ function mankai_import_ajax_preview() {
 		wp_send_json_error( array( 'message' => __( 'You do not have permission to import.', 'mankai-crm' ) ), 403 );
 	}
 
-	$text = isset( $_POST['csv_text'] ) ? (string) wp_unslash( $_POST['csv_text'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- CSV text: parsed into cells, and every cell is sanitised where the import uses it.
+	$text = isset( $_POST['csv_text'] ) ? sanitize_textarea_field( wp_unslash( $_POST['csv_text'] ) ) : ''; // CSV text: cleaned as plain text, parsed into cells, and every cell is sanitised again where the import uses it.
 	$out  = mankai_import_preview( $text );
 	if ( is_wp_error( $out ) ) {
 		wp_send_json_error( array( 'message' => $out->get_error_message() ) );
@@ -352,7 +357,7 @@ function mankai_import_ajax_run() {
 	$token       = isset( $_POST['token'] ) ? sanitize_text_field( wp_unslash( $_POST['token'] ) ) : '';
 	$email_mode  = isset( $_POST['email_mode'] ) ? sanitize_key( wp_unslash( $_POST['email_mode'] ) ) : 'none';
 	$offset      = isset( $_POST['offset'] ) ? absint( $_POST['offset'] ) : 0;
-	$mapping_raw = isset( $_POST['mapping'] ) ? (string) wp_unslash( $_POST['mapping'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON of column index => field; fields go through sanitize_key() and indices through (int) in mankai_import_run_chunk().
+	$mapping_raw = isset( $_POST['mapping'] ) ? sanitize_text_field( wp_unslash( $_POST['mapping'] ) ) : '';
 	$out         = mankai_import_run_chunk( $token, $mapping_raw, $email_mode, $offset );
 	if ( is_wp_error( $out ) ) {
 		wp_send_json_error( array( 'message' => $out->get_error_message() ) );
@@ -416,7 +421,15 @@ function mankai_import_row( array $row, array $col, $email_mode ) {
 		return 'skipped_existing';
 	}
 
-	$uid = mankai_portal_create_new_client_user( $email, $first, $last, array( 'send_notification' => ( 'normal' === $email_mode ) ) );
+	$uid = mankai_portal_create_new_client_user(
+		$email,
+		$first,
+		$last,
+		array(
+			'send_notification' => ( 'normal' === $email_mode ),
+			'source'            => 'import',
+		)
+	);
 	if ( is_wp_error( $uid ) ) {
 		return 'exists' === $uid->get_error_code() ? 'skipped_existing' : 'failed';
 	}
@@ -449,7 +462,7 @@ function mankai_import_run_chunk( $token, $mapping_raw, $email_mode, $offset ) {
 	$email_mode = in_array( $email_mode, array( 'none', 'normal', 'migration' ), true ) ? $email_mode : 'none';
 	$offset     = max( 0, (int) $offset );
 
-	$mapping = json_decode( (string) $mapping_raw, true );
+	$mapping = mankai_request_sanitize_decoded( json_decode( (string) $mapping_raw, true ) ); // Field names and column numbers; each is checked again by mankai_import_mapped_columns().
 	if ( ! is_array( $mapping ) ) {
 		return new WP_Error( 'mapping', __( 'Column mapping was missing or invalid.', 'mankai-crm' ) );
 	}
@@ -557,7 +570,7 @@ function mankai_import_render_clients_tab() {
 		'mankai-clients-import',
 		'assets/js/clients-import.js',
 		array(
-			'cpClientsImport' => array(
+			'mankaiClientsImport' => array(
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'nonce'   => wp_create_nonce( 'mankai_import_clients' ),
 				'chunk'   => MANKAI_IMPORT_CHUNK_SIZE,

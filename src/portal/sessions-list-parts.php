@@ -166,7 +166,7 @@ function mankai_portal_sess_list_bucketed_rows( $user_id ) {
 function mankai_portal_sess_list_render_legend( $upcoming, $progress, $past ) {
 	$filters = array(
 		'all'      => __( 'All', 'mankai-crm' ),
-		'upcoming' => __( 'Upcoming', 'mankai-crm' ),
+		'upcoming' => _x( 'Upcoming', 'sessions still ahead', 'mankai-crm' ),
 		'progress' => __( 'In progress', 'mankai-crm' ),
 		'past'     => __( 'Past', 'mankai-crm' ),
 	);

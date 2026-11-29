@@ -113,7 +113,9 @@ function mankai_cal_maybe_create_tables() {
 		KEY is_recurring (is_recurring)
 	) {$charset};";
 
-	require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+	if ( ! function_exists( 'dbDelta' ) ) {
+		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+	}
 	dbDelta( $sql1 );
 	dbDelta( $sql2 );
 
@@ -1832,7 +1834,7 @@ function mankai_cal_get_lead_events( $start_date, $end_date ) {
 		);
 		$status_label       = $lead_status_labels[ $status ] ?? ucfirst( $status );
 		$modified_ts        = get_post_modified_time( 'U', true, $post );
-		$last_activity      = $modified_ts ? date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $modified_ts ) : '';
+		$last_activity      = $modified_ts ? mankai_portal_client_date_wall( 'long', $modified_ts ) . ' ' . mankai_portal_client_date_wall( 'time', $modified_ts ) : '';
 
 		$appt_status_raw   = sanitize_key( (string) get_post_meta( $lid, 'mankai_appointment_status', true ) );
 		$appt_status_raw   = $appt_status_raw ?: 'scheduled';
@@ -1974,7 +1976,7 @@ function mankai_cal_blocked_row_to_event( array $b, $date = '' ) {
 	return array(
 		'id'             => (int) ( $b['id'] ?? 0 ),
 		'type'           => 'blocked',
-		'title'          => ( $b['title'] ?? '' ) ?: 'Blocked',
+		'title'          => ! empty( $b['title'] ) ? mankai_i18n_stock_text( $b['title'], static fn() => __( 'Blocked', 'mankai-crm' ) ) : __( 'Blocked', 'mankai-crm' ),
 		'date'           => '' !== $date ? $date : (string) ( $b['start_date'] ?? '' ),
 		'end_date'       => '' !== $date ? $date : (string) ( $b['end_date'] ?? '' ),
 		'start_time'     => (string) ( $b['start_time'] ?? '' ),
@@ -2477,8 +2479,8 @@ function mankai_cal_build_ics_calendar( array $events, $calendar_name = '', $con
 			$description = '';
 		} else {
 			$sum       = 'session' === $t
-				? ( ! empty( $ev['client_name'] ) ? (string) $ev['client_name'] : (string) ( $ev['title'] ?? 'Session' ) )
-				: (string) ( $ev['title'] ?? 'Appointment' );
+				? ( ! empty( $ev['client_name'] ) ? (string) $ev['client_name'] : (string) ( $ev['title'] ?? __( 'Session', 'mankai-crm' ) ) )
+				: (string) ( $ev['title'] ?? __( 'Appointment', 'mankai-crm' ) );
 			$desc_bits = array();
 			if ( ! empty( $ev['session_type_label'] ) ) {
 				$desc_bits[] = (string) $ev['session_type_label'];
@@ -2587,7 +2589,7 @@ function mankai_cal_handle_admin_ics_download() {
 	header( 'Content-Type: text/calendar; charset=utf-8' );
 	header( 'Content-Disposition: attachment; filename="' . $fname . '"' );
 	header( 'Cache-Control: no-store' );
-	echo $body; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	echo $body; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- an .ics calendar file sent as text/calendar, not HTML: each text field is escaped for iCalendar in mankai_cal_build_ics_calendar().
 	exit;
 }
 
@@ -2612,7 +2614,7 @@ function mankai_cal_handle_regenerate_ics_token() {
 	wp_safe_redirect(
 		add_query_arg(
 			array(
-				'page'             => 'cp-ledger-portal-portal-foundation',
+				'page'             => 'mankai-crm-menu-portal-foundation',
 				'cp_pf_tab'        => 'calendar',
 				'cp_cal_ics_regen' => '1',
 			),
@@ -2635,7 +2637,7 @@ function mankai_cal_ajax_ics_feed() {
 	$good  = (string) get_option( 'mankai_cal_ics_subscribe_token', '' );
 	if ( '' === $good || ! hash_equals( $good, $token ) ) {
 		status_header( 403 );
-		echo 'Forbidden';
+		echo esc_html__( 'Forbidden', 'mankai-crm' );
 		exit;
 	}
 
@@ -2648,7 +2650,7 @@ function mankai_cal_ajax_ics_feed() {
 		if ( $hits >= $max ) {
 			status_header( 429 );
 			header( 'Content-Type: text/plain; charset=utf-8' );
-			echo 'Too many requests';
+			echo esc_html__( 'Too many requests', 'mankai-crm' );
 			exit;
 		}
 		set_transient( $key, $hits + 1, $window );
@@ -2675,7 +2677,7 @@ function mankai_cal_ajax_ics_feed() {
 		header( 'Cache-Control: private, no-store, max-age=0' );
 	}
 	header( 'Content-Type: text/calendar; charset=utf-8' );
-	echo $body; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	echo $body; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- an .ics calendar file sent as text/calendar, not HTML: each text field is escaped for iCalendar where the file is built.
 	exit;
 }
 
@@ -3005,7 +3007,7 @@ function mankai_cal_slideout_contract_html( $session_id, $session_type ) {
 	}
 	if ( '' !== $when ) {
 		$ts     = strtotime( $when );
-		$disp   = $ts ? date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $ts ) : $when;
+		$disp   = $ts ? mankai_portal_client_date_wall( 'long', $ts ) . ' ' . mankai_portal_client_date_wall( 'time', $ts ) : $when;
 		$rows[] = array(
 			'label' => __( 'Signed at', 'mankai-crm' ),
 			'value' => $disp,
@@ -3062,7 +3064,7 @@ function mankai_cal_slideout_payment_rows( $session_id, $currency = '' ) {
 		$pmeth   = sanitize_text_field( (string) get_post_meta( $pid, 'mankai_payment_method', true ) );
 		// Audit B2-09: redact any gift-card code before this reaches a surface.
 		$pnote = mankai_gc_redact_codes_in_text( wp_strip_all_tags( (string) get_post_meta( $pid, 'mankai_payment_note', true ) ) );
-		$dfmt  = $pdate ? date_i18n( get_option( 'date_format' ), strtotime( $pdate ) ) : date_i18n( get_option( 'date_format' ), strtotime( $pay->post_date ) );
+		$dfmt  = $pdate ? mankai_portal_client_date_wall( 'long', strtotime( $pdate ) ) : mankai_portal_client_date_wall( 'long', strtotime( $pay->post_date ) );
 		$out[] = array(
 			'date'        => $dfmt,
 			'amount'      => $pamt,
@@ -3468,7 +3470,7 @@ function mankai_cal_slideout_lead_balance_html( $lead_id ) {
 			),
 			array(
 				'label' => __( 'Status', 'mankai-crm' ),
-				'value' => $status ? ucfirst( $status ) : '-',
+				'value' => $status ? ( function_exists( 'mankai_portal_admin_finance_pr_payment_status_label' ) ? mankai_portal_admin_finance_pr_payment_status_label( $status ) : ucfirst( $status ) ) : '-',
 			),
 		)
 	);
@@ -3520,9 +3522,6 @@ function mankai_cal_build_lead_slideout_payload( $lead_id ) {
  */
 function mankai_cal_ajax_require_nonce_json() {
 	if ( ! check_ajax_referer( 'mankai_cal_nonce', 'nonce', false ) ) {
-		if ( function_exists( 'ob_get_level' ) && ob_get_level() > 0 ) {
-			ob_end_clean();
-		}
 		wp_send_json_error(
 			array(
 				'message' => __( 'Security check failed. Please reload the page.', 'mankai-crm' ),
@@ -3583,81 +3582,74 @@ add_action( 'wp_ajax_mankai_cal_get_events', 'mankai_cal_ajax_get_events' );
  * @return void
  */
 function mankai_cal_ajax_get_events() {
-	// Capture any notices/warnings from this request so the response body is valid JSON only (fixes "invalid JSON" in fetch).
-	if ( function_exists( 'ob_get_level' ) && ob_get_level() < 50 ) {
-		ob_start();
-	}
 	mankai_cal_ajax_require_nonce_json();
-	if ( ! current_user_can( 'manage_options' ) ) {
-		if ( ob_get_level() ) {
-			ob_end_clean();
-		}
-		wp_send_json_error(
-			array(
-				'message' => __( 'You do not have permission to load the calendar.', 'mankai-crm' ),
-			),
-			403
-		);
-	}
-	mankai_cal_maybe_create_tables();
-	// wp_date()/current_time(), not date() — date() runs in the server's
-	// timezone (WordPress forces PHP's default to UTC), so near a month
-	// boundary at night the default visible month would be wrong.
-	$start             = sanitize_text_field( wp_unslash( $_REQUEST['start'] ?? wp_date( 'Y-m-01' ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- the nonce (mankai_cal_ajax_require_nonce_json(), first check in this function) and manage_options are verified before this line; the value is a date range for reading events.
-	$end               = sanitize_text_field( wp_unslash( $_REQUEST['end'] ?? wp_date( 'Y-m-t' ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- the nonce (mankai_cal_ajax_require_nonce_json(), first check in this function) and manage_options are verified before this line; the value is a date range for reading events.
-	$ics_dl            = wp_nonce_url(
-		add_query_arg(
-			array(
-				'action' => 'mankai_cal_ics_download',
-				'start'  => $start,
-				'end'    => $end,
-			),
-			admin_url( 'admin-post.php' )
-		),
-		'mankai_cal_ics',
-		'cp_cal_ics_nonce'
-	);
-	$pdf_dl            = function_exists( 'mankai_cal_pdf_download_url' ) ? mankai_cal_pdf_download_url( $start, $end ) : '';
-	$events_payload    = array();
-	$availability      = array();
-	$blocked_rows      = array();
-	$sun_coords        = null;
-	$session_types_out = array();
-	try {
-		$events_payload    = mankai_cal_get_all_events( $start, $end );
-		$availability      = mankai_cal_get_availability();
-		$blocked_rows      = mankai_cal_get_blocked_times( $start, $end );
-		$sun_coords        = mankai_cal_get_sun_coordinates();
-		$session_types_out = mankai_cal_ajax_session_types_payload();
-	} catch ( Throwable $e ) {
-		if ( ob_get_level() ) {
-			ob_end_clean();
-		}
-		wp_send_json_error(
-			array(
-				'message' => __( 'Calendar could not load events. Check the PHP error log or contact support.', 'mankai-crm' ),
-			),
-			500
-		);
-	}
+	// The work runs in its own output buffer, closed before the JSON is sent, so notices never reach fetch().json().
+	mankai_ajax_send_buffered(
+		static function () {
+			if ( ! current_user_can( 'manage_options' ) ) {
+				return mankai_ajax_answer( false, array( 'message' => __( 'You do not have permission to load the calendar.', 'mankai-crm' ) ), 403 );
+			}
+			mankai_cal_maybe_create_tables();
+			// wp_date()/current_time(), not date() — date() runs in the server's
+			// timezone (WordPress forces PHP's default to UTC), so near a month
+			// boundary at night the default visible month would be wrong.
+			$start             = sanitize_text_field( wp_unslash( $_REQUEST['start'] ?? wp_date( 'Y-m-01' ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- the nonce (mankai_cal_ajax_require_nonce_json(), first check in this function) and manage_options are verified before this line; the value is a date range for reading events.
+			$end               = sanitize_text_field( wp_unslash( $_REQUEST['end'] ?? wp_date( 'Y-m-t' ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- the nonce (mankai_cal_ajax_require_nonce_json(), first check in this function) and manage_options are verified before this line; the value is a date range for reading events.
+			$ics_dl            = wp_nonce_url(
+				add_query_arg(
+					array(
+						'action' => 'mankai_cal_ics_download',
+						'start'  => $start,
+						'end'    => $end,
+					),
+					admin_url( 'admin-post.php' )
+				),
+				'mankai_cal_ics',
+				'cp_cal_ics_nonce'
+			);
+			$pdf_dl            = function_exists( 'mankai_cal_pdf_download_url' ) ? mankai_cal_pdf_download_url( $start, $end ) : '';
+			$events_payload    = array();
+			$availability      = array();
+			$blocked_rows      = array();
+			$sun_coords        = null;
+			$session_types_out = array();
+			try {
+				$events_payload    = mankai_cal_get_all_events( $start, $end );
+				$availability      = mankai_cal_get_availability();
+				$blocked_rows      = mankai_cal_get_blocked_times( $start, $end );
+				$sun_coords        = mankai_cal_get_sun_coordinates();
+				$session_types_out = mankai_cal_ajax_session_types_payload();
+			} catch ( Throwable $e ) {
+				return mankai_ajax_answer( false, array( 'message' => __( 'Calendar could not load events. Check the PHP error log or contact support.', 'mankai-crm' ) ), 500 );
+			}
 
-	$payload = array(
-		'events'           => $events_payload,
-		'availability'     => $availability,
-		'blocked'          => $blocked_rows,
-		'sun'              => $sun_coords,
-		'ics_download_url' => $ics_dl,
-		'pdf_download_url' => $pdf_dl,
-		'session_types'    => $session_types_out,
-		'_cal_build'       => array(
-			'events_n' => count( $events_payload ),
-			'mode'     => 'photographer',
-			'range'    => array( $start, $end ),
-			'is_ssl'   => is_ssl(),
-		),
+			$payload = array(
+				'events'           => $events_payload,
+				'availability'     => $availability,
+				'blocked'          => $blocked_rows,
+				'sun'              => $sun_coords,
+				'ics_download_url' => $ics_dl,
+				'pdf_download_url' => $pdf_dl,
+				'session_types'    => $session_types_out,
+				'_cal_build'       => array(
+					'events_n' => count( $events_payload ),
+					'mode'     => 'photographer',
+					'range'    => array( $start, $end ),
+					'is_ssl'   => is_ssl(),
+				),
+			);
+			return mankai_ajax_answer( true, mankai_cal_json_safe_payload( $payload ) );
+		}
 	);
+}
 
-	// Replace invalid UTF-8 in strings so wp_send_json never outputs broken JSON (old DB rows, pasted titles).
+/**
+ * Replace invalid UTF-8 in a payload's strings so wp_send_json() never outputs broken JSON (old DB rows, pasted titles).
+ *
+ * @param array<string,mixed> $payload The answer's data.
+ * @return array<string,mixed>
+ */
+function mankai_cal_json_safe_payload( array $payload ) {
 	if ( function_exists( 'wp_json_encode' ) && defined( 'JSON_INVALID_UTF8_SUBSTITUTE' ) ) {
 		$encoded = wp_json_encode( $payload, JSON_INVALID_UTF8_SUBSTITUTE );
 		if ( false !== $encoded ) {
@@ -3667,11 +3659,7 @@ function mankai_cal_ajax_get_events() {
 			}
 		}
 	}
-
-	if ( ob_get_level() ) {
-		ob_end_clean();
-	}
-	wp_send_json_success( $payload );
+	return $payload;
 }
 
 add_action( 'wp_ajax_mankai_cal_golden_hour', 'mankai_cal_ajax_golden_hour' );
@@ -3690,7 +3678,7 @@ function mankai_cal_golden_hour_data_for_date( $date ) {
 	$date_label = $date;
 	try {
 		$dt         = new DateTimeImmutable( $date . ' 12:00:00', wp_timezone() );
-		$date_label = wp_date( get_option( 'date_format' ), $dt->getTimestamp() );
+		$date_label = mankai_portal_client_date( 'long', $dt->getTimestamp() );
 	} catch ( Exception $e ) {
 		$date_label = $date;
 	}
@@ -3738,51 +3726,25 @@ function mankai_cal_golden_hour_data_for_date( $date ) {
  * Golden hour / sun times for a date at studio/home coordinates (photography mode calendar).
  */
 function mankai_cal_ajax_golden_hour() {
-	if ( function_exists( 'ob_get_level' ) && ob_get_level() < 50 ) {
-		ob_start();
-	}
 	mankai_cal_ajax_require_nonce_json();
-	if ( ! current_user_can( 'manage_options' ) ) {
-		if ( ob_get_level() ) {
-			ob_end_clean();
+	// The work runs in its own output buffer, closed before the JSON is sent.
+	mankai_ajax_send_buffered(
+		static function () {
+			if ( ! current_user_can( 'manage_options' ) ) {
+				return mankai_ajax_answer( false, array( 'message' => __( 'You do not have permission.', 'mankai-crm' ) ), 403 );
+			}
+			if ( ! function_exists( 'mankai_portal_module_enabled' ) || ! mankai_portal_module_enabled( 'sessions' ) ) {
+				return mankai_ajax_answer( false, array( 'message' => __( 'Golden hour is only available when Sessions is on.', 'mankai-crm' ) ), 400 );
+			}
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- the nonce is verified by mankai_cal_ajax_require_nonce_json() earlier in this function.
+			$date = sanitize_text_field( wp_unslash( $_POST['date'] ?? '' ) );
+			$data = mankai_cal_golden_hour_data_for_date( $date );
+			if ( is_wp_error( $data ) ) {
+				return mankai_ajax_answer( false, array( 'message' => $data->get_error_message() ), 'invalid_date' === $data->get_error_code() ? 400 : 500 );
+			}
+			return mankai_ajax_answer( true, $data );
 		}
-		wp_send_json_error(
-			array(
-				'message' => __( 'You do not have permission.', 'mankai-crm' ),
-			),
-			403
-		);
-	}
-	if ( ! function_exists( 'mankai_portal_module_enabled' ) || ! mankai_portal_module_enabled( 'sessions' ) ) {
-		if ( ob_get_level() ) {
-			ob_end_clean();
-		}
-		wp_send_json_error(
-			array(
-				'message' => __( 'Golden hour is only available when Sessions is on.', 'mankai-crm' ),
-			),
-			400
-		);
-	}
-	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- the nonce is verified by mankai_cal_ajax_require_nonce_json() earlier in this function.
-	$date = sanitize_text_field( wp_unslash( $_POST['date'] ?? '' ) );
-	$data = mankai_cal_golden_hour_data_for_date( $date );
-	if ( is_wp_error( $data ) ) {
-		if ( ob_get_level() ) {
-			ob_end_clean();
-		}
-		$err_code = ( 'invalid_date' === $data->get_error_code() ) ? 400 : 500;
-		wp_send_json_error(
-			array(
-				'message' => $data->get_error_message(),
-			),
-			$err_code
-		);
-	}
-	if ( ob_get_level() ) {
-		ob_end_clean();
-	}
-	wp_send_json_success( $data );
+	);
 }
 
 /**
@@ -3873,7 +3835,7 @@ function mankai_cal_ajax_quick_session() {
 		if ( '' === trim( $first ) && '' === trim( $last ) ) {
 			$first = sanitize_text_field( (string) get_user_meta( $pick_uid, 'first_name', true ) );
 			$last  = sanitize_text_field( (string) get_user_meta( $pick_uid, 'last_name', true ) );
-			if ( '' === trim( $first . ' ' . $last ) ) {
+			if ( '' === mankai_i18n_full_name( $first, $last ) ) {
 				$dn = trim( (string) $user->display_name );
 				if ( '' !== $dn ) {
 					$parts = preg_split( '/\s+/', $dn, 2 );
@@ -3910,7 +3872,7 @@ function mankai_cal_ajax_quick_session() {
 		wp_send_json_error( array( 'message' => __( 'Choose today or a future date.', 'mankai-crm' ) ) );
 	}
 
-	$full_name = trim( $first . ' ' . $last );
+	$full_name = mankai_i18n_full_name( $first, $last );
 	if ( '' === $full_name && function_exists( 'mankai_comm_guess_lead_name_from_email' ) ) {
 		$full_name = mankai_comm_guess_lead_name_from_email( $email );
 	}
@@ -4060,7 +4022,7 @@ function mankai_cal_ajax_quick_lead() {
 		if ( '' === trim( $first ) && '' === trim( $last ) ) {
 			$first = sanitize_text_field( (string) get_user_meta( $pick_uid, 'first_name', true ) );
 			$last  = sanitize_text_field( (string) get_user_meta( $pick_uid, 'last_name', true ) );
-			if ( '' === trim( $first . ' ' . $last ) ) {
+			if ( '' === mankai_i18n_full_name( $first, $last ) ) {
 				$dn = trim( (string) $user->display_name );
 				if ( '' !== $dn ) {
 					$parts = preg_split( '/\s+/', $dn, 2 );
@@ -4093,7 +4055,7 @@ function mankai_cal_ajax_quick_lead() {
 		}
 	}
 
-	$full_name = trim( $first . ' ' . $last );
+	$full_name = mankai_i18n_full_name( $first, $last );
 	if ( '' === $full_name && function_exists( 'mankai_comm_guess_lead_name_from_email' ) ) {
 		$full_name = mankai_comm_guess_lead_name_from_email( $email );
 	}
@@ -4352,7 +4314,7 @@ function mankai_cal_handle_save_calendar_settings() {
 
 	if ( $has_home_panel ) {
 		mankai_cal_save_location_switches();
-		mankai_cal_save_home_location( wp_unslash( $_POST ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each value is sanitized in mankai_cal_save_home_location(); the nonce is verified above.
+		mankai_cal_save_home_location( mankai_request_post_all() );
 	}
 
 	$return = isset( $_POST['cp_cal_return_url'] ) ? esc_url_raw( wp_unslash( $_POST['cp_cal_return_url'] ) ) : '';
@@ -4371,91 +4333,45 @@ add_action( 'wp_ajax_mankai_cal_save_availability', 'mankai_cal_ajax_save_availa
  * @return void
  */
 function mankai_cal_ajax_save_availability() {
-	if ( function_exists( 'ob_get_level' ) && ob_get_level() < 50 ) {
-		ob_start();
-	}
 	mankai_cal_ajax_require_nonce_json();
-	if ( ! current_user_can( 'manage_options' ) ) {
-		if ( ob_get_level() ) {
-			ob_end_clean();
-		}
-		wp_send_json_error(
-			array(
-				'message' => __( 'You do not have permission to save availability.', 'mankai-crm' ),
-			),
-			403
-		);
-	}
-	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- the nonce is verified by mankai_cal_ajax_require_nonce_json() earlier in this function.
-	if ( ! isset( $_POST['days'] ) ) {
-		if ( ob_get_level() ) {
-			ob_end_clean();
-		}
-		wp_send_json_error(
-			array(
-				'message' => __( 'Missing availability information. Please reload the page and try again.', 'mankai-crm' ),
-			),
-			400
-		);
-	}
-	$raw_days = wp_unslash( $_POST['days'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- JSON, decoded below; mankai_cal_save_availability() whitelists each day_of_week, normalizes each time to HH:MM and absint()s is_available; the nonce is verified by mankai_cal_ajax_require_nonce_json() earlier in this function
-	if ( is_array( $raw_days ) ) {
-		$raw_days = wp_json_encode( $raw_days );
-	}
-	if ( ! is_string( $raw_days ) || '' === $raw_days ) {
-		if ( ob_get_level() ) {
-			ob_end_clean();
-		}
-		wp_send_json_error(
-			array(
-				'message' => __( 'Missing availability information. Please reload the page and try again.', 'mankai-crm' ),
-			),
-			400
-		);
-	}
-	$days = json_decode( $raw_days, true );
-	// Do not use json_last_error() alone: other code may leave a stale JSON error in the same request.
-	if ( ! is_array( $days ) ) {
-		if ( ob_get_level() ) {
-			ob_end_clean();
-		}
-		wp_send_json_error(
-			array(
-				'message' => __( 'Invalid availability information.', 'mankai-crm' ),
-			),
-			400
-		);
-	}
-	$saved = mankai_cal_save_availability_request( $days );
-	if ( ! $saved['ok'] ) {
-		if ( ob_get_level() ) {
-			ob_end_clean();
-		}
-		wp_send_json_error(
-			500 === $saved['status'] ? array(
-				'message' => $saved['message'],
-				'detail'  => $saved['detail'],
-			) : array( 'message' => $saved['message'] ),
-			$saved['status']
-		);
-	}
-	$payload = array(
-		'message'      => $saved['message'],
-		'availability' => $saved['availability'],
-	);
-	if ( function_exists( 'wp_json_encode' ) && defined( 'JSON_INVALID_UTF8_SUBSTITUTE' ) ) {
-		$encoded = wp_json_encode( $payload, JSON_INVALID_UTF8_SUBSTITUTE );
-		if ( false !== $encoded ) {
-			$decoded = json_decode( $encoded, true );
-			if ( is_array( $decoded ) ) {
-				$payload = $decoded;
+	// The work runs in its own output buffer, closed before the JSON is sent.
+	mankai_ajax_send_buffered(
+		static function () {
+			if ( ! current_user_can( 'manage_options' ) ) {
+				return mankai_ajax_answer( false, array( 'message' => __( 'You do not have permission to save availability.', 'mankai-crm' ) ), 403 );
 			}
+			$missing = mankai_ajax_answer( false, array( 'message' => __( 'Missing availability information. Please reload the page and try again.', 'mankai-crm' ) ), 400 );
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- the nonce is verified by mankai_cal_ajax_require_nonce_json() earlier in this function.
+			if ( ! isset( $_POST['days'] ) ) {
+				return $missing;
+			}
+			$raw_days = map_deep( wp_unslash( $_POST['days'] ), 'sanitize_text_field' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- JSON (or the days as fields), cleaned as it is read and decoded below; mankai_cal_save_availability() whitelists each day_of_week and normalizes the times.
+			if ( is_array( $raw_days ) ) {
+				$raw_days = wp_json_encode( $raw_days );
+			}
+			if ( ! is_string( $raw_days ) || '' === $raw_days ) {
+				return $missing;
+			}
+			$days = mankai_request_sanitize_decoded( json_decode( $raw_days, true ) ); // Every string cleaned as it is decoded; mankai_cal_save_availability() then whitelists each day and normalizes the times.
+			// Do not use json_last_error() alone: other code may leave a stale JSON error in the same request.
+			if ( ! is_array( $days ) ) {
+				return mankai_ajax_answer( false, array( 'message' => __( 'Invalid availability information.', 'mankai-crm' ) ), 400 );
+			}
+			$saved = mankai_cal_save_availability_request( $days );
+			if ( ! $saved['ok'] ) {
+				$data = 500 === $saved['status'] ? array(
+					'message' => $saved['message'],
+					'detail'  => $saved['detail'],
+				) : array( 'message' => $saved['message'] );
+				return mankai_ajax_answer( false, $data, $saved['status'] );
+			}
+			$payload = array(
+				'message'      => $saved['message'],
+				'availability' => $saved['availability'],
+			);
+			return mankai_ajax_answer( true, mankai_cal_json_safe_payload( $payload ) );
 		}
-	}
-	if ( ob_get_level() ) {
-		ob_end_clean();
-	}
-	wp_send_json_success( $payload );
+	);
 }
 
 add_action( 'wp_ajax_mankai_cal_add_blocked', 'mankai_cal_ajax_add_blocked' );
@@ -4468,9 +4384,8 @@ function mankai_cal_ajax_add_blocked() {
 	mankai_cal_ajax_require_nonce_json();
 	if ( ! current_user_can( 'manage_options' ) ) wp_send_json_error();
 	mankai_cal_maybe_create_tables();
-	$data = json_decode( wp_unslash( $_POST['data'] ?? '{}' ), true ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- JSON: start_date is checked below and mankai_cal_add_blocked_time() sanitizes every field it stores; the nonce is verified by mankai_cal_ajax_require_nonce_json() earlier in this function
-	if ( ! is_array( $data ) || empty( $data['start_date'] ) ) wp_send_json_error( array( 'message' => 'Invalid data.' ) );
-	$problem = mankai_cal_block_dates_problem( $data, function_exists( 'current_time' ) ? (string) current_time( 'Y-m-d' ) : gmdate( 'Y-m-d' ) );
+	$data = mankai_request_sanitize_decoded( json_decode( sanitize_textarea_field( wp_unslash( $_POST['data'] ?? '{}' ) ), true ), true ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- the caller has verified its nonce first.
+	$problem = ! is_array( $data ) || empty( $data['start_date'] ) ? __( 'Invalid data.', 'mankai-crm' ) : mankai_cal_block_dates_problem( $data, function_exists( 'current_time' ) ? (string) current_time( 'Y-m-d' ) : gmdate( 'Y-m-d' ) );
 	if ( '' !== $problem ) {
 		wp_send_json_error( array( 'message' => $problem ) );
 	}
@@ -4482,7 +4397,7 @@ function mankai_cal_ajax_add_blocked() {
 	wp_send_json_success(
 		array(
 			'id'      => $id,
-			'message' => 'Time blocked.',
+			'message' => __( 'Time blocked.', 'mankai-crm' ),
 		)
 	);
 }
@@ -4572,7 +4487,7 @@ function mankai_cal_ajax_save_lead_appointment_followup() {
 
 	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- the nonce is verified by mankai_cal_ajax_require_nonce_json() earlier in this function.
 	$outcome_in = isset( $_POST['appointment_outcome'] ) ? sanitize_textarea_field( wp_unslash( $_POST['appointment_outcome'] ) ) : null;
-	$url_in     = isset( $_POST['appointment_reference_url'] ) ? trim( (string) wp_unslash( $_POST['appointment_reference_url'] ) ) : null; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- URL: only compared with '' here, then esc_url_raw() below before it is stored (sanitize_text_field would strip %xx from valid URLs); the nonce is verified by mankai_cal_ajax_require_nonce_json() earlier in this function
+	$url_in     = isset( $_POST['appointment_reference_url'] ) ? trim( wp_kses_data( wp_unslash( $_POST['appointment_reference_url'] ) ) ) : null; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified by mankai_cal_ajax_require_nonce_json() earlier in this function; esc_url_raw() below turns the &amp; kses leaves back into &.
 
 	if ( null !== $outcome_in ) {
 		if ( '' === trim( $outcome_in ) ) {
@@ -4616,7 +4531,10 @@ function mankai_cal_ajax_reschedule() {
 	$new_date = sanitize_text_field( wp_unslash( $_POST['new_date'] ?? '' ) );
 	$new_time = sanitize_text_field( wp_unslash( $_POST['new_time'] ?? '' ) );
 	// phpcs:enable WordPress.Security.NonceVerification.Missing
-	if ( ! $post_id || ! $new_date ) wp_send_json_error( array( 'message' => 'Missing data.' ) );
+	// rules-allow: file-size two lines to wrap the error in braces so it can be translated; the file is split in a later sweep.
+	if ( ! $post_id || ! $new_date ) {
+		wp_send_json_error( array( 'message' => __( 'Missing data.', 'mankai-crm' ) ) );
+	}
 
 	$post_type = get_post_type( $post_id );
 	if ( defined( 'MANKAI_PORTAL_SESSION_CPT' ) && MANKAI_PORTAL_SESSION_CPT === $post_type ) {

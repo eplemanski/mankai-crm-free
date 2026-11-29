@@ -121,7 +121,7 @@ function mankai_quote_sheet_recipient( array $quote ) {
  */
 function mankai_quote_sheet_date_label( $ymd ) {
 	$ts = mankai_quote_is_ymd( (string) $ymd ) ? mankai_quote_valid_until_end_timestamp( (string) $ymd ) : null;
-	return null === $ts ? '' : (string) wp_date( (string) get_option( 'date_format', 'F j, Y' ), (int) $ts - 43200 );
+	return null === $ts ? '' : (string) mankai_portal_client_date( 'long', (int) $ts - 43200 );
 }
 
 /**
@@ -186,7 +186,7 @@ function mankai_quote_sheet_time_label( $hhmm ) {
 		return '';
 	}
 	$time = DateTimeImmutable::createFromFormat( '!H:i', sprintf( '%02d:%02d', (int) $m[1], (int) $m[2] ), mankai_quote_timezone() );
-	return $time ? $time->format( (string) get_option( 'time_format', 'g:i a' ) ) : '';
+	return $time ? mankai_portal_client_date( 'time', $time->getTimestamp(), $time->getTimezone() ) : '';
 }
 
 /**
@@ -205,7 +205,7 @@ function mankai_quote_sheet_balance_note( array $quote ) {
 			return __( 'Balance due before the session', 'mankai-crm' );
 		}
 		/* translators: %s: date the balance is due */
-		return sprintf( __( 'Balance due %s', 'mankai-crm' ), mankai_quote_sheet_date_label( $due ) );
+		return sprintf( _x( 'Balance due %s', 'balance due by a date', 'mankai-crm' ), mankai_quote_sheet_date_label( $due ) );
 	}
 	if ( $days > 0 ) {
 		/* translators: %d: days before the session */

@@ -23,7 +23,7 @@ function mankai_workspace_row_date_col_parts( $date_raw ) {
 		return null;
 	}
 	return array(
-		'dow' => (string) date_i18n( 'D', $ts ),
+		'dow' => mankai_portal_client_date_wall( 'weekday_abbr', $ts ),
 		'dom' => (string) date_i18n( 'j', $ts ),
 	);
 }

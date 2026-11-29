@@ -5,6 +5,89 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Returns the sanitized portal base slug, using account when the setting is empty.
+ *
+ * Asked about 2,000 times on one public page, so the slug is worked out once for each setting and locale.
+ *
+ * @return string Portal base slug.
+ */
+function mankai_portal_get_portal_base_slug() {
+	static $slugs = array();
+	$raw = function_exists( 'mankai_portal_get_portal_base_slug_setting' ) ? (string) mankai_portal_get_portal_base_slug_setting() : 'account';
+	$key = $raw . '|' . ( function_exists( 'get_locale' ) ? get_locale() : '' );
+	if ( ! isset( $slugs[ $key ] ) ) {
+		$slug          = sanitize_title( $raw );
+		$slugs[ $key ] = '' === $slug ? 'account' : $slug;
+	}
+	return $slugs[ $key ];
+}
+
+/**
+ * Returns portal route definitions after the Sessions plan and the route filter.
+ *
+ * Asked for about 1,200 times on one public page (every portal URL, menu and redirect check reads it), so each
+ * combination of what they depend on is built once a request: the base slug, the Galleries and Print modules, and the
+ * language the titles are written in.
+ *
+ * @return array<string, array<string, mixed>> Route definitions keyed by route key.
+ */
+function mankai_portal_get_portal_route_definitions() {
+	static $built = array();
+	$galleries_on = function_exists( 'mankai_portal_module_enabled' ) ? (bool) mankai_portal_module_enabled( 'galleries' ) : true;
+	$print_on     = function_exists( 'mankai_portal_module_enabled' ) ? (bool) mankai_portal_module_enabled( 'print' ) : true;
+	$base         = mankai_portal_get_portal_base_slug();
+	$key          = $base . '|' . (int) $galleries_on . (int) $print_on . '|' . mankai_portal_route_words_key();
+	if ( ! isset( $built[ $key ] ) ) {
+		$built[ $key ] = mankai_portal_build_portal_route_definitions( $galleries_on, $print_on, $base );
+	}
+	return apply_filters( 'mankai_portal_route_definitions', $built[ $key ] );
+}
+
+/**
+ * What decides the words of the route titles right now: WordPress's locale, the language the plugin's words are
+ * loaded in, whether an English scope is open, and the loaded translations themselves.
+ *
+ * @return string
+ */
+function mankai_portal_route_words_key() {
+	$state = function_exists( 'mankai_i18n_state' ) ? mankai_i18n_state() : array();
+	$depth = function_exists( 'mankai_i18n_english_depth' ) ? (int) mankai_i18n_english_depth() : 0;
+	$held  = function_exists( 'get_translations_for_domain' ) ? spl_object_id( get_translations_for_domain( 'mankai-crm' ) ) : 0;
+	return ( function_exists( 'get_locale' ) ? get_locale() : '' ) . '|' . (string) ( $state['loaded'] ?? '' ) . '|' . $depth . '|' . $held;
+}
+
+/**
+ * Builds the portal route definitions (before the route filter).
+ *
+ * @param bool   $galleries_on Whether the Galleries module is on.
+ * @param bool   $print_on     Whether the Print module is on.
+ * @param string $base         Portal base slug.
+ * @return array<string, array<string, mixed>> Route definitions keyed by route key.
+ */
+function mankai_portal_build_portal_route_definitions( $galleries_on, $print_on, $base ) {
+	$routes = array_merge( mankai_portal_get_primary_route_definitions(), mankai_portal_get_secondary_route_definitions() );
+
+	if ( isset( $routes['dashboard'] ) ) {
+		$routes['dashboard']['icon'] = 'dashicons-calendar-alt';
+	}
+	if ( isset( $routes['appointments'] ) ) {
+		$routes['appointments']['title'] = __( 'Upcoming Sessions', 'mankai-crm' );
+	}
+	if ( $galleries_on ) {
+		$routes = mankai_portal_add_gallery_route_definitions( $routes );
+	}
+	if ( $print_on ) {
+		$routes = mankai_portal_add_print_route_definition( $routes );
+	}
+	$routes = mankai_portal_add_quote_questionnaire_route_definitions( $routes );
+
+	if ( function_exists( 'mankai_portal_work_route_plan' ) ) {
+		$routes = mankai_portal_apply_work_route_plan_to_routes( $routes, mankai_portal_work_route_plan( null, $base ) );
+	}
+	return $routes;
+}
+
+/**
  * Returns the first group of portal route definitions: Overview, notifications, messages, sessions, session view and invoices.
  *
  * @return array<string, array<string, mixed>> Route definitions keyed by route key.
@@ -146,29 +229,18 @@ function mankai_portal_get_secondary_route_definitions() {
 }
 
 /**
- * Adds the gallery list and gallery view route definitions. Galleries is the one place a client sees
- * their galleries; the old Deliverables page redirects to it (mankai_portal_redirect_deliverables_to_galleries()).
+ * Adds the gallery view route definition. A client reaches their galleries from the Overview; the old Galleries
+ * list and Deliverables addresses redirect there (mankai_portal_redirect_retired_client_pages()).
  *
  * @param array<string, array<string, mixed>> $routes Route definitions keyed by route key.
- * @return array<string, array<string, mixed>> Route definitions with the gallery routes added.
+ * @return array<string, array<string, mixed>> Route definitions with the gallery route added.
  */
 function mankai_portal_add_gallery_route_definitions( $routes ) {
-	$routes['galleries']    = array(
-		'title'         => __( 'Galleries', 'mankai-crm' ),
-		'relative_path' => 'galleries',
-		'shortcode'     => '[mankai_galleries_list]',
-		'menu_key'      => 'galleries',
-		'icon'          => 'dashicons-images-alt2',
-		'feature_key'   => 'galleries',
-		'ensure_page'   => true,
-		'menu_visible'  => false,
-		'legacy_paths'  => array( 'galleries' ),
-	);
 	$routes['gallery_view'] = array(
 		'title'         => __( 'View Gallery', 'mankai-crm' ),
 		'relative_path' => 'galleries/view',
 		'shortcode'     => '[mankai_gallery_view]',
-		'menu_key'      => 'galleries',
+		'menu_key'      => 'dashboard',
 		'icon'          => 'dashicons-images-alt2',
 		'feature_key'   => 'galleries',
 		'ensure_page'   => true,

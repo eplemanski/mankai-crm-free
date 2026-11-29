@@ -6,8 +6,8 @@
  * asked for.
  *
  * The builder already draws itself in the browser from a data object, with its own scripts (assets/js/forms-builder.js
- * and the paid modules' scripts); this screen draws the frame PHP prints around it (the command bar, the tabs, the
- * panels, the Pro card), starts those scripts on it with the data the resource answers, and stops them when the person
+ * and the add-ons' scripts); this screen draws the frame PHP prints around it (the command bar, the tabs, the
+ * panels, the add-on card), starts those scripts on it with the data the resource answers, and stops them when the person
  * leaves. It is an editor with its own shell, so it is a screen of its own and a visit to it is a page load
  * (CONTRACT.md section 5c, "The frame"). The Forms hub (./forms.php) is the screen without `cp_edit_form`.
  *
@@ -60,7 +60,7 @@ function mankai_app_screen_forms_edit( $screens ) {
 }
 
 /**
- * The `forms-builder` resource: the page (the form, the builder's data, the Pro card and the paid steps piece), the
+ * The `forms-builder` resource: the page (the form, the builder's data, the add-on card and the paid steps piece), the
  * screen's words, and the save.
  *
  * @param array<string,array<string,mixed>> $resources Resources so far.
@@ -98,7 +98,7 @@ function mankai_app_resource_forms_builder( $resources ) {
 
 /**
  * Loads the builder's scripts on the page load that draws it (src/app/screen-data.php, the `form-builder` reused
- * script): the files the PHP page prints, and the scripts paid modules add through the filter.
+ * script): the files the PHP page prints, and the scripts add-ons add through the filter.
  *
  * @return void
  */

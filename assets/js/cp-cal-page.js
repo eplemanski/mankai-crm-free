@@ -1,11 +1,11 @@
-window.cpCalPageBoot = function(host) {
-  if (!document.getElementById("cp-cal-app") || !window.cpCalPage) {
+window.mankaiCalPageBoot = function(host) {
+  if (!document.getElementById("cp-cal-app") || !window.mankaiCalPage) {
     return;
   }
   if (!NodeList.prototype.forEach) {
     NodeList.prototype.forEach = Array.prototype.forEach;
   }
-  const CFG = window.cpCalPage;
+  const CFG = window.mankaiCalPage;
   let NONCE = CFG.NONCE;
   host.keep({
     nonce: (fresh) => NONCE = fresh,
@@ -85,14 +85,14 @@ window.cpCalPageBoot = function(host) {
   const STR_RESCHEDULED = CFG.STR_RESCHEDULED;
   const STR_CAL_LOAD_FAILED = CFG.STR_CAL_LOAD_FAILED;
   const STR_CAL_NONCE_OR_EXPIRED = CFG.STR_CAL_NONCE_OR_EXPIRED;
-  window.cpQsStrSelectType = CFG.cpQsStrSelectType;
-  window.cpQsStrNoSlots = CFG.cpQsStrNoSlots;
-  window.cpQsStrPickTime = CFG.cpQsStrPickTime;
-  window.cpQsStrPickSlot = CFG.cpQsStrPickSlot;
-  window.cpQsStrLoadFailed = CFG.cpQsStrLoadFailed;
-  window.cpQsStrNetworkError = CFG.cpQsStrNetworkError;
-  window.cpQsStrPrevMonth = CFG.cpQsStrPrevMonth;
-  window.cpQsStrNextMonth = CFG.cpQsStrNextMonth;
+  window.mankaiQsStrSelectType = CFG.mankaiQsStrSelectType;
+  window.mankaiQsStrNoSlots = CFG.mankaiQsStrNoSlots;
+  window.mankaiQsStrPickTime = CFG.mankaiQsStrPickTime;
+  window.mankaiQsStrPickSlot = CFG.mankaiQsStrPickSlot;
+  window.mankaiQsStrLoadFailed = CFG.mankaiQsStrLoadFailed;
+  window.mankaiQsStrNetworkError = CFG.mankaiQsStrNetworkError;
+  window.mankaiQsStrPrevMonth = CFG.mankaiQsStrPrevMonth;
+  window.mankaiQsStrNextMonth = CFG.mankaiQsStrNextMonth;
   const STR_LIST_TITLE_SUFFIX = CFG.STR_LIST_TITLE_SUFFIX;
   const STR_LIST_TITLE_SUFFIX_COMPACT = CFG.STR_LIST_TITLE_SUFFIX_COMPACT;
   const STR_GOLDEN_HOUR = STR_GOLDEN;
@@ -149,9 +149,9 @@ window.cpCalPageBoot = function(host) {
     "friday",
     "saturday"
   ];
-  window.cpCalMonths = MONTHS;
-  window.cpCalDays = DAYS_TINY;
-  window.cpCalAfterBlockedDelete = function() {
+  window.mankaiCalMonths = MONTHS;
+  window.mankaiCalDays = DAYS_TINY;
+  window.mankaiCalAfterBlockedDelete = function() {
     cpCalClosePanel(document.getElementById("cp-cal-detail-panel"));
     loadEvents();
   };
@@ -173,7 +173,9 @@ window.cpCalPageBoot = function(host) {
     return typeof window !== "undefined" && window.matchMedia && window.matchMedia("(max-width: 560px)").matches;
   }
   function dayLabels() {
-    return titleCompact() ? DAYS_TINY : DAYS;
+    return window.MankaiCalWeekClock.rotate(
+      titleCompact() ? DAYS_TINY : DAYS
+    );
   }
   function pad(n) {
     return n < 10 ? "0" + n : "" + n;
@@ -182,8 +184,8 @@ window.cpCalPageBoot = function(host) {
     return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
   }
   function calTodayYmd() {
-    if (typeof window.cpCalSiteTodayYmd === "string" && /^\d{4}-\d{2}-\d{2}$/.test(window.cpCalSiteTodayYmd)) {
-      return window.cpCalSiteTodayYmd;
+    if (typeof window.mankaiCalSiteTodayYmd === "string" && /^\d{4}-\d{2}-\d{2}$/.test(window.mankaiCalSiteTodayYmd)) {
+      return window.mankaiCalSiteTodayYmd;
     }
     return fmtDate(/* @__PURE__ */ new Date());
   }
@@ -227,8 +229,7 @@ window.cpCalPageBoot = function(host) {
     if (currentView === "month") {
       const first = new Date(y, m, 1);
       const last = new Date(y, m + 1, 0);
-      first.setDate(first.getDate() - first.getDay());
-      last.setDate(last.getDate() + (6 - last.getDay()));
+      window.MankaiCalWeekClock.alignToWeek(first, last);
       return { start: fmtDate(first), end: fmtDate(last) };
     }
     if (currentView === "day") {
@@ -248,7 +249,7 @@ window.cpCalPageBoot = function(host) {
     }
   }
   function loadEvents() {
-    const pendingAvail = !!window.__cpCalAvailSavePending;
+    const pendingAvail = !!window.__mankaiCalAvailSavePending;
     const range = getRange();
     calendarFetchError = "";
     render();
@@ -300,7 +301,7 @@ window.cpCalPageBoot = function(host) {
         return {
           success: false,
           data: {
-            message: STR_CAL_LOAD_FAILED + " (invalid JSON)"
+            message: CFG.STR_CAL_LOAD_INVALID
           },
           _httpStatus: httpStatus
         };
@@ -310,7 +311,7 @@ window.cpCalPageBoot = function(host) {
         return;
       }
       const st = resp && typeof resp._httpStatus !== "undefined" ? resp._httpStatus : 0;
-      window.__cpCalAvailSavePending = false;
+      window.__mankaiCalAvailSavePending = false;
       if (resp.success) {
         events = resp.data.events || [];
         availability = resp.data.availability || [];
@@ -341,7 +342,7 @@ window.cpCalPageBoot = function(host) {
       if (seq !== calEventsSeq) {
         return;
       }
-      window.__cpCalAvailSavePending = false;
+      window.__mankaiCalAvailSavePending = false;
       events = [];
       if (!pendingAvail) {
         availability = [];
@@ -435,8 +436,8 @@ window.cpCalPageBoot = function(host) {
     return eventSearchBlob(ev).indexOf(searchNeedle) !== -1;
   }
   function clearQuickPersonPick() {
-    if (window.CpCalQuickContact && window.CpCalQuickContact.clearPick) {
-      window.CpCalQuickContact.clearPick();
+    if (window.MankaiCalQuickContact && window.MankaiCalQuickContact.clearPick) {
+      window.MankaiCalQuickContact.clearPick();
       return;
     }
     const pu = document.getElementById("cp-cal-quick-pick-user");
@@ -450,13 +451,13 @@ window.cpCalPageBoot = function(host) {
     syncQuickContactPanel();
   }
   function syncQuickContactPanel() {
-    if (window.CpCalQuickContact && window.CpCalQuickContact.sync) {
-      window.CpCalQuickContact.sync();
+    if (window.MankaiCalQuickContact && window.MankaiCalQuickContact.sync) {
+      window.MankaiCalQuickContact.sync();
     }
   }
   function quickIdentityValid() {
-    if (window.CpCalQuickContact && window.CpCalQuickContact.validateIdentity) {
-      return window.CpCalQuickContact.validateIdentity();
+    if (window.MankaiCalQuickContact && window.MankaiCalQuickContact.validateIdentity) {
+      return window.MankaiCalQuickContact.validateIdentity();
     }
     const pickU = parseInt(
       String(
@@ -531,23 +532,23 @@ window.cpCalPageBoot = function(host) {
     box.hidden = false;
   }
   function renderQuickPersonList(filterStr) {
-    if (window.CpCalQuickContact && window.CpCalQuickContact.renderPeople) {
-      window.CpCalQuickContact.renderPeople(filterStr || "");
+    if (window.MankaiCalQuickContact && window.MankaiCalQuickContact.renderPeople) {
+      window.MankaiCalQuickContact.renderPeople(filterStr || "");
     }
   }
   function applyQuickPrefillUser(uid) {
-    if (!window.CpCalQuickContact || !window.CpCalQuickContact.findPerson) {
+    if (!window.MankaiCalQuickContact || !window.MankaiCalQuickContact.findPerson) {
       return;
     }
-    const row = window.CpCalQuickContact.findPerson(uid, 0);
+    const row = window.MankaiCalQuickContact.findPerson(uid, 0);
     if (!row) {
       return;
     }
-    window.CpCalQuickContact.setPerson(row);
-    window.CpCalQuickContact.onPersonSelected();
+    window.MankaiCalQuickContact.setPerson(row);
+    window.MankaiCalQuickContact.onPersonSelected();
   }
   function getQuickPersonDisplayName() {
-    const picked = window.CpCalQuickContact && window.CpCalQuickContact.getPerson ? window.CpCalQuickContact.getPerson() : null;
+    const picked = window.MankaiCalQuickContact && window.MankaiCalQuickContact.getPerson ? window.MankaiCalQuickContact.getPerson() : null;
     if (picked) {
       return String(picked.name || "").trim();
     }
@@ -791,11 +792,11 @@ window.cpCalPageBoot = function(host) {
   let quickPrefillDate = "";
   let quickPrefillTime = "";
   function setQuickStepIndicators(step) {
-    window.CpCalQuickWizard.syncStepper(step);
+    window.MankaiCalQuickWizard.syncStepper(step);
   }
   function showQuickIdentityError() {
-    const isNew = window.CpCalQuickContact && window.CpCalQuickContact.getMode && window.CpCalQuickContact.getMode() === "new";
-    window.CpCalQuickWizard.setError(
+    const isNew = window.MankaiCalQuickContact && window.MankaiCalQuickContact.getMode && window.MankaiCalQuickContact.getMode() === "new";
+    window.MankaiCalQuickWizard.setError(
       isNew ? "email" : "person",
       isNew ? CFG.STR_ENTER_A_VALID_EMAIL_ADDRESS : CFG.STR_SELECT_A_CLIENT_OR_LEAD_FROM
     );
@@ -811,14 +812,14 @@ window.cpCalPageBoot = function(host) {
     if (!mount) {
       return;
     }
-    if (!window.CpCalQuickSchedule || !window.CpCalQuickSchedule.mount) {
+    if (!window.MankaiCalQuickSchedule || !window.MankaiCalQuickSchedule.mount) {
       return;
     }
-    if (window.CpCalQuickSchedule.destroy) {
-      window.CpCalQuickSchedule.destroy(mount);
+    if (window.MankaiCalQuickSchedule.destroy) {
+      window.MankaiCalQuickSchedule.destroy(mount);
     }
     mount.innerHTML = "";
-    window.CpCalQuickSchedule.mount(mount, {
+    window.MankaiCalQuickSchedule.mount(mount, {
       ajaxUrl: AJAX,
       nonce: NONCE,
       variant: "wizard",
@@ -897,7 +898,7 @@ window.cpCalPageBoot = function(host) {
       );
     }
     setQuickStepIndicators(step);
-    window.CpCalQuickWizard.clearErrors();
+    window.MankaiCalQuickWizard.clearErrors();
     const bodyEl = document.getElementById("cp-cal-quick-body");
     if (bodyEl) {
       bodyEl.scrollTop = 0;
@@ -915,8 +916,8 @@ window.cpCalPageBoot = function(host) {
     cpCalClosePanel(document.getElementById("cp-cal-avail-panel"));
     closeSlotChoice();
     closeBlockModal();
-    if (window.cpCalCloseNotesModal) {
-      window.cpCalCloseNotesModal();
+    if (window.mankaiCalCloseNotesModal) {
+      window.mankaiCalCloseNotesModal();
     }
     const gh = document.getElementById("cp-cal-golden-hour-modal");
     if (gh && gh.style.display === "flex") {
@@ -936,8 +937,8 @@ window.cpCalPageBoot = function(host) {
       return;
     }
     const mount = document.getElementById("cp-cal-quick-schedule-mount");
-    if (mount && window.CpCalQuickSchedule && window.CpCalQuickSchedule.destroy) {
-      window.CpCalQuickSchedule.destroy(mount);
+    if (mount && window.MankaiCalQuickSchedule && window.MankaiCalQuickSchedule.destroy) {
+      window.MankaiCalQuickSchedule.destroy(mount);
       mount.innerHTML = "";
     }
     k.value = kind === "lead" ? "lead" : "session";
@@ -995,8 +996,8 @@ window.cpCalPageBoot = function(host) {
       }
     }
     const em = document.getElementById("cp-cal-quick-email");
-    if (window.CpCalQuickContact && window.CpCalQuickContact.prepareOpen) {
-      window.CpCalQuickContact.prepareOpen();
+    if (window.MankaiCalQuickContact && window.MankaiCalQuickContact.prepareOpen) {
+      window.MankaiCalQuickContact.prepareOpen();
     } else {
       if (em) {
         em.value = "";
@@ -1173,7 +1174,7 @@ window.cpCalPageBoot = function(host) {
         facts.push(CONFLICT_LABELS[codes[i]] || codes[i]);
       }
     }
-    return window.CpCalDetailPane.conflictCard({
+    return window.MankaiCalDetailPane.conflictCard({
       title: STR_CONFLICT,
       facts,
       how: STR_CONFLICT_HOW,
@@ -1194,7 +1195,7 @@ window.cpCalPageBoot = function(host) {
     html += "<div><label>" + escHtml(STR_LABEL_DATE) + '</label><input type="date" id="cp-cal-resched-date" value="' + escAttr(ev.date) + '" placeholder="' + escAttr(STR_PLACEHOLDER_DATE) + '" /></div>';
     html += "<div><label>" + escHtml(STR_AVAIL_START) + '</label><input type="time" id="cp-cal-resched-time" value="' + escAttr(ev.start_time || "") + '" placeholder="' + escAttr(STR_PLACEHOLDER_TIME) + '" /></div>';
     html += "</div>";
-    html += '<button type="button" class="crm-btn crm-btn--primary crm-btn--sm" style="margin-top:10px;" onclick="cpCalReschedule(' + ev.id + ')">' + escHtml(STR_SAVE) + "</button>";
+    html += '<button type="button" class="crm-btn crm-btn--primary crm-btn--sm" style="margin-top:10px;" onclick="mankaiCalReschedule(' + ev.id + ')">' + escHtml(STR_SAVE) + "</button>";
     html += "</div>";
     return html;
   }
@@ -1248,7 +1249,7 @@ window.cpCalPageBoot = function(host) {
     return h;
   }
   function renderMonth() {
-    $body.innerHTML = calFetchErrorBanner() + window.CpCalMonthGrid.html({
+    $body.innerHTML = calFetchErrorBanner() + window.MankaiCalMonthGrid.html({
       y: viewDate.getFullYear(),
       m: viewDate.getMonth(),
       today: calTodayYmd(),
@@ -1294,7 +1295,7 @@ window.cpCalPageBoot = function(host) {
     const ds = fmtDate(viewDate);
     const Mo = titleCompact() ? MONTHS_SHORT : MONTHS;
     const Dl = titleCompact() ? DAYS_TINY : DAYS;
-    $body.innerHTML = calFetchErrorBanner() + window.CpCalDayGrid.html({
+    $body.innerHTML = calFetchErrorBanner() + window.MankaiCalDayGrid.html({
       ds,
       title: Dl[viewDate.getDay()] + ",\xA0" + Mo[viewDate.getMonth()] + "\xA0" + viewDate.getDate(),
       past: calDateIsPast(ds),
@@ -1406,12 +1407,7 @@ window.cpCalPageBoot = function(host) {
     if (m.length < 2) {
       m = (m + "0").slice(0, 2);
     }
-    const ap = h >= 12 ? STR_PM : STR_AM;
-    let h12 = h % 12;
-    if (h12 === 0) {
-      h12 = 12;
-    }
-    return h12 + ":" + m + "\xA0" + ap;
+    return window.MankaiCalWeekClock.time(h, m, STR_AM, STR_PM);
   }
   function fmtTimeShort(t) {
     const full = fmtTime12(t);
@@ -1461,8 +1457,8 @@ window.cpCalPageBoot = function(host) {
       });
     }
   }
-  window.cpCalOpenNotesModal = function() {
-    const ev = window.cpCalDetailEv;
+  window.mankaiCalOpenNotesModal = function() {
+    const ev = window.mankaiCalDetailEv;
     if (!ev || ev.type !== "lead" && ev.type !== "session") {
       return;
     }
@@ -1480,15 +1476,15 @@ window.cpCalPageBoot = function(host) {
     m.setAttribute("aria-hidden", "false");
     setTimeout(ta.focus.bind(ta), 80);
   };
-  window.cpCalCloseNotesModal = function() {
+  window.mankaiCalCloseNotesModal = function() {
     const m = document.getElementById("cp-cal-notes-modal");
     if (m) {
       m.style.display = "none";
       m.setAttribute("aria-hidden", "true");
     }
   };
-  window.cpCalSaveNotesModal = function() {
-    const ev = window.cpCalDetailEv;
+  window.mankaiCalSaveNotesModal = function() {
+    const ev = window.mankaiCalDetailEv;
     if (!ev || ev.type !== "lead" && ev.type !== "session") {
       return;
     }
@@ -1536,7 +1532,7 @@ window.cpCalPageBoot = function(host) {
           const v = String(txt || "").trim();
           disp.innerHTML = v ? escHtml(v) : '<span class="cp-cal-detail__notes-empty-inline">' + escHtml(STR_NOTES_EMPTY) + "</span>";
         }
-        window.cpCalCloseNotesModal();
+        window.mankaiCalCloseNotesModal();
         showCalToast(
           resp.data && resp.data.message ? resp.data.message : STR_NOTES_SAVED
         );
@@ -1550,8 +1546,8 @@ window.cpCalPageBoot = function(host) {
       showCalToast(STR_NOTES_SAVE_FAILED, "error");
     });
   };
-  window.cpCalSaveApptFollowup = function(leadId) {
-    const ev = window.cpCalDetailEv;
+  window.mankaiCalSaveApptFollowup = function(leadId) {
+    const ev = window.mankaiCalDetailEv;
     if (!ev || ev.type !== "lead" || parseInt(String(ev.id), 10) !== parseInt(String(leadId), 10)) {
       return;
     }
@@ -1873,7 +1869,7 @@ window.cpCalPageBoot = function(host) {
     }
     function show(sub, status, tone) {
       card.hidden = false;
-      card.innerHTML = window.CpCalDetailPane.ghRow({
+      card.innerHTML = window.MankaiCalDetailPane.ghRow({
         date: ev.date,
         aria: STR_GH_OPEN_POPUP,
         title: STR_GOLDEN,
@@ -1917,7 +1913,7 @@ window.cpCalPageBoot = function(host) {
     rescheduled: "warning"
   };
   function leadPaneHtml(ev) {
-    const P = window.CpCalDetailPane;
+    const P = window.MankaiCalDetailPane;
     const pills = P.pill(String(ev.status_label || ev.status || "").trim()) + P.pill(
       String(ev.appointment_status_label || "").trim(),
       APPT_STATUS_TONES[ev.appointment_status]
@@ -1948,7 +1944,7 @@ window.cpCalPageBoot = function(host) {
       head: SHEET_HEAD,
       labels: SHEET_LABELS
     });
-    h += '<section class="cp-cal-detail__section cp-cal-detail__section--followup" id="cp-cal-appt-followup-section"><h4 class="cp-cal-detail__section-title">' + escHtml(STR_APPT_FOLLOWUP_HEAD) + '</h4><p class="cp-cal-detail__followup-hint">' + escHtml(STR_APPT_FOLLOWUP_HINT) + '</p><label class="cp-cal-detail__lbl" for="cp-cal-appt-outcome">' + escHtml(STR_APPT_OUTCOME_LBL) + '</label><textarea id="cp-cal-appt-outcome" class="cp-cal-detail__textarea--followup" rows="4" autocomplete="off" placeholder="' + escAttr(STR_APPT_OUTCOME_PH) + '"></textarea><label class="cp-cal-detail__lbl" for="cp-cal-appt-refurl">' + escHtml(STR_APPT_REF_LBL) + '</label><input type="url" id="cp-cal-appt-refurl" class="cp-cal-detail__input--url" value="" autocomplete="off" placeholder="https://"/><p class="cp-cal-appt-followup-msg" id="cp-cal-appt-followup-msg" hidden></p><button type="button" class="crm-btn crm-btn--primary crm-btn--sm" onclick="cpCalSaveApptFollowup(' + String(ev.id) + ')">' + escHtml(STR_SAVE) + "</button></section>";
+    h += '<section class="cp-cal-detail__section cp-cal-detail__section--followup" id="cp-cal-appt-followup-section"><h4 class="cp-cal-detail__section-title">' + escHtml(STR_APPT_FOLLOWUP_HEAD) + '</h4><p class="cp-cal-detail__followup-hint">' + escHtml(STR_APPT_FOLLOWUP_HINT) + '</p><label class="cp-cal-detail__lbl" for="cp-cal-appt-outcome">' + escHtml(STR_APPT_OUTCOME_LBL) + '</label><textarea id="cp-cal-appt-outcome" class="cp-cal-detail__textarea--followup" rows="4" autocomplete="off" placeholder="' + escAttr(STR_APPT_OUTCOME_PH) + '"></textarea><label class="cp-cal-detail__lbl" for="cp-cal-appt-refurl">' + escHtml(STR_APPT_REF_LBL) + '</label><input type="url" id="cp-cal-appt-refurl" class="cp-cal-detail__input--url" value="" autocomplete="off" placeholder="https://"/><p class="cp-cal-appt-followup-msg" id="cp-cal-appt-followup-msg" hidden></p><button type="button" class="crm-btn crm-btn--primary crm-btn--sm" onclick="mankaiCalSaveApptFollowup(' + String(ev.id) + ')">' + escHtml(STR_SAVE) + "</button></section>";
     return h + buildRescheduleSection(ev) + "</div>";
   }
   function openDetail(id, type) {
@@ -1958,8 +1954,8 @@ window.cpCalPageBoot = function(host) {
     if (!ev) {
       return;
     }
-    window.cpCalDetailEv = ev;
-    const P = window.CpCalDetailPane;
+    window.mankaiCalDetailEv = ev;
+    const P = window.MankaiCalDetailPane;
     const $panel = document.getElementById("cp-cal-detail-panel");
     const $detailTitle = document.getElementById("cp-cal-detail-title");
     const $scroll = document.getElementById("cp-cal-detail-scroll");
@@ -1976,7 +1972,7 @@ window.cpCalPageBoot = function(host) {
       $footer.innerHTML = P.footer([
         {
           label: STR_DELETE_BLOCK,
-          onclick: "cpCalDeleteBlocked(" + ev.id + ")",
+          onclick: "mankaiCalDeleteBlocked(" + ev.id + ")",
           danger: true
         }
       ]);
@@ -2213,13 +2209,16 @@ window.cpCalPageBoot = function(host) {
     const nSave = document.getElementById("cp-cal-notes-modal-save");
     const nClose = document.getElementById("cp-cal-notes-modal-close");
     if (nCancel) {
-      nCancel.addEventListener("click", window.cpCalCloseNotesModal);
+      nCancel.addEventListener(
+        "click",
+        window.mankaiCalCloseNotesModal
+      );
     }
     if (nSave) {
-      nSave.addEventListener("click", window.cpCalSaveNotesModal);
+      nSave.addEventListener("click", window.mankaiCalSaveNotesModal);
     }
     if (nClose) {
-      nClose.addEventListener("click", window.cpCalCloseNotesModal);
+      nClose.addEventListener("click", window.mankaiCalCloseNotesModal);
     }
   })();
   function cpCalBindNavClick(id, fn) {
@@ -2422,7 +2421,7 @@ window.cpCalPageBoot = function(host) {
         if (resp.data && resp.data.message) {
           showCalToast(resp.data.message);
         }
-        window.__cpCalAvailSavePending = true;
+        window.__mankaiCalAvailSavePending = true;
         loadEvents();
       } else {
         let msg = resp.data && resp.data.message ? String(resp.data.message) : STR_CAL_LOAD_FAILED;
@@ -2746,7 +2745,7 @@ window.cpCalPageBoot = function(host) {
       showCalToast(STR_BLOCKED_ADD_FAILED, "error");
     });
   };
-  window.cpCalReschedule = function(postId) {
+  window.mankaiCalReschedule = function(postId) {
     const newDate = document.getElementById("cp-cal-resched-date").value;
     const newTime = document.getElementById("cp-cal-resched-time").value;
     if (!newDate) {
@@ -2875,8 +2874,8 @@ window.cpCalPageBoot = function(host) {
   }
   const slotChoicePrefill = { date: "", time: "" };
   function closeSlotChoice() {
-    if (window.cpChoiceDialog) {
-      window.cpChoiceDialog.close("cp-cal-slot-choice");
+    if (window.mankaiChoiceDialog) {
+      window.mankaiChoiceDialog.close("cp-cal-slot-choice");
     }
   }
   function openSlotChoice(prefillDate, prefillTime) {
@@ -2884,7 +2883,7 @@ window.cpCalPageBoot = function(host) {
       return;
     }
     const m = document.getElementById("cp-cal-slot-choice");
-    if (!m || !window.cpChoiceDialog) {
+    if (!m || !window.mankaiChoiceDialog) {
       openQuickModal(
         SESSIONS_ON ? "session" : "lead",
         prefillDate,
@@ -2908,7 +2907,7 @@ window.cpCalPageBoot = function(host) {
       }
       sub.textContent = line || sub.getAttribute("data-default") || "";
     }
-    window.cpChoiceDialog.open(
+    window.mankaiChoiceDialog.open(
       "cp-cal-slot-choice",
       m.ownerDocument.activeElement
     );
@@ -2995,19 +2994,19 @@ window.cpCalPageBoot = function(host) {
       openBlockModal();
     };
   }
-  if (window.CpCalQuickContact) {
-    if (window.CpCalQuickContact.setPeople) {
-      window.CpCalQuickContact.setPeople(QUICK_PERSONS);
+  if (window.MankaiCalQuickContact) {
+    if (window.MankaiCalQuickContact.setPeople) {
+      window.MankaiCalQuickContact.setPeople(QUICK_PERSONS);
     }
-    if (window.CpCalQuickContact.onPick) {
-      window.CpCalQuickContact.onPick(function() {
+    if (window.MankaiCalQuickContact.onPick) {
+      window.MankaiCalQuickContact.onPick(function() {
         if (SESSIONS_ON) {
           syncQuickSessionTitleFromSelection();
         }
       });
     }
-    if (window.CpCalQuickContact.init) {
-      window.CpCalQuickContact.init();
+    if (window.MankaiCalQuickContact.init) {
+      window.MankaiCalQuickContact.init();
     }
   }
   var qSessionTitle = document.getElementById("cp-cal-quick-session-title");
@@ -3048,8 +3047,8 @@ window.cpCalPageBoot = function(host) {
         const mount = document.getElementById(
           "cp-cal-quick-schedule-mount"
         );
-        if (mount && window.CpCalQuickSchedule && window.CpCalQuickSchedule.destroy) {
-          window.CpCalQuickSchedule.destroy(mount);
+        if (mount && window.MankaiCalQuickSchedule && window.MankaiCalQuickSchedule.destroy) {
+          window.MankaiCalQuickSchedule.destroy(mount);
           mount.innerHTML = "";
         }
         qm.style.display = "none";
@@ -3071,7 +3070,7 @@ window.cpCalPageBoot = function(host) {
       if (SESSIONS_ON && quickStep === 2) {
         const typeEl = document.getElementById("cp-cal-quick-type");
         if (sessionTypes && sessionTypes.length && (!typeEl || !String(typeEl.value || "").trim())) {
-          window.CpCalQuickWizard.setError(
+          window.MankaiCalQuickWizard.setError(
             "type",
             STR_QUICK_TYPE_REQUIRED
           );
@@ -3157,9 +3156,9 @@ window.cpCalPageBoot = function(host) {
         (document.getElementById("cp-cal-quick-time") || {}).value || ""
       ).trim();
       if (!tmVal || !/^\d{1,2}:\d{2}$/.test(tmVal)) {
-        window.CpCalQuickWizard.setError(
+        window.MankaiCalQuickWizard.setError(
           "slot",
-          window.cpQsStrPickSlot || CFG.STR_CHOOSE_A_TIME_SLOT
+          window.mankaiQsStrPickSlot || CFG.STR_CHOOSE_A_TIME_SLOT
         );
         return;
       }
@@ -3260,14 +3259,14 @@ window.cpCalPageBoot = function(host) {
           sendConfirm && sendConfirm.checked ? "1" : "0"
         );
       }
-      window.CpCalQuickWizard.submit({
+      window.MankaiCalQuickWizard.submit({
         url: AJAX,
         body,
         button: qSave,
         redirect(resp) {
           return kind === "lead" ? resp.data.view_client_url || resp.data.edit_url : resp.data.edit_url;
         },
-        onConflict: window.CpCalQuickWizard.showConflict
+        onConflict: window.MankaiCalQuickWizard.showConflict
       });
     };
   }
@@ -3302,4 +3301,4 @@ window.cpCalPageBoot = function(host) {
     }
   })();
 };
-window.CpCalPageHost?.auto();
+window.MankaiCalPageHost?.auto();

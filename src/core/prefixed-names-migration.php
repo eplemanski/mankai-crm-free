@@ -111,6 +111,7 @@ function mankai_portal_prefixed_names_quick() {
 	$state            = mankai_portal_prefixed_names_state();
 	$state['started'] = current_time( 'mysql' );
 	mankai_portal_prefixed_names_step_tables( $state );
+	mankai_portal_prefixed_names_drop_old_licence_rows(); // Before the options move: these are removed, not renamed.
 	$state['options']   += mankai_portal_prefixed_names_step_options();
 	$state['user_meta'] += mankai_portal_prefixed_names_step_meta_table( 'usermeta', 'user_id', 'umeta_id' );
 	$state['term_meta'] += mankai_portal_prefixed_names_step_meta_table( 'termmeta', 'term_id', 'meta_id' );
@@ -254,6 +255,21 @@ function mankai_portal_prefixed_names_step_tables( array &$state ) {
 			++$state['tables'];
 		}
 	}
+}
+
+/**
+ * Delete what an older release kept about a licence and about dismissed upsell cards, under the old names. They are
+ * not moved to new names: the old licence layer stored them, and whatever still needs one writes it afresh.
+ *
+ * @return void
+ */
+function mankai_portal_prefixed_names_drop_old_licence_rows() {
+	foreach ( array( 'cp_portal_license', 'cp_portal_license_key', 'cp_portal_license_grace_started', 'cp_portal_license_seen_valid', 'cp_portal_freemius_legacy_license_cleaned', 'cp_portal_dismissed_upsells' ) as $name ) {
+		delete_option( $name );
+	}
+	delete_transient( 'cp_portal_lic_admin_check' );
+	delete_site_transient( 'cp_portal_lic_admin_check' );
+	delete_metadata( 'user', 0, 'cp_portal_dismissed_upsells', '', true );
 }
 
 /**

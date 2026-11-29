@@ -127,7 +127,7 @@ function mankai_app_activity_op_strings( array $args ) {
 			'next_month'           => __( 'Next month', 'mankai-crm' ),
 			'quick_choices'        => __( 'Quick choices', 'mankai-crm' ),
 			'from'                 => __( 'From', 'mankai-crm' ),
-			'to'                   => __( 'To', 'mankai-crm' ),
+			'to'                   => _x( 'To', 'end of a date range', 'mankai-crm' ),
 			'start_date'           => __( 'Start date', 'mankai-crm' ),
 			'end_date'             => __( 'End date', 'mankai-crm' ),
 			'date_error'           => __( 'Use a date like Oct 1, 2026.', 'mankai-crm' ),
@@ -285,7 +285,7 @@ function mankai_app_shape_activity_meta( array $events, array $filters ) {
 		'who'        => mankai_app_activity_choices( mankai_portal_activity_who_choices() ),
 		'quick'      => $quick,
 		'today'      => (string) wp_date( 'Y-m-d' ),
-		'week'       => (int) get_option( 'start_of_week', 0 ),
+		'week'       => mankai_portal_week_start(),
 	);
 }
 
@@ -327,7 +327,7 @@ function mankai_app_shape_activity_pager( array $events, array $filters ) {
  */
 function mankai_app_shape_activity_filters( array $filters, $who ) {
 	$day  = static function ( $ymd ) {
-		return '' !== (string) $ymd ? (string) date_i18n( __( 'M j, Y', 'mankai-crm' ), (int) strtotime( $ymd . ' 12:00:00' ) ) : '';
+		return '' !== (string) $ymd ? mankai_portal_client_date_wall( 'short_year', (int) strtotime( $ymd . ' 12:00:00' ) ) : '';
 	};
 	$from = (string) ( $filters['from'] ?? '' );
 	$to   = (string) ( $filters['to'] ?? '' );

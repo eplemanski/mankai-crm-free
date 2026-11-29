@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * [ELB-A] SCHEMA.md "Required blocks": the content block types an event cannot
  * render without. A template's editor refuses to remove one of its required
- * blocks (mankai_portal_email_layout_required_blocks(), in the Pro editor module, feeds the editor).
+ * blocks (mankai_portal_email_layout_required_blocks(), in the editor add-on, feeds the editor).
  *
  * Derivation, from the live registry rather than a hand-kept list:
  *

@@ -143,77 +143,22 @@ function mankai_fb_maybe_nocache_booking_page() {
 }
 add_action( 'template_redirect', 'mankai_fb_maybe_nocache_booking_page', 1 );
 
-/**
- * The old, unprefixed shortcode tags and this plugin's own render function for each.
- *
- * The prefixed tags (mankai_crm_booking_form, mankai_crm_intake_form, mankai_crm_contact_form) are the documented
- * names. These three were the plugin's first names and sit in pages that studios published, so they keep working on
- * a site that had the plugin before November 2026, and only where no other theme or plugin has registered the same
- * tag. A new install registers none of them.
- *
- * @return array<string,string> Old tag => the plugin's render function.
- */
-function mankai_fb_legacy_shortcode_aliases() {
-	return array(
-		'booking_form' => 'mankai_fb_render_booking_form_shortcode',
-		'intake_form'  => 'mankai_fb_render_booking_form_shortcode',
-		'contact_form' => 'mankai_fb_render_contact_form_shortcode',
-	);
-}
-
-/**
- * Whether this site keeps the old tags: it had the plugin before the prefixed names (decided once, when the site
- * first ran this version: src/core/stored-names-migration.php). Never on a new install.
- *
- * @return bool
- */
-function mankai_fb_keeps_legacy_shortcodes() {
-	return function_exists( 'mankai_portal_stored_names_state' ) && ! empty( mankai_portal_stored_names_state()['legacy_shortcodes'] );
-}
-
-/**
- * Registers each old tag on a site that keeps them, unless some other theme or plugin already owns that tag.
- *
- * It runs late on init, after themes and plugins have registered theirs, so a tag somebody else owns stays theirs. The
- * callback is always this plugin's own render function, loaded on first use: an alias never borrows whatever another
- * tag happens to point at.
- *
- * @return void
- */
-function mankai_fb_register_legacy_shortcodes() {
-	if ( ! mankai_fb_keeps_legacy_shortcodes() ) {
-		return;
-	}
-	foreach ( mankai_fb_legacy_shortcode_aliases() as $legacy => $render ) {
-		if ( shortcode_exists( $legacy ) ) {
-			continue;
-		}
-		add_shortcode(
-			$legacy,
-			static function () use ( $render ) {
-				if ( function_exists( 'mankai_portal_lazy_require' ) ) {
-					mankai_portal_lazy_require( 'portal/booking-form.php' );
-				}
-				return function_exists( $render ) ? (string) call_user_func_array( $render, func_get_args() ) : '';
-			}
-		);
-	}
-}
-add_action( 'init', 'mankai_fb_register_legacy_shortcodes', 99 );
+// The old, unprefixed tags ([booking_form], [intake_form], [contact_form]) are never registered: an older site's
+// stored content is rewritten to the prefixed tags once (src/core/legacy-shortcodes-in-use.php).
 
 if ( ! function_exists( 'mankai_portal_lazy_register' ) ) {
 	return;
 }
 
 $mankai_bf_ajax = array(
-	'mankai_bf_pp_create_order'        => 'mankai_bf_ajax_pp_create_order',
+	'mankai_bf_pp_create_order'        => 'mankai_bf_ajax_pp_create_order_buffered',
 	'mankai_bf_golden_hour'            => 'mankai_bf_ajax_golden_hour',
-	'mankai_bf_refresh_payment_config' => 'mankai_bf_refresh_payment_config',
-	'mankai_bf_submit_form'            => 'mankai_bf_ajax_submit_form',
-	'mankai_bf_claim_confirm'          => 'mankai_bf_ajax_claim_confirm',
-	'mankai_bf_session'                => 'mankai_bf_ajax_session',
-	'mankai_bf_release_hold'           => 'mankai_bf_ajax_release_hold',
-	'mankai_bf_contract_preview'       => 'mankai_bf_ajax_contract_preview',
+	'mankai_bf_refresh_payment_config' => 'mankai_bf_ajax_refresh_payment_config_buffered',
+	'mankai_bf_submit_form'            => 'mankai_bf_ajax_submit_form_buffered',
+	'mankai_bf_claim_confirm'          => 'mankai_bf_ajax_claim_confirm_buffered',
+	'mankai_bf_session'                => 'mankai_bf_ajax_session_buffered',
+	'mankai_bf_release_hold'           => 'mankai_bf_ajax_release_hold_buffered',
+	'mankai_bf_contract_preview'       => 'mankai_bf_ajax_contract_preview_buffered',
 	'mankai_contact_form_submit'       => 'mankai_fb_ajax_contact_form_submit',
 );
 

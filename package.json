@@ -1,13 +1,29 @@
 {
-	"name": "mankai-crm-app-source",
-	"version": "1.0.0",
+	"name": "mankai-crm",
 	"private": true,
-	"description": "Readable source of the browser-drawn staff screens of Mankai CRM, with the build that makes assets/js/dist/app.",
-	"license": "GPL-2.0-or-later",
 	"scripts": {
-		"build": "node assets/build/bundle-app.mjs"
+		"build:doc-tiptap": "node assets/build/bundle-doc-tiptap.mjs",
+		"build:email-layout": "node assets/build/bundle-email-layout.mjs",
+		"test:playwright": "playwright test",
+		"test:playwright:update": "playwright test --update-snapshots"
 	},
 	"devDependencies": {
-		"esbuild": "0.28.2"
+		"@floating-ui/dom": "^1.8.0",
+		"@playwright/test": "^1.49.1",
+		"@tiptap/core": "^3.30.5",
+		"@tiptap/extension-bubble-menu": "^3.30.5",
+		"@tiptap/extension-image": "^3.30.5",
+		"@tiptap/extension-link": "^3.30.5",
+		"@tiptap/pm": "^3.30.5",
+		"@tiptap/starter-kit": "^3.30.5",
+		"@wordpress/eslint-plugin": "^26.0.0",
+		"@wordpress/stylelint-config": "^25.0.0",
+		"esbuild": "^0.28.2",
+		"eslint": "^10.11.0",
+		"globals": "^17.12.0",
+		"mp4-muxer": "5.2.2",
+		"prettier": "npm:wp-prettier@^3.9.6",
+		"sortablejs": "^1.15.6",
+		"stylelint": "^17.15.0"
 	}
 }

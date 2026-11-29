@@ -67,8 +67,8 @@ function mankai_pi_slot_hold_checkout_ttl( $gateway = 'stripe' ) {
  * @return string
  */
 function mankai_pi_slot_hold_owner_from_request( $fallback ) {
-	// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- callers verify the nonce first; the token is validated against /^[A-Za-z0-9]{24,64}$/ below, not transformed.
-	$raw = isset( $_POST['hold_owner'] ) && is_string( $_POST['hold_owner'] ) ? (string) wp_unslash( $_POST['hold_owner'] ) : '';
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- callers verify the nonce first; the token is validated against /^[A-Za-z0-9]{24,64}$/ below, not transformed.
+	$raw = isset( $_POST['hold_owner'] ) && is_string( $_POST['hold_owner'] ) ? sanitize_text_field( wp_unslash( $_POST['hold_owner'] ) ) : '';
 	if ( preg_match( '/^[A-Za-z0-9]{24,64}$/', $raw ) ) {
 		return 'v_' . $raw;
 	}

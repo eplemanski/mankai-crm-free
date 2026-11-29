@@ -219,8 +219,8 @@
     return main.textContent.replace(/\s+/g, "").length > 0;
   }
   function bootStartedAt() {
-    if (typeof window.cpMankaiLoaderBootAt === "number") {
-      return window.cpMankaiLoaderBootAt;
+    if (typeof window.mankaiLoaderBootAt === "number") {
+      return window.mankaiLoaderBootAt;
     }
     return Date.now();
   }
@@ -296,7 +296,7 @@
       paintHidden();
     }
   }
-  window.cpMankaiLoader = {
+  window.mankaiLoaderApi = {
     show,
     hide,
     logo

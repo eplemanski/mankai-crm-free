@@ -230,7 +230,7 @@ function mankai_app_doc_editor_op_strings( array $args ) {
 			'tools'          => __( 'Template tools', 'mankai-crm' ),
 			'tool_panels'    => __( 'Template tool panels', 'mankai-crm' ),
 			'tab_details'    => __( 'Details', 'mankai-crm' ),
-			'tab_tags'       => __( 'Tags', 'mankai-crm' ),
+			'tab_tags'       => _x( 'Tags', 'merge tags: placeholders filled in later', 'mankai-crm' ),
 			'tab_info'       => __( 'Info', 'mankai-crm' ),
 			'field_title'    => __( 'Template title', 'mankai-crm' ),
 			'title_hint'     => __( 'e.g. Portrait Session Agreement', 'mankai-crm' ),

@@ -11,8 +11,27 @@ import { filterMenu } from '../../kit/filter-menu.js';
 import { keyOf } from './state.js';
 
 /**
- * The header row: Client, Type (its column filter), Revenue, Last activity (the order link), Status,
- * Actions.
+ * The Type column's menu: the Type choices, then the studio's tags in use when any client is tagged
+ * (list-filters.php, mankai_admin_portal_clients_list_column_filter()).
+ *
+ * @param {Object} meta The list's meta.
+ * @return {Object[]} The sections.
+ */
+function filterSections( meta ) {
+	const sections = [ { limit: meta.type.limit, options: meta.type.options } ];
+	if ( meta.tags ) {
+		sections.push( {
+			label: meta.tags.label,
+			limit: meta.tags.limit,
+			options: meta.tags.options,
+		} );
+	}
+	return sections;
+}
+
+/**
+ * The header row: Client, Type (its column filter, with the tags), Revenue, Last activity (the order
+ * link), Status, Actions.
  *
  * @param {Object} ctx  The screen's context.
  * @param {Object} meta The list's meta.
@@ -40,7 +59,7 @@ export function headRow( ctx, meta ) {
 					title: t( 'col_type' ),
 					active: type.active,
 					clearUrl: type.clear_url,
-					sections: [ { limit: type.limit, options: type.options } ],
+					sections: filterSections( meta ),
 					tail: [],
 					words: {
 						clear: t( 'kit_filter_clear' ),

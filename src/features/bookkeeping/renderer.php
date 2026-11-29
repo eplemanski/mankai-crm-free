@@ -310,7 +310,7 @@ function mankai_portal_admin_bookkeeping_export_expenses_csv_handler() {
 	}
 
 	// The list's own filters and query (expenses/renderer.php), read page by page.
-	$get     = wp_unslash( $_GET ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each filter is sanitized by mankai_portal_expenses_get_list_wp_query_from_get().
+	$get     = wp_unslash( mankai_request_get_source() );
 	$headers = array( 'expense_id', 'expense_date', 'amount', 'currency', 'invoice_account_id', 'job_name', 'client', 'category', 'title', 'related_note', 'notes' );
 	$out     = mankai_portal_admin_bookkeeping_csv_start( 'bookkeeping-expenses', $headers );
 	$rows    = 0;

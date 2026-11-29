@@ -120,7 +120,7 @@ function mankai_admin_portal_render_choice_dialog_pane( $name, array $pane, $fir
  * One choice card: illustration on top, title and a line of text under it.
  *
  * A card with 'href' is a link to another page; one with 'cta' (label, url) is a plain box whose own link
- * (the upgrade button of a locked choice) is the only thing to click, and 'badge' is a small label above its title.
+ * (the button of a choice that is switched off) is the only thing to click, and 'badge' is a small label above its title.
  *
  * @param array<string, mixed> $card title, text, illust, tone, go, attrs, disabled, href, badge, cta.
  * @return void

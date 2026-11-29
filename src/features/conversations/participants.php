@@ -825,3 +825,101 @@ function mankai_conv_client_visible_conversation_ids_fresh() {
 
 	return array_values( array_unique( array_filter( array_map( 'absint', $owned ) ) ) );
 }
+
+/**
+ * The client account and the lead of the person who wrote a message, for the Mankai API's message.received (ids
+ * only, so an app can stop what it sends them when they reply). The account is the one they wrote from (a signed-in
+ * client), else their participant's, else their contact's; the lead is their contact's, else the inquiry the message
+ * was written on (a form's own message), else the one lead with the contact's address. Only a proven identity names a
+ * contact or the account a lead became: a conversation whose address was only typed names no contact, and its form
+ * message names the lead but not that lead's client. Staff accounts never count. 0 for each that is not known (a
+ * website visitor nobody identified). `proven` says whether the conversation's identity is proven, so an app can
+ * tell a lead named by a typed address (a stranger may have typed it) from one the writer is known to be.
+ *
+ * @param int $message_id Message ID.
+ * @return array{client_id:int,lead_id:int,proven:bool}
+ */
+function mankai_conv_message_author_people( $message_id ) {
+	global $wpdb;
+
+	$who        = array(
+		'client_id' => 0,
+		'lead_id'   => 0,
+		'proven'    => false,
+	);
+	$message_id = absint( $message_id );
+	if ( ! $message_id || ! mankai_conv_schema_ready() ) {
+		return $who;
+	}
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	$message = $wpdb->get_row( $wpdb->prepare( 'SELECT conversation_id, author_user_id, author_participant_id, ctx_object_type, ctx_object_id FROM %i WHERE id = %d', mankai_conv_messages_table(), $message_id ), ARRAY_A );
+	if ( ! is_array( $message ) ) {
+		return $who;
+	}
+	$participant = mankai_conv_get_participant( absint( $message['author_participant_id'] ?? 0 ) );
+	$participant = is_array( $participant ) ? $participant : array();
+	$contact     = mankai_conv_message_author_contact( absint( $message['conversation_id'] ?? 0 ), $participant );
+	$lead        = absint( $contact['lead_id'] ?? 0 );
+	if ( ! $lead && 'lead' === (string) ( $message['ctx_object_type'] ?? '' ) ) {
+		$lead = absint( $message['ctx_object_id'] ?? 0 );
+	}
+	if ( ! $lead && '' !== (string) ( $contact['primary_email'] ?? '' ) && function_exists( 'mankai_contact_find_unique_lead_id_by_email_ci' ) ) {
+		$lead = absint( mankai_contact_find_unique_lead_id_by_email_ci( (string) $contact['primary_email'] ) );
+	}
+	$who['lead_id'] = $lead;
+	// The account a lead became counts only when the conversation's identity is proven: a form's own message names the
+	// lead the typed address was merged into, and that lead's client did not necessarily write it.
+	$proven           = ! empty( $contact ) || mankai_conv_message_identity_proven( absint( $message['conversation_id'] ?? 0 ) );
+	$who['client_id'] = mankai_conv_message_author_account( array( $message['author_user_id'] ?? 0, $participant['user_id'] ?? 0, $contact['wp_user_id'] ?? 0 ), $proven ? $lead : 0 );
+	$who['proven']    = $proven;
+	return $who;
+}
+
+/**
+ * The contact behind a message's author: their participant's contact, else the conversation's, and only when the
+ * conversation's identity is proven (an address only typed never names a contact).
+ *
+ * @param int                 $conversation_id Conversation ID.
+ * @param array<string,mixed> $participant     The author's participant row, or empty.
+ * @return array<string,mixed> The contact row, or empty.
+ */
+function mankai_conv_message_author_contact( $conversation_id, array $participant ) {
+	if ( ! mankai_conv_message_identity_proven( $conversation_id ) ) {
+		return array();
+	}
+	$conversation = mankai_conv_get( $conversation_id );
+	$contact_id   = absint( $participant['contact_id'] ?? 0 );
+	$contact_id   = $contact_id ? $contact_id : absint( $conversation['contact_id'] ?? 0 );
+	$contact      = $contact_id && function_exists( 'mankai_contact_get' ) ? mankai_contact_get( $contact_id ) : null;
+	return is_array( $contact ) ? $contact : array();
+}
+
+/**
+ * Whether a conversation's identity is proven (not anonymous, only typed, a claim pending or ambiguous).
+ *
+ * @param int $conversation_id Conversation ID.
+ * @return bool False also when there is no such conversation.
+ */
+function mankai_conv_message_identity_proven( $conversation_id ) {
+	$conversation = $conversation_id ? mankai_conv_get( $conversation_id ) : null;
+	$state        = is_array( $conversation ) ? sanitize_key( (string) ( $conversation['identity_state'] ?? '' ) ) : '';
+	return is_array( $conversation ) && ! in_array( $state, mankai_conv_unproven_identity_states(), true );
+}
+
+/**
+ * The first of some accounts that is a client's (not staff), else the account of a lead's client; 0 when none.
+ *
+ * @param array<int,mixed> $accounts Account ids, in the order they count.
+ * @param int              $lead_id  A lead whose client counts last, 0 for none.
+ * @return int
+ */
+function mankai_conv_message_author_account( array $accounts, $lead_id ) {
+	foreach ( $accounts as $user_id ) {
+		$user_id = absint( $user_id );
+		if ( $user_id && ! user_can( $user_id, 'manage_options' ) ) {
+			return $user_id;
+		}
+	}
+	$user_id = $lead_id && function_exists( 'mankai_contact_lead_client_user_id' ) ? absint( mankai_contact_lead_client_user_id( $lead_id ) ) : 0;
+	return $user_id && ! user_can( $user_id, 'manage_options' ) ? $user_id : 0;
+}

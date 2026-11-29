@@ -12,33 +12,49 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once __DIR__ . '/type-picker-keys.php';
 
 /**
- * Whether a module supplies session add-ons on this site: the catalog editor on a session type, the booking step,
- * adding or changing add-ons on a session. The add-ons module (src/pro/session-addons/) answers yes while it is
- * loaded; without it none of those screens exist and nothing says they are missing. A stored catalog is never
- * deleted, and add-ons already booked keep showing and counting in the session's total.
+ * A session type's add-on catalog as it is kept: its rows' keys and plain values cleaned, numbers left as numbers.
+ * The module that edits the catalog cleans it row by row through the filter.
  *
- * @return bool
+ * @param mixed $rows Posted or stored rows.
+ * @return array<int, array<string, mixed>>
  */
-function mankai_session_addons_offered() {
-	return true === apply_filters( 'mankai_portal_session_addons_offered', false );
+function mankai_portal_session_type_kept_addon_items( $rows ) {
+	$kept = array();
+	foreach ( is_array( $rows ) ? $rows : array() as $row ) {
+		if ( ! is_array( $row ) ) {
+			continue;
+		}
+		$clean = array();
+		foreach ( $row as $key => $value ) {
+			$key = sanitize_key( (string) $key );
+			if ( '' !== $key && is_scalar( $value ) ) {
+				$clean[ $key ] = is_string( $value ) ? sanitize_text_field( $value ) : $value;
+			}
+		}
+		$kept[] = $clean;
+	}
+	return $kept;
 }
 
 /**
- * Keep a session type's stored add-on catalog when no module edits it.
- *
- * The catalog's editor is the add-ons module's, so without it the form posts no add-on rows. The save would read
- * that silence as "cleared" and wipe the catalog; this carries the stored one over instead.
+ * A session type's add-on catalog on save. The catalog's editor is the add-ons module's, so without it the form posts
+ * no add-on rows and the stored catalog is carried over: the save must not read that silence as "cleared".
  *
  * @param array<string, mixed> $clean  Sanitized row about to be written.
  * @param array<string, mixed> $stored Row currently on the option ( empty for a new type ).
+ * @param array<string, mixed> $raw    The posted row (or the settings row being cleaned).
  * @return array<string, mixed>
  */
-function mankai_portal_session_type_carry_addon_catalog( array $clean, array $stored ) {
-	if ( ! mankai_session_addons_offered() ) {
-		$clean['addon_items'] = isset( $stored['addon_items'] ) && is_array( $stored['addon_items'] )
-			? $stored['addon_items']
-			: array();
-	}
+function mankai_portal_session_type_carry_addon_catalog( array $clean, array $stored, array $raw = array() ) {
+	$items = mankai_portal_session_type_kept_addon_items( $stored['addon_items'] ?? array() );
+	/**
+	 * Filters the add-on catalog a session type is saved with.
+	 *
+	 * @param array<int, array<string, mixed>> $items  The stored catalog.
+	 * @param array<string, mixed>             $raw    The posted row.
+	 * @param array<string, mixed>             $stored The row as stored.
+	 */
+	$clean['addon_items'] = (array) apply_filters( 'mankai_portal_session_type_addon_items', $items, $raw, $stored );
 	return $clean;
 }
 
@@ -197,9 +213,9 @@ function mankai_portal_session_included_images( $session_id ) {
 }
 
 /**
- * Sanitize a session type's per-type upsell override.
+ * Sanitize a session type's per-type extra-photo override.
  *
- * @param array<string,mixed> $raw Raw upsell sub-array.
+ * @param array<string,mixed> $raw Raw extra-photo sub-array.
  * @return array{override:int,per_photo_rate:float,whole_gallery_enabled:int,whole_gallery_price:float,extras_cap_mode:string}
  */
 function mankai_portal_sanitize_session_type_upsell( $raw ) {
@@ -402,14 +418,14 @@ function mankai_portal_session_addon_effect_hint( $catalog_row, $qty ) {
 		}
 		$dur_lbl = function_exists( 'mankai_portal_st_duration_label' )
 			? (string) mankai_portal_st_duration_label( $mins )
-			: sprintf( '%d min', $mins );
+			: sprintf( /* translators: %d: number of minutes */ __( '%d min', 'mankai-crm' ), $mins );
 		return '+' . $dur_lbl;
 	}
 	if ( 'extra_location' === $effect ) {
-		return sprintf( '+%d location%s', $qty, $qty > 1 ? 's' : '' );
+		return sprintf( /* translators: %d: number of extra locations */ _n( '+%d location', '+%d locations', $qty, 'mankai-crm' ), $qty );
 	}
 	if ( 'extra_shooter' === $effect ) {
-		return sprintf( '+%d shooter%s', $qty, $qty > 1 ? 's' : '' );
+		return sprintf( /* translators: %d: number of extra shooters */ _n( '+%d shooter', '+%d shooters', $qty, 'mankai-crm' ), $qty );
 	}
 	return '';
 }
@@ -519,16 +535,20 @@ function mankai_portal_session_render_booking_addons_block( $session_id, $st, $c
 
 	$rows = mankai_portal_session_booking_addon_display_rows( $session_id, $st, $currency );
 
-	// Without the add-ons module: what the client booked, and no way to change it. With nothing booked, no card.
-	$addons_offered = mankai_session_addons_offered();
-	if ( ! $addons_offered && empty( $rows ) ) {
-		return;
+	// What the client booked. With nothing booked the card holds only what a module prints there, if any.
+	$empty_card = '';
+	if ( empty( $rows ) ) {
+		ob_start();
+		do_action( 'mankai_portal_session_addons_card_empty' ); // The add-on's note and "Add add-ons" button.
+		$empty_card = (string) ob_get_clean();
+		if ( '' === trim( $empty_card ) ) {
+			return;
+		}
 	}
 
 	echo '<div class="cp-sv-addons-card">';
 	if ( empty( $rows ) ) {
-		// Only while add-ons are offered (the return above): the Pro module's note and "Add add-ons" button.
-		do_action( 'mankai_portal_session_addons_card_empty' );
+		echo $empty_card; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup the module printed and escaped.
 	} else {
 		echo '<ul class="cp-sv-addons-list" aria-label="' . esc_attr__( 'Add-ons on this booking', 'mankai-crm' ) . '">';
 		foreach ( $rows as $row ) {
@@ -548,10 +568,7 @@ function mankai_portal_session_render_booking_addons_block( $session_id, $st, $c
 			echo '</li>';
 		}
 		echo '</ul>';
-		if ( $addons_offered ) {
-			// The Pro module's Edit button.
-			do_action( 'mankai_portal_session_addons_card_actions' );
-		}
+		do_action( 'mankai_portal_session_addons_card_actions' ); // The add-on's Edit button.
 	}
 	echo '</div>';
 }
@@ -621,26 +638,6 @@ function mankai_portal_sanitize_session_type_color( $raw ) {
 }
 
 /**
- * Allowed session-type add-on effects. Keys are stored; values are editor labels.
- *
- * Effects:
- * none            — money / invoice line only
- * extra_time      — adds extra_minutes × qty to booked duration
- * extra_location  — raises location count (does not add travel time)
- * extra_shooter   — raises second-shooter count (does not book their calendar)
- *
- * @return array<string, string>
- */
-function mankai_portal_session_type_addon_effect_options() {
-	return array(
-		'none'           => __( 'Money only', 'mankai-crm' ),
-		'extra_time'     => __( 'Extra time', 'mankai-crm' ),
-		'extra_location' => __( 'Extra location', 'mankai-crm' ),
-		'extra_shooter'  => __( 'Extra shooter', 'mankai-crm' ),
-	);
-}
-
-/**
  * Sanitize an add-on effect key. Missing or unknown values become none.
  *
  * @param mixed $raw Raw value.
@@ -649,100 +646,6 @@ function mankai_portal_session_type_addon_effect_options() {
 function mankai_portal_sanitize_session_type_addon_effect( $raw ) {
 	$key = sanitize_key( (string) $raw );
 	return in_array( $key, mankai_portal_session_type_addon_effect_keys(), true ) ? $key : 'none';
-}
-
-/**
- * Minutes added per qty when the effect is extra_time. Always 0 otherwise.
- *
- * @param mixed  $raw    Raw minutes.
- * @param string $effect Sanitized effect key.
- * @return int
- */
-function mankai_portal_sanitize_session_type_addon_extra_minutes( $raw, $effect ) {
-	if ( 'extra_time' !== sanitize_key( (string) $effect ) ) {
-		return 0;
-	}
-	$n = is_numeric( $raw ) ? (int) $raw : 0;
-	return max( 0, min( 24 * 60, $n ) );
-}
-
-/**
- * Sanitize addon_items array from session type save.
- *
- * @param mixed $raw Raw POST array.
- * @return array<int, array{id:string,label:string,description:string,price:string,max_qty:int,effect:string,extra_minutes:int}>
- */
-function mankai_portal_sanitize_session_type_addon_items( $raw ) {
-	$out = array();
-	if ( ! is_array( $raw ) ) {
-		return $out;
-	}
-	foreach ( $raw as $row ) {
-		if ( ! is_array( $row ) ) {
-			continue;
-		}
-		$label = sanitize_text_field( (string) ( $row['label'] ?? '' ) );
-		if ( '' === $label ) {
-			continue;
-		}
-		$id = sanitize_key( (string) ( $row['id'] ?? '' ) );
-		if ( '' === $id ) {
-			$id = sanitize_key( preg_replace( '/[^a-z0-9]+/i', '_', strtolower( $label ) ) );
-		}
-		if ( '' === $id ) {
-			continue;
-		}
-		$price = isset( $row['price'] ) ? mankai_portal_sanitize_decimal( $row['price'] ) : '0';
-		if ( (float) $price < 0 ) {
-			$price = '0';
-		}
-		$max_qty = isset( $row['max_qty'] ) ? max( 1, min( 99, absint( $row['max_qty'] ) ) ) : 1;
-
-		$description = sanitize_text_field( (string) ( $row['description'] ?? '' ) );
-		if ( function_exists( 'mb_strlen' ) && mb_strlen( $description ) > 160 ) {
-			$description = function_exists( 'mb_substr' ) ? mb_substr( $description, 0, 160 ) : substr( $description, 0, 160 );
-		} elseif ( strlen( $description ) > 160 ) {
-			$description = substr( $description, 0, 160 );
-		}
-
-		$effect        = mankai_portal_sanitize_session_type_addon_effect( $row['effect'] ?? '' );
-		$extra_minutes = mankai_portal_sanitize_session_type_addon_extra_minutes( $row['extra_minutes'] ?? 0, $effect );
-
-		$out[] = array(
-			'id'            => $id,
-			'label'         => $label,
-			'description'   => $description,
-			'price'         => $price,
-			'max_qty'       => $max_qty,
-			'effect'        => $effect,
-			'extra_minutes' => $extra_minutes,
-		);
-	}
-	$seen  = array();
-	$dedup = array();
-	foreach ( $out as $o ) {
-		$base_id = $o['id'];
-		if ( isset( $seen[ $base_id ] ) ) {
-			$o['id'] = $base_id . '_' . wp_rand( 100, 999 );
-		}
-		$seen[ $o['id'] ] = true;
-		$dedup[]          = $o;
-	}
-	return $dedup;
-}
-
-/**
- * Empty add-on effect totals (type default duration, no extras).
- *
- * @param int $base_minutes Session type default_duration.
- * @return array{effective_duration_minutes:int,extra_location_count:int,extra_shooter_count:int}
- */
-function mankai_portal_session_type_addon_effect_totals_empty( $base_minutes = 0 ) {
-	return array(
-		'effective_duration_minutes' => max( 0, (int) $base_minutes ),
-		'extra_location_count'       => 0,
-		'extra_shooter_count'        => 0,
-	);
 }
 
 /**
@@ -796,99 +699,34 @@ function mankai_portal_normalize_booking_addon_selection( $raw_selection ) {
 }
 
 /**
- * Duration and extra counts from a session type plus a {id, qty} selection.
+ * Minutes a public booking occupies: the type's default length, or what a validated selection says. The add-ons
+ * module adds the time its extra-time add-ons take (filter `mankai_portal_booking_effective_duration_minutes`).
  *
- * Source of truth for length is the type `default_duration` plus
- * extra_minutes × qty on extra_time add-ons. This does not read session
- * `session_duration` meta — that is persisted occupancy (booking still writes
- * the type default until a later step). Using the type default here means
- * extra time is not double-counted once occupancy is updated.
- *
- * Extra location raises extra_location_count only (no travel minutes).
- * Extra shooter raises extra_shooter_count only (no second calendar).
- * Money-only add-ons and unknown ids do not change these numbers.
- * Qty is clamped to each add-on's max_qty, matching validation.
- *
- * @param array<string, mixed>|null $st         Session type row.
- * @param mixed                     $selection  JSON or list of {id, qty}.
- * @return array{effective_duration_minutes:int,extra_location_count:int,extra_shooter_count:int}
- */
-function mankai_portal_session_type_addon_effect_totals( $st, $selection ) {
-	$base   = mankai_portal_session_type_default_duration_minutes( $st );
-	$totals = mankai_portal_session_type_addon_effect_totals_empty( $base );
-	if ( ! is_array( $st ) ) {
-		return $totals;
-	}
-
-	$items = isset( $st['addon_items'] ) && is_array( $st['addon_items'] ) ? $st['addon_items'] : array();
-	$by_id = array();
-	foreach ( $items as $it ) {
-		if ( ! is_array( $it ) || empty( $it['id'] ) ) {
-			continue;
-		}
-		$by_id[ sanitize_key( (string) $it['id'] ) ] = $it;
-	}
-	if ( empty( $by_id ) ) {
-		return $totals;
-	}
-
-	$extra_time = 0;
-	foreach ( mankai_portal_normalize_booking_addon_selection( $selection ) as $row ) {
-		$id = $row['id'];
-		if ( ! isset( $by_id[ $id ] ) ) {
-			continue;
-		}
-		$def     = $by_id[ $id ];
-		$max_qty = max( 1, (int) ( $def['max_qty'] ?? 1 ) );
-		$qty     = min( $row['qty'], $max_qty );
-		$effect  = function_exists( 'mankai_portal_sanitize_session_type_addon_effect' )
-			? mankai_portal_sanitize_session_type_addon_effect( $def['effect'] ?? '' )
-			: 'none';
-		if ( 'extra_time' === $effect ) {
-			$mins        = function_exists( 'mankai_portal_sanitize_session_type_addon_extra_minutes' )
-				? mankai_portal_sanitize_session_type_addon_extra_minutes( $def['extra_minutes'] ?? 0, $effect )
-				: max( 0, (int) ( $def['extra_minutes'] ?? 0 ) );
-			$extra_time += $mins * $qty;
-		} elseif ( 'extra_location' === $effect ) {
-			$totals['extra_location_count'] += $qty;
-		} elseif ( 'extra_shooter' === $effect ) {
-			$totals['extra_shooter_count'] += $qty;
-		}
-	}
-
-	$totals['effective_duration_minutes'] = $base + $extra_time;
-	return $totals;
-}
-
-/**
- * Minutes a public booking should occupy (type default + extra_time add-ons).
- *
- * Accepts a raw {id, qty} list, stored booking_addons JSON, or a validate()
- * payload that already includes effective_duration_minutes.
- *
- * @param array<string, mixed>|null $st         Session type row.
- * @param mixed                     $selection  Selection, lines, or validate payload.
+ * @param array<string, mixed>|null $st        Session type row.
+ * @param mixed                     $selection Selection, lines, or a validated payload that already carries
+ *                                             effective_duration_minutes.
  * @return int
  */
 function mankai_portal_booking_effective_duration_minutes( $st, $selection = array() ) {
 	if ( is_array( $selection ) && isset( $selection['effective_duration_minutes'] ) ) {
 		return max( 0, (int) $selection['effective_duration_minutes'] );
 	}
-	if ( is_array( $selection ) && isset( $selection['lines'] ) && is_array( $selection['lines'] ) ) {
-		$selection = $selection['lines'];
-	}
-	$totals = mankai_portal_session_type_addon_effect_totals( $st, $selection );
-	return (int) $totals['effective_duration_minutes'];
+	$minutes = mankai_portal_session_type_default_duration_minutes( $st );
+	/**
+	 * Filters the minutes a booking occupies.
+	 *
+	 * @param int                       $minutes   The type's default minutes.
+	 * @param array<string, mixed>|null $st        Session type row.
+	 * @param mixed                     $selection The selection.
+	 */
+	return max( 0, (int) apply_filters( 'mankai_portal_booking_effective_duration_minutes', $minutes, $st, $selection ) );
 }
 
 /**
- * Duration override for slot engines (0 = keep type slot/default occupancy).
+ * Duration override for slot engines (0 = keep type slot/default occupancy): only a longer booking raises it.
  *
- * Only extra_time raises this above the type default. Money, location, and
- * shooter add-ons return 0 so the grid does not change.
- *
- * @param array<string, mixed>|null $st         Session type row.
- * @param mixed                     $selection  Same as {@see mankai_portal_booking_effective_duration_minutes()}.
+ * @param array<string, mixed>|null $st        Session type row.
+ * @param mixed                     $selection Same as {@see mankai_portal_booking_effective_duration_minutes()}.
  * @return int
  */
 function mankai_portal_booking_slot_duration_override( $st, $selection = array() ) {
@@ -898,85 +736,38 @@ function mankai_portal_booking_slot_duration_override( $st, $selection = array()
 }
 
 /**
- * Validate payload: invoice lines plus effect totals (one pass).
+ * A client's add-on selection, checked: the lines, the money total and the minutes it takes. The add-ons module
+ * answers for a type with a catalog (filter `mankai_portal_booking_addon_selection_validated`). Otherwise the
+ * booking has no add-ons: an empty selection is the type's own length and no money, and a selection naming any is
+ * refused.
  *
- * @param array<string, mixed>|null        $st    Session type row.
- * @param array<int, array<string, mixed>> $lines Validated lines.
- * @param float                            $total Add-on money total.
- * @return array{lines:array<int,array<string,mixed>>,total:float,effective_duration_minutes:int,extra_location_count:int,extra_shooter_count:int}
- */
-function mankai_portal_booking_addon_validated_payload( $st, $lines, $total ) {
-	$totals = mankai_portal_session_type_addon_effect_totals( $st, $lines );
-	return array(
-		'lines'                      => is_array( $lines ) ? $lines : array(),
-		'total'                      => round( (float) $total, 2 ),
-		'effective_duration_minutes' => $totals['effective_duration_minutes'],
-		'extra_location_count'       => $totals['extra_location_count'],
-		'extra_shooter_count'        => $totals['extra_shooter_count'],
-	);
-}
-
-/**
- * Validate client add-on selection against session type definition.
- *
- * @param array<string, mixed>    $st_data Session type row.
+ * @param array<string, mixed>    $st_data       Session type row as booking reads it.
  * @param string|array<int,mixed> $raw_selection JSON string or list of {id, qty}.
- * @return array{lines: array<int, array<string, mixed>>, total: float, effective_duration_minutes: int, extra_location_count: int, extra_shooter_count: int}|\WP_Error
+ * @return array{lines: array<int, array<string, mixed>>, total: float, effective_duration_minutes: int, extra_location_count: int, extra_shooter_count: int}|WP_Error
  */
 function mankai_portal_validate_booking_addon_selection( $st_data, $raw_selection ) {
-	$items = isset( $st_data['addon_items'] ) && is_array( $st_data['addon_items'] ) ? $st_data['addon_items'] : array();
-	$by_id = array();
-	foreach ( $items as $it ) {
-		if ( is_array( $it ) && ! empty( $it['id'] ) ) {
-			$by_id[ sanitize_key( (string) $it['id'] ) ] = $it;
-		}
+	/**
+	 * Filters the answer to a booking's add-on selection.
+	 *
+	 * @param array|WP_Error|null   $result        Null until a module answers.
+	 * @param array<string, mixed>    $st_data       Session type row as booking reads it.
+	 * @param string|array<int,mixed> $raw_selection JSON string or list of {id, qty}.
+	 */
+	$result = apply_filters( 'mankai_portal_booking_addon_selection_validated', null, $st_data, $raw_selection );
+	if ( is_wp_error( $result ) || is_array( $result ) ) {
+		return $result;
 	}
-
-	$sel = $raw_selection;
-	if ( is_string( $sel ) ) {
-		$sel = json_decode( $sel, true );
-	}
-	if ( ! is_array( $sel ) ) {
-		$sel = array();
-	}
-
-	if ( empty( $by_id ) ) {
-		if ( empty( $sel ) ) {
-			return mankai_portal_booking_addon_validated_payload( $st_data, array(), 0.0 );
-		}
+	$sel = is_string( $raw_selection ) ? json_decode( $raw_selection, true ) : $raw_selection;
+	if ( is_array( $sel ) && $sel ) {
 		return new WP_Error( 'invalid_addons', __( 'This session type does not offer add-ons.', 'mankai-crm' ) );
 	}
-
-	$lines = array();
-	$total = 0.0;
-
-	foreach ( $sel as $row ) {
-		if ( ! is_array( $row ) ) {
-			continue;
-		}
-		$id  = sanitize_key( (string) ( $row['id'] ?? '' ) );
-		$qty = isset( $row['qty'] ) ? absint( $row['qty'] ) : 0;
-		if ( $qty < 1 || ! isset( $by_id[ $id ] ) ) {
-			continue;
-		}
-		$def     = $by_id[ $id ];
-		$max_qty = max( 1, (int) ( $def['max_qty'] ?? 1 ) );
-		if ( $qty > $max_qty ) {
-			$qty = $max_qty;
-		}
-		$unit       = (float) ( $def['price'] ?? 0 );
-		$line_total = round( $unit * $qty, 2 );
-		$lines[]    = array(
-			'id'         => $id,
-			'label'      => (string) ( $def['label'] ?? '' ),
-			'qty'        => $qty,
-			'unit_price' => $unit,
-			'line_total' => $line_total,
-		);
-		$total     += $line_total;
-	}
-
-	return mankai_portal_booking_addon_validated_payload( $st_data, $lines, $total );
+	return array(
+		'lines'                      => array(),
+		'total'                      => 0.0,
+		'effective_duration_minutes' => mankai_portal_booking_effective_duration_minutes( $st_data ),
+		'extra_location_count'       => 0,
+		'extra_shooter_count'        => 0,
+	);
 }
 
 /**
@@ -1080,7 +871,7 @@ function mankai_portal_session_addons_unchanged_error() {
 }
 
 /**
- * Staff Add-ons save, the add-ons module's (src/pro/session-addons/save.php): extra time that would run the session
+ * Staff Add-ons save, the add-ons module's: extra time that would run the session
  * into another one is refused ("slot_conflict"). With no module to save them nothing is written, so an empty
  * selection can never strip add-ons the client already booked and paid for.
  *
@@ -1094,15 +885,12 @@ function mankai_portal_persist_session_addons_from_post( $session_id, $dry_run =
 		return new WP_Error( 'invalid_session', __( 'Session not found.', 'mankai-crm' ) );
 	}
 	$unchanged = mankai_portal_session_addons_unchanged_error();
-	if ( ! mankai_session_addons_offered() ) {
-		return $unchanged;
-	}
-	$result = apply_filters( 'mankai_portal_session_addons_persist', $unchanged, $session_id, (bool) $dry_run );
+	$result    = apply_filters( 'mankai_portal_session_addons_persist', $unchanged, $session_id, (bool) $dry_run );
 	return is_wp_error( $result ) || is_array( $result ) ? $result : $unchanged;
 }
 
 /**
- * If extra-time add-ons are pending, force that duration onto the reschedule POST (the Pro module's, with the
+ * If extra-time add-ons are pending, force that duration onto the reschedule POST (the add-on's, with the
  * add-ons that come with the reschedule form). True when there is nothing to carry.
  *
  * @param int $session_id Session post ID.
@@ -1112,15 +900,12 @@ function mankai_portal_session_reschedule_prepare_pending_addons( $session_id ) 
 	$session_id = absint( $session_id );
 	// Without the add-ons module the reschedule goes through on the base duration and the queued selection stays
 	// stored on the session, untouched.
-	if ( ! mankai_session_addons_offered() ) {
-		return true;
-	}
 	$prepared = apply_filters( 'mankai_portal_session_addons_reschedule_prepare', true, $session_id );
 	return is_wp_error( $prepared ) || is_array( $prepared ) ? $prepared : true;
 }
 
 /**
- * After a successful reschedule persist, commit pending add-ons (duration already written): the Pro module's.
+ * After a successful reschedule persist, commit pending add-ons (duration already written): the add-on's.
  *
  * @param int   $session_id Session post ID.
  * @param mixed $prepared Result of {@see mankai_portal_session_reschedule_prepare_pending_addons()}.

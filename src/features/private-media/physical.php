@@ -61,7 +61,7 @@ function mankai_private_media_storage_root() {
  *              cannot be determined.
  */
 function mankai_private_media_root_is_web_exposed() {
-	$root = mankai_private_media_storage_root();
+	$root = '' !== mankai_private_media_legacy_root() ? mankai_private_media_legacy_root() : mankai_private_media_storage_root(); // Old files first: they are where exposure matters.
 	if ( '' === $root ) {
 		return false;
 	}
@@ -221,7 +221,7 @@ function mankai_private_media_resolve_under_uploads( $relative ) {
  * @return string Absolute normalized path, or empty when unsafe.
  */
 function mankai_private_media_resolve_protected_path( $stored ) {
-	$stored = wp_normalize_path( (string) $stored );
+	$stored = mankai_private_media_translate_moved_path( wp_normalize_path( (string) $stored ) ); // An old folder's path maps to the folder in use.
 	if ( '' === $stored || false !== strpos( $stored, "\0" ) ) {
 		return '';
 	}
@@ -250,7 +250,7 @@ function mankai_private_media_resolve_protected_path( $stored ) {
 		}
 		$parts[] = $seg;
 	}
-	$candidate = wp_normalize_path( trailingslashit( $root ) . implode( '/', $parts ) );
+	$candidate = mankai_private_media_pull_legacy( wp_normalize_path( trailingslashit( $root ) . implode( '/', $parts ) ) );
 	return mankai_private_media_path_is_protected( $candidate ) ? $candidate : '';
 }
 

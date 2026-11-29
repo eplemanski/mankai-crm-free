@@ -12,9 +12,8 @@
  * screen's first operations, run through the dispatcher while the page is drawn, so a page load costs one PHP request.
  *
  * The boot module and the screen chunks come from assets/js/dist/app/, found through its manifest.json, and are served
- * from that folder, not from the static mirror's copies (src/core/static-mirror.php): a copy's name gets a hash before
- * its extension, and the chunks import each other by relative address, which the renamed copies would break. Their
- * names already carry a hash of their content. With no manifest, or a file it names missing, the route stays on PHP.
+ * from that folder; their names carry a hash of their content. With no manifest, or a file it names missing, the
+ * route stays on PHP.
  *
  * @package Mankai_CRM
  */
@@ -324,7 +323,7 @@ function mankai_app_route_css( $route ) {
 		return array();
 	}
 	$url = add_query_arg( 'ver', rawurlencode( (string) $bundles['mankai-staff-route']['ver'] ), (string) $bundles['mankai-staff-route']['src'] );
-	return array( function_exists( 'mankai_static_mirror_src' ) ? (string) mankai_static_mirror_src( $url ) : $url );
+	return array( $url );
 }
 
 /**
@@ -343,7 +342,7 @@ function mankai_app_first( $route ) {
 	}
 	$resources = mankai_app_resources();
 	$ops       = array();
-	$query     = (string) mankai_request_server_scalar( 'QUERY_STRING' ); // Unslashed (request-input.php); mankai_app_query_args() sanitizes each declared argument.
+	$query     = http_build_query( wp_unslash( mankai_request_get_source() ) ); // The address's values, cleaned (request-input.php); mankai_app_query_args() then reads each declared argument by its type.
 	$query    .= '&' . http_build_query( mankai_app_route_query( $route ) );
 	foreach ( $screens[ $route ]['first'] as $op ) {
 		$entry = mankai_app_op_entry( $op, $resources );
@@ -419,7 +418,7 @@ function mankai_app_writes_on() {
 function mankai_app_fresh_resources() {
 	$list = array( 'invoices', 'quotes', 'payment-records', 'coupons', 'gift-cards', 'print-orders', 'expenses', 'money-review', 'sessions', 'clients', 'dashboard' );
 	/**
-	 * The resources whose answers are always asked for. A paid module adds its own money resource here.
+	 * The resources whose answers are always asked for. An add-on adds its own money resource here.
 	 *
 	 * @param string[] $list Resource names.
 	 */

@@ -72,7 +72,7 @@ function mankai_quote_editor_person( array $row ) {
 	if ( ! $user instanceof WP_User ) {
 		return null;
 	}
-	$name = trim( get_user_meta( $user->ID, 'first_name', true ) . ' ' . get_user_meta( $user->ID, 'last_name', true ) );
+	$name = mankai_i18n_full_name( get_user_meta( $user->ID, 'first_name', true ), get_user_meta( $user->ID, 'last_name', true ) );
 	return array(
 		'u:' . (int) $user->ID,
 		array(

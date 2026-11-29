@@ -43,9 +43,9 @@ function mankai_portal_setup_wizard_state_general() {
 		$first = trim( (string) $user->display_name );
 	}
 	/**
-	 * Filters the plan the wizard's rail names. The free build names none; the separate Mankai Pro plugin names its own.
+	 * Filters the plan the wizard's rail names. The free build names none; a separate add-on plugin names its own.
 	 *
-	 * @param array{active:bool,label:string} $plan Whether a paid plan is active, and its name.
+	 * @param array{active:bool,label:string} $plan Whether an add-on names a plan, and its name.
 	 */
 	$plan = (array) apply_filters(
 		'mankai_portal_setup_wizard_plan',

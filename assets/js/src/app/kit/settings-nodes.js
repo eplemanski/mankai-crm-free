@@ -6,7 +6,7 @@
  *
  *   settingsNodes( nodes, icons ) => Node[]   icons: { key: [ [ tag, attrs ], … ] } (the answer's icons)
  *
- * Not in boot: the Settings screen imports it, a paid screen asks ctx.kit.load( 'settingsNodes' ).
+ * Not in boot: the Settings screen imports it, an add-on screen asks ctx.kit.load( 'settingsNodes' ).
  */
 import { h, svg } from '../shell/dom.js';
 import { serverNodes } from './pane-host.js';

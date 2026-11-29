@@ -178,7 +178,7 @@ function mankai_workspace_clients_record_title( $id ) {
 	if ( ! $user ) {
 		return '';
 	}
-	$name = trim( (string) $user->first_name . ' ' . (string) $user->last_name );
+	$name = mankai_i18n_full_name( (string) $user->first_name, (string) $user->last_name );
 	return '' !== $name ? $name : (string) $user->display_name;
 }
 

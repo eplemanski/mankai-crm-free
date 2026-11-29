@@ -233,7 +233,7 @@ function mankai_portal_doc_build_pdf_html( $model ) {
 	$html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>' . $title . '</title>
 <style>
 @page { margin: 0; }
-body { margin:0; padding:0; font-family: DejaVu Sans, sans-serif; color:' . $ink . '; background:#ffffff; }
+body { margin:0; padding:0; font-family: ' . ( function_exists( 'mankai_pdf_font_stack' ) ? mankai_pdf_font_stack( 'sans' ) : 'DejaVu Sans, sans-serif' ) . '; color:' . $ink . '; background:#ffffff; }
 .page { padding: 48px 52px 40px; }
 h1,h2,h3,h4 { color:' . $ink . '; font-weight:700; letter-spacing:-0.02em; line-height:1.25; margin:18px 0 8px; page-break-after:avoid; }
 h1 { font-size:20px; }
@@ -354,13 +354,13 @@ function mankai_portal_doc_pdf_model( $project_id, $instance_id, $copy = '' ) {
 		$sent_lbl = sprintf(
 			/* translators: %s: formatted date */
 			__( 'Sent %s', 'mankai-crm' ),
-			date_i18n( get_option( 'date_format' ), strtotime( $sent_raw ) )
+			mankai_portal_client_date_wall( 'long', strtotime( $sent_raw ) )
 		);
 	}
 
 	$signed_ts   = ! empty( $instance['signed_at'] ) ? strtotime( (string) $instance['signed_at'] ) : false;
 	$signed_date = $signed_ts
-		? date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $signed_ts )
+		? mankai_portal_client_date_wall( 'long', $signed_ts ) . ' ' . mankai_portal_client_date_wall( 'time', $signed_ts )
 		: '';
 
 	$model = array(
@@ -388,20 +388,40 @@ function mankai_portal_doc_pdf_model( $project_id, $instance_id, $copy = '' ) {
  * @return array{bytes:string,filename:string}|null
  */
 function mankai_portal_doc_generate_pdf( $project_id, $instance_id, $copy = '' ) {
+	return mankai_i18n_with(
+		'client',
+		static function () use ( $project_id, $instance_id, $copy ) {
+			return mankai_portal_doc_render_pdf( $project_id, $instance_id, $copy );
+		},
+		mankai_i18n_record_client_id( $project_id )
+	);
+}
+
+/**
+ * Render a signed document to PDF bytes, in the words the studio's clients read (mankai_portal_doc_generate_pdf()).
+ *
+ * @param int    $project_id  Session / entity ID.
+ * @param string $instance_id Document instance key.
+ * @param string $copy        '' (signed client copy) or 'staff'.
+ * @return array{bytes:string,filename:string}|null
+ */
+function mankai_portal_doc_render_pdf( $project_id, $instance_id, $copy = '' ) {
 	$model = mankai_portal_doc_pdf_model( $project_id, $instance_id, $copy );
 	if ( ! $model || ! mankai_portal_doc_pdf_available() ) {
 		return null;
 	}
 
+	require_once trailingslashit( MANKAI_PORTAL_DIR ) . 'src/features/private-media/pdf-security.php';
 	$html = mankai_portal_doc_build_pdf_html( $model );
 
-	require_once trailingslashit( MANKAI_PORTAL_DIR ) . 'src/features/private-media/pdf-security.php';
 	if ( function_exists( 'mankai_pdf_inline_local_images' ) ) {
 		$html = mankai_pdf_inline_local_images( $html );
 	}
 
 	try {
 		$dompdf = new \Dompdf\Dompdf( mankai_pdf_safe_dompdf_options() );
+		$html = mankai_pdf_prepare_html( $html );
+		mankai_pdf_register_fonts( $dompdf );
 		$dompdf->loadHtml( $html );
 		$dompdf->setPaper( 'letter', 'portrait' );
 		$dompdf->render();

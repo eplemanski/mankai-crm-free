@@ -66,7 +66,7 @@ function mankai_portal_invoice_reminder_send( $entity_id, $pay_type = '' ) {
 	$ts       = function_exists( 'mankai_portal_invoice_account_get_last_reminder_sent' )
 		? mankai_portal_invoice_account_get_last_reminder_sent( $entity_id )
 		: 0;
-	$date_str = $ts ? date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $ts ) : '';
+	$date_str = $ts ? mankai_portal_client_date( 'long', $ts ) . ' ' . mankai_portal_client_date( 'time', $ts ) : '';
 
 	$msg = $sent
 		? __( 'Payment reminder sent.', 'mankai-crm' )
@@ -88,6 +88,7 @@ function mankai_portal_invoice_reminder_send( $entity_id, $pay_type = '' ) {
 				: __( 'No reminder sent', 'mankai-crm' ),
 			'timestamp' => $ts,
 			'event'     => (string) ( $result['event'] ?? '' ),
+			'emailed'   => $sent,
 		),
 		'status'  => 200,
 	);

@@ -307,7 +307,7 @@ function mankai_website_offering_edit_print_script() {
 		'mankai-website-offering-editor',
 		'assets/js/website-offering-editor.js',
 		array(
-			'cpOfferingEditor' => array(
+			'mankaiOfferingEditor' => array(
 				'cfg'         => $ajax_cfg,
 				'editingTpl'  => $editing_tpl,
 				'untitledLbl' => $untitled_lbl,

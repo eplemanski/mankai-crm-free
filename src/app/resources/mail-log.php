@@ -174,7 +174,7 @@ function mankai_app_mail_log_op_strings( array $args ) {
 			'search_placeholder' => __( 'Recipient email or subject…', 'mankai-crm' ),
 			'search'             => __( 'Search', 'mankai-crm' ),
 			'col_when'           => __( 'When', 'mankai-crm' ),
-			'col_to'             => __( 'To', 'mankai-crm' ),
+			'col_to'             => _x( 'To', 'email recipient', 'mankai-crm' ),
 			'col_subject'        => __( 'Subject', 'mankai-crm' ),
 			'col_kind'           => __( 'Kind', 'mankai-crm' ),
 			'col_status'         => __( 'Status', 'mankai-crm' ),

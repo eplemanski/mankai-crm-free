@@ -54,6 +54,9 @@ function mankai_portal_sanitize_foundation_session_type_row( $st, $currency_chan
 	$clean_st = mankai_portal_sanitize_foundation_session_type_schedule( $st, $clean_st );
 	$clean_st = mankai_portal_sanitize_foundation_session_type_questionnaire( $st, $clean_st, $currency_change );
 	$clean_st = mankai_portal_sanitize_foundation_session_type_billing( $st, $clean_st );
+	if ( function_exists( 'mankai_portal_session_type_carry_addon_catalog' ) ) {
+		$clean_st = mankai_portal_session_type_carry_addon_catalog( $clean_st, $st, $st ); // The row's own catalog, cleaned.
+	}
 	return $clean_st + ( function_exists( 'mankai_portal_session_type_self_service_from_raw' ) ? mankai_portal_session_type_self_service_from_raw( $st ) : array_intersect_key( $st, array( 'self_service' => 1 ) ) );
 }
 
@@ -102,7 +105,6 @@ function mankai_portal_sanitize_foundation_session_type_fields( $st, $stkey ) {
 		'portfolio_post_id'           => function_exists( 'mankai_session_type_sanitize_portfolio_post_id' ) ? mankai_session_type_sanitize_portfolio_post_id( $st['portfolio_post_id'] ?? 0 ) : 0,
 		'description'                 => wp_kses_post( (string) ( $st['description'] ?? '' ) ),
 		'add_ons'                     => sanitize_textarea_field( (string) ( $st['add_ons'] ?? '' ) ),
-		'addon_items'                 => function_exists( 'mankai_portal_sanitize_session_type_addon_items' ) ? mankai_portal_sanitize_session_type_addon_items( $st['addon_items'] ?? array() ) : array(),
 		'upsell'                      => function_exists( 'mankai_portal_sanitize_session_type_upsell' ) ? mankai_portal_sanitize_session_type_upsell( $st['upsell'] ?? array() ) : array(),
 		'turnaround_days'             => max( 0, absint( $st['turnaround_days'] ?? 0 ) ),
 		'location_type'               => sanitize_key( (string) ( $st['location_type'] ?? 'any' ) ),
@@ -131,7 +133,7 @@ function mankai_portal_sanitize_foundation_session_type_fields( $st, $stkey ) {
 
 /**
  * Adds the schedule of a session type row: slot length, buffers, the daily limit and the offer window label.
- * The type's own days, hours and offered dates belong to the paid availability module, which sanitizes them
+ * The type's own days, hours and offered dates belong to the availability add-on, which sanitizes them
  * through the filter; without it they are carried over from the raw row.
  *
  * @param array<string,mixed> $st       The raw row.

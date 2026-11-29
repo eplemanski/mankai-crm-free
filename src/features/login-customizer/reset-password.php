@@ -59,7 +59,7 @@ function mankai_portal_login_slug_pass_reset_on( $wp ) {
 	if ( '' === $slug || trim( (string) ( $wp->request ?? '' ), '/' ) !== $slug || ! mankai_portal_login_is_reset_request() || empty( $_SERVER['REQUEST_URI'] ) ) {
 		return;
 	}
-	$query = (string) wp_parse_url( (string) wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_QUERY ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- the query is passed on as is; site_url() builds the address.
+	$query = (string) wp_parse_url( mankai_request_server_uri(), PHP_URL_QUERY ); // The query is passed on as it came (percent-encoding kept); site_url() builds the address.
 	wp_safe_redirect( site_url( 'wp-login.php?' . $query, 'login' ) );
 	exit;
 }
@@ -78,7 +78,7 @@ function mankai_portal_login_slug_restore_reset_error( $wp ) {
 	if ( '' === $slug || trim( (string) ( $wp->request ?? '' ), '/' ) !== $slug || empty( $_SERVER['REQUEST_URI'] ) ) {
 		return;
 	}
-	parse_str( (string) wp_parse_url( (string) wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_QUERY ), $args ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only compared to two literals below.
+	parse_str( (string) wp_parse_url( mankai_request_server_uri(), PHP_URL_QUERY ), $args ); // Only compared to two literals below.
 	$error = isset( $args['error'] ) ? (string) $args['error'] : '';
 	if ( in_array( $error, array( 'invalidkey', 'expiredkey' ), true ) ) {
 		$_GET['error'] = $error;

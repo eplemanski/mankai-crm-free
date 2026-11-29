@@ -218,7 +218,7 @@ function mankai_portal_onboarding_tasks() {
 		}
 		return function_exists( 'mankai_admin_portal_url' )
 			? mankai_admin_portal_url( $route, $args )
-			: admin_url( 'admin.php?page=cp-ledger-portal' );
+			: admin_url( 'admin.php?page=mankai-crm-menu' );
 	};
 	$tasks = array_merge(
 		mankai_portal_onboarding_tasks_business( $url ),
@@ -468,14 +468,26 @@ function mankai_portal_onboarding_should_render() {
 // ─────────────────────────────────────────────────────────────────────────────
 
 /**
- * Flag CSV client import usage (runs before the import handler at priority 0).
+ * Flag CSV client import usage. Staff only; the callers check who is asking (the import's AJAX hook below, and the
+ * browser-drawn import screen's operation, which has its own checks).
  */
 function mankai_portal_onboarding_flag_import() {
 	if ( current_user_can( 'manage_options' ) ) {
 		update_option( MANKAI_PORTAL_ONBOARDING_FLAG_IMPORT, time(), false );
 	}
 }
-add_action( 'wp_ajax_mankai_import_clients_run', 'mankai_portal_onboarding_flag_import', 0 );
+
+/**
+ * The import's admin-ajax request, ahead of its handler (priority 0): flags the usage only for a staff request that
+ * carries the import's own security token, which the import screen sends with every chunk
+ * (assets/js/clients-import.js). Any other request is left to the import handler, which refuses it.
+ */
+function mankai_portal_onboarding_ajax_flag_import() {
+	if ( current_user_can( 'manage_options' ) && check_ajax_referer( 'mankai_import_clients', 'nonce', false ) ) {
+		mankai_portal_onboarding_flag_import();
+	}
+}
+add_action( 'wp_ajax_mankai_import_clients_run', 'mankai_portal_onboarding_ajax_flag_import', 0 );
 
 // ─────────────────────────────────────────────────────────────────────────────
 // AJAX.

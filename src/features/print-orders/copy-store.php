@@ -82,7 +82,8 @@ function mankai_print_line_dir( $order_id, $line_id ) {
 	if ( ! mankai_print_path_is_safe( $path ) ) {
 		return '';
 	}
-	return $path;
+	// A copy still only in the folder an older version used outside uploads is copied across first (legacy-read.php).
+	return function_exists( 'mankai_private_media_pull_legacy' ) ? mankai_private_media_pull_legacy( $path ) : $path;
 }
 
 /**
@@ -261,24 +262,24 @@ function mankai_print_blob_is_referenced( $blob_id ) {
 function mankai_print_copy_line_files( $order_id, $line_id, $gallery_id, $blob_id, $attachment_id ) {
 	$source = mankai_print_resolve_source_path( $gallery_id, $blob_id, $attachment_id );
 	if ( '' === $source ) {
-		return new WP_Error( 'print_source', 'Print source file is missing.' );
+		return new WP_Error( 'print_source', __( 'Print source file is missing.', 'mankai-crm' ) );
 	}
 
 	$dir = mankai_print_line_dir( $order_id, $line_id );
 	if ( '' === $dir ) {
-		return new WP_Error( 'print_path', 'Print line path is not confined to private storage.' );
+		return new WP_Error( 'print_path', __( 'Print line path is not confined to private storage.', 'mankai-crm' ) );
 	}
 	if ( function_exists( 'wp_mkdir_p' ) ) {
 		mankai_private_media_mkdir( $dir );
 	}
 	if ( ! is_dir( $dir ) ) {
-		return new WP_Error( 'print_mkdir', 'Could not create the print-order directory.' );
+		return new WP_Error( 'print_mkdir', __( 'Could not create the print-order directory.', 'mankai-crm' ) );
 	}
 
 	$fulfill = wp_normalize_path( $dir . '/fulfill.jpg' );
 	$card    = wp_normalize_path( $dir . '/card.jpg' );
 	if ( ! mankai_print_path_is_safe( $fulfill ) || ! mankai_print_path_is_safe( $card ) ) {
-		return new WP_Error( 'print_path', 'Print file path is not confined to private storage.' );
+		return new WP_Error( 'print_path', __( 'Print file path is not confined to private storage.', 'mankai-crm' ) );
 	}
 
 	$ok_f = function_exists( 'mankai_gallery_ingest_resize_to_jpeg' )
@@ -289,12 +290,12 @@ function mankai_print_copy_line_files( $order_id, $line_id, $gallery_id, $blob_i
 		: false;
 
 	if ( ! $ok_f || ! $ok_c || ! is_file( $fulfill ) || ! is_file( $card ) ) {
-		return new WP_Error( 'print_copy', 'Could not write fulfill.jpg and card.jpg.' );
+		return new WP_Error( 'print_copy', __( 'Could not write fulfill.jpg and card.jpg.', 'mankai-crm' ) );
 	}
 
 	$rel = mankai_print_blob_rel( $order_id, $line_id );
 	if ( '' === $rel ) {
-		return new WP_Error( 'print_rel', 'Could not build print_blob_rel.' );
+		return new WP_Error( 'print_rel', __( 'Could not build print_blob_rel.', 'mankai-crm' ) );
 	}
 	return $rel;
 }
@@ -311,7 +312,7 @@ function mankai_print_copy_order_items( $order_id, $gallery_id, array $items ) {
 	$order_id   = absint( $order_id );
 	$gallery_id = absint( $gallery_id );
 	if ( ! $order_id ) {
-		return new WP_Error( 'print_order', 'Print order id is required before copying files.' );
+		return new WP_Error( 'print_order', __( 'Print order id is required before copying files.', 'mankai-crm' ) );
 	}
 
 	$out = array();
@@ -345,7 +346,7 @@ function mankai_print_copy_order_items( $order_id, $gallery_id, array $items ) {
 
 	foreach ( $out as $item ) {
 		if ( ! empty( $item['blob_id'] ) && '' === (string) ( $item['print_blob_rel'] ?? '' ) ) {
-			return new WP_Error( 'print_no_copy', 'Refusing to store a gallery blob_id without a print copy.' );
+			return new WP_Error( 'print_no_copy', __( 'Refusing to store a gallery blob_id without a print copy.', 'mankai-crm' ) );
 		}
 	}
 

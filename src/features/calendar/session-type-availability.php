@@ -5,7 +5,7 @@
  * Weekly hours (the same weekdays and hours every week) and limited dates (the days a mini or pop-up is offered,
  * each with its own times) are a session type's own availability. Booking honours a saved mode in the free plugin
  * too (session-type-availability-booking.php), so it never offers a time the studio did not mean to open; choosing
- * and editing the modes is the separate Pro plugin's (src/pro/availability/).
+ * and editing the modes is a separate add-on plugin's.
  *
  * @package Mankai_CRM
  */

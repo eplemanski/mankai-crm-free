@@ -3,7 +3,9 @@ function mankaiStaffImagesConfig() {
   return {
     version: cfg.version || "",
     adminPhpPath: cfg.adminPhpPath || "",
-    placeholderUrl: cfg.placeholderUrl || ""
+    placeholderUrl: cfg.placeholderUrl || "",
+    imagePaths: cfg.imagePaths || [],
+    restPath: cfg.restPath || "/wp-json/"
   };
 }
 function mankaiSwOfflineClaimImage(event) {
@@ -34,7 +36,7 @@ function mankaiSwOfflineIsPhpImage(req) {
   } catch {
     return false;
   }
-  if (path.indexOf("admin-post.php") !== -1 || path.indexOf("/wp-json/") !== -1) {
+  if (path.indexOf("admin-post.php") !== -1 || path.indexOf(mankaiStaffImagesConfig().restPath) === 0) {
     return false;
   }
   if (path.indexOf("admin-ajax.php") !== -1) {
@@ -87,7 +89,9 @@ function mankaiSwOfflineAppImage(req) {
     return false;
   }
   const path = url.pathname;
-  return path.indexOf("/wp-content/plugins/") !== -1 || path.indexOf("/wp-includes/") !== -1;
+  return mankaiStaffImagesConfig().imagePaths.some(function(prefix) {
+    return prefix !== "" && path.indexOf(prefix) === 0;
+  });
 }
 function mankaiSwOfflineAssetCacheName() {
   return "cp-mankai-admin-assets-" + (mankaiStaffImagesConfig().version || "");

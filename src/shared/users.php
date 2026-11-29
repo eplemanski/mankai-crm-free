@@ -416,11 +416,15 @@ function mankai_portal_hide_placeholders_from_user_queries( $query ) {
  * "Give portal access" (features/clients/portal-invite.php), never a side effect of making the account.
  * The client signs in with an emailed code or the password reset link.
  *
+ * A new account fires mankai_portal_client_created (see mankai_portal_client_created()); an existing one does not.
+ *
  * @param string $email        Client email.
  * @param string $display_name Optional display name.
+ * @param string $source       What made the account, for the hook: staff (the default), quote, lead.
+ * @param int    $lead_id      The lead the account is made for, 0 when none.
  * @return int|WP_Error User ID or error.
  */
-function mankai_portal_get_or_create_client_user( $email, $display_name = '' ) {
+function mankai_portal_get_or_create_client_user( $email, $display_name = '', $source = 'staff', $lead_id = 0 ) {
 	$email = sanitize_email( $email );
 	if ( ! is_email( $email ) ) {
 		return new WP_Error( 'bad_email', __( 'Invalid email address.', 'mankai-crm' ) );
@@ -466,8 +470,34 @@ function mankai_portal_get_or_create_client_user( $email, $display_name = '' ) {
 			'first_name'   => $name,
 		)
 	);
+	if ( function_exists( 'mankai_portal_client_created' ) ) {
+		mankai_portal_client_created( (int) $uid, $lead_id, $source );
+	}
 
 	return (int) $uid;
+}
+
+/**
+ * Tells listeners Mankai made a client account: do_action( 'mankai_portal_client_created', $user_id, $lead_id,
+ * $source ), once its role is set. Every place that makes a real client account calls it (the two helpers below and
+ * above, the booking guest's account, the clients import); a placeholder a guest's booking waits under does not. The
+ * Mankai API bridges it to the event client.created.
+ *
+ * @param int    $user_id The new account.
+ * @param int    $lead_id The lead it was made for, 0 when none.
+ * @param string $source  staff, booking, import, quote, lead or claim.
+ * @return void
+ */
+function mankai_portal_client_created( $user_id, $lead_id = 0, $source = 'staff' ) {
+	$source = sanitize_key( (string) $source );
+	/**
+	 * Mankai made a client account (its role is set).
+	 *
+	 * @param int    $user_id The new account.
+	 * @param int    $lead_id The lead it was made for, 0 when none.
+	 * @param string $source  staff, booking, import, quote, lead or claim.
+	 */
+	do_action( 'mankai_portal_client_created', absint( $user_id ), absint( $lead_id ), in_array( $source, array( 'staff', 'booking', 'import', 'quote', 'lead', 'claim' ), true ) ? $source : 'staff' );
 }
 
 /**
@@ -481,9 +511,10 @@ function mankai_portal_get_or_create_client_user( $email, $display_name = '' ) {
  * @param string $email       Client email.
  * @param string $first_name  First name.
  * @param string $last_name   Last name.
- * @param array  $opts        Optional. { send_notification?: bool } Defaults to sending nothing. Pass
- *                            send_notification=true to send WordPress's new-user email with the link to set
- *                            a password.
+ * @param array  $opts        Optional. { send_notification?: bool, source?: string, lead_id?: int } Defaults to
+ *                            sending nothing. Pass send_notification=true to send WordPress's new-user email with
+ *                            the link to set a password. source (staff, the default; import; lead...) and lead_id
+ *                            go to the mankai_portal_client_created hook the new account fires.
  * @return int|\WP_Error New user ID or error (code exists includes user_id in data).
  */
 function mankai_portal_create_new_client_user( $email, $first_name = '', $last_name = '', $opts = array() ) {
@@ -503,9 +534,10 @@ function mankai_portal_create_new_client_user( $email, $first_name = '', $last_n
 
 	$first_name = sanitize_text_field( $first_name );
 	$last_name  = sanitize_text_field( $last_name );
-	$display    = trim( $first_name . ' ' . $last_name );
+	$display    = mankai_i18n_full_name( $first_name, $last_name );
 	if ( '' === $display ) {
-		$display = strstr( $email, '@', true ) ?: 'Client';
+		$local   = strstr( $email, '@', true );
+		$display = $local ? $local : __( 'Client', 'mankai-crm' );
 	}
 
 	$local = strstr( $email, '@', true );
@@ -537,6 +569,9 @@ function mankai_portal_create_new_client_user( $email, $first_name = '', $last_n
 
 	$wp_user = new WP_User( (int) $uid );
 	$wp_user->set_role( 'subscriber' );
+	if ( function_exists( 'mankai_portal_client_created' ) ) {
+		mankai_portal_client_created( (int) $uid, (int) ( $opts['lead_id'] ?? 0 ), (string) ( $opts['source'] ?? 'staff' ) );
+	}
 
 	if ( is_array( $opts ) && ! empty( $opts['send_notification'] ) ) {
 		if ( function_exists( 'wp_send_new_user_notifications' ) ) {

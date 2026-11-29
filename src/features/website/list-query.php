@@ -48,7 +48,7 @@ function mankai_website_cpt_list_orders() {
 function mankai_website_cpt_list_get_filter_state( $get_args = null ) {
 	if ( null === $get_args ) {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$get_args = $_GET;
+		$get_args = mankai_request_get_source();
 	}
 
 	$search          = isset( $get_args['cp_search'] ) ? sanitize_text_field( wp_unslash( (string) $get_args['cp_search'] ) ) : '';

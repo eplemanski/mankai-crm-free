@@ -12,6 +12,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once __DIR__ . '/timeline-stored-formats.php';
+
 /**
  * Icon and colour family for a log line.
  *
@@ -54,7 +56,77 @@ function mankai_conv_log_text( array $row ) {
 	if ( '' === $text ) {
 		$text = sanitize_text_field( (string) ( $row['body_text'] ?? '' ) );
 	}
+	$text = mankai_conv_log_stored_text( $type, $text );
 	return function_exists( 'mankai_portal_replace_em_dashes' ) ? mankai_portal_replace_em_dashes( $text ) : $text;
+}
+
+/**
+ * The line an event was stored as, in the language in force: a writer's own line (timeline-stored-formats.php), or a
+ * task's finish ("Bring a blanket: Done") with its last word translated. For a task the card
+ * is gone, so the stored line is all there is; the English word at its end is one of the state words
+ * mankai_conv_card_state_label() gives. Any other line comes back as it was.
+ *
+ * @param string $event_type The message's event type.
+ * @param string $text       The stored line.
+ * @return string
+ */
+function mankai_conv_log_stored_text( $event_type, $text ) {
+	$text = (string) $text;
+	// An emailed notice, a chat join or leave, a payment, booking, approval or signature: one of the writers' own lines.
+	if ( in_array( $event_type, mankai_conv_log_stored_event_types(), true ) && function_exists( 'mankai_stored_text_translate' ) ) {
+		$read = mankai_stored_text_translate( $text, mankai_conv_log_event_formats() );
+		return '' !== $read ? $read : $text;
+	}
+	if ( ! in_array( $event_type, array( 'card_completed', 'card_cancelled' ), true ) || 1 !== preg_match( '/^(.*?)(?:: |^)([^:]+)$/su', $text, $m ) ) {
+		return $text;
+	}
+	$stored = trim( $m[2] );
+	$word   = mankai_stored_text_word( 'card_state', $stored );
+	return $stored === $word ? $text : $m[1] . ( '' !== $m[1] ? ': ' : '' ) . $word;
+}
+
+/**
+ * The text of a message as the language in force reads it: a task's finish and the labels of an inquiry a form stored as one
+ * text ("Name: Dana Email: ...") were written in English; any other message keeps its text.
+ *
+ * @param array<string,mixed> $row Message row.
+ * @return string
+ */
+function mankai_conv_stored_message_text( array $row ) {
+	$text = (string) ( $row['body_text'] ?? '' );
+	if ( 'event' === ( $row['kind'] ?? '' ) ) {
+		return mankai_conv_log_stored_text( sanitize_key( (string) ( $row['event_type'] ?? '' ) ), $text );
+	}
+	if ( 'message' === ( $row['kind'] ?? 'message' ) && in_array( sanitize_key( (string) ( $row['ctx_surface'] ?? '' ) ), array( 'form', 'booking' ), true ) && 'client' === ( $row['author_type'] ?? 'client' ) ) {
+		return mankai_conv_inquiry_text( $text );
+	}
+	return $text;
+}
+
+/**
+ * An inquiry a form stored as lines of "Label: value" (mankai_conv_inbound_format_fields()), with the labels the form
+ * itself has in the language in force. Each label is read once, from the start of a line; custom fields keep their name.
+ *
+ * @param string $text The stored text.
+ * @return string
+ */
+function mankai_conv_inquiry_text( $text ) {
+	$labels = array(
+		'Name'    => __( 'Name', 'mankai-crm' ),
+		'Email'   => __( 'Email', 'mankai-crm' ),
+		'Phone'   => __( 'Phone', 'mankai-crm' ),
+		'Message' => __( 'Message', 'mankai-crm' ),
+	);
+	$lines  = explode( "\n", (string) $text );
+	foreach ( $lines as $at => $line ) {
+		$colon = strpos( $line, ': ' );
+		$label = false === $colon ? '' : substr( $line, 0, $colon );
+		if ( isset( $labels[ $label ] ) ) {
+			$lines[ $at ] = $labels[ $label ] . substr( $line, $colon );
+			unset( $labels[ $label ] );
+		}
+	}
+	return implode( "\n", $lines );
 }
 
 /**
@@ -68,8 +140,7 @@ function mankai_conv_log_time( $created_at ) {
 	if ( ! $ts ) {
 		return '';
 	}
-	$fmt = function_exists( 'get_option' ) ? (string) get_option( 'time_format', 'g:i a' ) : 'g:i a';
-	return function_exists( 'wp_date' ) ? (string) wp_date( $fmt, $ts ) : gmdate( $fmt, $ts );
+	return mankai_portal_client_date( 'time', $ts );
 }
 
 /**

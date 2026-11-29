@@ -220,7 +220,7 @@ function mankai_admin_portal_person_picker_clients( $include_id = 0 ) {
  * @return array{name:string,email:string}
  */
 function mankai_admin_portal_person_picker_user( WP_User $user ) {
-	$name = trim( (string) $user->first_name . ' ' . (string) $user->last_name );
+	$name = mankai_i18n_full_name( (string) $user->first_name, (string) $user->last_name );
 	return array(
 		'name'  => '' !== $name ? $name : (string) $user->display_name,
 		'email' => sanitize_email( (string) $user->user_email ),

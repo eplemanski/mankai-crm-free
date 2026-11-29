@@ -787,19 +787,19 @@ function mankai_gc_validate( string $code, int $user_id = 0 ) {
 	if ( ! $card ) {
 		return array(
 			'valid' => false,
-			'error' => 'Gift card not found.',
+			'error' => __( 'Gift card not found.', 'mankai-crm' ),
 		);
 	}
 	if ( empty( $card['active'] ) ) {
 		return array(
 			'valid' => false,
-			'error' => 'This gift card is no longer active.',
+			'error' => __( 'This gift card is no longer active.', 'mankai-crm' ),
 		);
 	}
 	if ( (float) ( $card['balance'] ?? 0 ) <= 0 ) {
 		return array(
 			'valid' => false,
-			'error' => 'This gift card has no remaining balance.',
+			'error' => __( 'This gift card has no remaining balance.', 'mankai-crm' ),
 		);
 	}
 	$bound = (int) ( $card['bound_user'] ?? 0 );
@@ -1076,7 +1076,7 @@ add_action( 'wp_ajax_mankai_gc_add_to_account', 'mankai_gc_ajax_add_to_account' 
  */
 function mankai_gc_ajax_add_to_account() {
 	if ( ! is_user_logged_in() ) {
-		wp_send_json_error( array( 'message' => 'Not logged in.' ) );
+		wp_send_json_error( array( 'message' => __( 'Not logged in.', 'mankai-crm' ) ) );
 	}
 	check_ajax_referer( 'mankai_portal_billing', '_nonce' );
 
@@ -1084,7 +1084,7 @@ function mankai_gc_ajax_add_to_account() {
 	$code    = sanitize_text_field( wp_unslash( $_POST['gc_code'] ?? '' ) );
 
 	if ( ! $code ) {
-		wp_send_json_error( array( 'message' => 'Please enter a gift card code.' ) );
+		wp_send_json_error( array( 'message' => __( 'Please enter a gift card code.', 'mankai-crm' ) ) );
 	}
 
 	$result = mankai_gc_validate( $code, $user_id );
@@ -1095,12 +1095,12 @@ function mankai_gc_ajax_add_to_account() {
 	$card  = $result['card'];
 	$bound = mankai_gc_bind_to_user( $card['id'], $user_id );
 	if ( ! $bound ) {
-		wp_send_json_error( array( 'message' => 'This card is already tied to a different account.' ) );
+		wp_send_json_error( array( 'message' => __( 'This card is already tied to a different account.', 'mankai-crm' ) ) );
 	}
 
 	wp_send_json_success(
 		array(
-			'message' => 'Gift card added to your account!',
+			'message' => __( 'Gift card added to your account!', 'mankai-crm' ),
 			'code'    => $card['code'],
 			'balance' => (float) $card['balance'],
 		)
@@ -1118,7 +1118,7 @@ add_action( 'wp_ajax_mankai_gc_apply_to_session', 'mankai_gc_ajax_apply_to_sessi
  */
 function mankai_gc_ajax_apply_to_session() {
 	if ( ! is_user_logged_in() ) {
-		wp_send_json_error( array( 'message' => 'Not logged in.' ) );
+		wp_send_json_error( array( 'message' => __( 'Not logged in.', 'mankai-crm' ) ) );
 	}
 	check_ajax_referer( 'mankai_portal_billing', '_nonce' );
 
@@ -1128,11 +1128,11 @@ function mankai_gc_ajax_apply_to_session() {
 	$amount     = floatval( wp_unslash( $_POST['amount'] ?? 0 ) );
 
 	if ( ! $session_id || $amount <= 0 ) {
-		wp_send_json_error( array( 'message' => 'Invalid request.' ) );
+		wp_send_json_error( array( 'message' => __( 'Invalid request.', 'mankai-crm' ) ) );
 	}
 
 	if ( ! mankai_gc_session_apply_target_ok( $user_id, $session_id ) || ! mankai_portal_invoice_is_client_visible( $session_id ) ) {
-		wp_send_json_error( array( 'message' => 'Access denied.' ) );
+		wp_send_json_error( array( 'message' => __( 'Access denied.', 'mankai-crm' ) ) );
 	}
 
 	$result = mankai_gc_validate( $card_code, $user_id );
@@ -1145,7 +1145,7 @@ function mankai_gc_ajax_apply_to_session() {
 
 	$server_max = mankai_gc_apply_max_amount( $session_id, $amount, (float) $card['balance'] );
 	if ( $server_max <= 0 ) {
-		wp_send_json_error( array( 'message' => 'No applicable balance. The session may already be fully paid.' ) );
+		wp_send_json_error( array( 'message' => __( 'No applicable balance. The session may already be fully paid.', 'mankai-crm' ) ) );
 	}
 	$max_applicable = $server_max;
 
@@ -1161,7 +1161,7 @@ function mankai_gc_ajax_apply_to_session() {
 	}
 
 	if ( $deducted > 0 ) {
-		$title  = 'Gift Card Payment - ' . get_the_title( $session_id );
+		$title  = mankai_i18n_payment_title( 'gift_card', get_the_title( $session_id ) );
 		$pay_id = wp_insert_post(
 			array(
 				'post_type'   => MANKAI_PORTAL_PAYMENT_CPT,
@@ -1200,7 +1200,7 @@ function mankai_gc_ajax_apply_to_session() {
 			// Payment record failed after the card was charged: reverse the deduction so the client is never
 			// debited without a corresponding ledger payment.
 			mankai_gc_credit_balance( $card['id'], (float) $deducted );
-			wp_send_json_error( array( 'message' => 'Could not record the gift card payment. Your gift card was not charged.' ) );
+			wp_send_json_error( array( 'message' => __( 'Could not record the gift card payment. Your gift card was not charged.', 'mankai-crm' ) ) );
 		}
 
 		$updated_card = mankai_gc_get( $card['id'] );
@@ -1211,14 +1211,14 @@ function mankai_gc_ajax_apply_to_session() {
 
 		wp_send_json_success(
 			array(
-				'message'      => 'Gift card payment of $' . number_format( $deducted, 2 ) . ' applied!',
+				'message'      => mankai_gc_applied_message( $deducted ),
 				'amount'       => $deducted,
 				'card_balance' => $new_balance,
 			)
 		);
 	}
 
-	wp_send_json_error( array( 'message' => 'Could not process gift card.' ) );
+	wp_send_json_error( array( 'message' => __( 'Could not process gift card.', 'mankai-crm' ) ) );
 }
 
 add_action( 'wp_ajax_mankai_gc_apply_to_invoice', 'mankai_gc_ajax_apply_to_invoice' );
@@ -1228,7 +1228,7 @@ add_action( 'wp_ajax_mankai_gc_apply_to_invoice', 'mankai_gc_ajax_apply_to_invoi
  */
 function mankai_gc_ajax_apply_to_invoice() {
 	if ( ! is_user_logged_in() ) {
-		wp_send_json_error( array( 'message' => 'Not logged in.' ) );
+		wp_send_json_error( array( 'message' => __( 'Not logged in.', 'mankai-crm' ) ) );
 	}
 	check_ajax_referer( 'mankai_portal_billing', '_nonce' );
 
@@ -1238,11 +1238,11 @@ function mankai_gc_ajax_apply_to_invoice() {
 	$amount     = floatval( wp_unslash( $_POST['amount'] ?? 0 ) );
 
 	if ( ! $invoice_id || $amount <= 0 ) {
-		wp_send_json_error( array( 'message' => 'Invalid request.' ) );
+		wp_send_json_error( array( 'message' => __( 'Invalid request.', 'mankai-crm' ) ) );
 	}
 
 	if ( ! mankai_portal_user_can_pay_toward_entity( $user_id, $invoice_id ) || ! mankai_portal_invoice_is_client_visible( $invoice_id ) ) {
-		wp_send_json_error( array( 'message' => 'Access denied.' ) );
+		wp_send_json_error( array( 'message' => __( 'Access denied.', 'mankai-crm' ) ) );
 	}
 
 	$result = mankai_gc_validate( $card_code, $user_id );
@@ -1255,7 +1255,7 @@ function mankai_gc_ajax_apply_to_invoice() {
 
 	$server_max = mankai_gc_apply_max_amount( $invoice_id, $amount, (float) $card['balance'] );
 	if ( $server_max <= 0 ) {
-		wp_send_json_error( array( 'message' => 'No applicable balance. The invoice may already be fully paid.' ) );
+		wp_send_json_error( array( 'message' => __( 'No applicable balance. The invoice may already be fully paid.', 'mankai-crm' ) ) );
 	}
 
 	$deducted = mankai_gc_deduct( $card['id'], $server_max, $user_id, 'Payment toward invoice #' . $invoice_id, '', $invoice_id, 'invoice' );
@@ -1265,7 +1265,7 @@ function mankai_gc_ajax_apply_to_invoice() {
 	}
 
 	if ( $deducted > 0 && defined( 'MANKAI_PORTAL_PAYMENT_CPT' ) ) {
-		$title  = 'Gift Card Payment - ' . get_the_title( $invoice_id );
+		$title  = mankai_i18n_payment_title( 'gift_card', get_the_title( $invoice_id ) );
 		$pay_id = wp_insert_post(
 			array(
 				'post_type'   => MANKAI_PORTAL_PAYMENT_CPT,
@@ -1334,7 +1334,7 @@ function mankai_gc_ajax_apply_to_invoice() {
 			mankai_gc_log_redemption_activity( mankai_gc_get( $card['id'] ) ?: $card, (float) $deducted, $gc_src_id, $gc_src_type, $user_id, (int) $pay_id );
 		} else {
 			mankai_gc_credit_balance( $card['id'], (float) $deducted );
-			wp_send_json_error( array( 'message' => 'Could not record the gift card payment. Your gift card was not charged.' ) );
+			wp_send_json_error( array( 'message' => __( 'Could not record the gift card payment. Your gift card was not charged.', 'mankai-crm' ) ) );
 		}
 
 		$updated_card = mankai_gc_get( $card['id'] );
@@ -1345,14 +1345,14 @@ function mankai_gc_ajax_apply_to_invoice() {
 
 		wp_send_json_success(
 			array(
-				'message'      => 'Gift card payment of $' . number_format( $deducted, 2 ) . ' applied!',
+				'message'      => mankai_gc_applied_message( $deducted ),
 				'amount'       => $deducted,
 				'card_balance' => $new_balance,
 			)
 		);
 	}
 
-	wp_send_json_error( array( 'message' => 'Could not process gift card.' ) );
+	wp_send_json_error( array( 'message' => __( 'Could not process gift card.', 'mankai-crm' ) ) );
 }
 
 // ─── AJAX: Purchase gift card (frontend public page) ─────────
@@ -1375,14 +1375,14 @@ function mankai_gc_ajax_pp_create_order() {
 
 	$amount = floatval( wp_unslash( $_POST['amount'] ?? 0 ) );
 	if ( $amount < 10 || $amount > 5000 ) {
-		wp_send_json_error( array( 'message' => 'Amount must be between $10 and $5,000.' ) );
+		wp_send_json_error( array( 'message' => mankai_gc_amount_range_message() ) );
 	}
 
 	$for     = sanitize_email( wp_unslash( $_POST['recipient_email'] ?? '' ) );
 	$from    = sanitize_text_field( wp_unslash( $_POST['buyer_name'] ?? '' ) );
 	$message = sanitize_textarea_field( wp_unslash( $_POST['gift_message'] ?? '' ) );
 	if ( ! $for ) {
-		wp_send_json_error( array( 'message' => 'Recipient email is required.' ) );
+		wp_send_json_error( array( 'message' => __( 'Recipient email is required.', 'mankai-crm' ) ) );
 	}
 
 	$currency = mankai_portal_get_default_currency();
@@ -1431,13 +1431,13 @@ function mankai_gc_ajax_purchase() {
 	$txn_id  = sanitize_text_field( wp_unslash( $_POST['txn_id'] ?? '' ) );
 
 	if ( $amount < 10 || $amount > 5000 ) {
-		wp_send_json_error( array( 'message' => 'Amount must be between $10 and $5,000.' ) );
+		wp_send_json_error( array( 'message' => mankai_gc_amount_range_message() ) );
 	}
 	if ( ! $for ) {
-		wp_send_json_error( array( 'message' => 'Recipient email is required.' ) );
+		wp_send_json_error( array( 'message' => __( 'Recipient email is required.', 'mankai-crm' ) ) );
 	}
 	if ( ! $txn_id ) {
-		wp_send_json_error( array( 'message' => 'Payment is required.' ) );
+		wp_send_json_error( array( 'message' => __( 'Payment is required.', 'mankai-crm' ) ) );
 	}
 
 	// PAY-001 / invariant I1: exact ISO currency + amount. A USD gift card can
@@ -1471,7 +1471,7 @@ function mankai_gc_ajax_purchase() {
 	if ( $existing_card ) {
 		wp_send_json_success(
 			array(
-				'message'   => 'Gift card already issued for this payment.',
+				'message'   => __( 'Gift card already issued for this payment.', 'mankai-crm' ),
 				'code'      => $existing_card['code'] ?? '',
 				'duplicate' => true,
 			)
@@ -1484,7 +1484,7 @@ function mankai_gc_ajax_purchase() {
 		$existing_card = mankai_gc_find_purchase_by_txn_id( $txn_id );
 		wp_send_json_success(
 			array(
-				'message'   => 'Gift card already issued for this payment.',
+				'message'   => __( 'Gift card already issued for this payment.', 'mankai-crm' ),
 				'code'      => $existing_card['code'] ?? '',
 				'duplicate' => true,
 			)
@@ -1511,7 +1511,7 @@ function mankai_gc_ajax_purchase() {
 
 	wp_send_json_success(
 		array(
-			'message' => 'Gift card purchased and sent!',
+			'message' => __( 'Gift card purchased and sent!', 'mankai-crm' ),
 			'code'    => $card ? $card['code'] : '',
 		)
 	);
@@ -1622,7 +1622,7 @@ function mankai_gc_ajax_stripe_checkout() {
 	$message = sanitize_textarea_field( wp_unslash( $_POST['gift_message'] ?? '' ) );
 
 	if ( $amount < 10 || $amount > 5000 ) {
-		wp_send_json_error( array( 'message' => __( 'Amount must be between $10 and $5,000.', 'mankai-crm' ) ) );
+		wp_send_json_error( array( 'message' => mankai_gc_amount_range_message() ) );
 	}
 	if ( ! $for ) {
 		wp_send_json_error( array( 'message' => __( 'Please enter a valid recipient email.', 'mankai-crm' ) ) );
@@ -1932,7 +1932,7 @@ add_action( 'wp_ajax_mankai_gc_admin_create', 'mankai_gc_ajax_admin_create' );
  */
 function mankai_gc_ajax_admin_create() {
 	if ( ! mankai_portal_user_can_manage_finance() ) {
-		wp_send_json_error( array( 'message' => 'Permission denied.' ) );
+		wp_send_json_error( array( 'message' => __( 'Permission denied.', 'mankai-crm' ) ) );
 	}
 	check_ajax_referer( 'mankai_gc_admin', 'nonce' );
 
@@ -1958,7 +1958,7 @@ add_action( 'wp_ajax_mankai_gc_admin_deactivate', 'mankai_gc_ajax_admin_deactiva
  */
 function mankai_gc_ajax_admin_deactivate() {
 	if ( ! mankai_portal_user_can_manage_finance() ) {
-		wp_send_json_error( array( 'message' => 'Permission denied.' ) );
+		wp_send_json_error( array( 'message' => __( 'Permission denied.', 'mankai-crm' ) ) );
 	}
 	check_ajax_referer( 'mankai_gc_admin', 'nonce' );
 

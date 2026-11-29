@@ -169,7 +169,7 @@ function mankai_app_files_enqueue_thumbs() {
 	wp_enqueue_script( 'mankai-files-thumbs', trailingslashit( MANKAI_PORTAL_URL ) . $js, array(), mankai_portal_get_asset_version( $js ), true );
 	wp_localize_script(
 		'mankai-files-thumbs',
-		'cpFilesThumbs',
+		'mankaiFilesThumbs',
 		array(
 			'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 			'nonce'   => wp_create_nonce( 'mankai_portal_storage' ),

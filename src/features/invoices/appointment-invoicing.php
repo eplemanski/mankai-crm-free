@@ -296,7 +296,7 @@ function mankai_portal_sync_entity_appointment_invoice_line( $post_id, $kind, $a
 			? sprintf(
 				/* translators: %s: formatted session date */
 				__( 'Appointment fee (%s)', 'mankai-crm' ),
-				wp_date( get_option( 'date_format', 'M j, Y' ), $ts )
+				mankai_portal_client_date( 'long', $ts )
 			)
 			: __( 'Appointment fee', 'mankai-crm' );
 	} else {

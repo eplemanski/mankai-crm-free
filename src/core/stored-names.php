@@ -164,6 +164,7 @@ const MANKAI_PORTAL_RENAMED_META_KEYS = array(
 	'issued_at',
 	'last_viewed_at',
 	'lead_id',
+	'lead_locale', // Added later (a lead's language, src/features/forms/lead-locale.php): never stored unprefixed, so stored as mankai_lead_locale.
 	'lead_phone',
 	'lead_status',
 	'line_items',

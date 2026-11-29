@@ -1,13 +1,13 @@
 (function() {
-  const C = window.CP_BF;
+  const C = window.MANKAI_BF;
   if (!C) return;
-  if (window.CP_BF_STRIPE_NOTICE && window.CP_BF_STRIPE_NOTICE.message) {
+  if (window.MANKAI_BF_STRIPE_NOTICE && window.MANKAI_BF_STRIPE_NOTICE.message) {
     const _nw = document.getElementById("cp-bf-root") || document.querySelector(".cp-bf-wrap");
     if (_nw) {
       const _al = document.createElement("div");
       _al.setAttribute("role", "alert");
       _al.style.cssText = "margin:0 0 16px;padding:12px 16px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;color:#991b1b;font-size:14px;line-height:1.45;";
-      _al.textContent = window.CP_BF_STRIPE_NOTICE.message;
+      _al.textContent = window.MANKAI_BF_STRIPE_NOTICE.message;
       _nw.insertBefore(_al, _nw.firstChild);
     }
   }
@@ -16,12 +16,21 @@
   if (!/^(https?:\/\/|\/(?!\/))/i.test(C.settings.redirect_url || "/")) {
     C.settings.redirect_url = "";
   }
-  const CSYM = window.CP_BF_CURR_SYM || "$";
-  const bfMoney = (amount) => CSYM + window.cpBfMoney(amount);
+  const CSYM = window.MANKAI_BF_CURR_SYM || "$";
+  const bfMoney = (amount) => window.mankaiBfMoneyText(amount, CSYM, C.money);
   const I18N = C.i18n && typeof C.i18n === "object" ? C.i18n : {};
-  function bfT(key, fallback) {
-    return I18N[key] ? String(I18N[key]) : fallback;
+  function bfT(key) {
+    return I18N[key] ? String(I18N[key]) : String((window.mankaiBfWords || {})[key] || "");
   }
+  function bfTx(key, token, value) {
+    return esc(bfT(key).replace(token, value));
+  }
+  const BF_LOCALE = window.mankaiBfLocale(C);
+  const BF_LANG = BF_LOCALE.lang;
+  const MONTH_NAMES = BF_LOCALE.monthNames;
+  const DAY_NAMES = BF_LOCALE.dayNames;
+  const bfFirstColumn = BF_LOCALE.firstColumn;
+  const bfClock = BF_LOCALE.clock;
   let bfReturnMode = false;
   let bfSelectBookingSlot = null;
   let bfRerenderBooking = null;
@@ -52,10 +61,7 @@
         success: false,
         data: {
           code: "cp_bf_nonce",
-          message: bfT(
-            "stale",
-            "This page was open for a while. Please try again."
-          )
+          message: bfT("stale")
         }
       };
     }
@@ -70,10 +76,7 @@
       data: {
         code: "cp_bf_server_error",
         status: status || 0,
-        message: bfT(
-          "server",
-          "The website didn\u2019t respond properly. Please try again in a moment."
-        )
+        message: bfT("server")
       }
     };
   }
@@ -82,10 +85,7 @@
       success: false,
       data: {
         code: "cp_bf_network",
-        message: bfT(
-          "network",
-          "We couldn\u2019t reach the website. Check your internet connection and try again."
-        )
+        message: bfT("network")
       }
     };
   }
@@ -242,6 +242,18 @@
     C._holdOwner = v;
     return v;
   }
+  function bfAppendIdent(fd) {
+    if (!C.loggedIn) {
+      ["fname", "lname", "email", "phone"].forEach(function(key) {
+        const el = document.getElementById("cp-bf-" + key);
+        fd.append("client_" + key, el && el.value || "");
+      });
+    }
+    const box = document.getElementById("cp-bf-email-consent");
+    if (box && box.checked) {
+      fd.append("mankai_email_consent", "1");
+    }
+  }
   function bfReleaseHold() {
     const date = (document.getElementById("cp-bf-book-date") || {}).value || (document.getElementById("cp-bf-appt-date") || {}).value || "";
     const time = (document.getElementById("cp-bf-book-time") || {}).value || (document.getElementById("cp-bf-appt-slot") || {}).value || "";
@@ -307,21 +319,6 @@
   let selectedSlot = null;
   const viewMonth = /* @__PURE__ */ new Date();
   viewMonth.setDate(1);
-  const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-  const MONTH_NAMES = [
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December"
-  ];
   const _bfHasAddonCatalog = !!(C.addonItems && C.addonItems.length);
   if (_bfHasAddonCatalog) stepOrder.push("addons");
   if (C.sessionType) stepOrder.push("booking");
@@ -377,7 +374,7 @@
     return mins;
   }
   function bfStepLabel(sid) {
-    return "ident" === sid ? "Your Info" : "booking" === sid ? "Date & Time" : sid.indexOf("q_") === 0 ? (C.steps[parseInt(sid.split("_")[1], 10)] || {}).label || "Details" : "addons" === sid ? "Add-ons" : "appointment" === sid ? "Schedule" : "contract" === sid ? "Contract" : "payment" === sid ? "Payment" : sid;
+    return "ident" === sid ? bfT("stepInfo") : "booking" === sid ? bfT("stepDate") : sid.indexOf("q_") === 0 ? (C.steps[parseInt(sid.split("_")[1], 10)] || {}).label || bfT("stepDetails") : "addons" === sid ? bfT("stepAddons") : "appointment" === sid ? bfT("stepSchedule") : "contract" === sid ? bfT("stepContract") : "payment" === sid ? bfT("stepPayment") : sid;
   }
   function bfVisibleSteps() {
     const out = [];
@@ -394,7 +391,7 @@
     const compact = steps.length > 5;
     $wrap.className = "cp-bf-stepper" + (compact ? " cp-bf-stepper--compact" : "");
     $wrap.setAttribute("data-step-count", String(steps.length));
-    let html = '<ol class="cp-bf-stepper__track" aria-label="' + esc("Booking steps") + '">';
+    let html = '<ol class="cp-bf-stepper__track" aria-label="' + esc(bfT("stepsLabel")) + '">';
     for (let i = 0; i < steps.length; i++) {
       html += '<li class="cp-bf-stepper__node" data-step="' + esc(steps[i]) + '"><span class="cp-bf-stepper__dot"><span class="cp-bf-stepper__num">' + (i + 1) + "</span>" + _bfStepCheckSvg + '</span><span class="cp-bf-stepper__label">' + esc(bfStepLabel(steps[i])) + "</span></li>";
       if (i < steps.length - 1) {
@@ -434,8 +431,8 @@
     if (bar) bar.style.width = pct + "%";
   }
   function fillBookingContractClientMacros() {
-    if (window.cpBfContract && currentStep === "contract")
-      window.cpBfContract.fill();
+    if (window.mankaiBfContract && currentStep === "contract")
+      window.mankaiBfContract.fill();
   }
   function showStep(stepId) {
     currentStep = stepId;
@@ -459,7 +456,7 @@
     const ci = stepOrder.indexOf(currentStep);
     if (ci > 0) showStep(stepOrder[ci - 1]);
   }
-  var bfPlugins = window.CP_BF_FIELD_PLUGINS || [];
+  var bfPlugins = window.MANKAI_BF_FIELD_PLUGINS || [];
   function bfFieldPlugin(type) {
     for (let i = 0; i < bfPlugins.length; i++) {
       if (bfPlugins[i] && bfPlugins[i].type === type)
@@ -490,13 +487,13 @@
       stepDiv.style.display = "none";
       const h3 = document.createElement("h3");
       h3.className = "cp-bf-step__title";
-      h3.textContent = step.label || "Details";
+      h3.textContent = step.label || bfT("stepDetails");
       stepDiv.appendChild(h3);
       const fieldsWrap = document.createElement("fieldset");
       fieldsWrap.className = "cp-bf-fields mk-fieldgrid";
       const qLegend = document.createElement("legend");
       qLegend.className = "mk-eyebrow";
-      qLegend.textContent = step.label || "Details";
+      qLegend.textContent = step.label || bfT("stepDetails");
       fieldsWrap.appendChild(qLegend);
       const fields = step.fields || [];
       const knownTypes = C.knownFieldTypes;
@@ -523,7 +520,7 @@
       stepDiv.appendChild(fieldsWrap);
       const nav = document.createElement("div");
       nav.className = "cp-bf-nav";
-      nav.innerHTML = '<button type="button" class="cp-bf-btn cp-bf-btn--ghost cp-bf-prev">&larr; Back</button><button type="button" class="cp-bf-btn cp-bf-btn--primary cp-bf-next" data-validate="q_' + si + '">Continue &rarr;</button>';
+      nav.innerHTML = '<button type="button" class="cp-bf-btn cp-bf-btn--ghost cp-bf-prev">&larr; ' + esc(bfT("back")) + '</button><button type="button" class="cp-bf-btn cp-bf-btn--primary cp-bf-next" data-validate="q_' + si + '">' + esc(bfT("continue")) + " &rarr;</button>";
       stepDiv.appendChild(nav);
       $container.appendChild(stepDiv);
     }
@@ -580,12 +577,7 @@
         html += "</div>";
         break;
       case "file_upload":
-        html += C.uploadFields && C.uploadFields[f.id] ? String(C.uploadFields[f.id]) : '<p class="cp-bf-help">' + esc(
-          bfT(
-            "fileNote",
-            "You can share files with the studio after you book."
-          )
-        ) + "</p>";
+        html += C.uploadFields && C.uploadFields[f.id] ? String(C.uploadFields[f.id]) : '<p class="cp-bf-help">' + esc(bfT("fileNote")) + "</p>";
         break;
       default:
         if ([
@@ -708,8 +700,7 @@
         const errMsg = wrap ? wrap.querySelector(".cp-bf-error-msg") : null;
         if (!inp.value.trim()) {
           if (wrap) wrap.classList.add("has-error");
-          if (errMsg)
-            errMsg.textContent = "This field is required.";
+          if (errMsg) errMsg.textContent = bfT("required");
           ok = false;
         } else {
           if (wrap) wrap.classList.remove("has-error");
@@ -721,7 +712,7 @@
         const eWrap = emailInput.closest(".cp-bf-field");
         const eErr = eWrap ? eWrap.querySelector(".cp-bf-error-msg") : null;
         if (eWrap) eWrap.classList.add("has-error");
-        if (eErr) eErr.textContent = "Please enter a valid email.";
+        if (eErr) eErr.textContent = bfT("invalidEmail");
         ok = false;
       }
       return ok;
@@ -732,7 +723,7 @@
     if (stepId === "contract") {
       const sig = document.getElementById("cp-bf-signature");
       const agree = document.getElementById("cp-bf-agree");
-      return sig && sig.value.trim().length > 1 && agree && agree.checked && !!window.cpBfContract && window.cpBfContract.ready();
+      return sig && sig.value.trim().length > 1 && agree && agree.checked && !!window.mankaiBfContract && window.mankaiBfContract.ready();
     }
     if (stepId === "appointment") {
       return !!document.getElementById("cp-bf-appt-slot").value;
@@ -765,43 +756,27 @@
         if (f.type === "file_upload") {
           const upBusyRoot = bfUploadRoot(f.id);
           if (upBusyRoot && window.mankaiFileUpload && window.mankaiFileUpload.busy(upBusyRoot) > 0)
-            problem = bfT(
-              "uploadWait",
-              "Please wait for your files to finish uploading."
-            );
+            problem = bfT("uploadWait");
         }
         if (!problem && f.required && empty) {
-          problem = f.type === "file_upload" ? bfT("uploadRequired", "Please add a file.") : (f.label || "This field") + " is required.";
+          problem = f.type === "file_upload" ? bfT("uploadRequired") : bfT("fieldRequired").replace(
+            "{field}",
+            f.label || bfT("thisField")
+          );
         }
         if (!problem && !empty && !Array.isArray(val)) {
           const sval = String(val).trim();
           if (f.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(sval))
-            problem = bfT(
-              "invalidEmail",
-              "Please enter a valid email address."
-            );
+            problem = bfT("invalidEmail");
           if (f.type === "url" && !/^[a-z][a-z0-9+.\-]*:\/\/\S+$/i.test(sval))
-            problem = bfT(
-              "invalidUrl",
-              "Please enter a full web address, starting with https://"
-            );
+            problem = bfT("invalidUrl");
           if (f.type === "number") {
             const num = parseFloat(sval);
-            if (isNaN(num))
-              problem = bfT(
-                "invalidNumber",
-                "Please enter a number."
-              );
+            if (isNaN(num)) problem = bfT("invalidNumber");
             else if (f.min !== void 0 && f.min !== null && f.min !== "" && num < parseFloat(f.min))
-              problem = bfT(
-                "numberMin",
-                "Please enter %s or more."
-              ).replace("%s", f.min);
+              problem = bfT("numberMin").replace("%s", f.min);
             else if (f.max !== void 0 && f.max !== null && f.max !== "" && num > parseFloat(f.max))
-              problem = bfT(
-                "numberMax",
-                "Please enter %s or less."
-              ).replace("%s", f.max);
+              problem = bfT("numberMax").replace("%s", f.max);
           }
         }
         if (problem) {
@@ -866,7 +841,7 @@
       const base = parseInt(st.default_duration, 10) || parseInt(st.slot_duration, 10) || 60;
       if (note) {
         if (slotMins > base) {
-          note.textContent = "Your add-ons changed the session length";
+          note.textContent = bfT("addonsLonger");
           note.hidden = false;
         } else {
           note.textContent = "";
@@ -1018,15 +993,11 @@
         if (isSlotBooked2(dateStr, m)) continue;
         const h = Math.floor(m / 60);
         const mi = m % 60;
-        const h12 = h > 12 ? h - 12 : h === 0 ? 12 : h;
-        const ampm = h >= 12 ? "PM" : "AM";
-        const label = h12 + ":" + String(mi).padStart(2, "0") + " " + ampm;
+        const label = bfClock(h, mi);
         const endM = m + slotMins;
         const eh = Math.floor(endM / 60);
         const emi = endM % 60;
-        const eh12 = eh > 12 ? eh - 12 : eh === 0 ? 12 : eh;
-        const eampm = eh >= 12 ? "PM" : "AM";
-        const endLabel = eh12 + ":" + String(emi).padStart(2, "0") + " " + eampm;
+        const endLabel = bfClock(eh, emi);
         slots.push({
           value: String(h).padStart(2, "0") + ":" + String(mi).padStart(2, "0"),
           end: String(eh).padStart(2, "0") + ":" + String(emi).padStart(2, "0"),
@@ -1059,7 +1030,7 @@
         hd.textContent = dayLabels[di];
         grid.appendChild(hd);
       }
-      const firstDay = new Date(y, m, 1).getDay();
+      const firstDay = bfFirstColumn(y, m);
       const daysInMonth = new Date(y, m + 1, 0).getDate();
       const bookTodayStr = bfSiteClock().todayStr;
       for (let e = 0; e < firstDay; e++) {
@@ -1112,10 +1083,10 @@
           ".cp-bf-cal-day[data-date]"
         );
         if (offerEnd && offerEnd < todayStr) {
-          emptyEl.textContent = "This session group is no longer available.";
+          emptyEl.textContent = bfT("groupGone");
           emptyEl.hidden = false;
         } else if (!anyOpen) {
-          emptyEl.textContent = "No dates are available this month.";
+          emptyEl.textContent = bfT("noDatesMonth");
           emptyEl.hidden = false;
         } else {
           emptyEl.textContent = "";
@@ -1155,7 +1126,7 @@
       bfGhWindowsFor2(dateStr).then(function(windows) {
         if (seq !== bfGhSeq || !windows.length) return;
         const GH = C.goldenHourStrings || {};
-        const label = GH.modalTitle || "Golden hour";
+        const label = GH.modalTitle || bfT("goldenHour");
         var btns = listEl.querySelectorAll(".cp-bf-slot[data-time]");
         for (let i = 0; i < btns.length; i++) {
           const mins = bfGhMinutes2(
@@ -1191,14 +1162,14 @@
       const options = { weekday: "long", month: "long", day: "numeric" };
       if (dateLabel)
         dateLabel.textContent = d.toLocaleDateString(
-          "en-US",
+          BF_LANG,
           options
         );
       const slots = generateSlots2(dateStr);
       slotList.innerHTML = "";
       bfGhSeq++;
       if (!slots.length) {
-        slotList.innerHTML = '<p style="color:#525252;font-size:13px;">No time slots available for this date.</p>';
+        slotList.innerHTML = '<p style="color:#525252;font-size:13px;">' + esc(bfT("noSlots")) + "</p>";
         slotsDiv.style.display = "";
         return;
       }
@@ -1273,7 +1244,7 @@
         }
       );
     }
-    const availExt = window.cpBfAvailability ? window.cpBfAvailability.forType(st, {
+    const availExt = window.mankaiBfAvailability ? window.mankaiBfAvailability.forType(st, {
       calAvail,
       availDays,
       nativeAvailMap
@@ -1300,21 +1271,8 @@
       "friday",
       "saturday"
     ];
-    const monthNames = [
-      "January",
-      "February",
-      "March",
-      "April",
-      "May",
-      "June",
-      "July",
-      "August",
-      "September",
-      "October",
-      "November",
-      "December"
-    ];
-    const dayLabels = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const monthNames = MONTH_NAMES;
+    const dayLabels = DAY_NAMES;
     const ghSunSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.75"/><path stroke="currentColor" stroke-width="1.75" stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
     const ghOn = !!(C.goldenHourHelper && C.goldenHourStrings);
     var bfGhCache = {};
@@ -1404,7 +1362,7 @@
     );
     if (sigEl && agreeEl && contNextBtn) {
       let checkContract2 = function() {
-        contNextBtn.disabled = !(sigEl.value.trim().length > 1 && agreeEl.checked && !!window.cpBfContract && window.cpBfContract.ready());
+        contNextBtn.disabled = !(sigEl.value.trim().length > 1 && agreeEl.checked && !!window.mankaiBfContract && window.mankaiBfContract.ready());
       };
       var checkContract = checkContract2;
       sigEl.addEventListener("input", checkContract2);
@@ -1475,7 +1433,7 @@
       });
       const y = viewMonth.getFullYear();
       const m = viewMonth.getMonth();
-      const firstDay = new Date(y, m, 1).getDay();
+      const firstDay = bfFirstColumn(y, m);
       const daysInMonth = new Date(y, m + 1, 0).getDate();
       const today = new Date(bfSiteClock().today.getTime());
       for (let i = 0; i < firstDay; i++) {
@@ -1511,7 +1469,7 @@
       const $slots = document.getElementById("cp-bf-timeslots");
       $slots.innerHTML = "";
       if (!selectedDate) {
-        $slots.innerHTML = '<p class="cp-bf-timeslots__hint">Select a date to see available times</p>';
+        $slots.innerHTML = '<p class="cp-bf-timeslots__hint">' + esc(bfT("pickDate")) + "</p>";
         return;
       }
       const dateObj = /* @__PURE__ */ new Date(selectedDate + "T00:00:00");
@@ -1526,7 +1484,7 @@
         apptSlotMins
       );
       if (!slots.length) {
-        $slots.innerHTML = '<p class="cp-bf-timeslots__hint">No available times for this date</p>';
+        $slots.innerHTML = '<p class="cp-bf-timeslots__hint">' + esc(bfT("noTimes")) + "</p>";
         return;
       }
       slots.forEach(function(slot) {
@@ -1600,9 +1558,7 @@
       }
       return slots;
     }, formatTime2 = function(h, m) {
-      const ampm = h >= 12 ? "PM" : "AM";
-      const h12 = h % 12 || 12;
-      return h12 + ":" + String(m).padStart(2, "0") + " " + ampm;
+      return bfClock(h, m);
     }, apptClearSlot2 = function() {
       selectedSlot = null;
       const s1 = document.getElementById("cp-bf-appt-slot");
@@ -1729,7 +1685,7 @@
   }
   function bfPaySummary() {
     const rco = parseFloat(C.settings.retainer_checkout_amount);
-    return window.cpBfPaySummary({
+    return window.mankaiBfPaySummary({
       mode: C.settings.booking_payment_mode || "retainer",
       base: sessionBaseJs,
       addons: bfAddonLines(),
@@ -1755,8 +1711,8 @@
       updatePaymentSummary();
   }
   function bfOnAddonFieldsChanged() {
-    if (window.cpBfAddonPicker)
-      window.cpBfAddonPicker.refresh(bfGetAddonSum());
+    if (window.mankaiBfAddonPicker)
+      window.mankaiBfAddonPicker.refresh(bfGetAddonSum());
     bfSyncBookingAddonsJson();
     bfSyncPaymentBaseFromAddons();
     if (typeof cpBfRefreshBookingDurationView === "function")
@@ -1770,8 +1726,8 @@
       }
       return;
     }
-    if (!window.cpBfAddonPicker) return;
-    window.cpBfAddonPicker.build(wrap, C.addonItems, {
+    if (!window.mankaiBfAddonPicker) return;
+    window.mankaiBfAddonPicker.build(wrap, C.addonItems, {
       sym: CSYM,
       esc,
       onChange: bfOnAddonFieldsChanged
@@ -1820,7 +1776,10 @@
     const couponDisc = cpnOriginalAmt - e.afterCoupon;
     if (cpnAppliedPct > 0 && couponDisc > 0) {
       rowDisc.style.display = "";
-      discLabel.textContent = "Coupon (" + cpnAppliedPct + "% off)";
+      discLabel.textContent = bfT("couponLabel").replace(
+        "{percent}",
+        cpnAppliedPct
+      );
       discAmt.textContent = "-" + bfMoney(couponDisc);
     } else {
       rowDisc.style.display = "none";
@@ -1830,18 +1789,20 @@
       gcRow = document.createElement("div");
       gcRow.id = "cp-bf-row-gc";
       gcRow.className = "cp-bf-payment-row cp-bf-coupon-row";
-      gcRow.innerHTML = '<span id="cp-bf-gc-label">Gift card</span><strong id="cp-bf-gc-amount" style="color:#7c3aed">-' + CSYM + "0.00</strong>";
+      gcRow.innerHTML = '<span id="cp-bf-gc-label">' + esc(bfT("giftWord")) + '</span><strong id="cp-bf-gc-amount" style="color:#7c3aed">-' + bfMoney(0) + "</strong>";
       rowTotal.parentNode.insertBefore(gcRow, rowTotal);
     }
     if (e.gcDeduct > 0) {
       gcRow.style.display = "";
-      document.getElementById("cp-bf-gc-label").textContent = "Gift card (" + gcAppliedCode + ")";
+      document.getElementById("cp-bf-gc-label").textContent = bfT(
+        "giftLabel"
+      ).replace("{code}", gcAppliedCode);
       document.getElementById("cp-bf-gc-amount").textContent = "-" + bfMoney(e.gcDeduct);
     } else {
       gcRow.style.display = "none";
     }
     rowTotal.style.display = "";
-    finalEl.textContent = bfMoney(e.final) + " " + cpnCurrency;
+    finalEl.textContent = bfMoney(e.final) + window.mankaiBfCurrencySuffix(C.money, cpnCurrency, CSYM);
     const heroEl = document.getElementById("cp-bf-panel-amount");
     if (heroEl) heroEl.textContent = finalEl.textContent;
     const mountAmt = document.getElementById("cp-bf-pay-mount-amount");
@@ -1885,18 +1846,18 @@
       if (!code) {
         cpnMsg.style.display = "";
         cpnMsg.style.color = "#dc2626";
-        cpnMsg.textContent = "Please enter a coupon code.";
+        cpnMsg.textContent = bfT("couponEnter");
         return;
       }
       cpnApplyBtn.disabled = true;
-      cpnApplyBtn.textContent = "Checking...";
+      cpnApplyBtn.textContent = bfT("checking");
       const body = new FormData();
       body.append("action", "mankai_coupon_validate");
       body.append("nonce", C.nonce);
       body.append("coupon_code", code);
       bfPost(body).then(function(resp) {
         cpnApplyBtn.disabled = false;
-        cpnApplyBtn.textContent = "Apply";
+        cpnApplyBtn.textContent = bfT("apply");
         if (resp.success) {
           const d = resp.data;
           cpnAppliedPct = parseFloat(d.discount_pct);
@@ -1914,17 +1875,14 @@
         } else {
           cpnMsg.style.display = "";
           cpnMsg.style.color = "#dc2626";
-          cpnMsg.textContent = resp.data && resp.data.message || "Invalid coupon.";
+          cpnMsg.textContent = resp.data && resp.data.message || bfT("couponInvalid");
         }
       }).catch(function() {
         cpnApplyBtn.disabled = false;
-        cpnApplyBtn.textContent = "Apply";
+        cpnApplyBtn.textContent = bfT("apply");
         cpnMsg.style.display = "";
         cpnMsg.style.color = "#dc2626";
-        cpnMsg.textContent = bfT(
-          "server",
-          "Something went wrong. Please try again."
-        );
+        cpnMsg.textContent = bfT("server");
       });
     };
   }
@@ -1955,11 +1913,11 @@
       if (!code) {
         gcMsg.style.display = "";
         gcMsg.style.color = "#dc2626";
-        gcMsg.textContent = "Please enter a gift card code.";
+        gcMsg.textContent = bfT("giftEnter");
         return;
       }
       gcApplyBtn.disabled = true;
-      gcApplyBtn.textContent = "Checking...";
+      gcApplyBtn.textContent = bfT("checking");
       const body = new FormData();
       body.append("action", "mankai_gc_validate");
       body.append("nonce", C.nonce);
@@ -1970,7 +1928,7 @@
       );
       bfPost(body).then(function(resp) {
         gcApplyBtn.disabled = false;
-        gcApplyBtn.textContent = "Apply";
+        gcApplyBtn.textContent = bfT("apply");
         if (resp.success) {
           const d = resp.data;
           gcAppliedId = d.card_id;
@@ -1982,23 +1940,19 @@
           gcMsg.style.display = "none";
           gcInputWrap.style.display = "none";
           gcAppliedBox.style.display = "";
-          const gcSym = typeof window.CP_BF_CURR_SYM === "string" && window.CP_BF_CURR_SYM ? window.CP_BF_CURR_SYM : "$";
-          gcAppliedText.textContent = d.code + (hasGcBalance ? " applied (balance: " + gcSym + window.cpBfMoney(gcAppliedBalance) + ")" : " applied");
+          gcAppliedText.textContent = d.code + (hasGcBalance ? " applied (balance: " + bfMoney(gcAppliedBalance) + ")" : " applied");
           updatePaymentSummary();
         } else {
           gcMsg.style.display = "";
           gcMsg.style.color = "#dc2626";
-          gcMsg.textContent = resp.data && resp.data.message || "Invalid gift card.";
+          gcMsg.textContent = resp.data && resp.data.message || bfT("giftInvalid");
         }
       }).catch(function() {
         gcApplyBtn.disabled = false;
-        gcApplyBtn.textContent = "Apply";
+        gcApplyBtn.textContent = bfT("apply");
         gcMsg.style.display = "";
         gcMsg.style.color = "#dc2626";
-        gcMsg.textContent = bfT(
-          "server",
-          "Something went wrong. Please try again."
-        );
+        gcMsg.textContent = bfT("server");
       });
     };
   }
@@ -2103,7 +2057,7 @@
     if (e.final <= 0) {
       bfSetPayMountMode(false);
       if (ppButtonContainer) {
-        ppButtonContainer.innerHTML = '<button type="button" id="cp-bf-free-submit" class="cp-bf-pay-cta" style="width:100%;padding:14px;background:var(--bf-accent,#16a34a);color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;margin-top:8px">Submit (No Payment Required)</button>';
+        ppButtonContainer.innerHTML = '<button type="button" id="cp-bf-free-submit" class="cp-bf-pay-cta" style="width:100%;padding:14px;background:var(--bf-accent,#16a34a);color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;margin-top:8px">' + esc(bfT("submitFree")) + "</button>";
         document.getElementById("cp-bf-free-submit").onclick = function() {
           document.getElementById("cp-bf-payment-txn").value = e.gcDeduct > 0 ? "GC_COVERED" : "COUPON_100PCT";
           document.getElementById(
@@ -2120,7 +2074,7 @@
       bfSetPayMountMode(false);
       const gwName = activeGateway === "stripe" ? "Stripe" : "PayPal";
       if (ppButtonContainer)
-        ppButtonContainer.innerHTML = '<div class="cp-bf-pay-notice" style="padding:16px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;text-align:center;font-size:13px;font-weight:600;color:#991b1b;">' + gwName + " is not configured. Please contact the site administrator.</div>";
+        ppButtonContainer.innerHTML = '<div class="cp-bf-pay-notice" style="padding:16px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;text-align:center;font-size:13px;font-weight:600;color:#991b1b;">' + bfTx("notConfigured", "{gateway}", gwName) + "</div>";
       return;
     }
     if (ppButtonContainer) ppButtonContainer.innerHTML = "";
@@ -2134,8 +2088,9 @@
     if (!ppButtonContainer) return;
     bfSetPayMountMode(false);
     const eff = calcEffective();
-    ppButtonContainer.innerHTML = '<button type="button" id="cp-bf-stripe-pay" class="cp-bf-pay-cta" style="width:100%;padding:14px;background:#635bff;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;margin-top:8px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg> Pay ' + bfMoney(eff.final) + " with Card</button>";
+    ppButtonContainer.innerHTML = '<button type="button" id="cp-bf-stripe-pay" class="cp-bf-pay-cta" style="width:100%;padding:14px;background:#635bff;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;margin-top:8px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg> ' + bfTx("payWithCard", "{amount}", bfMoney(eff.final)) + "</button>";
     const stripeBtn = document.getElementById("cp-bf-stripe-pay");
+    const payHtml = stripeBtn.innerHTML;
     stripeBtn.onmouseenter = function() {
       this.style.background = "#4f46e5";
     };
@@ -2144,7 +2099,7 @@
     };
     stripeBtn.onclick = function() {
       stripeBtn.disabled = true;
-      stripeBtn.textContent = "Redirecting to Stripe\u2026";
+      stripeBtn.textContent = bfT("redirectStripe");
       collectValues();
       if (typeof bfSyncBookingAddonsJson === "function")
         bfSyncBookingAddonsJson();
@@ -2160,31 +2115,14 @@
       fd.append("currency", cpnCurrency);
       fd.append(
         "description",
-        C.settings.payment_label || "Booking Payment"
+        C.settings.payment_label || bfT("paymentLabel")
       );
       fd.append("form_id", C.formId);
       fd.append("mode", C.mode);
       fd.append("session_type_key", C.sessionTypeKey);
       fd.append("form_post_id", C.formPostId);
       fd.append("field_values", JSON.stringify(fieldValues));
-      if (!C.loggedIn) {
-        fd.append(
-          "client_fname",
-          (document.getElementById("cp-bf-fname") || {}).value || ""
-        );
-        fd.append(
-          "client_lname",
-          (document.getElementById("cp-bf-lname") || {}).value || ""
-        );
-        fd.append(
-          "client_email",
-          (document.getElementById("cp-bf-email") || {}).value || ""
-        );
-        fd.append(
-          "client_phone",
-          (document.getElementById("cp-bf-phone") || {}).value || ""
-        );
-      }
+      bfAppendIdent(fd);
       if (C.sessionType) {
         fd.append(
           "_cp_bf_book_date",
@@ -2215,8 +2153,8 @@
           (document.getElementById("cp-bf-appt-slot-end") || {}).value || ""
         );
       }
-      if (C.contractAtCheckout && window.cpBfContract)
-        window.cpBfContract.appendTo(fd);
+      if (C.contractAtCheckout && window.mankaiBfContract)
+        window.mankaiBfContract.appendTo(fd);
       const _cpnId = (document.getElementById("cp-bf-coupon-id") || {}).value || "";
       if (_cpnId) {
         fd.append("coupon_id", _cpnId);
@@ -2254,25 +2192,22 @@
           window.location.href = resp.data.checkout_url;
         } else {
           stripeBtn.disabled = false;
-          stripeBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg> Pay ' + bfMoney(eff.final) + " with Card";
+          stripeBtn.innerHTML = payHtml;
           const el = document.getElementById(
             "cp-bf-payment-error"
           );
           if (el) {
             el.style.display = "";
-            el.textContent = resp.data && typeof resp.data === "string" ? resp.data : resp.data && resp.data.message ? resp.data.message : "Could not create checkout. Please try again.";
+            el.textContent = resp.data && typeof resp.data === "string" ? resp.data : resp.data && resp.data.message ? resp.data.message : bfT("checkoutFailed");
           }
         }
       }).catch(function() {
         stripeBtn.disabled = false;
-        stripeBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg> Pay ' + bfMoney(eff.final) + " with Card";
+        stripeBtn.innerHTML = payHtml;
         const el = document.getElementById("cp-bf-payment-error");
         if (el) {
           el.style.display = "";
-          el.textContent = bfT(
-            "server",
-            "Something went wrong. Please try again."
-          );
+          el.textContent = bfT("server");
         }
       });
     };
@@ -2287,12 +2222,7 @@
     fd.append("mode", C.mode);
     fd.append("session_type_key", C.sessionTypeKey);
     fd.append("form_post_id", C.formPostId);
-    if (!C.loggedIn) {
-      fd.append(
-        "client_email",
-        (document.getElementById("cp-bf-email") || {}).value || ""
-      );
-    }
+    bfAppendIdent(fd);
     fd.append("hold_owner", bfHoldOwner());
     const hp = document.getElementById("cp-bf-website-field");
     if (hp) {
@@ -2326,24 +2256,10 @@
         (document.getElementById("cp-bf-appt-slot-end") || {}).value || ""
       );
     }
-    if (!C.loggedIn) {
-      fd.append(
-        "client_fname",
-        (document.getElementById("cp-bf-fname") || {}).value || ""
-      );
-      fd.append(
-        "client_lname",
-        (document.getElementById("cp-bf-lname") || {}).value || ""
-      );
-      fd.append(
-        "client_phone",
-        (document.getElementById("cp-bf-phone") || {}).value || ""
-      );
-    }
     fd.append("form_id", C.formId);
     fd.append("field_values", JSON.stringify(fieldValues));
-    if (C.contractAtCheckout && window.cpBfContract)
-      window.cpBfContract.appendTo(fd);
+    if (C.contractAtCheckout && window.mankaiBfContract)
+      window.mankaiBfContract.appendTo(fd);
     const cpnId = (document.getElementById("cp-bf-coupon-id") || {}).value || "";
     if (cpnId) {
       fd.append(
@@ -2364,7 +2280,7 @@
       if (resp && resp.success && resp.data && resp.data.order_id) {
         return resp.data.order_id;
       }
-      const msg = resp && resp.data && resp.data.message ? resp.data.message : "Could not start the payment. Please try again.";
+      const msg = resp && resp.data && resp.data.message ? resp.data.message : bfT("payStartFailed");
       const el = document.getElementById("cp-bf-payment-error");
       if (el) {
         el.style.display = "";
@@ -2384,23 +2300,20 @@
         _cpBfPpPollId = null;
         return;
       }
-      if ((typeof cpBfPayPal === "undefined" || !cpBfPayPal.Buttons) && Date.now() - ppStarted > 15e3) {
+      if ((typeof mankaiBfPayPal === "undefined" || !mankaiBfPayPal.Buttons) && Date.now() - ppStarted > 15e3) {
         clearInterval(_cpBfPpPollId);
         _cpBfPpPollId = null;
         const ppErr = document.getElementById("cp-bf-payment-error");
         if (ppErr) {
           ppErr.style.display = "";
-          ppErr.textContent = bfT(
-            "paypalLoad",
-            "PayPal couldn\u2019t load. Check your connection or turn off content blockers, then refresh the page."
-          );
+          ppErr.textContent = bfT("paypalLoad");
         }
         return;
       }
-      if (typeof cpBfPayPal !== "undefined" && cpBfPayPal.Buttons) {
+      if (typeof mankaiBfPayPal !== "undefined" && mankaiBfPayPal.Buttons) {
         clearInterval(_cpBfPpPollId);
         _cpBfPpPollId = null;
-        const btns = cpBfPayPal.Buttons({
+        const btns = mankaiBfPayPal.Buttons({
           // Pill + 48px matches the app's own buttons, and the tagline is
           // dropped so the SDK's own "Powered by PayPal" strapline does not
           // land under the plate.
@@ -2429,10 +2342,7 @@
             );
             if (el && !_bfPayErrShown) {
               el.style.display = "";
-              el.textContent = bfT(
-                "payFailed",
-                "The payment didn\u2019t go through. Please try again or use a different payment method."
-              );
+              el.textContent = bfT("payFailed");
             }
             _bfPayErrShown = false;
             bfReleaseHold();
@@ -2443,10 +2353,7 @@
             );
             if (el) {
               el.style.display = "";
-              el.textContent = bfT(
-                "payCancelled",
-                "Payment was cancelled. Your booking has not been submitted yet."
-              );
+              el.textContent = bfT("payCancelled");
             }
             bfReleaseHold();
           }
@@ -2468,14 +2375,14 @@
     const urlParams = new URLSearchParams(window.location.search);
     const stripeToken = urlParams.get("cp_stripe_token");
     const stripeSuccess = urlParams.get("cp_stripe_booking_success");
-    if (stripeSuccess && stripeToken && window.CP_BF_STRIPE_POST_DATA) {
+    if (stripeSuccess && stripeToken && window.MANKAI_BF_STRIPE_POST_DATA) {
       bfReturnMode = true;
       const $loading = document.getElementById("cp-bf-loading");
       if ($loading) $loading.style.display = "flex";
       document.querySelectorAll(".cp-bf-step").forEach(function(s) {
         s.style.display = "none";
       });
-      const savedPost = window.CP_BF_STRIPE_POST_DATA;
+      const savedPost = window.MANKAI_BF_STRIPE_POST_DATA;
       const body = new FormData();
       body.append("action", "mankai_bf_submit_form");
       body.append("nonce", C.nonce);
@@ -2496,14 +2403,17 @@
         h.style.cssText = "margin:0 0 8px;font-size:20px;font-weight:700;";
         const p = document.createElement("p");
         p.style.cssText = "color:#525252;font-size:14px;";
-        h.textContent = ok ? "Booking confirmed" : "Your payment went through";
-        p.textContent = ok ? "Your payment was successful and your booking has been submitted." : msg;
+        h.textContent = ok ? bfT("bookingConfirmed") : bfT("paymentWent");
+        p.textContent = ok ? bfT("paymentSuccess") : msg;
         box.appendChild(h);
         box.appendChild(p);
         if (!ok) {
           const ref = document.createElement("p");
           ref.style.cssText = "color:#525252;font-size:13px;margin-top:12px;";
-          ref.textContent = "Reference: " + stripeToken;
+          ref.textContent = bfT("reference").replace(
+            "{ref}",
+            stripeToken
+          );
           box.appendChild(ref);
         }
         host.innerHTML = "";
@@ -2536,10 +2446,10 @@
             }
             return;
           }
-          const msg = resp.data && resp.data.message ? resp.data.message : "The booking could not be completed.";
+          const msg = resp.data && resp.data.message ? resp.data.message : bfT("bookingIncomplete");
           showReturnResult(
             false,
-            "We could not finalize your booking yet: " + msg + " Please contact the studio with the reference below. You will not be charged twice."
+            bfT("finalizeFailed").replace("{message}", msg)
           );
         });
       };
@@ -2574,22 +2484,16 @@
   }
   function bfShowSubmitError(resp) {
     const d = resp && resp.data || {};
-    let msg = d.message || "Submission failed. Please try again.";
+    let msg = d.message || bfT("submitFailed");
     if (d.errors && typeof d.errors === "object") {
-      const firstStep = window.cpBfFieldErrors(d.errors, stepOrder);
+      const firstStep = window.mankaiBfFieldErrors(d.errors, stepOrder);
       if (firstStep) {
         showStep(firstStep);
-        msg = bfT(
-          "fixFields",
-          "Please check the highlighted answers."
-        );
+        msg = bfT("fixFields");
       }
     }
     if (d.code === "cp_bf_server_error" || d.code === "cp_bf_network") {
-      msg += " " + bfT(
-        "submitUnsure",
-        "If you receive a confirmation email, your booking already went through."
-      );
+      msg += " " + bfT("submitUnsure");
     }
     if (d.code === "cp_bf_slot_unavailable" || d.code === "cp_bf_slot_held")
       bfSlotRefused();
@@ -2601,7 +2505,7 @@
       retry.type = "button";
       retry.className = "cp-bf-btn cp-bf-btn--primary cp-bf-retry";
       retry.style.marginLeft = "8px";
-      retry.textContent = bfT("tryAgain", "Try again");
+      retry.textContent = bfT("tryAgain");
       retry.onclick = function() {
         submitForm();
       };
@@ -2616,10 +2520,7 @@
     if (bfUploadsBusy()) {
       const $ub = document.getElementById("cp-bf-submit-error");
       if ($ub) {
-        $ub.textContent = bfT(
-          "uploadWait",
-          "Please wait for your files to finish uploading."
-        );
+        $ub.textContent = bfT("uploadWait");
         $ub.style.display = "block";
       }
       return;
@@ -2642,24 +2543,7 @@
     body.append("session_type_key", C.sessionTypeKey);
     body.append("form_post_id", C.formPostId);
     body.append("hold_owner", bfHoldOwner());
-    if (!C.loggedIn) {
-      body.append(
-        "client_fname",
-        (document.getElementById("cp-bf-fname") || {}).value || ""
-      );
-      body.append(
-        "client_lname",
-        (document.getElementById("cp-bf-lname") || {}).value || ""
-      );
-      body.append(
-        "client_email",
-        (document.getElementById("cp-bf-email") || {}).value || ""
-      );
-      body.append(
-        "client_phone",
-        (document.getElementById("cp-bf-phone") || {}).value || ""
-      );
-    }
+    bfAppendIdent(body);
     body.append("field_values", JSON.stringify(fieldValues));
     if (C.sessionType) {
       body.append(
@@ -2687,8 +2571,8 @@
         (document.getElementById("cp-bf-appt-slot-end") || {}).value || ""
       );
     }
-    if (C.contractAtCheckout && window.cpBfContract)
-      window.cpBfContract.appendTo(body);
+    if (C.contractAtCheckout && window.mankaiBfContract)
+      window.mankaiBfContract.appendTo(body);
     if (paymentComplete) {
       body.append(
         "payment_txn",
@@ -2962,7 +2846,7 @@
     const txt = document.createElement("span");
     let when = "";
     try {
-      when = new Date(d.savedAt).toLocaleString(void 0, {
+      when = new Date(d.savedAt).toLocaleString(BF_LANG, {
         weekday: "short",
         hour: "numeric",
         minute: "2-digit"
@@ -2970,14 +2854,11 @@
     } catch (e) {
       when = "";
     }
-    txt.textContent = bfT(
-      "draftRestored",
-      "We restored the answers you started earlier on this device."
-    ) + (when ? " (" + when + ")" : "");
+    txt.textContent = bfT("draftRestored") + (when ? " (" + when + ")" : "");
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "cp-bf-btn cp-bf-btn--ghost";
-    btn.textContent = bfT("startOver", "Start over");
+    btn.textContent = bfT("startOver");
     btn.onclick = function() {
       bfDraftFinish();
       window.location.reload();
@@ -3104,12 +2985,7 @@
     _bfDraftRestoring = false;
     if (go !== "ident") showStep(go);
     if (!slotOk && d.book && d.book.date)
-      bfDraftNote(
-        bfT(
-          "slotGone",
-          "The time you picked earlier is no longer available. Please choose another time."
-        )
-      );
+      bfDraftNote(bfT("slotGone"));
   }
   buildQuestionnaireSteps();
   bfMountUploads();

@@ -579,17 +579,17 @@ function mankai_conv_csat_register_email_event( $defs ) {
 		return $defs;
 	}
 	$defs['conversation_csat_request'] = array(
-		'label'              => 'Conversation - Rating Request',
-		'subject_default'    => 'How did we do?',
-		'greeting_default'   => 'Hi,',
-		'body_default'       => 'Thanks for talking with us. How did we do? It takes one click, and it helps us get better.',
+		'label'              => __( 'Conversation - Rating Request', 'mankai-crm' ),
+		'subject_default'    => __( 'How did we do?', 'mankai-crm' ),
+		'greeting_default'   => __( 'Hi,', 'mankai-crm' ),
+		'body_default'       => __( 'Thanks for talking with us. How did we do? It takes one click, and it helps us get better.', 'mankai-crm' ),
 		'data_rows_default'  => '',
 		'next_steps_default' => '',
-		'cta_label_default'  => 'Rate this conversation',
+		'cta_label_default'  => __( 'Rate this conversation', 'mankai-crm' ),
 		// The send always points the button at the rating link; this tag only
 		// lets the editor preview show the button.
 		'cta_url_default'    => '{{conversation_url}}',
-		'closing_default'    => 'You can mute this conversation from the link in the email.',
+		'closing_default'    => __( 'You can mute this conversation from the link in the email.', 'mankai-crm' ),
 		'merge_tags'         => array( 'site_name', 'contact_name', 'contact_email' ),
 	);
 	return $defs;
@@ -611,7 +611,7 @@ function mankai_conv_csat_score_label( $score ) {
 	$labels = array(
 		1 => __( 'Bad', 'mankai-crm' ),
 		2 => __( 'Poor', 'mankai-crm' ),
-		3 => __( 'OK', 'mankai-crm' ),
+		3 => _x( 'OK', 'satisfaction rating between Poor and Good', 'mankai-crm' ),
 		4 => __( 'Good', 'mankai-crm' ),
 		5 => __( 'Great', 'mankai-crm' ),
 	);
@@ -725,7 +725,7 @@ function mankai_conv_csat_local_date( $utc ) {
 	if ( ! $ts || ! function_exists( 'wp_date' ) ) {
 		return '';
 	}
-	return (string) wp_date( get_option( 'date_format', 'M j, Y' ), $ts );
+	return (string) mankai_portal_client_date( 'long', $ts );
 }
 
 /**
@@ -736,14 +736,10 @@ function mankai_conv_csat_local_date( $utc ) {
  */
 function mankai_conv_csat_ago( $utc ) {
 	$ts = strtotime( trim( (string) $utc ) . ' UTC' );
-	if ( ! $ts || ! function_exists( 'human_time_diff' ) ) {
+	if ( ! $ts ) {
 		return '';
 	}
-	return sprintf(
-		/* translators: %s: relative time, e.g. "3 days" */
-		__( '%s ago', 'mankai-crm' ),
-		human_time_diff( $ts, time() )
-	);
+	return mankai_portal_time_ago( $ts, time() );
 }
 
 /**

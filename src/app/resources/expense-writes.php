@@ -48,7 +48,7 @@ function mankai_app_shape_expense_detail( $id ) {
 		'title'   => sprintf( __( 'Expense #%d', 'mankai-crm' ), $id ),
 		'hero'    => array(
 			'amount' => mankai_app_finance_money( mankai_portal_to_float( get_post_meta( $id, MANKAI_PORTAL_EXPENSE_META_AMOUNT, true ) ), (string) $cur ),
-			'status' => $edate ? (string) date_i18n( get_option( 'date_format' ), strtotime( $edate . ' 12:00:00' ) ) : '-',
+			'status' => $edate ? mankai_portal_client_date_wall( 'long', strtotime( $edate . ' 12:00:00' ) ) : '-',
 			'method' => $cat ? mankai_portal_admin_expenses_category_label( $cat ) : '',
 		),
 		'rows'    => mankai_app_expense_detail_rows( $id, $acc ),
@@ -118,8 +118,9 @@ function mankai_app_expense_detail_rows( $id, $acc ) {
 	if ( $source || $batch ) {
 		$rows[] = mankai_app_detail_row( __( 'Migration', 'mankai-crm' ), array( mankai_app_detail_text( $source . ( $source && $batch ? ' · ' : '' ) . $batch ) ) );
 	}
-	$added  = get_post_time( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), false, $id, true );
-	$rows[] = mankai_app_detail_row( __( 'Added', 'mankai-crm' ), array( mankai_app_detail_text( $added ? $added : '-' ) ) );
+	$added_ts = (int) get_post_timestamp( $id );
+	$added    = $added_ts > 0 ? mankai_portal_client_date( 'long', $added_ts ) . ' ' . mankai_portal_client_date( 'time', $added_ts ) : '';
+	$rows[]   = mankai_app_detail_row( __( 'Added', 'mankai-crm' ), array( mankai_app_detail_text( $added ? $added : '-' ) ) );
 	return $rows;
 }
 
@@ -132,7 +133,7 @@ function mankai_app_expense_detail_rows( $id, $acc ) {
 function mankai_app_expense_detail_files( $id ) {
 	$raw  = get_post_meta( $id, MANKAI_PORTAL_EXPENSE_META_RECEIPT_IDS, true );
 	$rids = is_string( $raw ) ? json_decode( $raw, true ) : array();
-	$rids = is_array( $rids ) ? array_map( 'absint', $rids ) : array();
+	$rids = is_array( $rids ) ? array_map( 'absint', $rids ) : array(); // Receipt ids: whole numbers as they are decoded.
 	if ( ! $rids ) {
 		return null;
 	}

@@ -97,7 +97,7 @@ function mankai_app_finance_date_column( array $args ) {
 	$words = mankai_admin_portal_date_range_words( $from, $to );
 	$label = (string) ( $args['label'] ?? '' );
 	$day   = static function ( $ymd ) {
-		return '' !== $ymd ? (string) date_i18n( __( 'M j, Y', 'mankai-crm' ), (int) strtotime( $ymd . ' 12:00:00' ) ) : '';
+		return '' !== $ymd ? mankai_portal_client_date_wall( 'short_year', (int) strtotime( $ymd . ' 12:00:00' ) ) : '';
 	};
 	$quick = array();
 	foreach ( mankai_admin_portal_date_range_quick_choices( (string) wp_date( 'Y-m-d' ) ) as $choice ) {
@@ -135,7 +135,7 @@ function mankai_app_finance_date_column( array $args ) {
 		'carry'     => (object) array_map( 'strval', (array) ( $args['carry'] ?? array() ) ),
 		'quick'     => $quick,
 		'today'     => (string) wp_date( 'Y-m-d' ),
-		'week'      => (int) get_option( 'start_of_week', 0 ),
+		'week'      => mankai_portal_week_start(),
 		'field'     => empty( $field['options'] ) ? null : array(
 			'name'    => (string) $field['name'],
 			'label'   => (string) ( $field['label'] ?? '' ),

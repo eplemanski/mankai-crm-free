@@ -1,8 +1,8 @@
 <?php
 /**
  * The credit link sunrise-sunset.org's terms ask for wherever its sun times are shown
- * (the calendar's golden hour card, the session page's golden hour row, the public
- * booking page's golden hour labels). The times themselves come from
+ * (the calendar's golden hour card and the session page's golden hour row; the public
+ * booking page shows golden hour labels, not times). The times themselves come from
  * mankai_cal_fetch_sunrise_sunset_results() in features/calendar/domain.php.
  *
  * @package Mankai_CRM

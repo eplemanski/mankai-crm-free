@@ -90,7 +90,7 @@ add_action( 'wp_ajax_mankai_workspace_list', 'mankai_workspace_ajax_list' );
 function mankai_workspace_ajax_list() {
 	$provider = mankai_workspace_ajax_guard();
 	// phpcs:disable WordPress.Security.NonceVerification.Missing -- the nonce is verified by mankai_workspace_ajax_guard() earlier in this function.
-	$state    = mankai_workspace_get_state( $provider, wp_unslash( $_POST ) );
+	$state    = mankai_workspace_get_state( $provider, mankai_request_post_all() );
 	$offset   = isset( $_POST['offset'] ) ? absint( $_POST['offset'] ) : 0;
 	$last     = isset( $_POST['last_group'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['last_group'] ) ) : '';
 	// phpcs:enable WordPress.Security.NonceVerification.Missing
@@ -131,7 +131,7 @@ function mankai_workspace_ajax_detail() {
 	}
 
 	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- the nonce is verified by mankai_workspace_ajax_guard() earlier in this function.
-	$state = mankai_workspace_get_state( $provider, wp_unslash( $_POST ) );
+	$state = mankai_workspace_get_state( $provider, mankai_request_post_all() );
 	mankai_workspace_shim_request_filters( $state );
 
 	ob_start();
@@ -172,7 +172,7 @@ function mankai_workspace_ajax_edit() {
 	}
 
 	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- the nonce is verified by mankai_workspace_ajax_guard() earlier in this function.
-	$state = mankai_workspace_get_state( $provider, wp_unslash( $_POST ) );
+	$state = mankai_workspace_get_state( $provider, mankai_request_post_all() );
 	mankai_workspace_shim_request_filters( $state );
 
 	ob_start();
@@ -228,7 +228,7 @@ function mankai_workspace_ajax_save() {
 
 	mankai_workspace_invalidate_counts( $provider['entity'] );
 
-	$state = mankai_workspace_get_state( $provider, wp_unslash( $_POST ) );
+	$state = mankai_workspace_get_state( $provider, mankai_request_post_all() );
 	mankai_workspace_shim_request_filters( $state );
 
 	ob_start();

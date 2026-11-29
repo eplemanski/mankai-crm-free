@@ -37,7 +37,7 @@ function mankai_mobile_sessions_list_data( $use_portal ) {
 
 	$search_url = $use_portal ? mankai_admin_portal_url( 'sessions', array( 'cp_surface' => 'mobile' ) ) : add_query_arg(
 		array(
-			'page'       => 'cp-ledger-portal-sessions',
+			'page'       => 'mankai-crm-menu-sessions',
 			'cp_surface' => 'mobile',
 		),
 		admin_url( 'admin.php' )
@@ -152,7 +152,7 @@ function mankai_mobile_sessions_detail_data( $eid, $use_portal, $is_photo ) {
 				array_merge(
 					$detail['list_context_query'],
 					array(
-						'page'          => 'cp-ledger-portal-sessions',
+						'page'          => 'mankai-crm-menu-sessions',
 						'cp_session_id' => $detail['session_id'],
 						'cp_surface'    => 'mobile',
 					)
@@ -217,7 +217,7 @@ function mankai_mobile_sessions_detail_grid_actions( $detail, $eid ) {
 	$grid_actions = mankai_mobile_sessions_detail_sheet_actions( $detail );
 	$grid_actions = array_values(
 		array_filter(
-			(array) apply_filters( 'mankai_mobile_session_grid_actions', $grid_actions, $eid ), // A feature adds its own actions (Pro mileage: Trip).
+			(array) apply_filters( 'mankai_mobile_session_grid_actions', $grid_actions, $eid ), // A feature adds its own actions (an add-on's mileage action: Trip).
 			function ( $a ) {
 				if ( 'sheet' === ( $a['mobile_behavior'] ?? '' ) ) {
 					return true;

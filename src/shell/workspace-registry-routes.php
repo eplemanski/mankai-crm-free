@@ -46,8 +46,9 @@ function mankai_admin_portal_workspace_route_rows_studio( callable $e ) {
 			array(
 				'route'     => '',
 				'workspace' => 'studio',
+				'area'      => 'studio',
 				'treatment' => 'direct',
-				'label'     => 'Overview',
+				'label'     => __( 'Overview', 'mankai-crm' ),
 				'notes'     => 'Studio Overview landing',
 			)
 		),
@@ -55,18 +56,20 @@ function mankai_admin_portal_workspace_route_rows_studio( callable $e ) {
 			array(
 				'route'     => 'users',
 				'workspace' => 'studio',
+				'area'      => 'studio',
 				'treatment' => 'direct',
-				'label'     => 'Clients',
+				'label'     => __( 'Clients', 'mankai-crm' ),
 			)
 		),
 		'leads'                 => $e(
 			array(
 				'route'     => 'leads',
 				'workspace' => 'studio',
+				'area'      => 'studio',
 				'treatment' => 'redirect',
 				'parent'    => 'users',
 				'highlight' => 'users',
-				'label'     => 'Leads',
+				'label'     => __( 'Leads', 'mankai-crm' ),
 				'notes'     => 'Redirects to users?cp_type=lead',
 			)
 		),
@@ -74,26 +77,29 @@ function mankai_admin_portal_workspace_route_rows_studio( callable $e ) {
 			array(
 				'route'     => 'conversations',
 				'workspace' => 'studio',
+				'area'      => 'studio',
 				'treatment' => 'direct',
-				'label'     => 'Messages',
+				'label'     => __( 'Messages', 'mankai-crm' ),
 			)
 		),
 		'communications'        => $e(
 			array(
 				'route'     => 'communications',
 				'workspace' => 'studio',
+				'area'      => 'studio',
 				'treatment' => 'direct',
-				'label'     => 'Inbox',
+				'label'     => __( 'Inbox', 'mankai-crm' ),
 			)
 		),
 		'quick-emails'          => $e(
 			array(
 				'route'     => 'quick-emails',
 				'workspace' => 'studio',
+				'area'      => 'studio',
 				'treatment' => 'contextual',
 				'parent'    => 'communications',
 				'highlight' => 'communications',
-				'label'     => 'Quick responses',
+				'label'     => __( 'Quick responses', 'mankai-crm' ),
 				'notes'     => 'Child of the Messages dropdown',
 			)
 		),
@@ -101,10 +107,11 @@ function mankai_admin_portal_workspace_route_rows_studio( callable $e ) {
 			array(
 				'route'     => 'conversations-archive',
 				'workspace' => 'studio',
+				'area'      => 'studio',
 				'treatment' => 'contextual',
 				'parent'    => 'conversations',
 				'highlight' => 'conversations',
-				'label'     => 'Archived chats',
+				'label'     => __( 'Archived chats', 'mankai-crm' ),
 				'notes'     => 'Child of the Messages dropdown',
 			)
 		),
@@ -116,7 +123,7 @@ function mankai_admin_portal_workspace_route_rows_studio( callable $e ) {
 				'parent'         => 'communications-settings',
 				'settings_group' => 'features',
 				'highlight'      => null,
-				'label'          => 'Comm Settings',
+				'label'          => __( 'Comm Settings', 'mankai-crm' ),
 				'notes'          => 'Redirects to Settings → Communications; ?cp_comm_editor=1 is ignored (no standalone editor)',
 			)
 		),
@@ -124,8 +131,9 @@ function mankai_admin_portal_workspace_route_rows_studio( callable $e ) {
 			array(
 				'route'     => 'calendar',
 				'workspace' => 'studio',
+				'area'      => 'studio',
 				'treatment' => 'direct',
-				'label'     => 'Calendar',
+				'label'     => __( 'Calendar', 'mankai-crm' ),
 			)
 		),
 	);
@@ -144,51 +152,56 @@ function mankai_admin_portal_workspace_route_rows_sessions( callable $e ) {
 			array(
 				'route'     => 'sessions',
 				'workspace' => 'studio',
+				'area'      => 'studio',
 				'treatment' => 'direct',
 				'modes'     => array( 'photographer', 'hybrid' ),
-				'label'     => 'Sessions',
+				'label'     => __( 'Sessions', 'mankai-crm' ),
 			)
 		),
 		'session-types'           => $e(
 			array(
 				'route'     => 'session-types',
 				'workspace' => 'studio',
+				'area'      => 'studio',
 				'treatment' => 'direct',
 				'modes'     => array( 'photographer', 'hybrid' ),
-				'label'     => 'Session Types',
+				'label'     => __( 'Session Types', 'mankai-crm' ),
 			)
 		),
 		'session-type-categories' => $e(
 			array(
 				'route'     => 'session-type-categories',
 				'workspace' => 'studio',
+				'area'      => 'studio',
 				'treatment' => 'alias',
 				'parent'    => 'session-types',
 				'modes'     => array( 'photographer', 'hybrid' ),
 				'module'    => 'sessions',
 				'highlight' => 'session-types',
-				'label'     => 'Session type categories',
+				'label'     => __( 'Session type categories', 'mankai-crm' ),
 			)
 		),
 		'session-type-archive'    => $e(
 			array(
 				'route'     => 'session-type-archive',
 				'workspace' => 'studio',
+				'area'      => 'studio',
 				'treatment' => 'alias',
 				'parent'    => 'session-types',
 				'modes'     => array( 'photographer', 'hybrid' ),
 				'module'    => 'sessions',
 				'highlight' => 'session-types',
-				'label'     => 'Session type archive',
+				'label'     => __( 'Session type archive', 'mankai-crm' ),
 			)
 		),
 		'galleries'               => $e(
 			array(
 				'route'     => 'galleries',
 				'workspace' => 'studio',
+				'area'      => 'studio',
 				'treatment' => 'direct',
 				'modes'     => array( 'photographer', 'hybrid' ),
-				'label'     => 'Galleries',
+				'label'     => __( 'Galleries', 'mankai-crm' ),
 			)
 		),
 		// These two carried 'developer' until PRM-14 and never listed 'photographer',
@@ -199,12 +212,13 @@ function mankai_admin_portal_workspace_route_rows_sessions( callable $e ) {
 			array(
 				'route'     => 'appointments',
 				'workspace' => 'studio',
+				'area'      => 'studio',
 				'treatment' => 'redirect',
 				'parent'    => 'sessions',
 				'highlight' => 'sessions',
 				'modes'     => array( 'hybrid' ),
 				'optional'  => true,
-				'label'     => 'Appointments',
+				'label'     => __( 'Appointments', 'mankai-crm' ),
 				'notes'     => 'Redirects to sessions?cp_view=upcoming; hub PHP is redirect-only (Prompt 36)',
 			)
 		),
@@ -212,10 +226,11 @@ function mankai_admin_portal_workspace_route_rows_sessions( callable $e ) {
 			array(
 				'route'     => 'appointment-types',
 				'workspace' => 'studio',
+				'area'      => 'studio',
 				'treatment' => 'nested',
 				'parent'    => 'booking-setup',
 				'modes'     => array( 'hybrid' ),
-				'label'     => 'Appointment Types',
+				'label'     => __( 'Appointment Types', 'mankai-crm' ),
 			)
 		),
 	);
@@ -234,29 +249,32 @@ function mankai_admin_portal_workspace_route_rows_store( callable $e ) {
 			array(
 				'route'     => 'print-orders',
 				'workspace' => 'store',
+				'area'      => 'studio',
 				'treatment' => 'direct',
 				'modes'     => array( 'photographer', 'hybrid' ),
-				'label'     => 'Print Orders',
+				'label'     => __( 'Print Orders', 'mankai-crm' ),
 			)
 		),
 		'print-products'      => $e(
 			array(
 				'route'     => 'print-products',
 				'workspace' => 'store',
+				'area'      => 'studio',
 				'treatment' => 'direct',
 				'modes'     => array( 'photographer', 'hybrid' ),
-				'label'     => 'Products',
+				'label'     => __( 'Products', 'mankai-crm' ),
 			)
 		),
 		'print-products-edit' => $e(
 			array(
 				'route'     => 'print-products-edit',
 				'workspace' => 'store',
+				'area'      => 'studio',
 				'treatment' => 'contextual',
 				'parent'    => 'print-products',
 				'highlight' => 'print-products',
 				'modes'     => array( 'photographer', 'hybrid' ),
-				'label'     => 'Edit print shop',
+				'label'     => __( 'Edit print shop', 'mankai-crm' ),
 			)
 		),
 	);
@@ -275,60 +293,67 @@ function mankai_admin_portal_workspace_route_rows_money( callable $e ) {
 			array(
 				'route'     => 'quotes',
 				'workspace' => 'money',
+				'area'      => 'studio',
 				'treatment' => 'direct',
-				'label'     => 'Quotes',
+				'label'     => __( 'Quotes', 'mankai-crm' ),
 			)
 		),
 		'invoices'        => $e(
 			array(
 				'route'     => 'invoices',
 				'workspace' => 'money',
+				'area'      => 'studio',
 				'treatment' => 'direct',
-				'label'     => 'Invoices',
+				'label'     => __( 'Invoices', 'mankai-crm' ),
 			)
 		),
 		'payment-records' => $e(
 			array(
 				'route'     => 'payment-records',
 				'workspace' => 'money',
+				'area'      => 'studio',
 				'treatment' => 'nested',
 				'parent'    => 'records',
-				'label'     => 'Payment Records',
+				'label'     => __( 'Payment Records', 'mankai-crm' ),
 			)
 		),
 		'expenses'        => $e(
 			array(
 				'route'     => 'expenses',
 				'workspace' => 'money',
+				'area'      => 'studio',
 				'treatment' => 'nested',
 				'parent'    => 'records',
-				'label'     => 'Expense Records',
+				'label'     => __( 'Expense Records', 'mankai-crm' ),
 			)
 		),
 		'coupons'         => $e(
 			array(
 				'route'     => 'coupons',
 				'workspace' => 'money',
+				'area'      => 'studio',
 				'treatment' => 'direct',
-				'label'     => 'Coupons',
+				'label'     => __( 'Coupons', 'mankai-crm' ),
 			)
 		),
 		'gift-cards'      => $e(
 			array(
 				'route'     => 'gift-cards',
 				'workspace' => 'money',
+				'area'      => 'studio',
 				'treatment' => 'direct',
-				'label'     => 'Gift Cards',
+				'label'     => __( 'Gift Cards', 'mankai-crm' ),
 			)
 		),
 		'billing-status'  => $e(
 			array(
 				'route'     => 'billing-status',
 				'workspace' => 'money',
+				'area'      => 'studio',
 				'treatment' => 'redirect',
 				'parent'    => 'invoices',
 				'highlight' => 'invoices',
-				'label'     => 'Billing status',
+				'label'     => __( 'Billing status', 'mankai-crm' ),
 				'notes'     => 'Redirects to invoices; masthead historically aliased payments — registry follows R2.1 invoices',
 			)
 		),
@@ -348,10 +373,11 @@ function mankai_admin_portal_workspace_route_rows_website_hub( callable $e ) {
 			array(
 				'route'     => 'website',
 				'workspace' => 'website',
+				'area'      => 'marketing',
 				'treatment' => 'settings',
 				'modes'     => array( 'theme', 'both' ),
 				'optional'  => true,
-				'label'     => 'Website',
+				'label'     => __( 'Website', 'mankai-crm' ),
 				'notes'     => 'Footer Website settings hub — not a Website panel nav item',
 			)
 		),
@@ -359,12 +385,13 @@ function mankai_admin_portal_workspace_route_rows_website_hub( callable $e ) {
 			array(
 				'route'     => 'website-appearance',
 				'workspace' => 'website',
+				'area'      => 'marketing',
 				'treatment' => 'settings',
 				'parent'    => 'website',
 				'highlight' => 'website',
 				'modes'     => array( 'theme', 'both' ),
 				'optional'  => true,
-				'label'     => 'Page designs',
+				'label'     => __( 'Page designs', 'mankai-crm' ),
 				'notes'     => 'Retired bookmark alias — redirects to the Website settings (src/features/website/retired-hub-routes.php)',
 			)
 		),
@@ -372,12 +399,13 @@ function mankai_admin_portal_workspace_route_rows_website_hub( callable $e ) {
 			array(
 				'route'     => 'website-identity',
 				'workspace' => 'website',
+				'area'      => 'marketing',
 				'treatment' => 'settings',
 				'parent'    => 'website',
 				'highlight' => 'website',
 				'modes'     => array( 'theme', 'both' ),
 				'optional'  => true,
-				'label'     => 'Studio details',
+				'label'     => __( 'Studio details', 'mankai-crm' ),
 				'notes'     => 'Legacy bookmark — Studio details merged into Settings → General → Business Information; redirects there',
 			)
 		),
@@ -385,12 +413,13 @@ function mankai_admin_portal_workspace_route_rows_website_hub( callable $e ) {
 			array(
 				'route'     => 'website-demos',
 				'workspace' => 'website',
+				'area'      => 'marketing',
 				'treatment' => 'settings',
 				'parent'    => 'website',
 				'highlight' => 'website',
 				'modes'     => array( 'theme', 'both' ),
 				'optional'  => true,
-				'label'     => 'Page designs',
+				'label'     => __( 'Page designs', 'mankai-crm' ),
 				'notes'     => 'Retired bookmark alias — redirects to the Website settings (src/features/website/retired-hub-routes.php)',
 			)
 		),
@@ -398,12 +427,13 @@ function mankai_admin_portal_workspace_route_rows_website_hub( callable $e ) {
 			array(
 				'route'     => 'theme-wp-admin',
 				'workspace' => 'website',
+				'area'      => 'marketing',
 				'treatment' => 'alias',
 				'parent'    => 'website',
 				'modes'     => array( 'theme', 'both' ),
 				'optional'  => true,
 				'highlight' => 'website',
-				'label'     => 'Theme wp-admin',
+				'label'     => __( 'Theme wp-admin', 'mankai-crm' ),
 			)
 		),
 	);
@@ -422,65 +452,71 @@ function mankai_admin_portal_workspace_route_rows_portfolio_offerings( callable 
 			array(
 				'route'     => 'website-public-galleries',
 				'workspace' => 'website',
+				'area'      => 'marketing',
 				'treatment' => 'direct',
 				'modes'     => array( 'both' ),
-				'label'     => 'Portfolio',
+				'label'     => __( 'Portfolio', 'mankai-crm' ),
 			)
 		),
 		'website-public-galleries-categories'  => $e(
 			array(
 				'route'     => 'website-public-galleries-categories',
 				'workspace' => 'website',
+				'area'      => 'marketing',
 				'treatment' => 'alias',
 				'parent'    => 'website-public-galleries',
 				'modes'     => array( 'both' ),
 				'highlight' => 'website-public-galleries',
-				'label'     => 'Portfolio categories',
+				'label'     => __( 'Portfolio categories', 'mankai-crm' ),
 			)
 		),
 		'website-public-galleries-archives'    => $e(
 			array(
 				'route'     => 'website-public-galleries-archives',
 				'workspace' => 'website',
+				'area'      => 'marketing',
 				'treatment' => 'alias',
 				'parent'    => 'website-public-galleries',
 				'modes'     => array( 'both' ),
 				'highlight' => 'website-public-galleries',
-				'label'     => 'Portfolio archives',
+				'label'     => __( 'Portfolio archives', 'mankai-crm' ),
 			)
 		),
 		'website-session-offerings'            => $e(
 			array(
 				'route'     => 'website-session-offerings',
 				'workspace' => 'website',
+				'area'      => 'marketing',
 				'treatment' => 'direct',
 				'modes'     => array( 'both' ),
 				'module'    => 'sessions',
-				'label'     => 'Session groups',
+				'label'     => __( 'Session groups', 'mankai-crm' ),
 			)
 		),
 		'website-session-offerings-categories' => $e(
 			array(
 				'route'     => 'website-session-offerings-categories',
 				'workspace' => 'website',
+				'area'      => 'marketing',
 				'treatment' => 'alias',
 				'parent'    => 'website-session-offerings',
 				'modes'     => array( 'both' ),
 				'module'    => 'sessions',
 				'highlight' => 'website-session-offerings',
-				'label'     => 'Session group categories',
+				'label'     => __( 'Session group categories', 'mankai-crm' ),
 			)
 		),
 		'website-session-offerings-archives'   => $e(
 			array(
 				'route'     => 'website-session-offerings-archives',
 				'workspace' => 'website',
+				'area'      => 'marketing',
 				'treatment' => 'alias',
 				'parent'    => 'website-session-offerings',
 				'modes'     => array( 'both' ),
 				'module'    => 'sessions',
 				'highlight' => 'website-session-offerings',
-				'label'     => 'Session group archives',
+				'label'     => __( 'Session group archives', 'mankai-crm' ),
 			)
 		),
 	);
@@ -499,51 +535,56 @@ function mankai_admin_portal_workspace_route_rows_blog_testimonials( callable $e
 			array(
 				'route'     => 'website-blog',
 				'workspace' => 'website',
+				'area'      => 'marketing',
 				'treatment' => 'direct',
 				'modes'     => array( 'both' ),
-				'label'     => 'Blog',
+				'label'     => __( 'Blog', 'mankai-crm' ),
 			)
 		),
 		'website-blog-categories'        => $e(
 			array(
 				'route'     => 'website-blog-categories',
 				'workspace' => 'website',
+				'area'      => 'marketing',
 				'treatment' => 'alias',
 				'parent'    => 'website-blog',
 				'modes'     => array( 'both' ),
 				'highlight' => 'website-blog',
-				'label'     => 'Blog categories',
+				'label'     => __( 'Blog categories', 'mankai-crm' ),
 			)
 		),
 		'website-blog-archives'          => $e(
 			array(
 				'route'     => 'website-blog-archives',
 				'workspace' => 'website',
+				'area'      => 'marketing',
 				'treatment' => 'alias',
 				'parent'    => 'website-blog',
 				'modes'     => array( 'both' ),
 				'highlight' => 'website-blog',
-				'label'     => 'Blog archives',
+				'label'     => __( 'Blog archives', 'mankai-crm' ),
 			)
 		),
 		'website-testimonials'           => $e(
 			array(
 				'route'     => 'website-testimonials',
 				'workspace' => 'website',
+				'area'      => 'marketing',
 				'treatment' => 'direct',
 				'modes'     => array( 'both' ),
-				'label'     => 'Testimonials',
+				'label'     => __( 'Testimonials', 'mankai-crm' ),
 			)
 		),
 		'website-testimonial-incentives' => $e(
 			array(
 				'route'     => 'website-testimonial-incentives',
 				'workspace' => 'website',
+				'area'      => 'marketing',
 				'treatment' => 'redirect',
 				'parent'    => 'website-testimonials',
 				'modes'     => array( 'both' ),
 				'highlight' => 'website-testimonials',
-				'label'     => 'Testimonial incentives',
+				'label'     => __( 'Testimonial incentives', 'mankai-crm' ),
 				'notes'     => 'Redirects to Settings → Testimonials → Incentives (cps_tab:testimonials-incentives)',
 			)
 		),
@@ -563,49 +604,55 @@ function mankai_admin_portal_workspace_route_rows_tools( callable $e ) {
 			array(
 				'route'     => 'workflows',
 				'workspace' => 'tools',
+				'area'      => 'studio',
 				'treatment' => 'direct',
-				'label'     => 'Workflows',
+				'label'     => __( 'Workflows', 'mankai-crm' ),
 			)
 		),
 		'forms'            => $e(
 			array(
 				'route'     => 'forms',
 				'workspace' => 'tools',
+				'area'      => 'studio',
 				'treatment' => 'direct',
-				'label'     => 'Forms',
+				'label'     => __( 'Forms', 'mankai-crm' ),
 			)
 		),
 		'doc-templates'    => $e(
 			array(
 				'route'     => 'doc-templates',
 				'workspace' => 'tools',
+				'area'      => 'studio',
 				'treatment' => 'direct',
-				'label'     => 'Documents',
+				'label'     => __( 'Documents', 'mankai-crm' ),
 			)
 		),
 		'email-customizer' => $e(
 			array(
 				'route'     => 'email-customizer',
 				'workspace' => 'tools',
+				'area'      => 'studio',
 				'treatment' => 'direct',
-				'label'     => 'Emails',
+				'label'     => __( 'Emails', 'mankai-crm' ),
 			)
 		),
 		'studio-storage'   => $e(
 			array(
 				'route'     => 'studio-storage',
 				'workspace' => 'tools',
+				'area'      => 'files',
 				'treatment' => 'direct',
-				'label'     => 'Storage',
+				'label'     => __( 'Storage', 'mankai-crm' ),
 			)
 		),
 		'filebase'         => $e(
 			array(
 				'route'     => 'filebase',
 				'workspace' => 'tools',
+				'area'      => 'studio',
 				'treatment' => 'redirect',
 				'optional'  => true,
-				'label'     => 'Media Library',
+				'label'     => __( 'Media Library', 'mankai-crm' ),
 				'notes'     => 'Leftover CRM route — 302s to upload.php',
 			)
 		),
@@ -614,7 +661,7 @@ function mankai_admin_portal_workspace_route_rows_tools( callable $e ) {
 
 /**
  * Global / Settings routes: Settings, the System Health parent and Diagnostics,
- * Account, the removed Bookkeeping, Help & Docs, and Licensing.
+ * Account, the removed Bookkeeping, and Help & Docs.
  *
  * @param callable $e Entry builder.
  * @return array<string, array<string, mixed>>
@@ -626,7 +673,7 @@ function mankai_admin_portal_workspace_route_rows_global( callable $e ) {
 				'route'     => 'settings',
 				'workspace' => 'global',
 				'treatment' => 'settings',
-				'label'     => 'Settings',
+				'label'     => __( 'Settings', 'mankai-crm' ),
 				'notes'     => 'Opens settings side panel root',
 			)
 		),
@@ -637,7 +684,7 @@ function mankai_admin_portal_workspace_route_rows_global( callable $e ) {
 				'treatment'         => 'settings',
 				'settings_group'    => 'system',
 				'settings_pageless' => true,
-				'label'             => 'System Health',
+				'label'             => __( 'System Health', 'mankai-crm' ),
 				'notes'             => 'Parent-only rail row: no page of its own, expands to Diagnostics (route system-health, owned by system-health-checks) and Data Management. The `system-health` URL itself is unchanged and lands on Diagnostics.',
 			)
 		),
@@ -648,7 +695,7 @@ function mankai_admin_portal_workspace_route_rows_global( callable $e ) {
 				'treatment'       => 'settings',
 				'settings_group'  => 'system',
 				'settings_parent' => 'system-health',
-				'label'           => 'Diagnostics',
+				'label'           => __( 'Diagnostics', 'mankai-crm' ),
 				'notes'           => 'The checks page itself. Keeps the original /mkportal/system-health/ URL so every existing link and bookmark still lands here — no alias hop needed.',
 			)
 		),
@@ -657,7 +704,7 @@ function mankai_admin_portal_workspace_route_rows_global( callable $e ) {
 				'route'     => 'account-settings',
 				'workspace' => 'global',
 				'treatment' => 'global',
-				'label'     => 'Account',
+				'label'     => __( 'Account', 'mankai-crm' ),
 				'notes'     => 'Avatar row only — not in Settings panel',
 			)
 		),
@@ -666,7 +713,7 @@ function mankai_admin_portal_workspace_route_rows_global( callable $e ) {
 				'route'     => 'bookkeeping',
 				'workspace' => 'global',
 				'treatment' => 'removed',
-				'label'     => 'Bookkeeping',
+				'label'     => __( 'Bookkeeping', 'mankai-crm' ),
 				'notes'     => 'Removed from route map; stay removed',
 			)
 		),
@@ -675,19 +722,8 @@ function mankai_admin_portal_workspace_route_rows_global( callable $e ) {
 				'route'     => null,
 				'workspace' => 'global',
 				'treatment' => 'global',
-				'label'     => 'Help & Docs',
+				'label'     => __( 'Help & Docs', 'mankai-crm' ),
 				'notes'     => 'External docs URL — no route map entry',
-			)
-		),
-		'licensing'            => $e(
-			array(
-				'route'          => 'licensing',
-				'workspace'      => 'global',
-				'treatment'      => 'hidden',
-				'settings_group' => 'system',
-				'optional'       => true,
-				'label'          => 'Licensing',
-				'notes'          => 'Companion add-on',
 			)
 		),
 	);

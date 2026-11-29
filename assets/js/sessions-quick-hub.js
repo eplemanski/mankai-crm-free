@@ -1,31 +1,31 @@
-if (!window.cpQuickSessionHubBooted) {
-  window.cpQuickSessionHubBooted = true;
+if (!window.mankaiQuickSessionHubBooted) {
+  window.mankaiQuickSessionHubBooted = true;
   (function() {
-    const W = window.CpCalQuickWizard;
-    const AJAX = window.cpQuickSessionHub.ajaxUrl;
-    const NONCE = window.cpQuickSessionHub.nonce;
-    const TODAY_YMD = window.cpQuickSessionHub.todayYmd;
-    const sessionTypes = window.cpQuickSessionHub.sessionTypes;
-    const QUICK_PERSONS = window.cpQuickSessionHub.quickPersons;
-    const STR_QUICK_PERSON_EMPTY = window.cpQuickSessionHub.i18n.personEmpty;
-    const STR_QUICK_PERSON_NO_MATCH = window.cpQuickSessionHub.i18n.personNoMatch;
-    const STR_QUICK_PERSON_MORE = window.cpQuickSessionHub.i18n.personMore;
-    const STR_QUICK_PERSON_CLEAR = window.cpQuickSessionHub.i18n.personClear;
-    const QS_TITLE = window.cpQuickSessionHub.i18n.title;
-    const STR_CUSTOM_SESSION = window.cpQuickSessionHub.i18n.customSession;
-    const STR_CUSTOM_SESSION_HINT = window.cpQuickSessionHub.i18n.customSessionHint;
-    const STR_TITLE_SEPARATOR = window.cpQuickSessionHub.i18n.titleSeparator;
+    const W = window.MankaiCalQuickWizard;
+    const AJAX = window.mankaiQuickSessionHub.ajaxUrl;
+    const NONCE = window.mankaiQuickSessionHub.nonce;
+    const TODAY_YMD = window.mankaiQuickSessionHub.todayYmd;
+    const sessionTypes = window.mankaiQuickSessionHub.sessionTypes;
+    const QUICK_PERSONS = window.mankaiQuickSessionHub.quickPersons;
+    const STR_QUICK_PERSON_EMPTY = window.mankaiQuickSessionHub.i18n.personEmpty;
+    const STR_QUICK_PERSON_NO_MATCH = window.mankaiQuickSessionHub.i18n.personNoMatch;
+    const STR_QUICK_PERSON_MORE = window.mankaiQuickSessionHub.i18n.personMore;
+    const STR_QUICK_PERSON_CLEAR = window.mankaiQuickSessionHub.i18n.personClear;
+    const QS_TITLE = window.mankaiQuickSessionHub.i18n.title;
+    const STR_CUSTOM_SESSION = window.mankaiQuickSessionHub.i18n.customSession;
+    const STR_CUSTOM_SESSION_HINT = window.mankaiQuickSessionHub.i18n.customSessionHint;
+    const STR_TITLE_SEPARATOR = window.mankaiQuickSessionHub.i18n.titleSeparator;
     const CUSTOM_SESSION_TYPE_KEY = "custom";
-    window.cpQsStrSelectType = window.cpQuickSessionHub.i18n.qsSelectType;
-    window.cpQsStrNoSlots = window.cpQuickSessionHub.i18n.qsNoSlots;
-    window.cpQsStrPickTime = window.cpQuickSessionHub.i18n.qsPickTime;
-    window.cpQsStrPickSlot = window.cpQuickSessionHub.i18n.qsPickSlot;
-    window.cpQsStrLoadFailed = window.cpQuickSessionHub.i18n.qsLoadFailed;
-    window.cpQsStrPrevMonth = window.cpQuickSessionHub.i18n.qsPrevMonth;
-    window.cpQsStrNextMonth = window.cpQuickSessionHub.i18n.qsNextMonth;
+    window.mankaiQsStrSelectType = window.mankaiQuickSessionHub.i18n.qsSelectType;
+    window.mankaiQsStrNoSlots = window.mankaiQuickSessionHub.i18n.qsNoSlots;
+    window.mankaiQsStrPickTime = window.mankaiQuickSessionHub.i18n.qsPickTime;
+    window.mankaiQsStrPickSlot = window.mankaiQuickSessionHub.i18n.qsPickSlot;
+    window.mankaiQsStrLoadFailed = window.mankaiQuickSessionHub.i18n.qsLoadFailed;
+    window.mankaiQsStrPrevMonth = window.mankaiQuickSessionHub.i18n.qsPrevMonth;
+    window.mankaiQsStrNextMonth = window.mankaiQuickSessionHub.i18n.qsNextMonth;
     function clearQuickPersonPick() {
-      if (window.CpCalQuickContact && window.CpCalQuickContact.clearPick) {
-        window.CpCalQuickContact.clearPick();
+      if (window.MankaiCalQuickContact && window.MankaiCalQuickContact.clearPick) {
+        window.MankaiCalQuickContact.clearPick();
         return;
       }
       const pu = document.getElementById("cp-cal-quick-pick-user");
@@ -35,13 +35,13 @@ if (!window.cpQuickSessionHubBooted) {
       syncQuickContactPanel();
     }
     function syncQuickContactPanel() {
-      if (window.CpCalQuickContact && window.CpCalQuickContact.sync) {
-        window.CpCalQuickContact.sync();
+      if (window.MankaiCalQuickContact && window.MankaiCalQuickContact.sync) {
+        window.MankaiCalQuickContact.sync();
       }
     }
     function quickIdentityValid() {
-      if (window.CpCalQuickContact && window.CpCalQuickContact.validateIdentity) {
-        return window.CpCalQuickContact.validateIdentity();
+      if (window.MankaiCalQuickContact && window.MankaiCalQuickContact.validateIdentity) {
+        return window.MankaiCalQuickContact.validateIdentity();
       }
       const pickU = parseInt(
         String(
@@ -63,26 +63,26 @@ if (!window.cpQuickSessionHubBooted) {
       return !!(pickU || pickL || emVal && emVal.indexOf("@") !== -1);
     }
     function renderQuickPersonList(filterStr) {
-      if (window.CpCalQuickContact && window.CpCalQuickContact.renderPeople) {
-        window.CpCalQuickContact.renderPeople(filterStr || "");
+      if (window.MankaiCalQuickContact && window.MankaiCalQuickContact.renderPeople) {
+        window.MankaiCalQuickContact.renderPeople(filterStr || "");
       }
     }
     function applyQuickPrefillUser(uid) {
-      if (!window.CpCalQuickContact || !window.CpCalQuickContact.findPerson)
+      if (!window.MankaiCalQuickContact || !window.MankaiCalQuickContact.findPerson)
         return;
       applyQuickPrefillPerson(
-        window.CpCalQuickContact.findPerson(uid, 0)
+        window.MankaiCalQuickContact.findPerson(uid, 0)
       );
     }
     function applyQuickPrefillLead(lid) {
-      if (!window.CpCalQuickContact || !window.CpCalQuickContact.findPerson)
+      if (!window.MankaiCalQuickContact || !window.MankaiCalQuickContact.findPerson)
         return;
       applyQuickPrefillPerson(
-        window.CpCalQuickContact.findPerson(0, lid)
+        window.MankaiCalQuickContact.findPerson(0, lid)
       );
     }
     function getQuickPersonDisplayName() {
-      const picked = window.CpCalQuickContact && window.CpCalQuickContact.getPerson ? window.CpCalQuickContact.getPerson() : null;
+      const picked = window.MankaiCalQuickContact && window.MankaiCalQuickContact.getPerson ? window.MankaiCalQuickContact.getPerson() : null;
       if (picked) return String(picked.name || "").trim();
       const fn = (document.getElementById("cp-cal-quick-first") && document.getElementById("cp-cal-quick-first").value || "").trim();
       const ln = (document.getElementById("cp-cal-quick-last") && document.getElementById("cp-cal-quick-last").value || "").trim();
@@ -144,10 +144,10 @@ if (!window.cpQuickSessionHubBooted) {
       list.appendChild(lbl);
     }
     function applyQuickPrefillPerson(row) {
-      if (!row || !window.CpCalQuickContact || !window.CpCalQuickContact.setPerson)
+      if (!row || !window.MankaiCalQuickContact || !window.MankaiCalQuickContact.setPerson)
         return;
-      window.CpCalQuickContact.setPerson(row);
-      window.CpCalQuickContact.onPersonSelected();
+      window.MankaiCalQuickContact.setPerson(row);
+      window.MankaiCalQuickContact.onPersonSelected();
       syncQuickSessionTitleFromSelection();
     }
     function renderQuickTypePicker(selectedKey) {
@@ -364,13 +364,13 @@ if (!window.cpQuickSessionHubBooted) {
       const mount = document.getElementById(
         "cp-cal-quick-schedule-mount"
       );
-      if (!mount || !window.CpCalQuickSchedule || !window.CpCalQuickSchedule.mount) {
+      if (!mount || !window.MankaiCalQuickSchedule || !window.MankaiCalQuickSchedule.mount) {
         return;
       }
-      if (window.CpCalQuickSchedule.destroy)
-        window.CpCalQuickSchedule.destroy(mount);
+      if (window.MankaiCalQuickSchedule.destroy)
+        window.MankaiCalQuickSchedule.destroy(mount);
       mount.innerHTML = "";
-      window.CpCalQuickSchedule.mount(mount, {
+      window.MankaiCalQuickSchedule.mount(mount, {
         ajaxUrl: AJAX,
         nonce: NONCE,
         variant: "wizard",
@@ -444,14 +444,14 @@ if (!window.cpQuickSessionHubBooted) {
       const mount = document.getElementById(
         "cp-cal-quick-schedule-mount"
       );
-      if (mount && window.CpCalQuickSchedule && window.CpCalQuickSchedule.destroy) {
-        window.CpCalQuickSchedule.destroy(mount);
+      if (mount && window.MankaiCalQuickSchedule && window.MankaiCalQuickSchedule.destroy) {
+        window.MankaiCalQuickSchedule.destroy(mount);
         mount.innerHTML = "";
       }
       k.value = "session";
       if (title) title.textContent = QS_TITLE;
-      if (window.CpCalQuickContact && window.CpCalQuickContact.prepareOpen) {
-        window.CpCalQuickContact.prepareOpen();
+      if (window.MankaiCalQuickContact && window.MankaiCalQuickContact.prepareOpen) {
+        window.MankaiCalQuickContact.prepareOpen();
       } else {
         const em = document.getElementById("cp-cal-quick-email");
         if (em) em.value = "";
@@ -483,8 +483,8 @@ if (!window.cpQuickSessionHubBooted) {
       setQuickStep(1);
       m.style.display = "flex";
       m.setAttribute("aria-hidden", "false");
-      if (window.CpCalQuickContact && window.CpCalQuickContact.init) {
-        window.CpCalQuickContact.init();
+      if (window.MankaiCalQuickContact && window.MankaiCalQuickContact.init) {
+        window.MankaiCalQuickContact.init();
       }
       initQuickDurationWidget();
     }
@@ -494,31 +494,31 @@ if (!window.cpQuickSessionHubBooted) {
         const mount = document.getElementById(
           "cp-cal-quick-schedule-mount"
         );
-        if (mount && window.CpCalQuickSchedule && window.CpCalQuickSchedule.destroy) {
-          window.CpCalQuickSchedule.destroy(mount);
+        if (mount && window.MankaiCalQuickSchedule && window.MankaiCalQuickSchedule.destroy) {
+          window.MankaiCalQuickSchedule.destroy(mount);
           mount.innerHTML = "";
         }
         qm.style.display = "none";
         qm.setAttribute("aria-hidden", "true");
       }
     }
-    if (window.CpCalQuickContact) {
-      if (window.CpCalQuickContact.setPeople)
-        window.CpCalQuickContact.setPeople(QUICK_PERSONS);
-      if (window.CpCalQuickContact.setStrings)
-        window.CpCalQuickContact.setStrings({
+    if (window.MankaiCalQuickContact) {
+      if (window.MankaiCalQuickContact.setPeople)
+        window.MankaiCalQuickContact.setPeople(QUICK_PERSONS);
+      if (window.MankaiCalQuickContact.setStrings)
+        window.MankaiCalQuickContact.setStrings({
           empty: STR_QUICK_PERSON_EMPTY,
           noMatch: STR_QUICK_PERSON_NO_MATCH,
           more: STR_QUICK_PERSON_MORE,
           clear: STR_QUICK_PERSON_CLEAR,
-          change: window.cpQuickSessionHub.i18n.personChange
+          change: window.mankaiQuickSessionHub.i18n.personChange
         });
-      if (window.CpCalQuickContact.onPick)
-        window.CpCalQuickContact.onPick(function() {
+      if (window.MankaiCalQuickContact.onPick)
+        window.MankaiCalQuickContact.onPick(function() {
           syncQuickSessionTitleFromSelection();
         });
-      if (window.CpCalQuickContact.init)
-        window.CpCalQuickContact.init();
+      if (window.MankaiCalQuickContact.init)
+        window.MankaiCalQuickContact.init();
     }
     initQuickDurationWidget();
     const qSessionTitle = document.getElementById(
@@ -545,8 +545,8 @@ if (!window.cpQuickSessionHubBooted) {
     const qCancel = document.getElementById("cp-cal-quick-cancel");
     if (qCancel) qCancel.addEventListener("click", closeQuickModal);
     function showIdentityError() {
-      const isNew = window.CpCalQuickContact && window.CpCalQuickContact.getMode && window.CpCalQuickContact.getMode() === "new";
-      const i18n = window.cpQuickSessionHub.i18n;
+      const isNew = window.MankaiCalQuickContact && window.MankaiCalQuickContact.getMode && window.MankaiCalQuickContact.getMode() === "new";
+      const i18n = window.mankaiQuickSessionHub.i18n;
       W.setError(
         isNew ? "email" : "person",
         isNew ? i18n.validEmail : i18n.pickPerson
@@ -573,7 +573,7 @@ if (!window.cpQuickSessionHubBooted) {
           if (!typeEl || !String(typeEl.value || "").trim()) {
             W.setError(
               "type",
-              window.cpQuickSessionHub.i18n.pickType
+              window.mankaiQuickSessionHub.i18n.pickType
             );
             return;
           }
@@ -648,7 +648,7 @@ if (!window.cpQuickSessionHubBooted) {
         if (!tmVal || !/^\d{1,2}:\d{2}$/.test(tmVal)) {
           W.setError(
             "slot",
-            window.cpQsStrPickSlot || window.cpQuickSessionHub.i18n.pickSlot
+            window.mankaiQsStrPickSlot || window.mankaiQuickSessionHub.i18n.pickSlot
           );
           return;
         }

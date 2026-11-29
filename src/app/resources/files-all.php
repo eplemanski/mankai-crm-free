@@ -161,7 +161,7 @@ function mankai_app_files_all_list_filter( $filter, $label, array $choices, arra
  */
 function mankai_app_files_all_added_filter( array $filters ) {
 	$args  = mankai_portal_storage_all_args();
-	$day   = static fn( $ymd ) => '' !== (string) $ymd ? (string) date_i18n( __( 'M j, Y', 'mankai-crm' ), (int) strtotime( $ymd . ' 12:00:00' ) ) : '';
+	$day   = static fn( $ymd ) => '' !== (string) $ymd ? mankai_portal_client_date_wall( 'short_year', (int) strtotime( $ymd . ' 12:00:00' ) ) : '';
 	$words = (string) mankai_admin_portal_date_range_words( (string) $filters['from'], (string) $filters['to'] );
 	$quick = array();
 	foreach ( mankai_admin_portal_date_range_quick_choices() as $choice ) {
@@ -196,7 +196,7 @@ function mankai_app_files_all_added_filter( array $filters ) {
 		'carry'     => (object) array_diff_key( mankai_portal_storage_all_query( $filters ), array_flip( array( $args['from'], $args['to'], $args['paged'] ) ) ),
 		'quick'     => $quick,
 		'today'     => (string) wp_date( 'Y-m-d' ),
-		'week'      => (int) get_option( 'start_of_week', 0 ),
+		'week'      => mankai_portal_week_start(),
 	);
 }
 

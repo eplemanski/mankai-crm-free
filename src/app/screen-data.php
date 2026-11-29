@@ -122,7 +122,7 @@ function mankai_app_screen_facts( array $screens, $first = '', $fill = null ) {
 }
 
 /**
- * The named slots of a screen that have content: slot name => the chunk that fills it. A paid module fills a slot
+ * The named slots of a screen that have content: slot name => the chunk that fills it. An add-on fills a slot
  * through the `mankai_app_slots` filter (route => slot name => `chunk_url` and `chunk_file`, the file it is served
  * from, which must be on disk); the free screen draws whatever chunk a slot names and nothing for an empty one. A
  * slot mirrors a PHP hook the route's renderer fires (CONTRACT.md section 5a); the free renderers moved so far fire
@@ -189,8 +189,13 @@ function mankai_app_body_classes( $route ) {
 	$classes = function_exists( 'mankai_admin_portal_collect_staff_body_classes' )
 		? (array) mankai_admin_portal_collect_staff_body_classes( $route, array( 'in_wp_admin' => true ) )
 		: array( 'cp-admin-portal--' . $route );
-	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress's own admin_body_class filter, applied as admin-header.php applies it.
-	$extra = preg_split( '/\s+/', trim( (string) apply_filters( 'admin_body_class', '' ) ) );
+	// WordPress's own admin_body_class filter, applied as admin-header.php applies it, but only on an admin screen: its
+	// callbacks (core's Site Health among them) read get_current_screen(), which a data request has not set up.
+	$extra = array();
+	if ( function_exists( 'get_current_screen' ) && get_current_screen() ) {
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress's own filter.
+		$extra = preg_split( '/\s+/', trim( (string) apply_filters( 'admin_body_class', '' ) ) );
+	}
 	if ( $had ) {
 		$GLOBALS['mankai_admin_portal_current_route'] = $was;
 	} else {
@@ -285,15 +290,14 @@ function mankai_app_shell_fingerprint() {
 		// stylesheet route, scripts, first operations or early action change, is new facts.
 		mankai_app_screens(),
 		// The stylesheet bundles' addresses carry their build: a rebuilt bundle is new facts. Read through the shell's own
-		// reader of the prebuilt manifest, which no zip ships (the free build makes its bundles on the site).
+		// reader of the prebuilt manifest, which no zip ships (a zip's staff pages load their files one by one).
 		function_exists( 'mankai_portal_get_staff_css_dist_manifest' ) ? array_diff_key( (array) mankai_portal_get_staff_css_dist_manifest(), array( 'generated' => 0 ) ) : array(),
 		// So do a new app build, and new shell code without a version change (a test site): the build id, and the stamp of
 		// the shell's and the app's own files, looked at once a minute and not on every request.
 		mankai_app_manifest()['build'],
 		mankai_app_code_stamp(),
-		// Whether stylesheet addresses are the static mirror's copies: the kept facts hold addresses, and a check that
-		// passes later turns original addresses into copies.
-		function_exists( 'mankai_static_mirror_active' ) ? mankai_static_mirror_active() : false,
+		// The language the shell's words are in: a shell kept in one language is never shown after a switch to another.
+		function_exists( 'mankai_i18n_wanted_locale' ) ? (string) mankai_i18n_wanted_locale() : ( function_exists( 'get_locale' ) ? (string) get_locale() : '' ),
 	);
 	/**
 	 * Anything else that changes the shell outside `<main>` from one route to another, for the screen facts' cache.
@@ -519,7 +523,7 @@ function mankai_app_screen_reused_scripts() {
 			'args'    => array(),
 			'handles' => array( 'mankai-conversation-poll', 'mankai-conv-page-host', 'mankai-conv-staff-workspace', 'mankai-conv-draft' ),
 		),
-		// The form builder's scripts and the ones paid modules add to it (src/app/screens/forms-edit.php).
+		// The form builder's scripts and the ones add-ons add to it (src/app/screens/forms-edit.php).
 		'form-builder'   => array(
 			'enqueue' => 'mankai_app_forms_edit_enqueue_scripts',
 			'args'    => array(),

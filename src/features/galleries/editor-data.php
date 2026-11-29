@@ -214,7 +214,7 @@ function mankai_portal_gallery_editor_session_options( $gallery_id, $linked_sess
 		$s_title = mankai_gallery_nonempty_or( get_the_title( $sid ), sprintf( /* translators: %d: session ID */ __( 'Session #%d', 'mankai-crm' ), $sid ) );
 		$s_date  = get_post_meta( $sid, 'mankai_session_date', true );
 		if ( $s_date ) {
-			$s_title .= ' (' . date_i18n( get_option( 'date_format' ), strtotime( (string) $s_date ) ) . ')';
+			$s_title .= ' (' . mankai_portal_client_date_wall( 'long', (int) strtotime( (string) $s_date ) ) . ')';
 		}
 		$options[] = array(
 			'id'    => (int) $sid,

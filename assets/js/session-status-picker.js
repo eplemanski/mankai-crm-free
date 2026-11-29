@@ -1,8 +1,8 @@
 (function() {
-  if (window.cpSessionStatusPickerLoaded) {
+  if (window.mankaiSessionStatusPickerLoaded) {
     return;
   }
-  window.cpSessionStatusPickerLoaded = true;
+  window.mankaiSessionStatusPickerLoaded = true;
   function toast(variant, title, message) {
     if (window.mankaiPortalToast && window.mankaiPortalToast.show) {
       window.mankaiPortalToast.show({
@@ -12,8 +12,12 @@
       });
     }
   }
+  function word(key, fallback) {
+    const words = window.mankaiSessionStatusWords || {};
+    return words[key] || fallback;
+  }
   function ajaxUrl() {
-    const boot = window.cpWorkspaceBoot || {};
+    const boot = window.mankaiWorkspaceBoot || {};
     return boot.ajaxUrl || window.ajaxurl || "";
   }
   function pillClass(root, status) {
@@ -80,18 +84,26 @@
         return ask(root, status, data.confirm);
       }
       if (!json || !json.success || !data.status) {
-        toast("error", "Could not update status", data.message);
+        toast(
+          "error",
+          word("failed", "Could not update status"),
+          data.message
+        );
         return null;
       }
       show(root, data.status, data.label);
-      toast("success", "Status updated", data.label);
+      toast(
+        "success",
+        word("updated", "Status updated"),
+        data.label
+      );
       return null;
     });
   }
   function ask(root, status, words) {
     const dialog = window.mankaiPortalDialog;
     if (!dialog || !dialog.confirm) {
-      toast("error", "Could not update status", "");
+      toast("error", word("failed", "Could not update status"), "");
       return null;
     }
     return dialog.confirm({

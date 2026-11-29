@@ -59,13 +59,7 @@ function mankai_admin_portal_is_staff_screen() {
 	$is_admin = function_exists( 'is_admin' ) && is_admin();
 	$page     = '';
 	if ( isset( $_GET['page'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- screen identity, not a form action.
-		$raw = $_GET['page']; // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- unslashed and sanitize_key()ed just below (guarded, so the helper runs without WordPress in tests).
-		if ( function_exists( 'wp_unslash' ) ) {
-			$raw = wp_unslash( $raw );
-		}
-		$page = function_exists( 'sanitize_key' )
-			? sanitize_key( $raw )
-			: (string) preg_replace( '/[^a-z0-9_\-]/', '', strtolower( (string) $raw ) );
+		$page = sanitize_key( wp_unslash( $_GET['page'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- screen identity, not a form action.
 	}
 
 	$portal_qv = function_exists( 'get_query_var' ) ? get_query_var( 'mankai_admin_portal' ) : '';
@@ -82,13 +76,7 @@ function mankai_admin_portal_request_page_slug() {
 	if ( ! isset( $_GET['page'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- screen identity.
 		return '';
 	}
-	$raw = $_GET['page']; // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- unslashed and sanitize_key()ed just below (guarded, so the helper runs without WordPress in tests).
-	if ( function_exists( 'wp_unslash' ) ) {
-		$raw = wp_unslash( $raw );
-	}
-	return function_exists( 'sanitize_key' )
-		? sanitize_key( $raw )
-		: (string) preg_replace( '/[^a-z0-9_\-]/', '', strtolower( (string) $raw ) );
+	return sanitize_key( wp_unslash( $_GET['page'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- screen identity.
 }
 
 /**
@@ -123,7 +111,7 @@ function mankai_admin_portal_is_legacy_page_or_staff_route( $legacy_pages, $rout
  */
 function mankai_admin_portal_screen_id_is_staff( $screen_id ) {
 	$id = (string) $screen_id;
-	return ( false !== strpos( $id, 'mankai' ) || false !== strpos( $id, 'cp-ledger-portal' ) );
+	return ( false !== strpos( $id, 'mankai' ) || false !== strpos( $id, 'mankai-crm-menu' ) );
 }
 
 /**
@@ -136,12 +124,12 @@ function mankai_admin_portal_screen_id_is_staff( $screen_id ) {
  * @return bool
  */
 function mankai_admin_portal_request_is_plugin_screen( $is_staff_screen, $is_admin, $page ) {
-	return $is_staff_screen || ( $is_admin && 0 === strpos( (string) $page, 'cp-ledger-portal' ) );
+	return $is_staff_screen || ( $is_admin && 0 === strpos( (string) $page, 'mankai-crm-menu' ) );
 }
 
 /**
  * True on a screen the plugin owns: the CRM host (admin.php?page=mankai or the front staff host) and the
- * leftover ledger pages (admin.php?page=cp-ledger-portal*). False on every other wp-admin screen and on the
+ * leftover ledger pages (admin.php?page=mankai-crm-menu*). False on every other wp-admin screen and on the
  * whole public site, where the plugin keeps its scripts, styles and markup off.
  *
  * @return bool
@@ -169,3 +157,17 @@ function mankai_admin_portal_slow_heartbeat( $settings ) {
 	return $settings;
 }
 add_filter( 'heartbeat_settings', 'mankai_admin_portal_slow_heartbeat' );
+
+/**
+ * Keeps WordPress's own command palette (Ctrl+K) off CRM screens. The CRM has its own on the same keys
+ * (assets/js/cp-command-palette.js), so WordPress's only competed with it, and it brings the block editor's packages
+ * along: about a megabyte of JavaScript (40 files) every CRM page loaded and ran for nothing.
+ *
+ * @return void
+ */
+function mankai_admin_portal_no_wp_command_palette() {
+	if ( function_exists( 'mankai_admin_portal_is_plugin_screen' ) && mankai_admin_portal_is_plugin_screen() ) {
+		remove_action( 'admin_enqueue_scripts', 'wp_enqueue_command_palette_assets' );
+	}
+}
+add_action( 'admin_enqueue_scripts', 'mankai_admin_portal_no_wp_command_palette', 0 );

@@ -20,7 +20,7 @@ const PAY = 'input[name="cp_st_deposit_ui"]';
  * @return {Object} { rows(), phases(), settle() }.
  */
 export function createLive( ctx, page, form, words ) {
-	const rules = window.cpStEditorRules;
+	const rules = window.mankaiStEditorRules;
 	const lengthOf = ( minutes ) =>
 		window.mankaiDurationWords( minutes, words.duration );
 	// The scheduling facts a module's fields give the rows (what the PHP page's script passes the same rules; null while no
@@ -30,7 +30,7 @@ export function createLive( ctx, page, form, words ) {
 			page,
 			words.strings,
 
-			window.cpStEditorExt || null,
+			window.mankaiStEditorExt || null,
 			lengthOf
 		);
 	const phases = () => rules.phasePrice( form );
@@ -55,7 +55,7 @@ export function createLive( ctx, page, form, words ) {
 	ctx.on( form, 'change', rows );
 	// What a module's drawer script asks of the page when its rows change (the PHP page's script offers the same name).
 	// eslint-disable-next-line no-restricted-syntax -- a module's drawer script, which runs as it is, calls this window name as it does on the PHP page.
-	window.cpSteSyncPreview = rows;
+	window.mankaiSteSyncPreview = rows;
 
 	return {
 		rows,

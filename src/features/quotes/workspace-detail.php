@@ -64,7 +64,7 @@ function mankai_quote_workspace_enqueue_view_scripts() {
 	wp_enqueue_script( 'mankai-quote-workspace', plugins_url( $rel, MANKAI_PORTAL_FILE ), array(), mankai_quote_workspace_asset_version( $rel ), true );
 	wp_localize_script(
 		'mankai-quote-workspace',
-		'cpQuoteWorkspace',
+		'mankaiQuoteWorkspace',
 		array(
 			'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 			'i18n'    => mankai_quote_workspace_script_strings(),

@@ -93,7 +93,7 @@ function mankai_website_request_looks_like_staff() {
 		/*
 		 * Audit A2-13. This used to be an exact `'mankai' === $page` match, but
 		 * shell/enhanced-nav/enhanced-menu.php registers 28 staff screens:
-		 * `mankai`, `mankai-license`, and 26 `cp-ledger-portal-*` slugs. On any of
+		 * `mankai`, `mankai-account`, and 26 `mankai-crm-menu-*` slugs. On any of
 		 * the other 27 this predicate answered "not staff", so a docblock that
 		 * says "Fails closed" in fact failed OPEN and the website kit was permitted on a
 		 * staff screen. Nothing loaded today only because an unrelated
@@ -102,7 +102,7 @@ function mankai_website_request_looks_like_staff() {
 		 * Matched by prefix rather than by a hardcoded list of 28, so a screen
 		 * added later is covered without this function having to be revisited.
 		 */
-		if ( 'mankai' === $page || 0 === strpos( $page, 'mankai-' ) || 0 === strpos( $page, 'cp-ledger-portal-' ) ) {
+		if ( 'mankai' === $page || 0 === strpos( $page, 'mankai-' ) || 0 === strpos( $page, 'mankai-crm-menu-' ) ) {
 			return true;
 		}
 	}

@@ -18,7 +18,7 @@
         const empty = document.createElement("div");
         empty.className = "cps-lp-preview__logo cps-lp-preview__logo--empty";
         empty.setAttribute("data-cps-lp-preview", "logo");
-        empty.textContent = window.cpSettingsLogin.logo;
+        empty.textContent = window.mankaiSettingsLogin.logo;
         logo.replaceWith(empty);
       }
     }
@@ -41,7 +41,7 @@
   function start() {
     const root = document.getElementById("cps-lp-drawer-root");
     const preview = document.getElementById("cps-lp-preview");
-    if (!root || !preview || !window.cpSettingsLogin) {
+    if (!root || !preview || !window.mankaiSettingsLogin) {
       return null;
     }
     if (active && active.root === root) {
@@ -70,7 +70,7 @@
       const logoBox = field("logo_url");
       showLogo(
         preview,
-        (logoBox ? logoBox.value.trim() : "") || window.cpSettingsLogin.mainLogo || ""
+        (logoBox ? logoBox.value.trim() : "") || window.mankaiSettingsLogin.mainLogo || ""
       );
       const shell = preview.querySelector(
         '[data-cps-lp-preview="shell"]'
@@ -88,8 +88,8 @@
     root.addEventListener("input", syncPreview, bound);
     root.addEventListener("change", syncPreview, bound);
     root.addEventListener("cps:drawer-closed", syncPreview, bound);
-    window.cpsLoginPreviewSync = syncPreview;
-    window.cpSettingsLoginPreview = {
+    window.mankaiSettingsLoginPreviewSync = syncPreview;
+    window.mankaiSettingsLoginPreview = {
       root,
       preview,
       field,
@@ -102,16 +102,16 @@
     function stop() {
       listening.abort();
       extensions.length = 0;
-      delete window.cpsLoginPreviewSync;
-      delete window.cpSettingsLoginPreview;
+      delete window.mankaiSettingsLoginPreviewSync;
+      delete window.mankaiSettingsLoginPreview;
       active = null;
     }
     active = { root, stop };
     return stop;
   }
-  (window.cpPageScripts = window.cpPageScripts || {}).settingsLogin = start;
-  if (!window.cpSettingsLoginBooted && window.cpSettingsLogin) {
-    window.cpSettingsLoginBooted = true;
+  (window.mankaiPageScripts = window.mankaiPageScripts || {}).settingsLogin = start;
+  if (!window.mankaiSettingsLoginBooted && window.mankaiSettingsLogin) {
+    window.mankaiSettingsLoginBooted = true;
     start();
   }
 })();

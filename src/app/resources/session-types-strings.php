@@ -2,7 +2,7 @@
 /**
  * Resource `session-types`, its words: everything the Session types list and its Select bar print or say that is not
  * in the data, each the same call the page makes (renderer.php, list-filters.php, bulk-archive.php and
- * src/shell/list-select.php, whose script's words came from window.cpListSelect).
+ * src/shell/list-select.php, whose script's words came from window.mankaiListSelect).
  *
  * @package Mankai_CRM
  */

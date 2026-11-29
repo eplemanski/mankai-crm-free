@@ -49,6 +49,7 @@ function mankai_admin_portal_settings_general_nodes() {
 			),
 			mankai_admin_portal_settings_studio_nodes( $shell )
 		),
+		mankai_admin_portal_settings_language_node(),
 		mankai_admin_portal_settings_legal_details_node( $pf ),
 		mankai_admin_portal_settings_logos_node( $shell ),
 		mankai_admin_portal_settings_features_node(),
@@ -419,10 +420,10 @@ function mankai_admin_portal_settings_logo_slot_node( array $slot ) {
 				'type'               => 'button',
 				'class'              => 'crm-btn crm-btn--secondary crm-btn--sm cps-logo__pick',
 				'data-cps-logo-pick' => true,
-				'data-label-add'     => __( 'Upload', 'mankai-crm' ),
+				'data-label-add'     => _x( 'Upload', 'button: upload a file', 'mankai-crm' ),
 				'data-label-replace' => __( 'Replace', 'mankai-crm' ),
 			),
-			array( '' !== $url ? __( 'Replace', 'mankai-crm' ) : __( 'Upload', 'mankai-crm' ) )
+			array( '' !== $url ? __( 'Replace', 'mankai-crm' ) : _x( 'Upload', 'button: upload a file', 'mankai-crm' ) )
 		),
 		mankai_settings_n_el(
 			'button',

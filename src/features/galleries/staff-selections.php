@@ -319,7 +319,18 @@ function mankai_gallery_staff_selection_lost_note( $gallery_id ) {
  * @return array<int,array<int,int|string>>
  */
 function mankai_gallery_selections_csv_rows( $gallery_id ) {
-	$rows = array( array( 'Attachment ID', 'Blob ID', 'Filename', 'Original URL', 'Sort Order', 'Client Notes', 'Status', 'Finished File' ) );
+	$rows = array(
+		array(
+			__( 'Attachment ID', 'mankai-crm' ),
+			__( 'Blob ID', 'mankai-crm' ),
+			__( 'Filename', 'mankai-crm' ),
+			__( 'Original URL', 'mankai-crm' ),
+			__( 'Sort Order', 'mankai-crm' ),
+			__( 'Client Notes', 'mankai-crm' ),
+			__( 'Status', 'mankai-crm' ),
+			__( 'Finished File', 'mankai-crm' ),
+		),
+	);
 	foreach ( mankai_gallery_picks_with_status( $gallery_id ) as $pick ) {
 		$img    = (array) $pick['row'];
 		$rows[] = array(

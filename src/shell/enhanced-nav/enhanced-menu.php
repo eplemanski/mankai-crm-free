@@ -26,7 +26,7 @@ function mankai_portal_enhanced_register_admin_menu() {
 		'Mankai CRM',
 		'Mankai CRM',
 		'manage_options',
-		'cp-ledger-portal',
+		'mankai-crm-menu',
 		'mankai_portal_enhanced_admin_dispatch',
 		$menu_icon,
 		58
@@ -46,71 +46,71 @@ function mankai_portal_enhanced_register_admin_menu() {
 
 	if ( $portal_active ) {
 		// Visible flyout on the one Mankai CRM item: CRM + WP-only admin pages.
-		add_submenu_page( 'mankai', 'CRM', 'CRM', 'manage_options', 'mankai', 'mankai_admin_portal_render_wp_admin_page' );
-		add_submenu_page( 'mankai', 'Setup Wizard', 'Setup Wizard', 'manage_options', 'cp-ledger-portal-setup', 'mankai_portal_admin_setup_wizard_page' );
-		add_submenu_page( 'mankai', mankai_portal_enhanced_license_menu_label(), mankai_portal_enhanced_license_menu_label(), 'manage_options', 'mankai-license', 'mankai_portal_enhanced_license_redirect' );
+		add_submenu_page( 'mankai', __( 'CRM', 'mankai-crm' ), __( 'CRM', 'mankai-crm' ), 'manage_options', 'mankai', 'mankai_admin_portal_render_wp_admin_page' );
+		add_submenu_page( 'mankai', __( 'Setup Wizard', 'mankai-crm' ), __( 'Setup Wizard', 'mankai-crm' ), 'manage_options', 'mankai-crm-menu-setup', 'mankai_portal_admin_setup_wizard_page' );
+		add_submenu_page( 'mankai', mankai_portal_enhanced_account_menu_label(), mankai_portal_enhanced_account_menu_label(), 'manage_options', 'mankai-account', 'mankai_portal_enhanced_account_screen' );
 
-		add_submenu_page( null, 'Portal Foundation', 'Portal Foundation', 'manage_options', 'cp-ledger-portal-portal-foundation', 'mankai_portal_admin_portal_foundation_page' );
-		add_submenu_page( null, 'Help & Docs', 'Help & Docs ↗', 'manage_options', 'cp-ledger-portal-help', 'mankai_portal_admin_help_redirect' );
-		add_submenu_page( null, 'Login Page', 'Login Page', 'manage_options', 'cp-ledger-portal-login', 'mankai_portal_admin_login_settings_page' );
+		add_submenu_page( '', __( 'Portal Foundation', 'mankai-crm' ), __( 'Portal Foundation', 'mankai-crm' ), 'manage_options', 'mankai-crm-menu-portal-foundation', 'mankai_portal_admin_portal_foundation_page' );
+		add_submenu_page( '', __( 'Help & Docs', 'mankai-crm' ), __( 'Help & Docs', 'mankai-crm' ) . ' ↗', 'manage_options', 'mankai-crm-menu-help', 'mankai_portal_admin_help_redirect' );
+		add_submenu_page( '', __( 'Login Page', 'mankai-crm' ), __( 'Login Page', 'mankai-crm' ), 'manage_options', 'mankai-crm-menu-login', 'mankai_portal_admin_login_settings_page' );
 
 		$hidden_pages = mankai_portal_enhanced_get_hidden_page_registrations();
 		foreach ( $hidden_pages as $hp ) {
-			if ( in_array( $hp['slug'], array( 'cp-ledger-portal-login', 'cp-ledger-portal-help', 'cp-ledger-portal-setup' ), true ) ) {
+			if ( in_array( $hp['slug'], array( 'mankai-crm-menu-login', 'mankai-crm-menu-help', 'mankai-crm-menu-setup' ), true ) ) {
 				continue;
 			}
 			$cb = isset( $hp['callback'] ) ? $hp['callback'] : '';
 			if ( is_string( $cb ) && '' !== $cb && ! function_exists( $cb ) ) {
 				continue;
 			}
-			if ( function_exists( 'mankai_portal_is_submenu_registered' ) && mankai_portal_is_submenu_registered( 'cp-ledger-portal', $hp['slug'] ) ) {
+			if ( function_exists( 'mankai_portal_is_submenu_registered' ) && mankai_portal_is_submenu_registered( 'mankai-crm-menu', $hp['slug'] ) ) {
 				continue;
 			}
-			add_submenu_page( null, $hp['title'], $hp['title'], 'manage_options', $hp['slug'], $hp['callback'] );
+			add_submenu_page( '', $hp['title'], $hp['title'], 'manage_options', $hp['slug'], $hp['callback'] );
 		}
 
 		add_action( 'admin_menu', 'mankai_portal_enhanced_hide_duplicate_app_doors', PHP_INT_MAX );
 	} else {
-		add_submenu_page( 'cp-ledger-portal', 'Dashboard', 'Dashboard', 'manage_options', 'cp-ledger-portal', 'mankai_portal_enhanced_admin_dispatch' );
+		add_submenu_page( 'mankai-crm-menu', __( 'Dashboard', 'mankai-crm' ), __( 'Dashboard', 'mankai-crm' ), 'manage_options', 'mankai-crm-menu', 'mankai_portal_enhanced_admin_dispatch' );
 
 		if ( $mod_sessions ) {
-			add_submenu_page( 'cp-ledger-portal', 'Sessions', 'Sessions', 'manage_options', 'cp-ledger-portal-sessions', 'mankai_admin_portal_render_wp_admin_page' );
-			add_submenu_page( 'cp-ledger-portal', 'Session Types', 'Session Types', 'manage_options', 'cp-ledger-portal-session-types', 'mankai_admin_portal_render_wp_admin_page' );
+			add_submenu_page( 'mankai-crm-menu', __( 'Sessions', 'mankai-crm' ), __( 'Sessions', 'mankai-crm' ), 'manage_options', 'mankai-crm-menu-sessions', 'mankai_admin_portal_render_wp_admin_page' );
+			add_submenu_page( 'mankai-crm-menu', __( 'Session Types', 'mankai-crm' ), __( 'Session Types', 'mankai-crm' ), 'manage_options', 'mankai-crm-menu-session-types', 'mankai_admin_portal_render_wp_admin_page' );
 		}
 		if ( $mod_galleries ) {
-			add_submenu_page( 'cp-ledger-portal', 'Galleries', 'Galleries', 'manage_options', 'cp-ledger-portal-galleries', 'mankai_admin_portal_render_wp_admin_page' );
+			add_submenu_page( 'mankai-crm-menu', __( 'Galleries', 'mankai-crm' ), __( 'Galleries', 'mankai-crm' ), 'manage_options', 'mankai-crm-menu-galleries', 'mankai_admin_portal_render_wp_admin_page' );
 		}
 		if ( $mod_print ) {
-			add_submenu_page( 'cp-ledger-portal', 'Print Shop', 'Print Shop', 'manage_options', 'cp-ledger-portal-print-orders', 'mankai_admin_portal_render_wp_admin_page' );
+			add_submenu_page( 'mankai-crm-menu', __( 'Print Shop', 'mankai-crm' ), __( 'Print Shop', 'mankai-crm' ), 'manage_options', 'mankai-crm-menu-print-orders', 'mankai_admin_portal_render_wp_admin_page' );
 		}
-		add_submenu_page( 'cp-ledger-portal', 'Calendar', 'Calendar', 'manage_options', 'cp-ledger-portal-calendar', 'mankai_admin_portal_render_wp_admin_page' );
+		add_submenu_page( 'mankai-crm-menu', __( 'Calendar', 'mankai-crm' ), __( 'Calendar', 'mankai-crm' ), 'manage_options', 'mankai-crm-menu-calendar', 'mankai_admin_portal_render_wp_admin_page' );
 
-		add_submenu_page( 'cp-ledger-portal', 'Invoices', 'Invoices', 'manage_options', 'cp-ledger-portal-invoices', 'mankai_admin_portal_render_wp_admin_page' );
+		add_submenu_page( 'mankai-crm-menu', __( 'Invoices', 'mankai-crm' ), __( 'Invoices', 'mankai-crm' ), 'manage_options', 'mankai-crm-menu-invoices', 'mankai_admin_portal_render_wp_admin_page' );
 		// Bookkeeping submenu intentionally NOT registered. The portal route was
 		// removed; financial actions now live on the Dashboard Actions slide-in
 		// + Payment + Expense records pages. See src/shell/router.php commit
 		// ad23f83 for the full migration rationale.
-		add_submenu_page( 'cp-ledger-portal', 'Payment records', 'Payment records', 'manage_options', 'cp-ledger-portal-payment-records', 'mankai_admin_portal_render_wp_admin_page' );
-		add_submenu_page( 'cp-ledger-portal', 'Expense records', 'Expense records', 'manage_options', 'cp-ledger-portal-expenses', 'mankai_admin_portal_render_wp_admin_page' );
-		add_submenu_page( null, 'Coupons', 'Coupons', 'manage_options', 'cp-ledger-portal-coupons', 'mankai_admin_portal_render_wp_admin_page' );
-		add_submenu_page( null, 'Gift Cards', 'Gift Cards', 'manage_options', 'cp-ledger-portal-gift-cards', 'mankai_admin_portal_render_wp_admin_page' );
-		add_submenu_page( null, '', '', 'manage_options', 'cp-ledger-portal-billing-status', 'mankai_portal_admin_billing_status_page' );
+		add_submenu_page( 'mankai-crm-menu', __( 'Payment records', 'mankai-crm' ), __( 'Payment records', 'mankai-crm' ), 'manage_options', 'mankai-crm-menu-payment-records', 'mankai_admin_portal_render_wp_admin_page' );
+		add_submenu_page( 'mankai-crm-menu', __( 'Expense records', 'mankai-crm' ), __( 'Expense records', 'mankai-crm' ), 'manage_options', 'mankai-crm-menu-expenses', 'mankai_admin_portal_render_wp_admin_page' );
+		add_submenu_page( '', __( 'Coupons', 'mankai-crm' ), __( 'Coupons', 'mankai-crm' ), 'manage_options', 'mankai-crm-menu-coupons', 'mankai_admin_portal_render_wp_admin_page' );
+		add_submenu_page( '', __( 'Gift Cards', 'mankai-crm' ), __( 'Gift Cards', 'mankai-crm' ), 'manage_options', 'mankai-crm-menu-gift-cards', 'mankai_admin_portal_render_wp_admin_page' );
+		add_submenu_page( '', '', '', 'manage_options', 'mankai-crm-menu-billing-status', 'mankai_portal_admin_billing_status_page' );
 
-		add_submenu_page( 'cp-ledger-portal', 'Forms', 'Forms', 'manage_options', 'cp-ledger-portal-forms', 'mankai_admin_portal_render_wp_admin_page' );
-		if ( function_exists( 'mankai_portal_is_submenu_registered' ) && ! mankai_portal_is_submenu_registered( 'cp-ledger-portal', 'cp-ledger-portal-quotes' ) ) {
-			add_submenu_page( 'cp-ledger-portal', 'Quotes', 'Quotes', 'manage_options', 'cp-ledger-portal-quotes', 'mankai_admin_portal_render_wp_admin_page' );
+		add_submenu_page( 'mankai-crm-menu', __( 'Forms', 'mankai-crm' ), __( 'Forms', 'mankai-crm' ), 'manage_options', 'mankai-crm-menu-forms', 'mankai_admin_portal_render_wp_admin_page' );
+		if ( function_exists( 'mankai_portal_is_submenu_registered' ) && ! mankai_portal_is_submenu_registered( 'mankai-crm-menu', 'mankai-crm-menu-quotes' ) ) {
+			add_submenu_page( 'mankai-crm-menu', __( 'Quotes', 'mankai-crm' ), __( 'Quotes', 'mankai-crm' ), 'manage_options', 'mankai-crm-menu-quotes', 'mankai_admin_portal_render_wp_admin_page' );
 		}
 		$mankai_doc_tpl_cap = defined( 'MANKAI_PORTAL_CAP_MANAGE_DOCUMENT_TEMPLATES' ) ? MANKAI_PORTAL_CAP_MANAGE_DOCUMENT_TEMPLATES : 'mankai_manage_document_templates';
-		add_submenu_page( null, 'Documents', 'Documents', $mankai_doc_tpl_cap, 'cp-ledger-portal-doc-templates', 'mankai_admin_portal_render_wp_admin_page' );
-		add_submenu_page( 'cp-ledger-portal', 'Workflows', 'Workflows', 'manage_options', 'cp-ledger-portal-workflows', 'mankai_admin_portal_render_wp_admin_page' );
+		add_submenu_page( '', __( 'Documents', 'mankai-crm' ), __( 'Documents', 'mankai-crm' ), $mankai_doc_tpl_cap, 'mankai-crm-menu-doc-templates', 'mankai_admin_portal_render_wp_admin_page' );
+		add_submenu_page( 'mankai-crm-menu', __( 'Workflows', 'mankai-crm' ), __( 'Workflows', 'mankai-crm' ), 'manage_options', 'mankai-crm-menu-workflows', 'mankai_admin_portal_render_wp_admin_page' );
 
-		add_submenu_page( 'cp-ledger-portal', 'Setup Wizard', 'Setup Wizard', 'manage_options', 'cp-ledger-portal-setup', 'mankai_portal_admin_setup_wizard_page' );
-		add_submenu_page( null, 'Portal Foundation', 'Portal Foundation', 'manage_options', 'cp-ledger-portal-portal-foundation', 'mankai_portal_admin_portal_foundation_page' );
-		add_submenu_page( 'cp-ledger-portal', 'Login Page', 'Login Page', 'manage_options', 'cp-ledger-portal-login', 'mankai_portal_admin_login_settings_page' );
-		add_submenu_page( 'cp-ledger-portal', 'Help & Docs', 'Help & Docs ↗', 'manage_options', 'cp-ledger-portal-help', 'mankai_portal_admin_help_redirect' );
+		add_submenu_page( 'mankai-crm-menu', __( 'Setup Wizard', 'mankai-crm' ), __( 'Setup Wizard', 'mankai-crm' ), 'manage_options', 'mankai-crm-menu-setup', 'mankai_portal_admin_setup_wizard_page' );
+		add_submenu_page( '', __( 'Portal Foundation', 'mankai-crm' ), __( 'Portal Foundation', 'mankai-crm' ), 'manage_options', 'mankai-crm-menu-portal-foundation', 'mankai_portal_admin_portal_foundation_page' );
+		add_submenu_page( 'mankai-crm-menu', __( 'Login Page', 'mankai-crm' ), __( 'Login Page', 'mankai-crm' ), 'manage_options', 'mankai-crm-menu-login', 'mankai_portal_admin_login_settings_page' );
+		add_submenu_page( 'mankai-crm-menu', __( 'Help & Docs', 'mankai-crm' ), __( 'Help & Docs', 'mankai-crm' ) . ' ↗', 'manage_options', 'mankai-crm-menu-help', 'mankai_portal_admin_help_redirect' );
 
-		add_submenu_page( null, 'Add Session', 'Add Session', 'manage_options', 'cp-ledger-portal-add-session', 'mankai_portal_admin_add_session_redirect' );
-		add_submenu_page( null, 'New Gallery', 'New Gallery', 'manage_options', 'cp-ledger-portal-add-gallery', 'mankai_portal_admin_add_gallery_redirect' );
+		add_submenu_page( '', __( 'Add Session', 'mankai-crm' ), __( 'Add Session', 'mankai-crm' ), 'manage_options', 'mankai-crm-menu-add-session', 'mankai_portal_admin_add_session_redirect' );
+		add_submenu_page( '', __( 'New Gallery', 'mankai-crm' ), __( 'New Gallery', 'mankai-crm' ), 'manage_options', 'mankai-crm-menu-add-gallery', 'mankai_portal_admin_add_gallery_redirect' );
 	}
 }
 
@@ -121,10 +121,10 @@ function mankai_portal_enhanced_register_admin_menu() {
  */
 function mankai_portal_enhanced_hide_duplicate_app_doors() {
 	if ( function_exists( 'remove_submenu_page' ) ) {
-		remove_submenu_page( 'cp-ledger-portal', 'cp-ledger-portal' );
-		remove_submenu_page( 'cp-ledger-portal', 'cp-ledger-portal-open-crm' );
-		remove_submenu_page( 'cp-ledger-portal', 'cp-ledger-portal-help' );
-		// Removed (audit B4-19): 'cp-ledger-portal-filebase' is never add_submenu_page()'d
+		remove_submenu_page( 'mankai-crm-menu', 'mankai-crm-menu' );
+		remove_submenu_page( 'mankai-crm-menu', 'mankai-crm-menu-open-crm' );
+		remove_submenu_page( 'mankai-crm-menu', 'mankai-crm-menu-help' );
+		// Removed (audit B4-19): 'mankai-crm-menu-filebase' is never add_submenu_page()'d
 		// anywhere in src/ or includes/, so this call was always a no-op. The slug still
 		// resolves as a legacy bookmark in router.php and staff-redirect.php - untouched.
 	}
@@ -132,7 +132,7 @@ function mankai_portal_enhanced_hide_duplicate_app_doors() {
 	// Leftover parent stays registered so Freemius can attach Account.
 	// Hide it so the sidebar has one Mankai CRM item.
 	if ( function_exists( 'remove_menu_page' ) ) {
-		remove_menu_page( 'cp-ledger-portal' );
+		remove_menu_page( 'mankai-crm-menu' );
 	}
 
 	mankai_portal_enhanced_prune_mankai_flyout();
@@ -144,7 +144,7 @@ function mankai_portal_enhanced_hide_duplicate_app_doors() {
  * @return array<int, string>
  */
 function mankai_portal_enhanced_mankai_flyout_slugs() {
-	return array( 'mankai', 'cp-ledger-portal-setup', 'mankai-license', 'cp-ledger-portal-account' );
+	return array( 'mankai', 'mankai-crm-menu-setup', 'mankai-account', 'mankai-crm-menu-account' );
 }
 
 /**
@@ -166,15 +166,15 @@ function mankai_portal_enhanced_prune_mankai_flyout() {
 	}
 }
 
-add_action( 'admin_init', 'mankai_portal_enhanced_license_load' );
+add_action( 'admin_init', 'mankai_portal_enhanced_account_load' );
 
 /**
  * The menu entry for the Freemius screen: Account (the optional opt-in and, once connected, the Freemius account).
- * The separate Mankai Pro plugin names it License through the filter.
+ * A separate add-on plugin can name it differently through the filter.
  *
  * @return string
  */
-function mankai_portal_enhanced_license_menu_label() {
+function mankai_portal_enhanced_account_menu_label() {
 	/**
 	 * Filters the label of the Freemius screen's menu entry.
 	 *
@@ -184,21 +184,21 @@ function mankai_portal_enhanced_license_menu_label() {
 }
 
 /**
- * Where a site already connected to Freemius manages its license: the Account
- * screen, never the License submenu itself (that would loop).
+ * Where a site already connected to Freemius manages its account: the Account
+ * screen, never the connect submenu itself (that would loop).
  *
  * @return string
  */
-function mankai_portal_enhanced_license_account_url() {
+function mankai_portal_enhanced_connected_account_url() {
 	$url = function_exists( 'mankai_portal_freemius_account_url' ) ? (string) mankai_portal_freemius_account_url() : '';
-	if ( '' === $url || ( function_exists( 'mankai_portal_freemius_url_page_slug' ) && 'mankai-license' === mankai_portal_freemius_url_page_slug( $url ) ) ) {
-		$url = admin_url( 'admin.php?page=cp-ledger-portal-account' );
+	if ( '' === $url || ( function_exists( 'mankai_portal_freemius_url_page_slug' ) && 'mankai-account' === mankai_portal_freemius_url_page_slug( $url ) ) ) {
+		$url = admin_url( 'admin.php?page=mankai-crm-menu-account' );
 	}
 	return $url;
 }
 
 /**
- * License submenu, before anything prints: a connected site goes straight to
+ * Connect submenu, before anything prints: a connected site goes straight to
  * its Account screen.
  *
  * The redirect used to live in the page callback, which runs after WordPress
@@ -207,35 +207,35 @@ function mankai_portal_enhanced_license_account_url() {
  *
  * @return void
  */
-function mankai_portal_enhanced_license_load() {
+function mankai_portal_enhanced_account_load() {
 	global $plugin_page;
-	if ( 'mankai-license' !== $plugin_page || ! current_user_can( 'manage_options' ) ) {
+	if ( 'mankai-account' !== $plugin_page || ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
 	$fs = function_exists( 'mankai_fs' ) ? mankai_fs() : null;
 	if ( ! $fs || ! is_object( $fs ) || ! method_exists( $fs, 'is_registered' ) || ! $fs->is_registered() ) {
 		return;
 	}
-	wp_safe_redirect( mankai_portal_enhanced_license_account_url() );
+	wp_safe_redirect( mankai_portal_enhanced_connected_account_url() );
 	exit;
 }
 
 /**
- * License submenu page: Freemius opt-in for a site that isn't connected yet.
+ * Connect submenu page: Freemius opt-in for a site that isn't connected yet.
  *
- * Connected sites are redirected before this runs (mankai_portal_enhanced_license_load()).
+ * Connected sites are redirected before this runs (mankai_portal_enhanced_account_load()).
  *
  * @return void
  */
-function mankai_portal_enhanced_license_redirect() {
+function mankai_portal_enhanced_account_screen() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		wp_die( esc_html__( 'Unauthorized', 'mankai-crm' ) );
 	}
 
 	$fs = function_exists( 'mankai_fs' ) ? mankai_fs() : null;
 	if ( $fs && is_object( $fs ) && method_exists( $fs, 'is_registered' ) && $fs->is_registered() ) {
-		echo '<div class="wrap"><h1>' . esc_html( mankai_portal_enhanced_license_menu_label() ) . '</h1>';
-		echo '<p><a href="' . esc_url( mankai_portal_enhanced_license_account_url() ) . '">' . esc_html__( 'Open your account', 'mankai-crm' ) . '</a></p></div>';
+		echo '<div class="wrap"><h1>' . esc_html( mankai_portal_enhanced_account_menu_label() ) . '</h1>';
+		echo '<p><a href="' . esc_url( mankai_portal_enhanced_connected_account_url() ) . '">' . esc_html__( 'Open your account', 'mankai-crm' ) . '</a></p></div>';
 		return;
 	}
 
@@ -246,7 +246,7 @@ function mankai_portal_enhanced_license_redirect() {
 		return;
 	}
 
-	echo '<div class="wrap"><h1>' . esc_html( mankai_portal_enhanced_license_menu_label() ) . '</h1>';
+	echo '<div class="wrap"><h1>' . esc_html( mankai_portal_enhanced_account_menu_label() ) . '</h1>';
 	echo '<p>' . esc_html__( 'The account screen is unavailable right now. Reload the page and try again.', 'mankai-crm' ) . '</p></div>';
 }
 
@@ -260,104 +260,104 @@ function mankai_portal_enhanced_get_hidden_page_registrations() {
 
 	if ( function_exists( 'mankai_portal_module_enabled' ) && mankai_portal_module_enabled( 'sessions' ) ) {
 		$pages[] = array(
-			'slug'     => 'cp-ledger-portal-sessions',
-			'title'    => 'Sessions',
+			'slug'     => 'mankai-crm-menu-sessions',
+			'title'    => __( 'Sessions', 'mankai-crm' ),
 			'callback' => 'mankai_admin_portal_render_wp_admin_page',
 		);
 		$pages[] = array(
-			'slug'     => 'cp-ledger-portal-session-types',
-			'title'    => 'Session Types',
+			'slug'     => 'mankai-crm-menu-session-types',
+			'title'    => __( 'Session Types', 'mankai-crm' ),
 			'callback' => 'mankai_admin_portal_render_wp_admin_page',
 		);
 	}
 	if ( function_exists( 'mankai_portal_module_enabled' ) && mankai_portal_module_enabled( 'galleries' ) ) {
 		$pages[] = array(
-			'slug'     => 'cp-ledger-portal-galleries',
-			'title'    => 'Galleries',
+			'slug'     => 'mankai-crm-menu-galleries',
+			'title'    => __( 'Galleries', 'mankai-crm' ),
 			'callback' => 'mankai_admin_portal_render_wp_admin_page',
 		);
 	}
 	if ( function_exists( 'mankai_portal_module_enabled' ) && mankai_portal_module_enabled( 'print' ) ) {
 		$pages[] = array(
-			'slug'     => 'cp-ledger-portal-print-orders',
-			'title'    => 'Print Shop',
+			'slug'     => 'mankai-crm-menu-print-orders',
+			'title'    => __( 'Print Shop', 'mankai-crm' ),
 			'callback' => 'mankai_admin_portal_render_wp_admin_page',
 		);
 	}
 
 	$pages[] = array(
-		'slug'     => 'cp-ledger-portal-calendar',
-		'title'    => 'Calendar',
+		'slug'     => 'mankai-crm-menu-calendar',
+		'title'    => __( 'Calendar', 'mankai-crm' ),
 		'callback' => 'mankai_admin_portal_render_wp_admin_page',
 	);
 	$pages[] = array(
-		'slug'     => 'cp-ledger-portal-invoices',
-		'title'    => 'Invoices',
+		'slug'     => 'mankai-crm-menu-invoices',
+		'title'    => __( 'Invoices', 'mankai-crm' ),
 		'callback' => 'mankai_admin_portal_render_wp_admin_page',
 	);
 	$pages[] = array(
-		'slug'     => 'cp-ledger-portal-expenses',
-		'title'    => 'Expense records',
+		'slug'     => 'mankai-crm-menu-expenses',
+		'title'    => __( 'Expense records', 'mankai-crm' ),
 		'callback' => 'mankai_admin_portal_render_wp_admin_page',
 	);
 	$pages[] = array(
-		'slug'     => 'cp-ledger-portal-payment-records',
-		'title'    => 'Payment records',
+		'slug'     => 'mankai-crm-menu-payment-records',
+		'title'    => __( 'Payment records', 'mankai-crm' ),
 		'callback' => 'mankai_admin_portal_render_wp_admin_page',
 	);
 	$pages[] = array(
-		'slug'     => 'cp-ledger-portal-billing-status',
-		'title'    => 'Billing Status',
+		'slug'     => 'mankai-crm-menu-billing-status',
+		'title'    => __( 'Billing Status', 'mankai-crm' ),
 		'callback' => 'mankai_portal_admin_billing_status_page',
 	);
 	$pages[] = array(
-		'slug'     => 'cp-ledger-portal-forms',
-		'title'    => 'Forms',
+		'slug'     => 'mankai-crm-menu-forms',
+		'title'    => __( 'Forms', 'mankai-crm' ),
 		'callback' => 'mankai_admin_portal_render_wp_admin_page',
 	);
 	$pages[] = array(
-		'slug'     => 'cp-ledger-portal-quotes',
-		'title'    => 'Quotes',
+		'slug'     => 'mankai-crm-menu-quotes',
+		'title'    => __( 'Quotes', 'mankai-crm' ),
 		'callback' => 'mankai_admin_portal_render_wp_admin_page',
 	);
 	$pages[] = array(
-		'slug'     => 'cp-ledger-portal-coupons',
-		'title'    => 'Coupons',
+		'slug'     => 'mankai-crm-menu-coupons',
+		'title'    => __( 'Coupons', 'mankai-crm' ),
 		'callback' => 'mankai_admin_portal_render_wp_admin_page',
 	);
 	$pages[] = array(
-		'slug'     => 'cp-ledger-portal-gift-cards',
-		'title'    => 'Gift Cards',
+		'slug'     => 'mankai-crm-menu-gift-cards',
+		'title'    => __( 'Gift Cards', 'mankai-crm' ),
 		'callback' => 'mankai_admin_portal_render_wp_admin_page',
 	);
 	$pages[] = array(
-		'slug'     => 'cp-ledger-portal-doc-templates',
-		'title'    => 'Documents',
+		'slug'     => 'mankai-crm-menu-doc-templates',
+		'title'    => __( 'Documents', 'mankai-crm' ),
 		'callback' => 'mankai_admin_portal_render_wp_admin_page',
 	);
 	$pages[] = array(
-		'slug'     => 'cp-ledger-portal-workflows',
-		'title'    => 'Workflows',
+		'slug'     => 'mankai-crm-menu-workflows',
+		'title'    => __( 'Workflows', 'mankai-crm' ),
 		'callback' => 'mankai_admin_portal_render_wp_admin_page',
 	);
 	$pages[] = array(
-		'slug'     => 'cp-ledger-portal-login',
-		'title'    => 'Login Page',
+		'slug'     => 'mankai-crm-menu-login',
+		'title'    => __( 'Login Page', 'mankai-crm' ),
 		'callback' => 'mankai_portal_admin_login_settings_page',
 	);
 	$pages[] = array(
-		'slug'     => 'cp-ledger-portal-help',
-		'title'    => 'Help & Docs',
+		'slug'     => 'mankai-crm-menu-help',
+		'title'    => __( 'Help & Docs', 'mankai-crm' ),
 		'callback' => 'mankai_portal_admin_help_redirect',
 	);
 	$pages[] = array(
-		'slug'     => 'cp-ledger-portal-add-session',
-		'title'    => 'Add Session',
+		'slug'     => 'mankai-crm-menu-add-session',
+		'title'    => __( 'Add Session', 'mankai-crm' ),
 		'callback' => 'mankai_portal_admin_add_session_redirect',
 	);
 	$pages[] = array(
-		'slug'     => 'cp-ledger-portal-add-gallery',
-		'title'    => 'New Gallery',
+		'slug'     => 'mankai-crm-menu-add-gallery',
+		'title'    => __( 'New Gallery', 'mankai-crm' ),
 		'callback' => 'mankai_portal_admin_add_gallery_redirect',
 	);
 	return $pages;
@@ -372,7 +372,7 @@ add_action( 'admin_enqueue_scripts', 'mankai_portal_enhanced_enqueue_nav_css' );
  * @return void
  */
 function mankai_portal_enhanced_enqueue_nav_css( $hook ) {
-	if ( false === strpos( $hook, 'cp-ledger-portal' ) ) {
+	if ( false === strpos( $hook, 'mankai-crm-menu' ) ) {
 		return;
 	}
 

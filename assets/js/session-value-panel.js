@@ -1,8 +1,8 @@
 (function() {
-  if (window.cpSeValuePanelReady) {
+  if (window.mankaiSeValuePanelReady) {
     return;
   }
-  window.cpSeValuePanelReady = true;
+  window.mankaiSeValuePanelReady = true;
   const FORM_ID = "cp-se-panel-value-form";
   function num(value) {
     const n = parseFloat(value);
@@ -36,7 +36,7 @@
     if (!summary) {
       return;
     }
-    const derived = "function" === typeof window.cpSeApplyPhaseDerivedAmounts ? window.cpSeApplyPhaseDerivedAmounts() : null;
+    const derived = "function" === typeof window.mankaiSeApplyPhaseDerivedAmounts ? window.mankaiSeApplyPhaseDerivedAmounts() : null;
     const totalEl = document.getElementById("cp-se-total");
     const retEl = document.getElementById("cp-se-retainer");
     const remEl = document.getElementById("cp-se-sum-remaining");
@@ -78,7 +78,7 @@
       return;
     }
     form.setAttribute("data-cp-se-value-ready", "1");
-    window.cpSeOnPhasesChanged = update;
+    window.mankaiSeOnPhasesChanged = update;
     syncPhases();
     update();
   }

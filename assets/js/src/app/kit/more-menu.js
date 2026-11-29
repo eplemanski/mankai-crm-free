@@ -1,7 +1,7 @@
 /**
  * The More menu of a command bar (KIT-CATALOG section 13; src/shell/more-menu.php,
  * mankai_admin_portal_more_menu_html()). Markup only, behaviour elsewhere: it is a `<details>`, which
- * opens and closes by itself, and the reused more-menu.js (document-delegated, `cpMoreMenuReady`; a screen
+ * opens and closes by itself, and the reused more-menu.js (document-delegated, `mankaiMoreMenuReady`; a screen
  * names it `more-menu` in its scripts) keeps one open at a time and closes it on an outside click, Escape
  * or when focus leaves. One link is a plain bar item; none is nothing.
  */

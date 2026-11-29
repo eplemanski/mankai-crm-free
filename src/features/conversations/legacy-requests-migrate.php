@@ -349,7 +349,7 @@ function mankai_legacy_requests_migrate_row( $post_id, array $row, $idx ) {
 			'title'           => $title,
 			'body'            => $body,
 			'due_at'          => ( '' !== $due ) ? $due : null,
-			'cta_label'       => 'Mark done',
+			'cta_label'       => __( 'Mark done', 'mankai-crm' ),
 			'session_id'      => $session_id,
 			'project_id'      => $post_id,
 			'notify'          => 0,

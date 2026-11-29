@@ -64,7 +64,7 @@ function mankai_portal_money_review_statement_cover( array $brand, array $period
 		),
 		array(
 			'value' => mankai_portal_money_review_money( (float) $f['kept'], $cur ),
-			'label' => __( 'Kept', 'mankai-crm' ),
+			'label' => _x( 'Kept', 'money kept after expenses', 'mankai-crm' ),
 			'down'  => (float) $f['kept'] < 0,
 		),
 		array(

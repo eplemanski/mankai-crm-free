@@ -1,5 +1,5 @@
 (function() {
-  const data = window.cpDocSign;
+  const data = window.mankaiDocSign;
   const i18n = data.i18n;
   const nameEl = document.getElementById("cpDocSignerName");
   const checkEl = document.getElementById("cpDocSignCheck");

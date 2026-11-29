@@ -27,10 +27,9 @@ function mankai_portal_activity_row_time( array $row ) {
 			'iso'   => '',
 		);
 	}
-	$clock = (string) get_option( 'time_format', 'g:i a' );
 	return array(
-		'clock' => (string) wp_date( $clock, $stamp ),
-		'full'  => (string) wp_date( (string) get_option( 'date_format', 'F j, Y' ) . ' ' . $clock, $stamp ),
+		'clock' => mankai_portal_client_date( 'time', $stamp ),
+		'full'  => mankai_portal_client_date( 'long', $stamp ) . ' ' . mankai_portal_client_date( 'time', $stamp ),
 		'iso'   => (string) wp_date( 'c', $stamp ),
 	);
 }

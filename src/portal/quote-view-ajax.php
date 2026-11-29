@@ -93,10 +93,14 @@ function mankai_quote_portal_handle_choose() {
 		mankai_quote_portal_ajax_fail( __( 'This quote can no longer be changed. Reload the page to see where it stands.', 'mankai-crm' ) );
 	}
 	ob_start();
-	mankai_quote_portal_echo_totals( (array) $totals, mankai_quote_currency( $quote ) );
+	try {
+		mankai_quote_portal_echo_totals( (array) $totals, mankai_quote_currency( $quote ) );
+	} finally {
+		$totals_html = (string) ob_get_clean(); // Closed here, before the answer is sent, even if the totals throw.
+	}
 	wp_send_json_success(
 		array(
-			'totals_html' => (string) ob_get_clean(),
+			'totals_html' => $totals_html,
 			'total_text'  => mankai_portal_doc_sheet_money( $totals['total'], mankai_quote_currency( $quote ) ),
 			'sheet_html'  => mankai_quote_portal_sheet_html( (array) mankai_quote_get( (int) $quote['id'] ) ),
 		)
@@ -126,14 +130,34 @@ function mankai_quote_portal_take_posted_choices( array $quote ) {
 }
 
 /**
- * The client accepts: the quote becomes their session, priced with the add-ons they see ticked.
+ * Refuse an Accept sent from a page drawn before staff last changed the quote: the page sends the version
+ * of the terms it shows (mankai_quote_client_version()), and a client agrees only to what they saw. The
+ * add-ons they tick never change it. A page that sends no version was drawn before Accept carried one, so
+ * it can't show what the client saw; it is refused too, and a reload brings the current quote.
+ *
+ * @param array<string,mixed> $quote mankai_quote_get() row the request proved it may answer.
+ * @return string The version the page sent, for the approval to check again under its lock.
+ */
+function mankai_quote_portal_ajax_require_seen_version( array $quote ) {
+	check_ajax_referer( 'mankai_quote_portal' );
+	$seen = isset( $_POST['version'] ) ? sanitize_key( wp_unslash( $_POST['version'] ) ) : '';
+	if ( '' === $seen || ! hash_equals( mankai_quote_client_version( $quote ), $seen ) ) {
+		mankai_quote_portal_ajax_fail( __( 'This quote was updated after you opened it. Please reload the page to see the current quote before you accept it.', 'mankai-crm' ) );
+	}
+	return $seen;
+}
+
+/**
+ * The client accepts the quote their page shows: the quote becomes their session, priced with the add-ons
+ * they see ticked.
  *
  * @return void
  */
 function mankai_quote_portal_handle_approve() {
 	$quote = mankai_quote_portal_ajax_quote();
+	$seen  = mankai_quote_portal_ajax_require_seen_version( $quote );
 	mankai_quote_portal_take_posted_choices( $quote );
-	$result = mankai_quote_approve( (int) $quote['id'] );
+	$result = mankai_quote_approve( (int) $quote['id'], array( 'version' => $seen ) );
 	if ( empty( $result['ok'] ) ) {
 		mankai_quote_portal_ajax_fail( $result['error'] ?? __( 'The quote could not be accepted. Please try again or contact support.', 'mankai-crm' ) );
 	}

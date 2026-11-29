@@ -1,8 +1,9 @@
 <?php
 /**
  * Byte-range streaming for gallery files: HEAD, one byte range (206) or the whole body (200), 416
- * for a range past the end, Accept-Ranges, validators (ETag, Last-Modified, If-Range), a private
- * one-hour cache lifetime, and a 1 MB read loop that stops as soon as the browser goes away.
+ * for a range past the end, Accept-Ranges, validators (ETag, Last-Modified, If-Range), 304 when the
+ * browser already has the file (If-None-Match, If-Modified-Since), a private one-hour cache lifetime,
+ * and a 1 MB read loop that stops as soon as the browser goes away.
  *
  * A response body is a list of segments: bytes held in memory ('data'), bytes rendered on demand
  * ('call', a callback that returns exactly 'length' bytes) or a stretch of a file on disk ('file').
@@ -85,15 +86,57 @@ function mankai_gallery_range_if_range_matches( $if_range, $etag, $last_modified
 }
 
 /**
+ * Whether the browser already has this body, so a 304 with no body answers: an If-None-Match that names its ETag (a
+ * weak match is enough, RFC 9110 13.1.2), or, only when there is no If-None-Match, an If-Modified-Since no older than
+ * its Last-Modified. Only GET and HEAD are answered this way.
+ *
+ * @param array<string,mixed> $request       method, if_none_match, if_modified_since (header values; missing = none).
+ * @param string              $etag          The body's ETag, quoted ('' when it has none).
+ * @param int                 $last_modified The body's modification time (0 when unknown).
+ * @return bool
+ */
+function mankai_gallery_range_not_modified( array $request, $etag, $last_modified ) {
+	if ( ! in_array( strtoupper( (string) ( $request['method'] ?? 'GET' ) ), array( 'GET', 'HEAD' ), true ) ) {
+		return false;
+	}
+	$none_match = trim( (string) ( $request['if_none_match'] ?? '' ) );
+	if ( '' !== $none_match ) {
+		$bare = preg_replace( '#^W/#', '', (string) $etag );
+		if ( '' === $bare ) {
+			return false;
+		}
+		foreach ( explode( ',', $none_match ) as $tag ) {
+			$tag = trim( $tag );
+			if ( '*' === $tag || preg_replace( '#^W/#', '', $tag ) === $bare ) {
+				return true;
+			}
+		}
+		return false;
+	}
+	$since = trim( (string) ( $request['if_modified_since'] ?? '' ) );
+	$when  = '' !== $since ? strtotime( $since ) : false;
+	return (int) $last_modified > 0 && false !== $when && (int) $last_modified <= $when;
+}
+
+/**
  * What to answer: status, the byte span of the body to send, and the range headers. Pure: the
  * request comes in as values, so it can be checked without a web server.
  *
  * @param int                 $size    Body size in bytes.
- * @param array<string,mixed> $request method, range, if_range (header values; missing = none).
+ * @param array<string,mixed> $request method, range, if_range, if_none_match, if_modified_since (header values; missing = none).
  * @param array<string,mixed> $args    etag (quoted), last_modified (Unix time).
  * @return array{status:int,start:int,length:int,headers:array<string,string>,body:bool}
  */
 function mankai_gallery_range_plan( $size, array $request, array $args = array() ) {
+	if ( mankai_gallery_range_not_modified( $request, (string) ( $args['etag'] ?? '' ), (int) ( $args['last_modified'] ?? 0 ) ) ) {
+		return array(
+			'status'  => 304,
+			'start'   => 0,
+			'length'  => 0,
+			'headers' => array(),
+			'body'    => false,
+		);
+	}
 	$size    = max( 0, (int) $size );
 	$method  = strtoupper( (string) ( $request['method'] ?? 'GET' ) );
 	$range   = mankai_gallery_range_parse( (string) ( $request['range'] ?? '' ), $size );
@@ -128,19 +171,17 @@ function mankai_gallery_range_plan( $size, array $request, array $args = array()
 }
 
 /**
- * The request's method and range headers.
+ * The request's method, range headers and validators.
  *
- * @return array{method:string,range:string,if_range:string}
+ * @return array{method:string,range:string,if_range:string,if_none_match:string,if_modified_since:string}
  */
 function mankai_gallery_range_request() {
-	$server = $_SERVER; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each value is unslashed and cleaned below; only compared against fixed patterns.
-	$clean  = static function ( $key ) use ( $server ) {
-		return isset( $server[ $key ] ) ? sanitize_text_field( wp_unslash( (string) $server[ $key ] ) ) : '';
-	};
 	return array(
-		'method'   => strtoupper( $clean( 'REQUEST_METHOD' ) ),
-		'range'    => $clean( 'HTTP_RANGE' ),
-		'if_range' => $clean( 'HTTP_IF_RANGE' ),
+		'method'            => mankai_request_method(),
+		'range'             => mankai_request_server_text( 'HTTP_RANGE' ),
+		'if_range'          => mankai_request_server_text( 'HTTP_IF_RANGE' ),
+		'if_none_match'     => mankai_request_server_text( 'HTTP_IF_NONE_MATCH' ),
+		'if_modified_since' => mankai_request_server_text( 'HTTP_IF_MODIFIED_SINCE' ),
 	);
 }
 
@@ -295,6 +336,10 @@ function mankai_gallery_range_emit( array $segments, $start, $length, $out = nul
  */
 function mankai_gallery_range_send( array $segments, $size, array $args ) {
 	$plan = mankai_gallery_range_plan( $size, mankai_gallery_range_request(), $args );
+	// This request answers with the file and ends: an original or a video can be gigabytes, which an output buffer would
+	// hold in memory, and anything a buffer already holds would corrupt the file. So the buffers are ended before the
+	// first byte, the one place the plugin ends buffers it did not open; the request ends right after the file
+	// (mankai_gallery_range_send()'s callers exit).
 	while ( ob_get_level() > 0 ) {
 		ob_end_clean();
 	}
@@ -305,15 +350,18 @@ function mankai_gallery_range_send( array $segments, $size, array $args ) {
 	header_remove( 'Pragma' );
 	header_remove( 'Expires' );
 	status_header( $plan['status'] );
-	header( 'Content-Type: ' . ( '' !== (string) ( $args['type'] ?? '' ) ? (string) $args['type'] : 'application/octet-stream' ) );
 	header( 'Cache-Control: ' . ( '' !== (string) ( $args['cache'] ?? '' ) ? (string) $args['cache'] : 'private, max-age=3600' ) );
-	header( 'X-Content-Type-Options: nosniff' );
 	if ( '' !== (string) ( $args['etag'] ?? '' ) ) {
 		header( 'ETag: ' . (string) $args['etag'] );
 	}
 	if ( (int) ( $args['last_modified'] ?? 0 ) > 0 ) {
 		header( 'Last-Modified: ' . gmdate( 'D, d M Y H:i:s', (int) $args['last_modified'] ) . ' GMT' );
 	}
+	if ( 304 === $plan['status'] ) {
+		return true; // The browser keeps its copy: the validators and the cache rule, no body.
+	}
+	header( 'Content-Type: ' . ( '' !== (string) ( $args['type'] ?? '' ) ? (string) $args['type'] : 'application/octet-stream' ) );
+	header( 'X-Content-Type-Options: nosniff' );
 	$name = str_replace( array( '"', "\r", "\n", '\\' ), '', (string) ( $args['filename'] ?? '' ) );
 	if ( '' !== $name ) {
 		header( 'Content-Disposition: ' . ( 'attachment' === ( $args['disposition'] ?? '' ) ? 'attachment' : 'inline' ) . '; filename="' . $name . '"' );

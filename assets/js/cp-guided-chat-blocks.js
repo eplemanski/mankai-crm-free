@@ -1,6 +1,6 @@
 (function() {
   "use strict";
-  const PARTS = window.cpGuidedChatParts = window.cpGuidedChatParts || {};
+  const PARTS = window.mankaiGuidedChatParts = window.mankaiGuidedChatParts || {};
   function cardLines(K, lines) {
     const list = K.h("ul", "cp-gchat__card-lines");
     lines.forEach(function(line) {

@@ -1,6 +1,6 @@
 /**
  * The form builder's frame: the markup the PHP page prints around the builder (mankai_fb_render_builder_ui()) and the
- * script draws into: the tabs, the three panels, the canvas with its empty note, the field inspector, and the Pro
+ * script draws into: the tabs, the three panels, the canvas with its empty note, the field inspector, and the add-on
  * card. The command bar is the close bar. Everything inside the panels, the canvas and the inspector is drawn by the
  * builder script (assets/js/forms-builder.js) from the data the resource answers.
  */
@@ -74,7 +74,7 @@ function sidebarTabs( t ) {
 }
 
 /**
- * The left rail: the tabs and their panels. A paid module's piece closes the
+ * The left rail: the tabs and their panels. An add-on's piece closes the
  * Steps panel (a server-made button, as the module prints it).
  *
  * @param {Function} t    The screen's words.

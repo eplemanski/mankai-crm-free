@@ -28,7 +28,7 @@ function mankai_admin_portal_email_list_types() {
 }
 
 /**
- * The addresses of the list's "New email template" and "Email design" buttons. Only the Pro module that
+ * The addresses of the list's "New email template" and "Email design" buttons. Only the add-on that
  * edits emails has them to give (the mankai_portal_email_customizer_list_urls filter); without it, or when
  * emails can't be edited, both are '' and the buttons are not drawn.
  *
@@ -60,6 +60,29 @@ function mankai_admin_portal_email_list_always_sent_note( $key ) {
 }
 
 /**
+ * An email's subject as its list row shows it: the saved one, or the default when nothing is saved; a saved subject
+ * that is still the English stock text reads as the stock text of the language in force, as the email itself does when
+ * it is sent (mankai_portal_email_events_follow_stock_language()).
+ *
+ * @param string $option    The settings option the email is saved in.
+ * @param string $event_key Event key.
+ * @param mixed  $saved     Saved subject ('' or missing: none).
+ * @param mixed  $fallback  The default subject in the language in force.
+ * @return string
+ */
+function mankai_admin_portal_email_list_subject( $option, $event_key, $saved, $fallback ) {
+	$saved = is_string( $saved ) ? $saved : '';
+	if ( '' === $saved ) {
+		return (string) $fallback;
+	}
+	$foreign = function_exists( 'mankai_portal_email_events_stock_language_is_english' ) && ! mankai_portal_email_events_stock_language_is_english();
+	if ( $foreign && function_exists( 'mankai_portal_email_events_is_english_stock' ) && mankai_portal_email_events_is_english_stock( $option, $event_key, 'subject', $saved ) ) {
+		return (string) $fallback;
+	}
+	return $saved;
+}
+
+/**
  * Every type's rows, in list order.
  *
  * @param array<string,array> $system_defs    System events the work modules allow, key => definition.
@@ -80,7 +103,7 @@ function mankai_admin_portal_email_list_rows( array $system_defs, array $events_
 			'label'   => $def['label'] ?? $key,
 			'enabled' => '' !== $locked || ! isset( $cfg['enabled'] ) || (bool) $cfg['enabled'],
 			'locked'  => $locked,
-			'subject' => ! empty( $cfg['subject'] ) ? $cfg['subject'] : ( $def['subject_default'] ?? '' ),
+			'subject' => mankai_admin_portal_email_list_subject( defined( 'MANKAI_PORTAL_OPT_EMAIL_EVENTS' ) ? MANKAI_PORTAL_OPT_EMAIL_EVENTS : 'mankai_portal_email_events_config', (string) $key, $cfg['subject'] ?? '', $def['subject_default'] ?? '' ),
 			'toggle'  => 'ec',
 		);
 	}
@@ -101,7 +124,7 @@ function mankai_admin_portal_email_list_rows( array $system_defs, array $events_
 			'label'   => $def['label'] ?? $key,
 			'enabled' => isset( $cfg['enabled'] ) ? (bool) $cfg['enabled'] : true,
 			'locked'  => '',
-			'subject' => ! empty( $cfg['subject'] ) ? $cfg['subject'] : ( $def['subject_default'] ?? '' ),
+			'subject' => mankai_admin_portal_email_list_subject( 'mankai_portal_wp_email_events_config', (string) $key, $cfg['subject'] ?? '', $def['subject_default'] ?? '' ),
 			'toggle'  => 'wp',
 		);
 	}
@@ -151,6 +174,17 @@ function mankai_admin_portal_email_list_url( array $fa, array $change = array() 
 }
 
 /**
+ * Whether the studio's own templates tab has nothing to show and nothing to make one with: emails cannot be edited
+ * here and no template of the studio's own is saved. A saved one stays listed, with its switch.
+ *
+ * @param array<string,mixed> $fa Filter args: can_customize (absent: the tab shows), all_rows (type => rows).
+ * @return bool
+ */
+function mankai_admin_portal_email_list_custom_tab_hidden( array $fa ) {
+	return array_key_exists( 'can_customize', $fa ) && ! $fa['can_customize'] && empty( $fa['all_rows']['custom'] );
+}
+
+/**
  * What the type tabs are made from: the tabs, the templates each holds and the shared tabs' arguments.
  *
  * @param array<string,mixed> $fa Filter args: base_url, tab, enabled, search, all_rows (type => rows).
@@ -161,6 +195,9 @@ function mankai_admin_portal_email_list_tab_parts( array $fa ) {
 	$tabs   = array();
 	$counts = array();
 	foreach ( mankai_admin_portal_email_list_types() as $type => $label ) {
+		if ( 'custom' === $type && mankai_admin_portal_email_list_custom_tab_hidden( $fa ) ) {
+			continue;
+		}
 		$tabs[ $type ]   = array( 'label' => $label );
 		$counts[ $type ] = count( mankai_admin_portal_email_list_filter_rows( (array) ( $fa['all_rows'][ $type ] ?? array() ), (string) ( $fa['enabled'] ?? '' ), (string) ( $fa['search'] ?? '' ) ) );
 	}

@@ -43,7 +43,7 @@ function mankai_portal_admin_portal_foundation_page() {
 	// If this callback still renders, avoid wp_safe_redirect here - headers may already be sent.
 	$redirect = ( defined( 'MANKAI_ADMIN_PORTAL_ACTIVE' ) && MANKAI_ADMIN_PORTAL_ACTIVE && function_exists( 'mankai_admin_portal_url' ) )
 		? mankai_admin_portal_url( 'settings' )
-		: admin_url( 'admin.php?page=cp-ledger-portal-setup' );
+		: admin_url( 'admin.php?page=mankai-crm-menu-setup' );
 	echo '<div class="wrap"><p>';
 	echo '<a href="' . esc_url( $redirect ) . '">' . esc_html__( 'Continue to CRM settings', 'mankai-crm' ) . '</a>';
 	echo '</p></div>';

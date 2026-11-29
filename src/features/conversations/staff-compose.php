@@ -218,7 +218,7 @@ function mankai_conv_staff_contact_identity( $wp_user_id, $lead_id ) {
 	if ( '' === $out['status'] && 'lead' === $out['kind'] && function_exists( 'get_post_meta' ) ) {
 		$stage              = sanitize_key( (string) get_post_meta( $lead_id, 'mankai_lead_status', true ) );
 		$stage              = '' !== $stage ? $stage : 'new';
-		$label              = ( defined( 'MANKAI_LEAD_STATUSES' ) && isset( MANKAI_LEAD_STATUSES[ $stage ] ) ) ? MANKAI_LEAD_STATUSES[ $stage ] : ucwords( str_replace( '_', ' ', $stage ) );
+		$label              = '' !== mankai_fb_lead_status_label( $stage ) ? mankai_fb_lead_status_label( $stage ) : ucwords( str_replace( '_', ' ', $stage ) );
 		$out['status']      = sprintf( /* translators: %s: lead pipeline stage */ __( '%s lead', 'mankai-crm' ), $label );
 		$out['status_tone'] = 'new' === $stage ? 'info' : 'muted';
 	}
@@ -351,7 +351,7 @@ function mankai_conv_compose_dialog_render() {
 function mankai_conv_compose_render_fields() {
 	echo '<div class="cp-conv-compose-fields">';
 	echo '<div class="crm-field cp-conv-compose-to">';
-	echo '<label class="crm-field__label" for="cp-conv-compose-q">' . esc_html__( 'To', 'mankai-crm' ) . '</label>';
+	echo '<label class="crm-field__label" for="cp-conv-compose-q">' . esc_html_x( 'To', 'email recipient', 'mankai-crm' ) . '</label>';
 	echo wp_kses(
 		mankai_admin_portal_client_picker_html(
 			array(

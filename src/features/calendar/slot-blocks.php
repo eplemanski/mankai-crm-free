@@ -95,7 +95,7 @@ function mankai_cal_slot_block_rows( array $block, $from, $to ) {
  */
 function mankai_cal_slot_day_label( $ymd ) {
 	$day = mankai_cal_slot_day_number( $ymd );
-	return null === $day ? '' : (string) wp_date( 'F j', $day * 86400 + 43200, new DateTimeZone( 'UTC' ) );
+	return null === $day ? '' : (string) mankai_portal_client_date( 'month_day', $day * 86400 + 43200, new DateTimeZone( 'UTC' ) );
 }
 
 /**
@@ -112,10 +112,10 @@ function mankai_cal_slot_block_when( array $block ) {
 	$from    = mankai_cal_slot_clock_label( (string) ( $block['start_time'] ?? '' ) );
 	$to      = mankai_cal_slot_clock_label( (string) ( $block['end_time'] ?? '' ) );
 	/* translators: 1: start time, 2: end time. */
-	$hours = sprintf( __( '%1$s to %2$s', 'mankai-crm' ), $from, $to );
+	$hours = sprintf( _x( '%1$s to %2$s', 'a range from a start to an end', 'mankai-crm' ), $from, $to );
 	if ( mankai_cal_blocked_row_is_recurring( $block ) ) {
 		$day     = mankai_cal_slot_day_number( $first );
-		$weekday = null === $day ? '' : (string) wp_date( 'l', $day * 86400 + 43200, new DateTimeZone( 'UTC' ) );
+		$weekday = null === $day ? '' : mankai_portal_client_date( 'weekday_name', $day * 86400 + 43200, new DateTimeZone( 'UTC' ) );
 		return $all_day
 			/* translators: %s: a weekday, e.g. "Tuesday". */
 			? sprintf( __( 'every %s, all day', 'mankai-crm' ), $weekday )
@@ -125,7 +125,7 @@ function mankai_cal_slot_block_when( array $block ) {
 	if ( mankai_cal_is_civil_ymd( $last ) && $last > $first ) {
 		return $all_day
 			/* translators: 1: first day, e.g. "November 20", 2: last day. */
-			? sprintf( __( '%1$s to %2$s', 'mankai-crm' ), mankai_cal_slot_day_label( $first ), mankai_cal_slot_day_label( $last ) )
+			? sprintf( _x( '%1$s to %2$s', 'a range from a start to an end', 'mankai-crm' ), mankai_cal_slot_day_label( $first ), mankai_cal_slot_day_label( $last ) )
 			/* translators: 1: first day, 2: the time it starts, 3: last day, 4: the time it ends. */
 			: sprintf( __( '%1$s at %2$s to %3$s at %4$s', 'mankai-crm' ), mankai_cal_slot_day_label( $first ), $from, mankai_cal_slot_day_label( $last ), $to );
 	}

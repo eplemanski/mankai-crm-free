@@ -74,7 +74,7 @@ function mankai_portal_storage_clean_echo_tray() {
 		'mankai-files-clean',
 		'assets/js/files-clean.js',
 		array(
-			'cpFilesClean' => array(
+			'mankaiFilesClean' => array(
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'nonce'   => wp_create_nonce( 'mankai_portal_storage_clean' ),
 				'action'  => 'mankai_portal_storage_clean_delete',
@@ -305,7 +305,7 @@ function mankai_portal_storage_clean_echo_closed( array $clean ) {
 		/* translators: %s: number of galleries */
 		sprintf( _n( '%s gallery', '%s galleries', (int) $clean['closed']['galleries'], 'mankai-crm' ), number_format_i18n( (int) $clean['closed']['galleries'] ) )
 	);
-	mankai_portal_storage_table_open( mankai_portal_storage_clean_columns( __( 'Gallery', 'mankai-crm' ), __( 'Closed', 'mankai-crm' ), __( 'Last added', 'mankai-crm' ) ), __( 'Closed galleries', 'mankai-crm' ) );
+	mankai_portal_storage_table_open( mankai_portal_storage_clean_columns( __( 'Gallery', 'mankai-crm' ), _x( 'Closed', 'gallery status: closed to new uploads', 'mankai-crm' ), __( 'Last added', 'mankai-crm' ) ), __( 'Closed galleries', 'mankai-crm' ) );
 	$kinds = mankai_portal_storage_folder_kind_counts( array_column( $found['rows'], 'folder_key' ) );
 	foreach ( $found['rows'] as $folder ) {
 		$who   = mankai_portal_storage_folder_identity( $folder );

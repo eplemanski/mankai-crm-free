@@ -90,17 +90,18 @@
     }
   }
   function panelStyles() {
-    const shared = (window.mankaiConvWidget || {}).componentCss || "";
-    const href = String(cfg().panelCss || "");
-    return "<style>" + shared + "</style>" + (href ? '<link rel="stylesheet" data-cp-panel-css href="' + escapeHtml(href) + '">' : "");
+    return [...cfg().componentCss || [], cfg().panelCss].filter(Boolean).map(
+      (href) => `<link rel="stylesheet" data-cp-panel-css href="${escapeHtml(String(href))}">`
+    ).join("");
   }
   function watchStyles() {
-    const link = api.shadow.querySelector("[data-cp-panel-css]");
-    cssReady = link ? new Promise(function(resolve) {
+    const links = api.shadow.querySelectorAll("[data-cp-panel-css]");
+    const loaded = (link) => new Promise(function(resolve) {
       link.addEventListener("load", resolve);
       link.addEventListener("error", resolve);
       window.setTimeout(resolve, 4e3);
-    }) : Promise.resolve();
+    });
+    cssReady = Promise.all(Array.from(links, loaded));
   }
   function el(sel) {
     return root ? root.querySelector(sel) : null;

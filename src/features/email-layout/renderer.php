@@ -207,7 +207,7 @@ function mankai_portal_email_layout_resolve_content( array $event_cfg, array $me
 	}
 
 	return array(
-		'greeting'      => $prose_inline( $mt_html( $prose_kses( $event_cfg['greeting'] ?? '' ) ), 'greeting' ),
+		'greeting'      => $prose_inline( $mt_html( $prose_kses( mankai_portal_email_events_greeting_for_merge( (string) ( $event_cfg['greeting'] ?? '' ), $merge_data ) ) ), 'greeting' ),
 		'body_text'     => $prose_inline( $mt_html( $prose_kses( $event_cfg['body_text'] ?? '' ) ), 'body_text' ),
 		'next_steps'    => $mt( sanitize_textarea_field( (string) ( $event_cfg['next_steps'] ?? '' ) ) ),
 		'cta_label'     => $mt( sanitize_text_field( (string) ( $event_cfg['cta_label'] ?? '' ) ) ),
@@ -671,7 +671,7 @@ function mankai_portal_email_layout_block_next( array $block, array $rc, $indent
 
 	$out  = $i0 . '<!-- What happens next block -->' . mankai_portal_email_layout_eol( $rc );
 	$out .= $i0 . '<div class="ee-next-steps" style="background:' . mankai_portal_email_layout_tk( $rc, 'surface.next_steps' ) . ';padding:' . mankai_portal_email_layout_tk( $rc, 'space.next_pad' ) . ';border-radius:' . $radius . 'px;margin-bottom:' . mankai_portal_email_layout_tk( $rc, 'space.block_gap' ) . 'px;"' . mankai_portal_email_slot_attr( 'next_steps', $ctx ) . '>' . mankai_portal_email_layout_eol( $rc );
-	$out .= $i1 . '<p style="font-size:' . mankai_portal_email_layout_tk( $rc, 'size.small' ) . 'px;font-weight:' . mankai_portal_email_layout_tk( $rc, 'weight.emphasis' ) . ';letter-spacing:' . mankai_portal_email_layout_tk( $rc, 'tracking.next' ) . ';color:' . $title_ink . ';margin:0 0 ' . mankai_portal_email_layout_tk( $rc, 'space.next_title_mb' ) . ';">What happens next</p>' . mankai_portal_email_layout_eol( $rc );
+	$out .= $i1 . '<p style="font-size:' . mankai_portal_email_layout_tk( $rc, 'size.small' ) . 'px;font-weight:' . mankai_portal_email_layout_tk( $rc, 'weight.emphasis' ) . ';letter-spacing:' . mankai_portal_email_layout_tk( $rc, 'tracking.next' ) . ';color:' . $title_ink . ';margin:0 0 ' . mankai_portal_email_layout_tk( $rc, 'space.next_title_mb' ) . ';">' . esc_html__( 'What happens next', 'mankai-crm' ) . '</p>' . mankai_portal_email_layout_eol( $rc );
 	$out .= $i1 . '<p style="font-size:' . mankai_portal_email_layout_tk( $rc, 'size.next_body' ) . 'px;line-height:' . mankai_portal_email_layout_tk( $rc, 'leading.body' ) . ';color:' . mankai_portal_email_layout_tk( $rc, 'ink.body' ) . ';margin:0;">' . nl2br( esc_html( $next ) ) . '</p>' . mankai_portal_email_layout_eol( $rc );
 	$out .= $i0 . '</div>' . mankai_portal_email_layout_eol( $rc );
 

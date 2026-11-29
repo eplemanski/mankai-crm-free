@@ -1,6 +1,6 @@
 <?php
 /**
- * Print-order domain (eager): upsell pricing, checkout, capture, email, tracking.
+ * Print-order domain (eager): extra-photo pricing, checkout, capture, email, tracking.
  * Staff page UI stays in renderer.php (lazy, SLS-08).
  *
  * @package Mankai_CRM
@@ -43,7 +43,7 @@ function mankai_portal_sanitize_upsell_pricing( $raw ) {
 	);
 }
 /**
- * Get the global upsell pricing configuration (formerly "selection pricing").
+ * Get the global extra-photo pricing configuration (formerly "selection pricing").
  *
  * Transparently migrates the legacy shape (additional_photo_rate +
  * full_gallery_discount_*) to the new per_photo_rate / whole_gallery_* fields.
@@ -77,7 +77,7 @@ function mankai_portal_get_selection_pricing() {
 	);
 }
 /**
- * Read the effective upsell rules for a gallery/session, resolving a
+ * Read the effective extra-photo rules for a gallery/session, resolving a
  * session-type override on top of the global default.
  *
  * Resolution order:
@@ -122,7 +122,7 @@ function mankai_portal_get_upsell_config( $session_id = 0, $gallery_id = 0 ) {
  * Compute the server-side charge for extra selections.
  *
  * @param int    $extras_count Photos selected beyond the included count.
- * @param array  $config       Upsell config from mankai_portal_get_upsell_config().
+ * @param array  $config       Extra-photo config from mankai_portal_get_upsell_config().
  * @param string $mode         'per_photo' or 'whole_gallery' (client's choice).
  * @return float Amount to charge (rounded to 2 dp).
  */
@@ -644,7 +644,7 @@ function mankai_portal_print_order_finalize_paypal_return( $order_id, $gallery, 
 						'currency' => $currency,
 						'note'     => 'Print order insert failed after capture (gallery #' . $gallery_id . ')',
 						'recipe'   => array(
-							'post_title' => 'Print Order - ' . get_the_title( $gallery_id ),
+							'post_title' => sprintf( /* translators: %s: gallery title */ __( 'Print Order - %s', 'mankai-crm' ), get_the_title( $gallery_id ) ),
 							'meta'       => array(
 								'client_user_id'         => $user_id,
 								'project_id'             => $session_id ?: 0,

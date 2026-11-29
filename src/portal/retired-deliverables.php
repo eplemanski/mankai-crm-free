@@ -2,11 +2,14 @@
 /**
  * The retired client Deliverables page: where its old addresses go, and its leftovers on sites that had it.
  *
- * Galleries is the one place a client sees their galleries (owner, 2026-11-09). Nothing makes or draws a
- * Deliverables page any more. What stays here is small:
+ * A client sees their galleries on the Overview, on their session's slide or on a slide of their own (owner,
+ * 2026-11-15); there is no Galleries list page, and nothing makes or draws a Deliverables page any more. What
+ * stays here is small:
  *
  * - The redirect. Emails already sent to clients, bookmarks and the phone app's old tile still carry the old
- *   address (/<portal base>/deliverables/, or the page the plugin once made for it), so they open Galleries.
+ *   addresses (/<portal base>/deliverables/ and /<portal base>/galleries/, or the pages the plugin once made for
+ *   them), so they open the Overview. A real redirect before any output: the page the plugin made for the old
+ *   Galleries list is an ordinary WordPress page, so it answers 200 and is redirected like any other request.
  * - A one-time clean-up of that page. It moves to the Trash (never deleted) when it is still exactly what the
  *   plugin made: it carries the plugin's route stamp and holds nothing but the plugin's own shortcode. A page the
  *   studio edited is left alone; the redirect still covers it.
@@ -41,18 +44,36 @@ function mankai_portal_request_is_retired_deliverables() {
 }
 
 /**
- * Old Deliverables links (emails sent before, bookmarks, the phone app's old tile) open the Galleries page.
+ * Whether this request is for the retired Galleries list: the page the plugin made for it (route stamp
+ * galleries) or /<portal base>/galleries/ exactly. The single gallery page, /<portal base>/galleries/view/, is not.
+ *
+ * @return bool
+ */
+function mankai_portal_request_is_retired_galleries_list() {
+	if ( is_page() && 'galleries' === sanitize_key( (string) get_post_meta( (int) get_queried_object_id(), '_mankai_portal_managed_route', true ) ) ) {
+		return true;
+	}
+	$base = function_exists( 'mankai_portal_get_portal_base_slug' ) ? trim( (string) mankai_portal_get_portal_base_slug(), '/' ) : 'account';
+	$uri  = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
+	$path = trim( strtolower( (string) wp_parse_url( $uri, PHP_URL_PATH ) ), '/' );
+	return '' !== $path && ltrim( strtolower( ( '' !== $base ? $base : 'account' ) . '/galleries' ), '/' ) === $path;
+}
+
+/**
+ * Old Deliverables and Galleries list links (emails sent before, bookmarks, the phone app's old tiles) open the
+ * Overview, keeping the phone app's view and a gallery_id the old link carried.
  *
  * @return void
  */
-function mankai_portal_redirect_deliverables_to_galleries() {
+function mankai_portal_redirect_retired_client_pages() {
 	if ( is_admin() || wp_doing_ajax() || is_feed() || is_preview() || is_embed() || is_trackback() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
 		return;
 	}
-	if ( ! mankai_portal_request_is_retired_deliverables() || ! function_exists( 'mankai_portal_get_galleries_list_url' ) ) {
+	if ( ! ( mankai_portal_request_is_retired_deliverables() || mankai_portal_request_is_retired_galleries_list() ) || ! function_exists( 'mankai_portal_get_overview_url' ) ) {
 		return;
 	}
-	$url     = (string) mankai_portal_get_galleries_list_url();
+	$gallery = isset( $_GET['gallery_id'] ) ? absint( wp_unslash( $_GET['gallery_id'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- an old link's gallery, only picks the Overview's slide.
+	$url     = (string) mankai_portal_get_overview_url( $gallery );
 	$surface = isset( $_GET['mankai_portal_surface'] ) ? sanitize_key( wp_unslash( $_GET['mankai_portal_surface'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- keeps the phone app's view on the redirect.
 	if ( '' === $url ) {
 		return;
@@ -60,7 +81,7 @@ function mankai_portal_redirect_deliverables_to_galleries() {
 	wp_safe_redirect( '' !== $surface ? add_query_arg( 'mankai_portal_surface', $surface, $url ) : $url, 302 );
 	exit;
 }
-add_action( 'template_redirect', 'mankai_portal_redirect_deliverables_to_galleries', -1 );
+add_action( 'template_redirect', 'mankai_portal_redirect_retired_client_pages', -1 );
 
 /**
  * The tags the retired page's shortcode went by: the one the plugin put on the page and the longer one it also

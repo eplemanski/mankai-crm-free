@@ -7,6 +7,35 @@ if ( ! defined( 'ABSPATH' ) ) {
 // The This-session rows on the client's Overview slide: pay, sign, questionnaire, gallery, prints and the rest.
 
 /**
+ * The client's attention items ('attention') or documents waiting for a signature ('unsigned'), read once while the
+ * session cards are written.
+ *
+ * Each session card looked through all of the client's sessions again: nine full scans, each working out every
+ * session's balance and invoice lines, for five sessions on one Account page. A list is read again when any post or
+ * its details changed since.
+ *
+ * @param string $what    'attention' or 'unsigned'.
+ * @param int    $user_id Client user ID.
+ * @return array<int, array<string, mixed>>
+ */
+function mankai_portal_home_hub_client_list( $what, $user_id ) {
+	static $lists = array();
+	$user_id = absint( $user_id );
+	$key     = $what . '|' . $user_id . '|' . ( function_exists( 'wp_cache_get_last_changed' ) ? wp_cache_get_last_changed( 'posts' ) : '' );
+	if ( ! array_key_exists( $key, $lists ) ) {
+		if ( count( $lists ) > 20 ) {
+			$lists = array();
+		}
+		if ( 'unsigned' === $what ) {
+			$lists[ $key ] = mankai_portal_home_collect_unsigned_docs( $user_id, true );
+		} else {
+			$lists[ $key ] = function_exists( 'mankai_portal_build_attention_items' ) ? mankai_portal_build_attention_items( $user_id ) : array();
+		}
+	}
+	return $lists[ $key ];
+}
+
+/**
  * Renders the pay row of the This-session list: phase billing, paid in full, balance due, or deposit received.
  *
  * @param int                  $session_id Session ID.
@@ -93,7 +122,7 @@ function mankai_portal_home_hub_pay_rows( $session_id, $ctx, $title, $mark ) {
 function mankai_portal_home_hub_find_sign_url( $session_id, $ctx ) {
 	$sign_url = '';
 	if ( empty( $ctx['contract_signed'] ) ) {
-		foreach ( mankai_portal_home_collect_unsigned_docs( get_current_user_id(), true ) as $doc ) {
+		foreach ( mankai_portal_home_hub_client_list( 'unsigned', get_current_user_id() ) as $doc ) {
 			if ( absint( $doc['session_id'] ?? 0 ) !== $session_id ) {
 				continue;
 			}
@@ -104,8 +133,7 @@ function mankai_portal_home_hub_find_sign_url( $session_id, $ctx ) {
 		}
 		if ( '' === $sign_url ) {
 			$user_id = function_exists( 'get_current_user_id' ) ? get_current_user_id() : 0;
-			$attn    = function_exists( 'mankai_portal_build_attention_items' ) ? mankai_portal_build_attention_items( $user_id ) : array();
-			foreach ( (array) $attn as $item ) {
+			foreach ( (array) mankai_portal_home_hub_client_list( 'attention', $user_id ) as $item ) {
 				if ( ! is_array( $item ) || absint( $item['session_id'] ?? 0 ) !== $session_id ) {
 					continue;
 				}
@@ -296,8 +324,7 @@ function mankai_portal_home_hub_print_order_rows( $session_id, $mark ) {
 function mankai_portal_home_hub_leftover_rows( $session_id, $ctx, $title, $mark, $q_shown, $sign_shown ) {
 	$html    = '';
 	$user_id = function_exists( 'get_current_user_id' ) ? get_current_user_id() : 0;
-	$attn    = function_exists( 'mankai_portal_build_attention_items' ) ? mankai_portal_build_attention_items( $user_id ) : array();
-	foreach ( (array) $attn as $item ) {
+	foreach ( (array) mankai_portal_home_hub_client_list( 'attention', $user_id ) as $item ) {
 		if ( ! is_array( $item ) || absint( $item['session_id'] ?? 0 ) !== $session_id ) {
 			continue;
 		}

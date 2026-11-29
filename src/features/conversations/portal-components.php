@@ -62,7 +62,7 @@ function mankai_conv_portal_message_markup( array $row, $conversation_id, $viewe
 	$when   = function_exists( 'mankai_conv_portal_format_site_time' )
 		? mankai_conv_portal_format_site_time( (string) ( $row['created_at'] ?? '' ) )
 		: (string) ( $row['created_at'] ?? '' );
-	$body   = (string) ( $row['body_text'] ?? '' );
+	$body   = function_exists( 'mankai_conv_stored_message_text' ) ? mankai_conv_stored_message_text( $row ) : (string) ( $row['body_text'] ?? '' ); // An inquiry or task line stored in English reads in the language in force.
 	if ( function_exists( 'mankai_portal_replace_em_dashes' ) ) {
 		$body = mankai_portal_replace_em_dashes( $body );
 	}

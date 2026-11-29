@@ -1,7 +1,7 @@
 (function() {
   "use strict";
-  if (window.mkServicesApplyScheme) {
-    window.mkServicesApplyScheme();
+  if (window.mankaiServicesApplyScheme) {
+    window.mankaiServicesApplyScheme();
     return;
   }
   function parse(color) {
@@ -35,7 +35,7 @@
     });
     return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
   }
-  window.mkServicesApplyScheme = function() {
+  window.mankaiServicesApplyScheme = function() {
     const el = document.querySelector(".mk-services");
     if (!el) {
       return;
@@ -45,5 +45,5 @@
     el.classList.toggle("mk-services--dark", dark);
     el.classList.toggle("mk-services--light", !dark);
   };
-  window.mkServicesApplyScheme();
+  window.mankaiServicesApplyScheme();
 })();

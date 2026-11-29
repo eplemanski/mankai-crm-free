@@ -99,7 +99,7 @@ function mankai_app_screen_website_portfolio_editor( $screens ) {
 /**
  * The blog post editor's screen: the page of the blog route that has a post to edit, in the shell the route has for an
  * editor, switched on or off apart from the list. Its canvas is the rich-text editor the document template editor
- * hosts (`doc-tiptap`). The editor's bar has no place a paid module adds to, so the screen waits for no module.
+ * hosts (`doc-tiptap`). The editor's bar has no place an add-on adds to, so the screen waits for no module.
  *
  * @param array<string,array<string,mixed>> $screens Screens so far.
  * @return array<string,array<string,mixed>>

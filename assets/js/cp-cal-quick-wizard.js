@@ -1,5 +1,5 @@
 (function() {
-  const W = window.CpCalQuickWizard = window.CpCalQuickWizard || {};
+  const W = window.MankaiCalQuickWizard = window.MankaiCalQuickWizard || {};
   if (W.cpCalQuickWizardLoaded) {
     return;
   }
@@ -138,7 +138,7 @@
     }).then(function(resp) {
       const go = resp && resp.success && resp.data ? String(cfg.redirect(resp) || "").trim() : "";
       if (go) {
-        window.cpPortalUnsavedGuard.saved(modal());
+        window.mankaiPortalUnsavedGuard.saved(modal());
         window.location.href = go;
         return;
       }
@@ -218,12 +218,12 @@
     use.textContent = W.str("existsUse", "Use %s").replace("%s", name);
     use.addEventListener("click", function() {
       W.setError("email", "");
-      window.CpCalQuickContact.useExisting(row);
+      window.MankaiCalQuickContact.useExisting(row);
     });
     slot.appendChild(use);
   }
   function holdNextForExisting(e) {
-    const CC = window.CpCalQuickContact;
+    const CC = window.MankaiCalQuickContact;
     if (!e.target.closest("#cp-cal-quick-next") || currentStep() !== 1 || !CC || !CC.findByEmail || CC.getMode() !== "new") {
       return;
     }

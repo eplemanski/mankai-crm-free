@@ -48,7 +48,7 @@ function mankai_website_builder_empty_state_types() {
  *    comes back empty. So an empty list here means the same thing it means
  *    there — nothing is going to paint this page. The method is public and
  *    result-cached inside Elementor; every hop is existence-checked so the
- *    branch stays inert when Pro is absent or has moved the API.
+ *    branch stays inert when Elementor Pro is absent or has moved the API.
  * 2. **Theme template.** `single-mankai_session.php` /
  *    `single-mankai_portfolio.php` in the theme. The generic path, which also
  *    covers the quiet compatibility theme. A bare `single.php` is NOT a claim:

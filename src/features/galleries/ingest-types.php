@@ -1,6 +1,6 @@
 <?php
 /**
- * What may be uploaded to a gallery: the file types (photos here; the Pro video module adds videos
+ * What may be uploaded to a gallery: the file types (photos here; the video add-on adds videos
  * through mankai_gallery_ingest_allowed_types), how big each kind may be, and the check that a file on
  * disk is what its name says. Used by the one-request upload (ingest.php) and the chunked upload
  * (ingest-chunked.php) alike.

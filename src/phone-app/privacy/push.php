@@ -32,7 +32,7 @@ mankai_privacy_load( 'export-format.php' );
  *
  * @return int
  */
-function mankai_portal_pro_privacy_push_page_size() {
+function mankai_phone_privacy_push_page_size() {
 	return 50;
 }
 
@@ -41,7 +41,7 @@ function mankai_portal_pro_privacy_push_page_size() {
  *
  * @return string
  */
-function mankai_portal_pro_privacy_push_table() {
+function mankai_phone_privacy_push_table() {
 	global $wpdb;
 	$table = $wpdb->prefix . 'mankai_portal_push_subscriptions';
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- a schema check on the plugin's own table.
@@ -54,9 +54,9 @@ function mankai_portal_pro_privacy_push_table() {
  * @param int $user_id Account id.
  * @return int Devices deleted.
  */
-function mankai_portal_pro_privacy_delete_devices( $user_id ) {
+function mankai_phone_privacy_delete_devices( $user_id ) {
 	global $wpdb;
-	$table = mankai_portal_pro_privacy_push_table();
+	$table = mankai_phone_privacy_push_table();
 	if ( '' === $table || $user_id < 1 ) {
 		return 0;
 	}
@@ -71,11 +71,11 @@ function mankai_portal_pro_privacy_delete_devices( $user_id ) {
  * @param int    $page  Page, from 1.
  * @return array{data:array<int,array<string,mixed>>,done:bool}
  */
-function mankai_portal_pro_privacy_export_push( $email, $page ) {
+function mankai_phone_privacy_export_push( $email, $page ) {
 	global $wpdb;
 	$subject = mankai_privacy_subject( $email );
-	$table   = mankai_portal_pro_privacy_push_table();
-	$size    = mankai_portal_pro_privacy_push_page_size();
+	$table   = mankai_phone_privacy_push_table();
+	$size    = mankai_phone_privacy_push_page_size();
 	if ( '' === $table || ! $subject['user_id'] ) {
 		return array(
 			'data' => array(),
@@ -114,13 +114,13 @@ function mankai_portal_pro_privacy_export_push( $email, $page ) {
  * @param int    $page  Page; everything is done on the first.
  * @return array<string,mixed>
  */
-function mankai_portal_pro_privacy_erase_push( $email, $page ) {
+function mankai_phone_privacy_erase_push( $email, $page ) {
 	unset( $page );
 	$subject = mankai_privacy_subject( $email );
 	if ( $subject['staff'] ) {
 		return mankai_privacy_refuse_staff();
 	}
-	$deleted = $subject['user_id'] ? mankai_portal_pro_privacy_delete_devices( $subject['user_id'] ) : 0;
+	$deleted = $subject['user_id'] ? mankai_phone_privacy_delete_devices( $subject['user_id'] ) : 0;
 	$message = $deleted ? __( 'Phone notification devices still registered to the account were deleted.', 'mankai-crm' ) : '';
 	return mankai_privacy_erase_result( (bool) $deleted, false, array( $message ), true );
 }

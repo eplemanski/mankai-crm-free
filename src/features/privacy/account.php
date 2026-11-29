@@ -34,19 +34,21 @@ mankai_privacy_load( 'file-delete.php' );
  */
 function mankai_privacy_user_meta_labels() {
 	return array(
-		'mankai_phone'                      => __( 'Phone', 'mankai-crm' ),
-		'billing_phone'                     => __( 'Phone (before November 2026)', 'mankai-crm' ),
-		'phone'                             => __( 'Phone (other)', 'mankai-crm' ),
+		'mankai_phone'                          => __( 'Phone', 'mankai-crm' ),
+		'billing_phone'                         => __( 'Phone (before November 2026)', 'mankai-crm' ),
+		'phone'                                 => __( 'Phone (other)', 'mankai-crm' ),
 		'_mankai_portal_phone'                  => __( 'Phone (portal)', 'mankai-crm' ),
 		'_mankai_portal_shipping_address'       => __( 'Shipping address', 'mankai-crm' ),
 		'_mankai_portal_avatar'                 => __( 'Profile photo (file number)', 'mankai-crm' ),
 		'mankai_client_notes'                   => __( 'Studio notes about the client', 'mankai-crm' ),
 		'mankai_user_preferences'               => __( 'Display preferences', 'mankai-crm' ),
 		'mankai_portal_push_prefs'              => __( 'Notification preferences', 'mankai-crm' ),
-		'_last_login'                       => __( 'Last sign-in', 'mankai-crm' ),
+		'_last_login'                           => __( 'Last sign-in', 'mankai-crm' ),
 		'mankai_portal_notifications_last_seen' => __( 'Notifications last seen', 'mankai-crm' ),
 		'_mankai_testimonial_incentive_grant'   => __( 'Testimonial reward', 'mankai-crm' ),
-		'_mankai_claim_email'               => __( 'Email typed on a booking that was waiting for confirmation', 'mankai-crm' ),
+		'_mankai_claim_email'                   => __( 'Email typed on a booking that was waiting for confirmation', 'mankai-crm' ),
+		'mankai_area_pages'                     => __( 'Last page in each workspace', 'mankai-crm' ),
+		'mankai_area_current'                   => __( 'Last workspace', 'mankai-crm' ),
 	);
 }
 
@@ -71,6 +73,8 @@ function mankai_privacy_user_meta_names() {
 			'mankai_chrome',
 			'_mankai_testimonial_incentive_grant',
 			'_mankai_privacy_erased',
+			'mankai_area_pages',
+			'mankai_area_current',
 			// The same before they carried the mankai_ prefix (a site still moving its data).
 			'cp_user_preferences',
 			'cp_client_notes',
@@ -92,6 +96,8 @@ function mankai_privacy_user_meta_names() {
 			'mankai_login_code',
 			'cp_login_code',
 			'_mankai_claim',
+			// Whether the person has seen the note on the move to email Looks.
+			'mankai_email_looks_',
 		),
 	);
 }

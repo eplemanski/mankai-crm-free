@@ -1,8 +1,8 @@
 (function() {
-  if (window.cpMoreMenuReady) {
+  if (window.mankaiMoreMenuReady) {
     return;
   }
-  window.cpMoreMenuReady = true;
+  window.mankaiMoreMenuReady = true;
   const MENU = "details[data-cp-more-menu]";
   function closeAll(except) {
     document.querySelectorAll(MENU + "[open]").forEach(function(menu) {

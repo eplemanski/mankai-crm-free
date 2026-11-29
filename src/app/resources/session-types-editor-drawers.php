@@ -8,8 +8,8 @@
  * printed it for this type. The browser draws the trees and moves them (open, close, show, hide); it holds no markup of
  * its own for them, so a drawer cannot differ from the page's, and a word changed in PHP is changed here.
  *
- * Every drawer the page prints is here, with what a paid module prints into them through the page's hooks (the Pro
- * add-on rows, the availability fields, the Client changes drawer, a to-do steps drawer). A module's scripts are not
+ * Every drawer the page prints is here, with what an add-on prints into them through the page's hooks (the add-on
+ * rows, the availability fields, the Client changes drawer, a to-do steps drawer). A module's scripts are not
  * part of a drawer and are left out. Everything else must pass the same refusal as any server-made markup
  * (session-types-editor-guard.php); a drawer that does not is not sent and the editor answers with a failure.
  *
@@ -165,7 +165,7 @@ function mankai_app_session_types_editor_checks( DOMDocument $doc ) {
 }
 
 /**
- * The words the picture chooser and the extra images use: the page's own (window.cpStEditor, and the extra images'
+ * The words the picture chooser and the extra images use: the page's own (window.mankaiStEditor, and the extra images'
  * script's English, translated here).
  *
  * @return array<string,string>

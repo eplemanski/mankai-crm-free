@@ -37,7 +37,7 @@ function mankai_quote_ensure_client_account_for_send( $quote_id ) {
 
 	$uid = absint( $quote['client_user_id'] ?? 0 );
 	if ( ! $uid ) {
-		$uid = mankai_portal_get_or_create_client_user( $email, sanitize_text_field( $quote['client_name'] ?? '' ) );
+		$uid = mankai_portal_get_or_create_client_user( $email, sanitize_text_field( $quote['client_name'] ?? '' ), 'quote', absint( $quote['lead_id'] ?? 0 ) );
 		if ( is_wp_error( $uid ) ) {
 			return $uid;
 		}

@@ -60,7 +60,7 @@
     let labels = "";
     let rows = "";
     for (let h = first; h <= last; h++) {
-      labels += '<div class="cp-cal-timeline-hour"><span class="cp-cal-timeline-hour-label">' + (h % 12 || 12) + ":00 " + (h >= 12 ? o.strings.pm : o.strings.am) + "</span></div>";
+      labels += '<div class="cp-cal-timeline-hour"><span class="cp-cal-timeline-hour-label">' + (window.MankaiCalWeekClock.clock24() ? pad(h) + ":00" : (h % 12 || 12) + ":00 " + (h >= 12 ? o.strings.pm : o.strings.am)) + "</span></div>";
       rows += '<div class="cp-cal-timeline-hour" data-date="' + ds + '" data-hour="' + pad(h) + ':00"' + (o.past ? ' data-cal-past="1"' : "") + "></div>";
     }
     const events = shown.map(function(p) {
@@ -69,5 +69,5 @@
     const cols = "grid-template-columns:" + GUTTER + "px 1fr;";
     return '<div class="cp-cal-timeline-scroll cp-cal-day-view"><div class="cp-cal-timeline cp-cal-timeline--day' + (o.past ? " cp-cal-timeline--past" : "") + '"><div class="cp-cal-timeline-header cp-cal-timeline-header--day" style="' + cols + '"><span class="cp-cal-timeline-head-cell" aria-hidden="true"></span><span class="cp-cal-timeline-head-cell">' + o.escHtml(o.title) + '</span></div><div class="cp-cal-timeline-body cp-cal-timeline-body--day" style="' + cols + '"><div>' + labels + '</div><div class="cp-cal-timeline-col">' + rows + events + "</div></div></div></div>";
   }
-  window.CpCalDayGrid = { html };
+  window.MankaiCalDayGrid = { html };
 })();

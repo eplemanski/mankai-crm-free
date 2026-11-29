@@ -1,6 +1,6 @@
 (function() {
-  const ajaxUrl = window.cpEmailEvents.ajaxUrl;
-  const previewNonce = window.cpEmailEvents.previewNonce;
+  const ajaxUrl = window.mankaiEmailEvents.ajaxUrl;
+  const previewNonce = window.mankaiEmailEvents.previewNonce;
   const debounceTimers = {};
   const tabs = document.querySelectorAll("[data-cp-ee-tab]");
   const panels = document.querySelectorAll("[data-cp-ee-panel]");
@@ -71,7 +71,7 @@
     });
   }
   function gatherEventCfg(key) {
-    return typeof window.cpEmailEvents.gatherCfg === "function" ? window.cpEmailEvents.gatherCfg(key) : null;
+    return typeof window.mankaiEmailEvents.gatherCfg === "function" ? window.mankaiEmailEvents.gatherCfg(key) : null;
   }
   function updatePreview(key) {
     const iframe = document.getElementById("ee-preview-" + key);
@@ -111,7 +111,7 @@
       updatePreview(key);
     }, 600);
   }
-  window.cpEmailEvents.schedulePreview = schedulePreview;
+  window.mankaiEmailEvents.schedulePreview = schedulePreview;
   const triggers = document.querySelectorAll(".cp-ee-preview-trigger");
   for (let pi = 0; pi < triggers.length; pi++) {
     (function(el) {

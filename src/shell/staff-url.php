@@ -124,7 +124,7 @@ function mankai_portal_admin_session_type_edit_url( $key, array $args = array() 
 	}
 	return add_query_arg(
 		array_merge(
-			array( 'page' => 'cp-ledger-portal-session-types' ),
+			array( 'page' => 'mankai-crm-menu-session-types' ),
 			$args
 		),
 		admin_url( 'admin.php' )

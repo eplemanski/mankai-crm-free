@@ -1,7 +1,7 @@
 <?php
 /**
  * Resource `email-customizer`, its words: everything the Emails page and its script (assets/js/email-list-toggles.js,
- * whose words came from window.cpEmailList) print that is not in the data, each the same call the page makes.
+ * whose words came from window.mankaiEmailList) print that is not in the data, each the same call the page makes.
  *
  * @package Mankai_CRM
  */

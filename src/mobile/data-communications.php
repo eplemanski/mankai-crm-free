@@ -231,7 +231,7 @@ function mankai_mobile_communications_message_records( array $raw_msgs ) {
 			'id'              => (int) ( $m['id'] ?? 0 ),
 			'seq'             => absint( $m['seq'] ?? 0 ),
 			'direction'       => $dir,
-			'date_label'      => $created ? get_date_from_gmt( $created, get_option( 'date_format' ) . ' ' . get_option( 'time_format' ) ) : '', // Stored in UTC: shown in the studio's time.
+			'date_label'      => $created ? mankai_portal_client_date( 'long', (int) strtotime( $created . ' UTC' ) ) . ' ' . mankai_portal_client_date( 'time', (int) strtotime( $created . ' UTC' ) ) : '', // Stored in UTC: shown in the studio's time.
 			'sender'          => (string) ( $m['author_label'] ?? '' ),
 			'body_html'       => $display,
 			'is_note'         => ( 'note' === $kind ),
@@ -251,6 +251,9 @@ function mankai_mobile_communications_quick_emails() {
 	$qe_option    = defined( 'MANKAI_COMM_QE_OPTION' ) ? MANKAI_COMM_QE_OPTION : 'mankai_comm_quick_emails';
 	$qe_raw       = get_option( $qe_option, array() );
 	if ( is_array( $qe_raw ) ) {
+		if ( function_exists( 'mankai_comm_quick_emails_follow_stock' ) ) {
+			$qe_raw = mankai_comm_quick_emails_follow_stock( $qe_raw );
+		}
 		foreach ( $qe_raw as $qe ) {
 			if ( ! is_array( $qe ) || empty( $qe['title'] ) ) {
 				continue;
@@ -360,7 +363,7 @@ function mankai_mobile_communications_list_entities( $list_rows, $mobile_hub, $s
 		$contact_email = '';
 		$last          = (string) ( $c['last_message_at'] ?? '' );
 		$time_ago      = $last
-			? human_time_diff( strtotime( $last . ' UTC' ), time() ) . ' ' . __( 'ago', 'mankai-crm' )
+			? mankai_portal_time_ago( (int) strtotime( $last . ' UTC' ), time() )
 			: '';
 		$snippet       = (string) ( $c['preview'] ?? '' );
 		$conv_status   = sanitize_key( (string) ( $c['status'] ?? '' ) );

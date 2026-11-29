@@ -41,8 +41,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param int $user_id User whose login length is being asked for.
  * @return int Unix time, or 0 when no renewal is in progress for that user.
  */
-function mankai_portal_pro_phone_login_renewing_until( $user_id ) {
-	$renewing = isset( $GLOBALS['mankai_portal_pro_phone_login_renewing'] ) ? $GLOBALS['mankai_portal_pro_phone_login_renewing'] : null;
+function mankai_phone_login_renewing_until( $user_id ) {
+	$renewing = isset( $GLOBALS['mankai_phone_login_renewing'] ) ? $GLOBALS['mankai_phone_login_renewing'] : null;
 	if ( ! is_array( $renewing ) || ! isset( $renewing['user'], $renewing['until'] ) ) {
 		return 0;
 	}
@@ -56,7 +56,7 @@ function mankai_portal_pro_phone_login_renewing_until( $user_id ) {
  *
  * @return bool
  */
-function mankai_portal_pro_phone_login_request_is_app() {
+function mankai_phone_login_request_is_app() {
 	if ( function_exists( 'mankai_admin_portal_is_mobile_surface' ) && mankai_admin_portal_is_mobile_surface() ) {
 		return true;
 	}
@@ -64,7 +64,7 @@ function mankai_portal_pro_phone_login_request_is_app() {
 		return true;
 	}
 
-	return mankai_portal_pro_phone_login_request_has_app_mark();
+	return mankai_phone_login_request_has_app_mark();
 }
 
 /**
@@ -72,7 +72,7 @@ function mankai_portal_pro_phone_login_request_is_app() {
  *
  * @return bool
  */
-function mankai_portal_pro_phone_login_request_is_prefetch() {
+function mankai_phone_login_request_is_prefetch() {
 	foreach ( array( 'HTTP_SEC_PURPOSE', 'HTTP_PURPOSE' ) as $key ) {
 		$purpose = isset( $_SERVER[ $key ] ) ? strtolower( sanitize_text_field( wp_unslash( $_SERVER[ $key ] ) ) ) : '';
 		if ( false !== strpos( $purpose, 'prefetch' ) ) {
@@ -88,7 +88,7 @@ function mankai_portal_pro_phone_login_request_is_prefetch() {
  *
  * @return int
  */
-function mankai_portal_pro_phone_login_renew_user() {
+function mankai_phone_login_renew_user() {
 	if ( wp_doing_ajax() || ( defined( 'DOING_AJAX' ) && DOING_AJAX ) ) {
 		return 0;
 	}
@@ -99,7 +99,7 @@ function mankai_portal_pro_phone_login_renew_user() {
 
 	// Only a page the person opens renews: not the offline worker's background fetch, and not a page the browser loads ahead.
 	$fetch_mode = isset( $_SERVER['HTTP_SEC_FETCH_MODE'] ) ? sanitize_key( wp_unslash( $_SERVER['HTTP_SEC_FETCH_MODE'] ) ) : '';
-	if ( ( '' !== $fetch_mode && 'navigate' !== $fetch_mode ) || mankai_portal_pro_phone_login_request_is_prefetch() ) {
+	if ( ( '' !== $fetch_mode && 'navigate' !== $fetch_mode ) || mankai_phone_login_request_is_prefetch() ) {
 		return 0;
 	}
 
@@ -113,7 +113,7 @@ function mankai_portal_pro_phone_login_renew_user() {
 		return 0;
 	}
 
-	if ( ! mankai_portal_pro_phone_login_request_is_app() ) {
+	if ( ! mankai_phone_login_request_is_app() ) {
 		return 0;
 	}
 
@@ -131,7 +131,7 @@ function mankai_portal_pro_phone_login_renew_user() {
  * @param int $user_id Staff user id.
  * @return array{token: string, manager: WP_Session_Tokens, cookie_until: int, store_until: int}|null
  */
-function mankai_portal_pro_phone_login_renew_session( $user_id ) {
+function mankai_phone_login_renew_session( $user_id ) {
 	$cookie = wp_parse_auth_cookie( '', 'logged_in' );
 	$token  = '';
 	if ( is_array( $cookie ) && isset( $cookie['token'] ) && is_string( $cookie['token'] ) ) {
@@ -143,7 +143,7 @@ function mankai_portal_pro_phone_login_renew_session( $user_id ) {
 
 	$manager = WP_Session_Tokens::get_instance( $user_id );
 	$session = $manager->get( $token );
-	if ( ! mankai_portal_pro_phone_login_session_is_marked( $session ) ) {
+	if ( ! mankai_phone_login_session_is_marked( $session ) ) {
 		return null;
 	}
 
@@ -162,7 +162,7 @@ function mankai_portal_pro_phone_login_renew_session( $user_id ) {
  * @param string $token   Session token being renewed.
  * @return string
  */
-function mankai_portal_pro_phone_login_renew_lock_name( $user_id, $token ) {
+function mankai_phone_login_renew_lock_name( $user_id, $token ) {
 	$hash = substr( hash( 'sha256', (string) $token ), 0, 12 );
 	return 'mankai_portal_phone_renew_' . (int) $user_id . '_' . $hash;
 }
@@ -173,7 +173,7 @@ function mankai_portal_pro_phone_login_renew_lock_name( $user_id, $token ) {
  * @param string $name Option name.
  * @return int Rows inserted.
  */
-function mankai_portal_pro_phone_login_lock_insert( $name ) {
+function mankai_phone_login_lock_insert( $name ) {
 	global $wpdb;
 
 	return (int) $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- atomic lock, same INSERT IGNORE pattern as WP_Upgrader::create_lock().
@@ -192,7 +192,7 @@ function mankai_portal_pro_phone_login_lock_insert( $name ) {
  * @param string $name Option name.
  * @return string|null
  */
-function mankai_portal_pro_phone_login_lock_stamp( $name ) {
+function mankai_phone_login_lock_stamp( $name ) {
 	global $wpdb;
 
 	$stamp = $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- atomic lock, same INSERT IGNORE pattern as WP_Upgrader::create_lock().
@@ -211,7 +211,7 @@ function mankai_portal_pro_phone_login_lock_stamp( $name ) {
  * @param string $name Option name.
  * @return void
  */
-function mankai_portal_pro_phone_login_lock_delete( $name ) {
+function mankai_phone_login_lock_delete( $name ) {
 	global $wpdb;
 
 	if ( '' === (string) $name ) {
@@ -236,20 +236,20 @@ function mankai_portal_pro_phone_login_lock_delete( $name ) {
  * @param string $token   Session token being renewed.
  * @return string Lock name when this request holds it, otherwise empty.
  */
-function mankai_portal_pro_phone_login_acquire_renew_lock( $user_id, $token ) {
-	$name = mankai_portal_pro_phone_login_renew_lock_name( $user_id, $token );
-	if ( mankai_portal_pro_phone_login_lock_insert( $name ) > 0 ) {
+function mankai_phone_login_acquire_renew_lock( $user_id, $token ) {
+	$name = mankai_phone_login_renew_lock_name( $user_id, $token );
+	if ( mankai_phone_login_lock_insert( $name ) > 0 ) {
 		return $name;
 	}
 
-	$stamp = mankai_portal_pro_phone_login_lock_stamp( $name );
+	$stamp = mankai_phone_login_lock_stamp( $name );
 	$fresh = is_numeric( $stamp ) && ( (int) $stamp > ( time() - 300 ) );
 	if ( $fresh ) {
 		return '';
 	}
 
-	mankai_portal_pro_phone_login_lock_delete( $name );
-	if ( mankai_portal_pro_phone_login_lock_insert( $name ) > 0 ) {
+	mankai_phone_login_lock_delete( $name );
+	if ( mankai_phone_login_lock_insert( $name ) > 0 ) {
 		return $name;
 	}
 
@@ -272,26 +272,26 @@ function mankai_portal_pro_phone_login_acquire_renew_lock( $user_id, $token ) {
  * @param int               $now     Unix time now.
  * @return int Unix time the session now ends, or 0 when no cookie may be sent.
  */
-function mankai_portal_pro_phone_login_extend_session( $user_id, $token, $manager, $now ) {
-	$lock = mankai_portal_pro_phone_login_acquire_renew_lock( $user_id, $token );
+function mankai_phone_login_extend_session( $user_id, $token, $manager, $now ) {
+	$lock = mankai_phone_login_acquire_renew_lock( $user_id, $token );
 	if ( '' === $lock ) {
 		return 0;
 	}
 
 	wp_cache_delete( $user_id, 'user_meta' );
 	$session = $manager->get( (string) $token );
-	if ( ! mankai_portal_pro_phone_login_session_is_marked( $session ) ) {
-		mankai_portal_pro_phone_login_lock_delete( $lock );
+	if ( ! mankai_phone_login_session_is_marked( $session ) ) {
+		mankai_phone_login_lock_delete( $lock );
 		return 0;
 	}
 
 	$until = isset( $session['expiration'] ) ? (int) $session['expiration'] : 0;
-	if ( mankai_portal_pro_phone_login_should_renew( $until, $now ) ) {
-		$until                 = (int) $now + mankai_portal_pro_phone_login_length();
+	if ( mankai_phone_login_should_renew( $until, $now ) ) {
+		$until                 = (int) $now + mankai_phone_login_length();
 		$session['expiration'] = $until;
 		$manager->update( (string) $token, $session );
 	}
-	mankai_portal_pro_phone_login_lock_delete( $lock );
+	mankai_phone_login_lock_delete( $lock );
 
 	return $until;
 }
@@ -300,7 +300,7 @@ function mankai_portal_pro_phone_login_extend_session( $user_id, $token, $manage
  * Send this session's cookies again, ending when the session does.
  *
  * WordPress builds them for the token it is given and stores no new session.
- * The login length filter (mankai_portal_pro_phone_login_expiration()) answers
+ * The login length filter (mankai_phone_login_expiration()) answers
  * with the time left until $until while this runs.
  *
  * @param int    $user_id Staff user id.
@@ -308,19 +308,19 @@ function mankai_portal_pro_phone_login_extend_session( $user_id, $token, $manage
  * @param int    $until   Unix time the cookies end.
  * @return void
  */
-function mankai_portal_pro_phone_login_send_cookie( $user_id, $token, $until ) {
+function mankai_phone_login_send_cookie( $user_id, $token, $until ) {
 	if ( headers_sent() ) {
 		return;
 	}
 
-	$GLOBALS['mankai_portal_pro_phone_login_renewing'] = array(
+	$GLOBALS['mankai_phone_login_renewing'] = array(
 		'user'  => (int) $user_id,
 		'until' => (int) $until,
 	);
 	try {
 		wp_set_auth_cookie( $user_id, true, is_ssl(), (string) $token );
 	} finally {
-		unset( $GLOBALS['mankai_portal_pro_phone_login_renewing'] );
+		unset( $GLOBALS['mankai_phone_login_renewing'] );
 	}
 }
 
@@ -329,33 +329,33 @@ function mankai_portal_pro_phone_login_send_cookie( $user_id, $token, $until ) {
  *
  * Reads the session this request is signed in with. When the session itself
  * has fewer than 30 days left, it is given 90 again (one write, see
- * mankai_portal_pro_phone_login_extend_session()). When only the browser's cookie
+ * mankai_phone_login_extend_session()). When only the browser's cookie
  * is that old, nothing is written. Either way the cookies are sent again for
  * the same token, never for longer than the session lasts.
  *
  * @return void
  */
-function mankai_portal_pro_phone_login_maybe_renew() {
-	$user_id = mankai_portal_pro_phone_login_renew_user();
+function mankai_phone_login_maybe_renew() {
+	$user_id = mankai_phone_login_renew_user();
 	if ( 0 >= $user_id ) {
 		return;
 	}
 
-	$current = mankai_portal_pro_phone_login_renew_session( $user_id );
+	$current = mankai_phone_login_renew_session( $user_id );
 	if ( ! is_array( $current ) ) {
 		return;
 	}
 
 	$now   = time();
 	$until = $current['store_until'];
-	if ( mankai_portal_pro_phone_login_should_renew( $until, $now ) ) {
-		$until = mankai_portal_pro_phone_login_extend_session( $user_id, $current['token'], $current['manager'], $now );
+	if ( mankai_phone_login_should_renew( $until, $now ) ) {
+		$until = mankai_phone_login_extend_session( $user_id, $current['token'], $current['manager'], $now );
 		if ( 0 >= $until ) {
 			return;
 		}
-	} elseif ( ! mankai_portal_pro_phone_login_should_renew( $current['cookie_until'], $now ) ) {
+	} elseif ( ! mankai_phone_login_should_renew( $current['cookie_until'], $now ) ) {
 		return;
 	}
 
-	mankai_portal_pro_phone_login_send_cookie( $user_id, $current['token'], min( $until, $now + mankai_portal_pro_phone_login_length() ) );
+	mankai_phone_login_send_cookie( $user_id, $current['token'], min( $until, $now + mankai_phone_login_length() ) );
 }

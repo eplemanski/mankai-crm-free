@@ -31,6 +31,11 @@
 	white-space: nowrap;
 }
 
+.cp-col-filter.is-active,
+.cp-col-filter.is-active .cp-col-filter__btn {
+	max-width: none;
+}
+
 .cp-col-filter.is-active .cp-col-filter__btn {
 	background: var(--ds-btn-primary-bg, #1d4ed8);
 	color: #fff;

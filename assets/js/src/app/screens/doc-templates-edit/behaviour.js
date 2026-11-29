@@ -9,7 +9,7 @@ import { barHeading } from './bar.js';
 import { paperWords } from './canvas.js';
 
 /** The window property the hosted editor and the rail share: which field was touched last, title or body. */
-const TARGET = '__cpDocInsertTarget';
+const TARGET = '__mankaiDocInsertTarget';
 
 /**
  * Puts a tag into the title at its caret.
@@ -119,7 +119,7 @@ function bindChips( ctx, form ) {
 		ctx.on( chip, 'click', ( event ) => {
 			event.preventDefault();
 			const tag = chip.getAttribute( 'data-macro' ) || '';
-			const body = window.CpDocTiptap;
+			const body = window.MankaiDocTiptap;
 			let done = false;
 			if ( 'title' === window[ TARGET ] ) {
 				done = insertIntoTitle( title, tag );

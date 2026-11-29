@@ -114,7 +114,7 @@ function mankai_app_settings_comm_route_query( $query, $route ) {
 
 /**
  * The script behind Email delivery's Send test email button, started with the page (it registers its start in
- * window.cpPageScripts), and the words it prints.
+ * window.mankaiPageScripts), and the words it prints.
  *
  * @param array<string,array<string,mixed>> $scripts The reused scripts so far.
  * @return array<string,array<string,mixed>>

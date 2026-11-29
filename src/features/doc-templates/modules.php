@@ -155,14 +155,46 @@ function mankai_portal_doc_session_location( $session_id ) {
 }
 
 /**
+ * Fills {{session_place}}, the optional place of a sentence: the whole phrase in the document's language
+ * ("at the studio", with the words and the space before it as that language writes them), or nothing when the
+ * session has no place to name. The sentence around the tag then reads right in every language.
+ *
+ * @param string              $body   Template body.
+ * @param array<string,mixed> $lookup Merge-tag values by lowercase key (a key left out stays as a {{tag}}).
+ * @return string
+ */
+function mankai_portal_doc_fill_place_phrase( $body, array $lookup ) {
+	if ( ! array_key_exists( 'session_location', $lookup ) ) {
+		return (string) $body;
+	}
+	$place  = trim( (string) $lookup['session_location'] );
+	$phrase = '';
+	if ( '' !== $place ) {
+		/* translators: %s: where the session takes place, e.g. "the studio". Keep the space in front if your language puts one between the words before it and this phrase; this phrase is dropped as a whole when there is no place. */
+		$phrase = sprintf( _x( ' at %s', 'contract wording: an optional place after a date or time', 'mankai-crm' ), $place );
+		$phrase = str_replace( array( '{', '}' ), array( '&#123;', '&#125;' ), esc_html( $phrase ) );
+	}
+	$filled = preg_replace_callback(
+		'/\{\{\s*session_place\s*\}\}/i',
+		static function () use ( $phrase ) {
+			return $phrase;
+		},
+		(string) $body
+	);
+	return is_string( $filled ) ? $filled : (string) $body;
+}
+
+/**
  * Leaves "at {{session_location}}" out of a document body when there is no place to name, so the sentence ends
  * "... scheduled on May 2." rather than "... at ." (tags wrapped around the merge tag, such as bold, go with it).
+ * Also fills the place phrase of a template that uses {{session_place}} (mankai_portal_doc_fill_place_phrase()).
  *
  * @param string              $body   Template body.
  * @param array<string,mixed> $lookup Merge-tag values by lowercase key (a key left out stays as a {{tag}}).
  * @return string
  */
 function mankai_portal_doc_drop_empty_place( $body, array $lookup ) {
+	$body = mankai_portal_doc_fill_place_phrase( (string) $body, $lookup );
 	if ( ! array_key_exists( 'session_location', $lookup ) || '' !== trim( (string) $lookup['session_location'] ) ) {
 		return (string) $body;
 	}

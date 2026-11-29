@@ -5,11 +5,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once __DIR__ . '/client-galleries.php';
-require_once __DIR__ . '/gallery-list-cards.php';
-require_once __DIR__ . '/gallery-list-files.php';
 
 // ============================================================
-// Client-facing Gallery List Page
+// Client gallery password unlock (the list page is gone: the Overview reaches every gallery)
 // ============================================================
 
 /**
@@ -179,56 +177,4 @@ function mankai_portal_gallery_is_unlocked( $gallery_id, $stored_pw ) {
 	$name       = 'mankai_gu_' . $gallery_id;
 	$expected   = mankai_portal_gallery_unlock_cookie_hmac( $gallery_id, $stored_pw );
 	return isset( $_COOKIE[ $name ] ) && is_string( $_COOKIE[ $name ] ) && hash_equals( $expected, sanitize_text_field( wp_unslash( $_COOKIE[ $name ] ) ) );
-}
-
-/**
- * The client's Galleries page: every gallery they may open, proofing and delivered (each opens on the
- * gallery page, with Download all and each photo's download once delivered), then any files staff
- * attached to a session before galleries (gallery-list-files.php).
- *
- * @return string  HTML wrapped with mankai_portal_wrap_portal().
- */
-function mankai_portal_render_galleries_list_page() {
-	if ( ! is_user_logged_in() ) {
-		return '';
-	}
-
-	$user_id = get_current_user_id();
-	$html    = '<div class="cp-gal-list-page">';
-
-	// Page title.
-	$html .= '<div class="cp-page-head">';
-	$html .= '<h2 class="cp-section-title cp-page-title cp-gal-list-page__title">' . esc_html__( 'Galleries', 'mankai-crm' ) . '</h2>';
-	$html .= '<p class="cp-muted cp-page-note">' . esc_html__( 'Your galleries. Open one to pick your favorites, or to download your photos once they are ready.', 'mankai-crm' ) . '</p>';
-	$html .= '</div>';
-
-	if ( ! function_exists( 'mankai_portal_list_galleries' ) ) {
-		return mankai_portal_wrap_portal( $html . '<div class="cp-card"><p class="cp-muted">' . esc_html__( 'The gallery system is unavailable right now. Please try again later.', 'mankai-crm' ) . '</p></div></div>', 0, 'galleries' );
-	}
-
-	$galleries = mankai_portal_gal_list_galleries( $user_id );
-	$files     = mankai_portal_gal_list_files_html( $user_id );
-
-	if ( empty( $galleries ) ) {
-		$html .= '' !== $files ? $files : mankai_portal_gal_list_empty_html();
-		$html .= '</div>';
-		return mankai_portal_wrap_portal( $html, 0, 'galleries' );
-	}
-
-	// A watermarked cover arrives with the mark in the file itself (galleries/watermark-serve.php): nothing is drawn over it here.
-	$html .= '<ul class="cp-doc-hub-grid cp-gal-list" role="list">';
-
-	foreach ( $galleries as $g ) {
-		if ( ! $g ) {
-			continue;
-		}
-
-		$html .= mankai_portal_gal_list_item_html( $g );
-	}
-
-	$html .= '</ul>';
-
-	$html .= $files . '</div>';
-
-	return mankai_portal_wrap_portal( $html, 0, 'galleries' );
 }

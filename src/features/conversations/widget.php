@@ -248,7 +248,7 @@ function mankai_conv_enqueue_widget() {
 		$greeting = __( 'Hi. Send a message and we will get back to you.', 'mankai-crm' );
 	}
 
-	if ( ! function_exists( 'mankai_conv_ui_css_contents' ) && is_readable( __DIR__ . '/ui-components.php' ) ) {
+	if ( ! function_exists( 'mankai_conv_ui_css_rels' ) && is_readable( __DIR__ . '/ui-components.php' ) ) {
 		require_once __DIR__ . '/ui-components.php';
 	}
 
@@ -274,20 +274,19 @@ function mankai_conv_enqueue_widget() {
 			'mankai-conv-widget-launcher',
 			'mankaiConvWidget',
 			array(
-				'restRoot'     => function_exists( 'rest_url' ) ? esc_url_raw( rest_url( 'mankai-crm/v1/' ) ) : '',
-				'panelUrl'     => $asset_url( $panel ),
-				'greeting'     => $greeting,
-				'zIndex'       => (int) MANKAI_CONV_WIDGET_Z_INDEX,
-				'componentCss' => function_exists( 'mankai_conv_ui_css_contents' ) ? mankai_conv_ui_css_contents() : '',
-				'autoOpen'     => (bool) $auto_open,
+				'restRoot' => function_exists( 'rest_url' ) ? esc_url_raw( rest_url( 'mankai-crm/v1/' ) ) : '',
+				'panelUrl' => $asset_url( $panel ),
+				'greeting' => $greeting,
+				'zIndex'   => (int) MANKAI_CONV_WIDGET_Z_INDEX,
+				'autoOpen' => (bool) $auto_open,
 				// Panel header identity: the studio's own name, not a generic label.
-				'siteName'     => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
-				'nudge'        => array(
+				'siteName' => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
+				'nudge'    => array(
 					'enabled' => (bool) $nudge_enabled,
 					'message' => $nudge_message,
 					'delay'   => $nudge_delay,
 				),
-				'strings'      => mankai_conv_widget_strings(),
+				'strings'  => mankai_conv_widget_strings(),
 			)
 		);
 	}
@@ -406,23 +405,24 @@ function mankai_conv_widget_asset_data() {
 		if ( function_exists( 'mankai_portal_get_asset_version' ) ) {
 			$ver = mankai_portal_get_asset_version( $rel, $ver );
 		}
-		$src = add_query_arg( 'ver', rawurlencode( (string) $ver ), plugins_url( $rel, MANKAI_PORTAL_FILE ) );
-		return function_exists( 'mankai_static_mirror_src' ) ? mankai_static_mirror_src( $src ) : $src;
+		return add_query_arg( 'ver', rawurlencode( (string) $ver ), plugins_url( $rel, MANKAI_PORTAL_FILE ) );
 	};
 	wp_localize_script(
 		'mankai-conv-widget-launcher',
 		'mankaiConvWidgetAssets',
 		array(
-			'panelCss'    => $url( 'assets/css/conv-widget-panel.css' ),
+			// The shared chat stylesheets, linked in the panel's Shadow DOM before its own sheet when the chat opens.
+			'componentCss' => function_exists( 'mankai_conv_ui_css_rels' ) ? array_map( $url, mankai_conv_ui_css_rels() ) : array(),
+			'panelCss'     => $url( 'assets/css/conv-widget-panel.css' ),
 			// The closed bubble's own rules, as text, so it is styled on first paint (the launcher puts them in its shadow root).
-			'launcherCss' => mankai_conv_widget_launcher_css(),
+			'launcherCss'  => mankai_conv_widget_launcher_css(),
 			// The bubble's colours (widget-color.php): the launcher sets them as custom properties on its host.
-			'colors'      => mankai_conv_widget_color_parts( mankai_conv_widget_color() ),
+			'colors'       => mankai_conv_widget_color_parts( mankai_conv_widget_color() ),
 			// The email step (the form and the code box), loaded by the panel once it has a chat to show.
-			'identityUrl' => $url( 'assets/js/cp-conv-widget-identity.js' ),
+			'identityUrl'  => $url( 'assets/js/cp-conv-widget-identity.js' ),
 			// A signed-in client's sign-in reaches the chat routes only with the REST nonce: it opens their own thread.
-			'restNonce'   => is_user_logged_in() ? wp_create_nonce( 'wp_rest' ) : '',
-			'font'        => array(
+			'restNonce'    => is_user_logged_in() ? wp_create_nonce( 'wp_rest' ) : '',
+			'font'         => array(
 				array(
 					'url'   => $url( 'assets/fonts/dm-sans/dm-sans-latin.woff2' ),
 					'range' => 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD',

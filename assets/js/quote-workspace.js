@@ -1,9 +1,9 @@
 (function() {
-  if (window.cpQuoteWorkspaceBound) {
+  if (window.mankaiQuoteWorkspaceBound) {
     return;
   }
-  window.cpQuoteWorkspaceBound = true;
-  const data = window.cpQuoteWorkspace || {};
+  window.mankaiQuoteWorkspaceBound = true;
+  const data = window.mankaiQuoteWorkspace || {};
   const i18n = data.i18n || {};
   const busy = /* @__PURE__ */ new Set();
   const ACTIONS = {
@@ -94,8 +94,8 @@
       extra
     ).then((body) => {
       if (body && body.success) {
-        if ("delete" === key && body.data && body.data.undo && window.cpUndo) {
-          window.cpUndo.offer(body.data.undo);
+        if ("delete" === key && body.data && body.data.undo && window.mankaiUndo) {
+          window.mankaiUndo.offer(body.data.undo);
         } else {
           toast(
             "delete" === key ? "destructive" : "success",

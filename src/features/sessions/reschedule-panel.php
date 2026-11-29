@@ -80,7 +80,7 @@ function mankai_portal_admin_session_render_duration_field( $duration_min ) {
 	echo '<button type="button" class="cp-se-duration__pill' . ( $is_custom ? ' is-selected' : '' ) . '" data-custom aria-controls="cp-se-duration-custom" aria-pressed="' . ( $is_custom ? 'true' : 'false' ) . '">' . esc_html__( 'Custom', 'mankai-crm' ) . '</button>';
 	echo '</div>';
 	echo '<div class="cp-se-duration__custom" id="cp-se-duration-custom"' . ( $is_custom ? '' : ' hidden' ) . '>';
-	mankai_portal_session_reschedule_stepper( 'hours', $hours, 24, __( 'hr', 'mankai-crm' ), __( 'Hours', 'mankai-crm' ) );
+	mankai_portal_session_reschedule_stepper( 'hours', $hours, 24, __( 'hr', 'mankai-crm' ), _x( 'Hours', 'number of hours in a stepper', 'mankai-crm' ) );
 	mankai_portal_session_reschedule_stepper( 'mins', $mins, 59, __( 'min', 'mankai-crm' ), __( 'Minutes', 'mankai-crm' ) );
 	echo '</div>';
 	echo '<input type="hidden" id="cp-se-duration" name="cp_portal_session_meta[session_duration]" value="' . esc_attr( (string) $duration_min ) . '" />';
@@ -149,7 +149,7 @@ function mankai_portal_session_reschedule_summary_html() {
 	$html .= '<div class="cp-se-resched-sum__side"><span class="cp-se-resched-sum__label">' . esc_html__( 'From', 'mankai-crm' ) . '</span>';
 	$html .= '<span class="cp-se-resched-sum__date" id="cp-se-reschedule-from-date"></span><span class="cp-se-resched-sum__time" id="cp-se-reschedule-from-time"></span></div>';
 	$html .= '<svg class="cp-se-resched-sum__arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-	$html .= '<div class="cp-se-resched-sum__side"><span class="cp-se-resched-sum__label">' . esc_html__( 'To', 'mankai-crm' ) . '</span>';
+	$html .= '<div class="cp-se-resched-sum__side"><span class="cp-se-resched-sum__label">' . esc_html_x( 'To', 'the new date and time of a rescheduled session', 'mankai-crm' ) . '</span>';
 	$html .= '<span class="cp-se-resched-sum__date" id="cp-se-reschedule-to-date"></span><span class="cp-se-resched-sum__time" id="cp-se-reschedule-to-time"></span></div>';
 	$html .= '</div>';
 	$html .= '<p class="cp-se-resched-sum__note" id="cp-se-reschedule-note" role="status" hidden></p>';
@@ -169,12 +169,12 @@ function mankai_portal_session_reschedule_summary_html() {
  * @return void
  */
 function mankai_portal_admin_print_session_reschedule_script( $cal_ajax, $cal_nonce, $session_id ) {
-	mankai_portal_print_script_file_inline( 'cp-session-reschedule-duration', 'assets/js/session-reschedule-duration.js' );
+	mankai_portal_print_script_file_inline( 'mankai-session-reschedule-duration', 'assets/js/session-reschedule-duration.js' );
 	mankai_portal_print_script_file_inline(
-		'cp-session-reschedule-panel',
+		'mankai-session-reschedule-panel',
 		'assets/js/session-reschedule-panel.js',
 		array(
-			'cpSessionReschedule' => array(
+			'mankaiSessionReschedule' => array(
 				'locale'    => str_replace( '_', '-', (string) ( function_exists( 'get_user_locale' ) ? get_user_locale() : 'en-US' ) ),
 				'words'     => array(
 					'notScheduled' => __( 'Not scheduled yet', 'mankai-crm' ),

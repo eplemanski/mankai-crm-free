@@ -1,6 +1,6 @@
 (function() {
   const HANDLE = "mankai-gallery-editor-cover";
-  const parts = window.CpGalleryEditorParts = window.CpGalleryEditorParts || {};
+  const parts = window.MankaiGalleryEditorParts = window.MankaiGalleryEditorParts || {};
   if (parts[HANDLE]) {
     return;
   }
@@ -60,8 +60,8 @@
     button.addEventListener("click", () => {
       const star = tile.querySelector(".cp-g-thumb__tool--cover") || tile;
       close();
-      if (window.cpGSetCover) {
-        window.cpGSetCover(
+      if (window.mankaiGSetCover) {
+        window.mankaiGSetCover(
           cfg.galleryId,
           parseInt(tile.getAttribute("data-att-id") || "0", 10) || 0,
           star,
@@ -104,7 +104,7 @@
     if (running) {
       return;
     }
-    cfg = window.cpGalleryEditorCover || {};
+    cfg = window.mankaiGalleryEditorCover || {};
     T = cfg.i18n || {};
     overlay = document.getElementById("cp-g-cover-picker");
     grid = document.getElementById("cp-g-cover-picker-grid");

@@ -96,7 +96,7 @@ function mankai_portal_attention_scan_session( $sid, $icons, $scan ) {
 	$snap       = function_exists( 'mankai_portal_get_session_snapshot' ) ? mankai_portal_get_session_snapshot( $sid ) : array();
 	$s_date_raw = sanitize_text_field( (string) ( $snap['session_date'] ?? get_post_meta( $sid, 'mankai_session_date', true ) ) );
 	$s_title    = (string) get_the_title( $sid );
-	$s_when     = $s_date_raw ? date_i18n( 'M j', strtotime( $s_date_raw ) ) : '';
+	$s_when     = $s_date_raw ? mankai_portal_client_date_wall( 'short', strtotime( $s_date_raw ) ) : '';
 
 	if ( function_exists( 'mankai_portal_obligation_client_list' ) ) {
 		$found           = mankai_portal_attention_obligation_items( $sid, $s_title, $s_when, $icons, $scan['seen_fp'] );
@@ -122,7 +122,7 @@ function mankai_portal_attention_scan_session( $sid, $icons, $scan ) {
  *
  * @param int    $delivered_count   Number of galleries ready to view.
  * @param string $first_gallery_url View URL of the first ready gallery.
- * @param string $galleries_url     URL of the galleries list.
+ * @param string $galleries_url     URL of the Overview, where the galleries are.
  * @param string $gallery_icon      Gallery icon markup.
  * @return array The attention row.
  */

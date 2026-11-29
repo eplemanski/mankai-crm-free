@@ -5,9 +5,9 @@
  * New sites get <uploads>/mankai-crm/mankai-vault-<24 hex>/mankai-private (storage-guards.php puts
  * the deny files around it). The choice is saved twice: relative to the uploads folder, so a site
  * moved to another server still finds its files, and as an absolute path, which is also what older
- * versions saved. Sites from before 2026-11 keep the folder they saved (beside WordPress, or in
- * wp-content) until the studio moves it from System Health (storage-move.php); stored files point
- * into that folder, so a folder that holds files is never swapped for another here.
+ * versions saved. Nothing is written outside uploads: a folder a site from before 2026-11 saved
+ * beside WordPress or in wp-content is only read from (legacy-read.php) until the studio moves its
+ * files from System Health (storage-move.php).
  *
  * @package Mankai_CRM
  */
@@ -24,11 +24,13 @@ const MANKAI_PRIVATE_MEDIA_VAULT_PREFIX    = 'mankai-vault-';
 require_once __DIR__ . '/storage-guards.php';
 require_once __DIR__ . '/storage-guard-levels.php';
 require_once __DIR__ . '/access-check.php';
+require_once __DIR__ . '/legacy-read.php';
 
 /**
- * The private media folder for this site: the saved choice, else a new folder under uploads.
+ * The private media folder for this site: the saved choice in uploads, else a new folder under uploads.
  *
- * Only reads the disk; the folder itself is made by mankai_private_media_ensure_protected_dir().
+ * Never a folder outside uploads: one an earlier version saved there is remembered only to read from
+ * (legacy-read.php). Only reads the disk; the folder itself is made by mankai_private_media_ensure_protected_dir().
  *
  * @return string Normalized absolute path, or '' when the uploads folder can't hold private files.
  */
@@ -43,8 +45,8 @@ function mankai_private_media_auto_storage_root() {
 
 	if ( '' !== $rel && '' !== $base && ! mankai_private_media_path_contains_dotdot( $rel ) ) {
 		$here = $base . '/' . trim( wp_normalize_path( $rel ), '/' );
-		// Another plugin can filter upload_dir: then the folder is still where it was saved.
-		if ( ! is_dir( $here ) && '' !== $saved && $saved !== $here && is_dir( $saved ) ) {
+		// Another plugin can filter upload_dir: then the folder is still where it was saved in uploads.
+		if ( ! is_dir( $here ) && '' !== $saved && $saved !== $here && is_dir( $saved ) && false !== strpos( $saved, '/' . MANKAI_PRIVATE_MEDIA_UPLOADS_SLUG . '/' . MANKAI_PRIVATE_MEDIA_VAULT_PREFIX ) ) {
 			return $saved;
 		}
 		if ( $here !== $saved ) {
@@ -53,43 +55,23 @@ function mankai_private_media_auto_storage_root() {
 		return $here;
 	}
 
-	// A folder saved by an earlier version (outside uploads), kept until the studio moves it.
-	if ( '' !== $saved && ( is_dir( $saved ) || mankai_private_media_root_is_usable( $saved ) ) ) {
+	if ( '' !== $saved && mankai_private_media_root_in_uploads( $saved ) ) {
+		update_option( MANKAI_PRIVATE_MEDIA_ROOT_REL_OPTION, mankai_private_media_uploads_relative( $saved ), true );
 		return $saved;
 	}
-
-	$legacy = mankai_private_media_unsaved_legacy_root();
-	if ( '' !== $legacy ) {
-		update_option( MANKAI_PRIVATE_MEDIA_ROOT_OPTION, $legacy, true );
-		return $legacy;
+	if ( '' !== $saved ) {
+		mankai_private_media_keep_legacy_root( $saved ); // Saved outside uploads by an earlier version: read only from now on.
 	}
 
-	$root = mankai_private_media_pick_storage_root( array( mankai_private_media_new_uploads_root() ), 'mankai_private_media_root_is_usable' );
+	// A move that was cancelled or stopped made a folder in uploads already: it is used, so no second copy is made.
+	$pick = function_exists( 'mankai_private_media_move_pick_target' ) ? mankai_private_media_move_pick_target( $saved ) : mankai_private_media_new_uploads_root();
+	$root = mankai_private_media_pick_storage_root( array( $pick ), 'mankai_private_media_root_is_usable' );
 	if ( '' === $root ) {
-		return $saved; // Uploads can't be written: the upload error names the problem, nothing is saved.
+		return ''; // Uploads can't be written: the upload error names the problem, nothing is saved.
 	}
 	update_option( MANKAI_PRIVATE_MEDIA_ROOT_OPTION, $root, true );
 	update_option( MANKAI_PRIVATE_MEDIA_ROOT_REL_OPTION, mankai_private_media_uploads_relative( $root ), true );
 	return $root;
-}
-
-/**
- * Files an older version kept beside the WordPress folder before it saved its choice (versions
- * before 2026-10-07 used that folder without saving it). Read only: when the folder holds files its
- * path is adopted, so they stay visible until the studio moves them; this code never picks the
- * folder for a site that has nothing there. Remove once no site from that time is left.
- *
- * @return string The folder when it holds files, else ''.
- */
-function mankai_private_media_unsaved_legacy_root() {
-	if ( ! defined( 'ABSPATH' ) || ! ABSPATH ) {
-		return '';
-	}
-	$dir = wp_normalize_path( dirname( rtrim( (string) ABSPATH, '/\\' ) ) . '/' . MANKAI_PRIVATE_MEDIA_STORAGE_SLUG );
-	if ( ! mankai_private_media_open_basedir_allows( $dir, (string) ini_get( 'open_basedir' ) ) || ! is_dir( $dir ) ) {
-		return '';
-	}
-	return mankai_private_media_dir_has_files( $dir ) ? $dir : '';
 }
 
 /**
@@ -100,7 +82,7 @@ function mankai_private_media_unsaved_legacy_root() {
  * @return string The path in the current folder, or $path unchanged.
  */
 function mankai_private_media_translate_moved_path( $path ) {
-	$path     = wp_normalize_path( (string) $path );
+	$path     = mankai_private_media_from_legacy( wp_normalize_path( (string) $path ) ); // Still in the old folder: copied across.
 	$previous = function_exists( 'get_option' ) ? (string) get_option( MANKAI_PRIVATE_MEDIA_PREVIOUS_OPTION, '' ) : '';
 	if ( '' === $previous || '' === $path ) {
 		return $path;

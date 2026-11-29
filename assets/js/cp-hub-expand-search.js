@@ -113,7 +113,7 @@
   function init() {
     bindBar(document.getElementById("cp-ap-context-command-bar"));
   }
-  window.cpHubExpandSearchBind = bindBar;
+  window.mankaiHubExpandSearchBind = bindBar;
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
   } else {

@@ -1,9 +1,9 @@
 (function() {
-  const C = window.cpGalleryProtect;
-  if (!C || window.cpGalleryProtectReady) {
+  const C = window.mankaiGalleryProtect;
+  if (!C || window.mankaiGalleryProtectReady) {
     return;
   }
-  window.cpGalleryProtectReady = true;
+  window.mankaiGalleryProtectReady = true;
   const T = C.i18n || {};
   const staff = "staff" === C.mode;
   const CONTROLS = 'a, button, input, textarea, select, label, [role="button"]';

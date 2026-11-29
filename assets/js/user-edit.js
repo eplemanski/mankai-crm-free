@@ -1,7 +1,7 @@
-if (!window.cpUserEditBooted) {
-  window.cpUserEditBooted = true;
+if (!window.mankaiUserEditBooted) {
+  window.mankaiUserEditBooted = true;
   (function() {
-    const ajaxUrl = window.cpUserEdit.ajaxUrl;
+    const ajaxUrl = window.mankaiUserEdit.ajaxUrl;
     let busy = false;
     function cpUeUpdateAvatarPreview(url) {
       const preview = document.getElementById("cp-ue-avatar-preview");
@@ -26,12 +26,12 @@ if (!window.cpUserEditBooted) {
       if (window.mankaiPortalToast) {
         window.mankaiPortalToast.show({
           variant: ok ? "success" : "error",
-          title: ok ? window.cpUserEdit.i18n.done : window.cpUserEdit.i18n.error,
+          title: ok ? window.mankaiUserEdit.i18n.done : window.mankaiUserEdit.i18n.error,
           message: msg
         });
       } else {
         window.mankaiPortalDialog.alert({
-          title: ok ? window.cpUserEdit.i18n.done : window.cpUserEdit.i18n.error,
+          title: ok ? window.mankaiUserEdit.i18n.done : window.mankaiUserEdit.i18n.error,
           message: msg,
           variant: ok ? "info" : "error"
         });
@@ -39,8 +39,8 @@ if (!window.cpUserEditBooted) {
     }
     function cpUeOpenImagePicker(opts) {
       opts = opts || {};
-      if (window.cpMediaPicker && typeof window.cpMediaPicker.available === "function" && window.cpMediaPicker.available()) {
-        return window.cpMediaPicker.open(opts);
+      if (window.mankaiMediaPicker && typeof window.mankaiMediaPicker.available === "function" && window.mankaiMediaPicker.available()) {
+        return window.mankaiMediaPicker.open(opts);
       }
       if (typeof wp === "undefined" || !wp.media) {
         return false;
@@ -71,7 +71,7 @@ if (!window.cpUserEditBooted) {
       return true;
     }
     function sendPasswordReset(btn, uid, nonce) {
-      const i18n = window.cpUserEdit.i18n;
+      const i18n = window.mankaiUserEdit.i18n;
       window.mankaiPortalDialog.confirm({
         title: i18n.resetConfirmTitle,
         message: i18n.resetConfirm,
@@ -99,19 +99,19 @@ if (!window.cpUserEditBooted) {
         busy = false;
         btn.removeAttribute("disabled");
         const ok = d && d.success;
-        let msg = ok ? window.cpUserEdit.i18n.resetSent : window.cpUserEdit.i18n.resetFailed;
+        let msg = ok ? window.mankaiUserEdit.i18n.resetSent : window.mankaiUserEdit.i18n.resetFailed;
         if (d && d.data && d.data.message) {
           msg = d.data.message;
         }
         if (window.mankaiPortalToast) {
           window.mankaiPortalToast.show({
             variant: ok ? "success" : "error",
-            title: ok ? window.cpUserEdit.i18n.done : window.cpUserEdit.i18n.error,
+            title: ok ? window.mankaiUserEdit.i18n.done : window.mankaiUserEdit.i18n.error,
             message: msg
           });
         } else {
           window.mankaiPortalDialog.alert({
-            title: ok ? window.cpUserEdit.i18n.done : window.cpUserEdit.i18n.error,
+            title: ok ? window.mankaiUserEdit.i18n.done : window.mankaiUserEdit.i18n.error,
             message: msg,
             variant: ok ? "info" : "error"
           });
@@ -122,8 +122,8 @@ if (!window.cpUserEditBooted) {
         if (window.mankaiPortalToast) {
           window.mankaiPortalToast.show({
             variant: "error",
-            title: window.cpUserEdit.i18n.error,
-            message: window.cpUserEdit.i18n.requestFailed
+            title: window.mankaiUserEdit.i18n.error,
+            message: window.mankaiUserEdit.i18n.requestFailed
           });
         }
       });
@@ -143,10 +143,10 @@ if (!window.cpUserEditBooted) {
           return;
         }
         if (!cpUeOpenImagePicker({
-          title: window.cpUserEdit.i18n.selectPhoto,
+          title: window.mankaiUserEdit.i18n.selectPhoto,
           multiple: false,
           type: "image",
-          buttonText: window.cpUserEdit.i18n.usePhoto,
+          buttonText: window.mankaiUserEdit.i18n.usePhoto,
           onSelect(items) {
             if (!items || !items.length || !items[0].id) {
               return;
@@ -173,7 +173,7 @@ if (!window.cpUserEditBooted) {
               busy = false;
               pickBtn.removeAttribute("disabled");
               const ok = d && d.success;
-              let msg = ok ? window.cpUserEdit.i18n.photoUpdated : window.cpUserEdit.i18n.photoFailed;
+              let msg = ok ? window.mankaiUserEdit.i18n.photoUpdated : window.mankaiUserEdit.i18n.photoFailed;
               if (d && d.data && d.data.message) {
                 msg = d.data.message;
               }
@@ -194,14 +194,14 @@ if (!window.cpUserEditBooted) {
               pickBtn.removeAttribute("disabled");
               cpUeShowAvatarToast(
                 false,
-                window.cpUserEdit.i18n.requestFailed
+                window.mankaiUserEdit.i18n.requestFailed
               );
             });
           }
         })) {
           cpUeShowAvatarToast(
             false,
-            window.cpUserEdit.i18n.pickerUnavailable
+            window.mankaiUserEdit.i18n.pickerUnavailable
           );
         }
         return;

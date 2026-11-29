@@ -342,7 +342,8 @@ function mankai_app_payments_refund_locked( $id, array $args ) {
 		: mankai_portal_paypal_refunds_process( $id, $cents, 'cp_pp_ref_' . $key, get_current_user_id() );
 	if ( $out instanceof WP_Error ) {
 		$message = 'stripe' === $gateway ? mankai_portal_stripe_refunds_safe_admin_message( $out ) : mankai_portal_paypal_refunds_safe_admin_message( $out );
-		return mankai_app_fail( 'server', $message . ' ' . __( 'Reload the page to see where the refund stands before trying again.', 'mankai-crm' ) );
+		/* translators: 1: why the refund failed, a sentence; 2: what to do next, a sentence */
+		return mankai_app_fail( 'server', sprintf( _x( '%1$s %2$s', 'a refund failure, then what to do next', 'mankai-crm' ), $message, __( 'Reload the page to see where the refund stands before trying again.', 'mankai-crm' ) ) );
 	}
 	return mankai_app_ok(
 		mankai_app_shape_payment_detail( $id ),

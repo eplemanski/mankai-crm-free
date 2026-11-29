@@ -15,95 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Legacy (flag OFF) workspace tab definitions — full Phase-1 masthead strips.
- *
- * @param bool $is_photographer Photographer vs developer workflow.
- * @return array<string, array<string, mixed>>
- */
-function mankai_admin_portal_get_workspace_tab_groups_legacy( $is_photographer ) {
-	$groups = array(
-		'work'        => array(
-			'label'   => __( 'Sessions', 'mankai-crm' ),
-			'tabs'    => array(
-				'sessions'      => __( 'All sessions', 'mankai-crm' ),
-				'session-types' => __( 'Session types', 'mankai-crm' ),
-			),
-			'aliases' => array(
-				'session-type-categories' => 'session-types',
-				'session-type-archive'    => 'session-types',
-			),
-		),
-		'finance'     => array(
-			'label'   => __( 'Finance', 'mankai-crm' ),
-			'tabs'    => array(
-				'quotes'          => __( 'Quotes', 'mankai-crm' ),
-				'invoices'        => __( 'Invoices', 'mankai-crm' ),
-				'payment-records' => __( 'Payments', 'mankai-crm' ),
-				'expenses'        => __( 'Expenses', 'mankai-crm' ),
-				'coupons'         => __( 'Coupons', 'mankai-crm' ),
-				'gift-cards'      => __( 'Gift cards', 'mankai-crm' ),
-			),
-			'aliases' => array(
-				'billing-status' => 'payment-records',
-			),
-		),
-		'website'     => array(
-			'label'   => __( 'Website', 'mankai-crm' ),
-			'tabs'    => array(
-				'website-public-galleries'  => __( 'Portfolio', 'mankai-crm' ),
-				'website-session-offerings' => __( 'Session groups', 'mankai-crm' ),
-				'website-blog'              => __( 'Blog', 'mankai-crm' ),
-				'website-testimonials'      => __( 'Testimonials', 'mankai-crm' ),
-			),
-			'aliases' => array(
-				'website-blog-categories'              => 'website-blog',
-				'website-blog-archives'                => 'website-blog',
-				'website-public-galleries-categories'  => 'website-public-galleries',
-				'website-public-galleries-archives'    => 'website-public-galleries',
-				'website-session-offerings-categories' => 'website-session-offerings',
-				'website-session-offerings-archives'   => 'website-session-offerings',
-				'website-testimonial-incentives'       => 'website-testimonials',
-			),
-		),
-		/* D14 gating of the two retired tabs happens below, after the array. */
-		'automations' => array(
-			'label'   => __( 'Automations', 'mankai-crm' ),
-			'tabs'    => array(
-				'workflows'        => __( 'Workflows', 'mankai-crm' ),
-				'forms'            => __( 'Forms', 'mankai-crm' ),
-				'doc-templates'    => __( 'Documents', 'mankai-crm' ),
-				'email-customizer' => __( 'Emails', 'mankai-crm' ),
-			),
-			'aliases' => array(),
-		),
-	);
-
-	/*
-	 * D15 (2026-09-16): the D14 retirement block that dropped Offerings and
-	 * Portfolio from this strip when the install had none of that content is
-	 * gone. Both tabs and their Categories/Archives aliases stay in every
-	 * state now; a locked section (no page builder exposing it) gets a badge
-	 * on its nav row instead (see mankai_admin_portal_get_studio_top_nav_item()
-	 * and mankai_admin_portal_get_sessions_top_nav_item() in shell/nav-builder.php).
-	 */
-
-	if ( $is_photographer ) {
-		$groups['galleries'] = array(
-			'label'   => __( 'Galleries', 'mankai-crm' ),
-			'tabs'    => array(
-				'galleries'      => __( 'All galleries', 'mankai-crm' ),
-				'print-orders'   => __( 'Print orders', 'mankai-crm' ),
-				'print-products' => __( 'Store products', 'mankai-crm' ),
-			),
-			'aliases' => array(),
-		);
-	}
-
-	return $groups;
-}
-
-/**
- * Slim masthead tabs when the workspace switcher UI is ON (Rev 2.1 Prompt 13).
+ * Slim masthead tabs (Rev 2.1 Prompt 13).
  *
  * Sidebar owns Money / Website / Studio Tools / Booking setup / Store / Print Orders.
  * Jobs files live on each project. No masthead strip.
@@ -122,17 +34,13 @@ function mankai_admin_portal_get_workspace_tab_groups_switcher( $is_photographer
  * (route => label, only rendered when the route exists), and aliases
  * (route => tab route) so sub-pages mark their parent tab active.
  *
- * When {@see mankai_admin_portal_is_workspace_switcher_ui_enabled()} is true, returns the
- * slimmed Rev 2.1 set; otherwise preserves Phase-1 groups unchanged.
+ * The slimmed Rev 2.1 set ({@see mankai_admin_portal_get_workspace_tab_groups_switcher()}).
  *
  * @param bool $is_photographer Photographer vs developer workflow.
  * @return array<string, array<string, mixed>>
  */
 function mankai_admin_portal_get_workspace_tab_groups( $is_photographer ) {
-	$groups = ( function_exists( 'mankai_admin_portal_is_workspace_switcher_ui_enabled' )
-		&& mankai_admin_portal_is_workspace_switcher_ui_enabled() )
-		? mankai_admin_portal_get_workspace_tab_groups_switcher( (bool) $is_photographer )
-		: mankai_admin_portal_get_workspace_tab_groups_legacy( (bool) $is_photographer );
+	$groups = mankai_admin_portal_get_workspace_tab_groups_switcher( (bool) $is_photographer );
 
 	/**
 	 * Filter the workspace tab groups (route => label per workspace).

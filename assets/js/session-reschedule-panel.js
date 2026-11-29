@@ -1,11 +1,11 @@
 (function() {
-  const cfg = window.cpSessionReschedule;
+  const cfg = window.mankaiSessionReschedule;
   const form = document.getElementById("cp-se-panel-reschedule-form");
   const mount = document.getElementById("cp-se-schedule-mount");
   const dateEl = document.getElementById("cp-se-date");
   const timeEl = document.getElementById("cp-se-time");
   const lengthEl = document.getElementById("cp-se-duration");
-  if (!cfg || !form || !mount || !dateEl || !timeEl || !lengthEl || typeof CpCalQuickSchedule === "undefined" || !CpCalQuickSchedule.mount || form.getAttribute("data-cp-bound") === "1") {
+  if (!cfg || !form || !mount || !dateEl || !timeEl || !lengthEl || typeof MankaiCalQuickSchedule === "undefined" || !MankaiCalQuickSchedule.mount || form.getAttribute("data-cp-bound") === "1") {
     return;
   }
   form.setAttribute("data-cp-bound", "1");
@@ -142,11 +142,11 @@
     });
   }
   function mountPicker() {
-    if (CpCalQuickSchedule.destroy) {
-      CpCalQuickSchedule.destroy(mount);
+    if (MankaiCalQuickSchedule.destroy) {
+      MankaiCalQuickSchedule.destroy(mount);
     }
     mount.innerHTML = "";
-    CpCalQuickSchedule.mount(mount, {
+    MankaiCalQuickSchedule.mount(mount, {
       ajaxUrl: cfg.ajaxUrl,
       nonce: cfg.nonce,
       hiddenDateId: "cp-se-date",

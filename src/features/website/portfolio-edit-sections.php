@@ -396,7 +396,7 @@ function mankai_website_portfolio_edit_print_script() {
 		'mankai-website-portfolio-editor',
 		'assets/js/website-portfolio-editor.js',
 		array(
-			'cpPortfolioEditor' => array(
+			'mankaiPortfolioEditor' => array(
 				'cfg'         => $ajax_cfg,
 				'editingTpl'  => $editing_tpl,
 				'untitledLbl' => $untitled_lbl,

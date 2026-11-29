@@ -57,7 +57,7 @@ endif;
 
 			<span class="cpm-gh-line__slot">
 
-				<span class="cpm-gh-line__when"><?php esc_html_e( 'Morning', 'mankai-crm' ); ?></span>
+				<span class="cpm-gh-line__when"><?php echo esc_html_x( 'Morning', 'golden hour window', 'mankai-crm' ); ?></span>
 
 				<span class="cpm-gh-line__time"><?php echo esc_html( $mankai_gh_morning ); ?></span>
 
@@ -75,7 +75,7 @@ endif;
 
 			<span class="cpm-gh-line__slot">
 
-				<span class="cpm-gh-line__when"><?php esc_html_e( 'Afternoon', 'mankai-crm' ); ?></span>
+				<span class="cpm-gh-line__when"><?php echo esc_html_x( 'Afternoon', 'golden hour window', 'mankai-crm' ); ?></span>
 
 				<span class="cpm-gh-line__time"><?php echo esc_html( $mankai_gh_evening ); ?></span>
 

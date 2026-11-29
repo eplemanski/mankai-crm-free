@@ -26,8 +26,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function mankai_portal_session_edit_changes_from_post( $post_id ) {
 	$post_id = absint( $post_id );
-	// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- the callers verify the nonce; each field read below is sanitized.
-	$raw     = isset( $_POST['cp_portal_session_meta'] ) && is_array( $_POST['cp_portal_session_meta'] ) ? wp_unslash( $_POST['cp_portal_session_meta'] ) : array();
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- the callers verify the nonce; each field read below is sanitized.
+	$raw     = mankai_request_post_form( 'cp_portal_session_meta' );
 	$raw     = mankai_portal_session_keep_newer( $post_id, $raw );
 	$changes = array();
 	$fields  = array(

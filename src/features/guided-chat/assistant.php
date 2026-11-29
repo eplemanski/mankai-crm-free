@@ -87,6 +87,20 @@ function mankai_gchat_assistant_photo_url( $size = 'thumbnail' ) {
 }
 
 /**
+ * The assistant's face as an address, for a screen that draws it as a picture (the staff Messages thread): the studio's
+ * picture, or the file of the assistant's own mark (the sparkle the chat widget draws on its purple circle).
+ *
+ * @return string
+ */
+function mankai_gchat_assistant_avatar_url() {
+	$photo = mankai_gchat_assistant_photo_url();
+	if ( '' !== $photo ) {
+		return $photo;
+	}
+	return defined( 'MANKAI_PORTAL_FILE' ) ? esc_url_raw( plugins_url( 'assets/img/assistant-mark.svg', MANKAI_PORTAL_FILE ) ) : '';
+}
+
+/**
  * The assistant's own mark when it has no picture: a small sparkle, drawn in white on the mark's solid color.
  *
  * @return string SVG markup (fixed, no user data).

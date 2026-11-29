@@ -1,11 +1,11 @@
 <?php
 /**
- * The classic Login Page screen (admin.php?page=cp-ledger-portal-login): the sign-in address,
+ * The classic Login Page screen (admin.php?page=mankai-crm-menu-login): the sign-in address,
  * registration, the logo and the two button colors, and where it saves.
  *
- * The advanced design (layout, fonts, button shape, spacing, titles, background photos) is Mankai
- * Pro's and lives in src/pro/login-design/: it plugs into the filters and actions below. Whatever it
- * saved stays in the stored row when it is not there (a free build, a lapsed licence).
+ * The advanced design (layout, fonts, button shape, spacing, titles, background photos) is an
+ * add-on's: it plugs into the filters and actions below. Whatever it
+ * saved stays in the stored row when it is not there (a free build, or an add-on that is switched off).
  *
  * @package Mankai_CRM
  */
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return void
  */
 function mankai_portal_login_page_enqueue( $hook ) {
-	if ( false === strpos( (string) $hook, 'cp-ledger-portal-login' ) ) {
+	if ( false === strpos( (string) $hook, 'mankai-crm-menu-login' ) ) {
 		return;
 	}
 	wp_enqueue_media();
@@ -36,9 +36,21 @@ function mankai_portal_login_page_enqueue( $hook ) {
 // ====== RENDER PAGE ======
 
 /**
+ * The words assets/js/login-customizer.js writes into the enable bar when the switch moves.
+ *
+ * @return array<string, string>
+ */
+function mankai_login_customizer_script_words() {
+	return array(
+		'active'   => __( 'Custom Login Page is Active', 'mankai-crm' ),
+		'disabled' => __( 'Custom Login Page is Disabled', 'mankai-crm' ),
+	);
+}
+
+/**
  * The screen's tabs: slug => label.
  *
- * Free has General and Branding. Mankai Pro adds Titles and Image Slider through the filter.
+ * Free has General and Branding. An add-on adds Titles and Image Slider through the filter.
  *
  * @return array<string,string>
  */
@@ -65,7 +77,7 @@ function mankai_portal_login_screen_tabs() {
 function mankai_portal_login_screen_tab_url( $tab ) {
 	return add_query_arg(
 		array(
-			'page'      => 'cp-ledger-portal-login',
+			'page'      => 'mankai-crm-menu-login',
 			'cp_ls_tab' => $tab,
 		),
 		admin_url( 'admin.php' )
@@ -106,10 +118,10 @@ function mankai_portal_admin_login_settings_page() {
 
 			<!-- Enable Toggle -->
 			<div class="cp-ls-enable <?php echo empty( $cfg['enabled'] ) ? 'is-off' : 'is-on'; ?>" id="cp-ls-enable-bar">
-				<span class="cp-ls-enable__label"><?php echo empty( $cfg['enabled'] ) ? 'Custom Login Page is Disabled' : 'Custom Login Page is Active'; ?></span>
+				<span class="cp-ls-enable__label"><?php echo empty( $cfg['enabled'] ) ? esc_html__( 'Custom Login Page is Disabled', 'mankai-crm' ) : esc_html__( 'Custom Login Page is Active', 'mankai-crm' ); ?></span>
 				<label class="cp-ls-enable__toggle">
 					<input type="checkbox" name="cp_ls[enabled]" value="1" <?php checked( ! empty( $cfg['enabled'] ) ); ?> id="cp-ls-enable-cb">
-					Enable
+					<?php echo esc_html__( 'Enable', 'mankai-crm' ); ?>
 				</label>
 			</div>
 
@@ -126,8 +138,8 @@ function mankai_portal_admin_login_settings_page() {
 			mankai_portal_login_screen_render_general( $cfg, $tab );
 			mankai_portal_login_screen_render_branding( $cfg, $tab );
 			/**
-			 * Fires after the General and Branding panels, inside the form: Mankai Pro renders the panels
-			 * of the tabs it adds here (src/pro/login-design/).
+			 * Fires after the General and Branding panels, inside the form: an add-on renders the panels
+			 * of the tabs it adds here.
 			 *
 			 * @param array<string,mixed> $cfg Login settings.
 			 * @param string              $tab The tab in view.
@@ -142,10 +154,10 @@ function mankai_portal_admin_login_settings_page() {
 	</div>
 
 	<?php
-	mankai_portal_print_script_file( 'mankai-login-customizer', 'assets/js/login-customizer.js', array(), array( 'jquery' ) );
+	mankai_portal_print_script_file( 'mankai-login-customizer', 'assets/js/login-customizer.js', array( 'mankaiLoginCustomizerWords' => mankai_login_customizer_script_words() ), array( 'jquery' ) );
 	/**
-	 * Fires after the screen's script: Mankai Pro prints the script for the layout cards and the
-	 * slides (src/pro/login-design/).
+	 * Fires after the screen's script: an add-on prints the script for the layout cards and the
+	 * slides.
 	 *
 	 * @param array<string,mixed> $cfg Login settings.
 	 */
@@ -201,7 +213,7 @@ function mankai_portal_login_screen_render_general( array $cfg, $tab ) {
 
 		<?php
 		/**
-		 * Fires after the General tab's cards: Mankai Pro adds the Page Layout card here.
+		 * Fires after the General tab's cards: an add-on adds the Page Layout card here.
 		 *
 		 * @param array<string,mixed> $cfg Login settings.
 		 */
@@ -273,7 +285,7 @@ function mankai_portal_login_screen_render_branding( array $cfg, $tab ) {
 
 		<?php
 		/**
-		 * Fires after the Branding tab's cards: Mankai Pro adds the Typography and Form Style cards here.
+		 * Fires after the Branding tab's cards: an add-on adds the Typography and Form Style cards here.
 		 *
 		 * @param array<string,mixed> $cfg Login settings.
 		 */
@@ -292,7 +304,7 @@ function mankai_portal_login_screen_render_branding( array $cfg, $tab ) {
  * Free saves its own keys (on or off, address, registration, logo, button colors) and carries every
  * other key of the stored row forward untouched, so a studio's saved look (layout, fonts, button
  * shape, spacing, titles, slides) is never wiped by a save, whether or not the advanced design is
- * available. The filter is where Mankai Pro writes those keys (src/pro/login-design/classic-screen.php).
+ * available. The filter is where an add-on writes those keys.
  *
  * @return void
  */
@@ -302,7 +314,7 @@ function mankai_portal_admin_save_login_settings() {
 	}
 	check_admin_referer( 'mankai_portal_save_login_settings', 'cp_ls_nonce' );
 
-	$raw = isset( $_POST['cp_ls'] ) ? (array) wp_unslash( $_POST['cp_ls'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- every field is sanitized one by one below (esc_url_raw, absint, sanitize_hex_color, sanitize_title) or by the Pro filter.
+	$raw = mankai_request_post_form( 'cp_ls', array( 'url' => array( 'logo_url', 'image_url', 'credit_url' ) ) ); // Cleaned as it is read, then field by field below (esc_url_raw, absint, sanitize_hex_color, sanitize_title) or by the Pro filter.
 
 	$previous = get_option( MANKAI_PORTAL_OPT_LOGIN, array() );
 	$previous = is_array( $previous ) ? $previous : array();
@@ -322,7 +334,7 @@ function mankai_portal_admin_save_login_settings() {
 	);
 
 	/**
-	 * Filters the login row before the Login Page screen saves it: Mankai Pro writes the advanced
+	 * Filters the login row before the Login Page screen saves it: an add-on writes the advanced
 	 * design keys (layout, fonts, button shape, spacing, titles, slides) from the posted fields.
 	 *
 	 * @param array<string,mixed> $settings The row to save: what is stored, with this save's free keys on top.
@@ -336,7 +348,7 @@ function mankai_portal_admin_save_login_settings() {
 	wp_safe_redirect(
 		add_query_arg(
 			array(
-				'page'      => 'cp-ledger-portal-login',
+				'page'      => 'mankai-crm-menu-login',
 				'cp_ls_tab' => sanitize_key( wp_unslash( $_POST['cp_ls_tab'] ?? 'general' ) ),
 				'saved'     => '1',
 			),

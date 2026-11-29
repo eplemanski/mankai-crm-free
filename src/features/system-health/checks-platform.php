@@ -100,16 +100,16 @@ function mankai_portal_health_check_bootstrap_modules() {
 			}
 			$total = function_exists( 'mankai_portal_bootstrap_manifest' ) ? count( mankai_portal_bootstrap_manifest() ) : 0;
 			/* translators: %d: number of plugin modules. */
-			return array( MANKAI_HEALTH_OK, sprintf( __( 'all %d loaded', 'mankai-crm' ), $total ), '' );
+			return array( MANKAI_HEALTH_OK, sprintf( _n( 'all %d loaded', 'all %d loaded', $total, 'mankai-crm' ), $total ), '' );
 		}
 	);
 }
 
 /**
  * Private media vault (audit A7-05): passes when client files are in the protected folder in uploads;
- * is fine (nothing to do) while they sit in a folder an older version chose that no web address reaches, and warns when that folder has an address (the move panel under this row,
- * private-media/storage-move-admin.php, moves them); fails when there is nowhere to keep them, or
- * when an old folder sits inside the web root without a random name.
+ * warns while older files are still read from a folder an earlier version used outside uploads (the move panel under
+ * this row, private-media/storage-move-admin.php, moves them); fails when there is nowhere to keep them, or when that
+ * old folder sits inside the web root without a random name.
  *
  * @return array{id:string,label:string,status:string,value:string,detail:string,group:string}
  */
@@ -133,22 +133,21 @@ function mankai_portal_health_check_private_media_root() {
 			if ( mankai_private_media_move_is_active( mankai_private_media_move_state() ) ) {
 				return array( MANKAI_HEALTH_WARN, __( 'moving', 'mankai-crm' ), __( 'Client files are being moved into the uploads folder (below).', 'mankai-crm' ) );
 			}
-			if ( mankai_private_media_root_in_uploads( $root ) ) {
+			$legacy = function_exists( 'mankai_private_media_legacy_root' ) ? mankai_private_media_legacy_root() : '';
+			if ( '' === $legacy && mankai_private_media_root_in_uploads( $root ) ) {
 				return mankai_portal_health_private_media_uploads_result( $root );
 			}
-			$exposed = function_exists( 'mankai_private_media_root_is_web_exposed' ) && mankai_private_media_root_is_web_exposed() && ! mankai_private_media_root_is_fallback( $root );
-			if ( has_filter( 'mankai_private_media_storage_root' ) ) {
+			$old     = '' !== $legacy ? $legacy : $root;
+			$exposed = function_exists( 'mankai_private_media_root_is_web_exposed' ) && mankai_private_media_root_is_web_exposed() && ! mankai_private_media_root_is_fallback( $old );
+			if ( '' === $legacy ) {
 				/* translators: %s: absolute directory path */
 				return $exposed ? array( MANKAI_HEALTH_FAIL, __( 'inside the web root', 'mankai-crm' ), sprintf( __( 'This site\'s code keeps client files in %s, inside the web root with guessable names. Point the mankai_private_media_storage_root filter elsewhere.', 'mankai-crm' ), mankai_private_media_masked_path( $root ) ) ) : array( MANKAI_HEALTH_OK, __( 'set by this site\'s code', 'mankai-crm' ), mankai_private_media_masked_path( $root ) );
 			}
-			// A folder no web address reaches is the safest place there is: nothing for the studio to do.
-			if ( ! $exposed && 'web' !== mankai_private_media_access_reach() ) {
-				return array( MANKAI_HEALTH_OK, __( 'outside the uploads folder', 'mankai-crm' ), __( 'Client files are not reachable from the web in this folder. There is nothing you need to do. If your host ever needs them inside the uploads folder, the button below moves them.', 'mankai-crm' ) );
-			}
+			// New files already go to uploads; the older ones are only read where an earlier version kept them.
 			return array(
 				$exposed ? MANKAI_HEALTH_FAIL : MANKAI_HEALTH_WARN,
 				$exposed ? __( 'inside the web root', 'mankai-crm' ) : __( 'outside the uploads folder', 'mankai-crm' ),
-				__( 'Move the files into the protected folder in uploads with the button below.', 'mankai-crm' ),
+				__( 'New client files go to the protected folder in uploads. Older ones are still read from the folder an earlier version used outside it: move them into uploads with the button below.', 'mankai-crm' ),
 			);
 		}
 	);
@@ -243,13 +242,13 @@ function mankai_portal_health_check_opcache() {
 
 			$validate       = function_exists( 'ini_get' ) ? ini_get( 'opcache.validate_timestamps' ) : '1';
 			$revalidates    = ( '' === (string) $validate ) ? true : filter_var( $validate, FILTER_VALIDATE_BOOLEAN );
-			$can_invalidate = function_exists( 'opcache_invalidate' ) || function_exists( 'opcache_reset' );
+			$can_invalidate = function_exists( 'opcache_invalidate' );
 
 			if ( ! $revalidates && ! $can_invalidate ) {
 				return array(
 					MANKAI_HEALTH_WARN,
 					__( 'enabled (timestamps off)', 'mankai-crm' ),
-					__( 'This host never re-reads changed PHP files and the OPcache API is restricted, so deploys may not apply until PHP-FPM restarts. Ask your host to allow opcache_reset() or enable opcache.validate_timestamps.', 'mankai-crm' ),
+					__( 'This host never re-reads changed PHP files and the OPcache API is restricted, so deploys may not apply until PHP-FPM restarts. Ask your host to allow opcache_invalidate() or enable opcache.validate_timestamps.', 'mankai-crm' ),
 				);
 			}
 
@@ -486,9 +485,7 @@ function mankai_portal_health_opcache_age_result( array $status, array $ini, $no
 	if ( $since <= 0 || $since > $now ) {
 		return array( MANKAI_HEALTH_OK, __( 'not known', 'mankai-crm' ), '' );
 	}
-	$hours = (int) floor( ( $now - $since ) / 3600 );
-	/* translators: %s: a whole number of hours. */
-	$value = function_exists( 'human_time_diff' ) ? (string) human_time_diff( $since, $now ) : sprintf( __( '%s hours', 'mankai-crm' ), (string) $hours );
+	$value = mankai_portal_time_span( $since, $now );
 
 	$detail = __( 'How long PHP has kept its ready-to-run copies. Each time the host restarts PHP or empties this cache, the first visit to each kind of page prepares every file again and takes noticeably longer.', 'mankai-crm' );
 	/* translators: %s: a whole percentage, e.g. "99". */
@@ -566,7 +563,7 @@ function mankai_portal_health_check_core_files() {
 				);
 			}
 			/* translators: %d: number of required files. */
-			return array( MANKAI_HEALTH_OK, sprintf( __( 'all %d present', 'mankai-crm' ), count( $required ) ), '' );
+			return array( MANKAI_HEALTH_OK, sprintf( _n( 'all %d present', 'all %d present', count( $required ), 'mankai-crm' ), count( $required ) ), '' );
 		}
 	);
 }
@@ -851,56 +848,6 @@ function mankai_portal_health_check_asset_safe_mode() {
 					__( 'The admin CSS bundle was stripped and recovered via safe-mode (since %s). Something is dequeuing portal styles - check recently changed plugins/themes.', 'mankai-crm' ),
 					$when
 				),
-			);
-		}
-	);
-}
-
-/**
- * Why the plugin's copies of its styles and scripts are not in use, in plain words (empty when they are, or when the
- * set for this version is still being made).
- *
- * @return string
- */
-function mankai_portal_health_static_mirror_reason() {
-	if ( ! mankai_static_mirror_enabled() ) {
-		return __( 'They are switched off by a setting in wp-config.php or by another plugin.', 'mankai-crm' );
-	}
-	$state = get_option( 'mankai_static_mirror', array() );
-	if ( ! is_array( $state ) || ( $state['key'] ?? '' ) !== mankai_static_mirror_key() || ! empty( $state['ok'] ) ) {
-		return '';
-	}
-	$reasons = array(
-		'folder'  => __( 'The uploads folder cannot be written to.', 'mankai-crm' ),
-		'request' => __( 'The site could not ask itself for a file in the uploads folder (a firewall, a password on the site, or a host that blocks requests to itself).', 'mankai-crm' ),
-		'status'  => __( 'The host refuses to serve files from the uploads folder.', 'mankai-crm' ),
-		'content' => __( 'The host answered a request for a file in the uploads folder with something else.', 'mankai-crm' ),
-		'type'    => __( 'The host serves style and script files in the uploads folder as the wrong kind of file.', 'mankai-crm' ),
-	);
-	$why     = (string) ( $state['why'] ?? '' );
-	return $reasons[ $why ] ?? __( 'The check of the uploads folder did not pass.', 'mankai-crm' );
-}
-
-/**
- * Copies of styles and scripts: after an update, browsers behind a cache that ignores the query string keep old
- * styles unless the plugin's copies (named by content) are in use.
- *
- * @return array{id:string,label:string,status:string,value:string,detail:string,group:string}
- */
-function mankai_portal_health_check_static_mirror() {
-	return mankai_portal_health_check(
-		'static_mirror',
-		__( 'Styles after an update', 'mankai-crm' ),
-		'assets',
-		static function () {
-			$reason = mankai_portal_health_static_mirror_reason();
-			if ( '' === $reason ) {
-				return array( MANKAI_HEALTH_OK, __( 'up to date after every update', 'mankai-crm' ), '' );
-			}
-			return array(
-				MANKAI_HEALTH_WARN,
-				__( 'may be old after an update', 'mankai-crm' ),
-				$reason . ' ' . __( 'After an update, browsers may keep old styles until the cache at your host is cleared.', 'mankai-crm' ),
 			);
 		}
 	);

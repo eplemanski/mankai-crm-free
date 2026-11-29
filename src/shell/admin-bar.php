@@ -27,7 +27,7 @@ function mankai_portal_register_admin_bar_node( $wp_admin_bar ) {
 
 	$href = ( defined( 'MANKAI_ADMIN_PORTAL_ACTIVE' ) && MANKAI_ADMIN_PORTAL_ACTIVE && function_exists( 'mankai_admin_portal_url' ) )
 		? mankai_admin_portal_url()
-		: admin_url( 'admin.php?page=cp-ledger-portal' );
+		: admin_url( 'admin.php?page=mankai-crm-menu' );
 
 	// The logo is part of the WordPress changes switch; off, the node is a plain text link.
 	$logo = function_exists( 'mankai_portal_get_brand_logo_url' ) && mankai_portal_wp_changes_enabled() ? mankai_portal_get_brand_logo_url() : '';

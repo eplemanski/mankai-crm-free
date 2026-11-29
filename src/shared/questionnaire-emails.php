@@ -5,7 +5,7 @@
  * Sent: a questionnaire attached to a session goes to its client as `questionnaire_sent`, in the
  * free plugin. Staff attaching one (Attach questionnaire, features/clients/entity-panel-ajax.php),
  * a new session that gets one from its type or its presets (mankai_portal_session_created, after the
- * presets), and the Pro "Send questionnaire" workflow action (features/workflows/engine.php) all
+ * presets), and the "Send questionnaire" workflow action an add-on adds (features/workflows/engine.php) all
  * send through mankai_portal_questionnaire_email_once(): once per session and questionnaire, under a
  * lock, so the workflow and the free send never both send it. Its link opens the questionnaire
  * without signing in; the token behind it is renewed when it has expired or is about to

@@ -15,8 +15,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-add_action( 'admin_enqueue_scripts', 'mankai_portal_pro_install_prompt_enqueue_styles', 30 );
-add_action( 'admin_footer', 'mankai_portal_pro_install_prompt_print', 25 );
+add_action( 'admin_enqueue_scripts', 'mankai_phone_install_prompt_enqueue_styles', 30 );
+add_action( 'admin_footer', 'mankai_phone_install_prompt_print', 25 );
 
 /**
  * Whether this request is a staff CRM page the app can be installed from: the screen links the staff manifest
@@ -24,7 +24,7 @@ add_action( 'admin_footer', 'mankai_portal_pro_install_prompt_print', 25 );
  *
  * @return bool
  */
-function mankai_portal_pro_install_prompt_active() {
+function mankai_phone_install_prompt_active() {
 	if ( ! function_exists( 'mankai_admin_portal_pwa_should_print_on_admin_host' ) || ! mankai_admin_portal_pwa_should_print_on_admin_host() ) {
 		return false;
 	}
@@ -43,7 +43,7 @@ function mankai_portal_pro_install_prompt_active() {
  *
  * @return bool
  */
-function mankai_portal_pro_install_prompt_is_phone() {
+function mankai_phone_install_prompt_is_phone() {
 	return function_exists( 'mankai_admin_portal_is_mobile_surface' ) && mankai_admin_portal_is_mobile_surface() && function_exists( 'mankai_mobile_sheet' );
 }
 
@@ -53,7 +53,7 @@ function mankai_portal_pro_install_prompt_is_phone() {
  * @param bool $phone Whether the prompt is the phone sheet.
  * @return array<string,string>
  */
-function mankai_portal_pro_install_prompt_strings( $phone ) {
+function mankai_phone_install_prompt_strings( $phone ) {
 	$home_screen = __( 'Open Mankai from your home screen, full screen like any other app.', 'mankai-crm' );
 	return array(
 		'title'    => __( 'Install Mankai as an app', 'mankai-crm' ),
@@ -74,7 +74,7 @@ function mankai_portal_pro_install_prompt_strings( $phone ) {
  * @param bool $phone Whether the prompt is the phone sheet.
  * @return array<string,mixed>
  */
-function mankai_portal_pro_install_prompt_data( $phone ) {
+function mankai_phone_install_prompt_data( $phone ) {
 	return array(
 		'rootId'     => $phone ? 'cpm-install-sheet' : 'cp-install-prompt',
 		'storageKey' => 'mankaiInstallPrompt',
@@ -90,7 +90,7 @@ function mankai_portal_pro_install_prompt_data( $phone ) {
  * @param int $size Width and height in pixels.
  * @return string
  */
-function mankai_portal_pro_install_prompt_icon_html( $size ) {
+function mankai_phone_install_prompt_icon_html( $size ) {
 	$url = function_exists( 'mankai_admin_portal_pwa_bundled_icon_url' ) ? mankai_admin_portal_pwa_bundled_icon_url( 'icon-192.png' ) : '';
 	if ( '' === $url ) {
 		return '';
@@ -105,7 +105,7 @@ function mankai_portal_pro_install_prompt_icon_html( $size ) {
  * @param int    $size Width and height in pixels.
  * @return string Static SVG.
  */
-function mankai_portal_pro_install_prompt_glyph( $name, $size ) {
+function mankai_phone_install_prompt_glyph( $name, $size ) {
 	return function_exists( 'mankai_mobile_icon' ) ? mankai_mobile_icon( $name, $size ) : '';
 }
 
@@ -114,9 +114,9 @@ function mankai_portal_pro_install_prompt_glyph( $name, $size ) {
  *
  * @return string HTML: escaped text around static icon SVG.
  */
-function mankai_portal_pro_install_prompt_guide_html() {
-	$share = '<span class="cp-install__glyph">' . mankai_portal_pro_install_prompt_glyph( 'share', 20 ) . '</span>';
-	$add   = '<span class="cp-install__glyph">' . mankai_portal_pro_install_prompt_glyph( 'plus-square', 20 ) . '</span>';
+function mankai_phone_install_prompt_guide_html() {
+	$share = '<span class="cp-install__glyph">' . mankai_phone_install_prompt_glyph( 'share', 20 ) . '</span>';
+	$add   = '<span class="cp-install__glyph">' . mankai_phone_install_prompt_glyph( 'plus-square', 20 ) . '</span>';
 	$html  = '<ol class="cp-install__steps" data-cp-install-guide hidden>';
 	/* translators: %s: the Share icon. */
 	$html .= '<li><span class="cp-install__n" aria-hidden="true">1</span><span>' . sprintf( esc_html__( 'Tap %s Share', 'mankai-crm' ), $share ) . '</span></li>';
@@ -128,16 +128,16 @@ function mankai_portal_pro_install_prompt_guide_html() {
 /**
  * The prompt's two buttons. The phone sheet's use the shared action classes, the desktop card's the CRM's.
  *
- * @param array<string,string> $strings Sentences from mankai_portal_pro_install_prompt_strings().
+ * @param array<string,string> $strings Sentences from mankai_phone_install_prompt_strings().
  * @param bool                 $phone   Whether this is the phone sheet.
  * @return string HTML.
  */
-function mankai_portal_pro_install_prompt_buttons_html( array $strings, $phone ) {
+function mankai_phone_install_prompt_buttons_html( array $strings, $phone ) {
 	$later   = $phone ? 'cpm-action-secondary' : 'crm-btn crm-btn--soft';
 	$install = $phone ? 'cpm-action-primary' : 'crm-btn crm-btn--primary';
 	$label   = $phone ? '<span class="cpm-action__label">' . esc_html( $strings['install'] ) . '</span>' : esc_html( $strings['install'] );
 	$html    = '<button type="button" class="' . esc_attr( $later ) . '" data-cp-install-later>' . esc_html( $strings['later'] ) . '</button>';
-	$html   .= '<button type="button" class="' . esc_attr( $install ) . '" data-cp-install-go>' . mankai_portal_pro_install_prompt_glyph( 'download', 18 ) . $label . '</button>';
+	$html   .= '<button type="button" class="' . esc_attr( $install ) . '" data-cp-install-go>' . mankai_phone_install_prompt_glyph( 'download', 18 ) . $label . '</button>';
 	return $html;
 }
 
@@ -147,35 +147,35 @@ function mankai_portal_pro_install_prompt_buttons_html( array $strings, $phone )
  * @param array<string,mixed> $data Holds 'strings'.
  * @return void
  */
-function mankai_portal_pro_install_prompt_sheet_body( $data ) {
+function mankai_phone_install_prompt_sheet_body( $data ) {
 	$strings = (array) ( $data['strings'] ?? array() );
 	echo '<div class="cp-install__hero">';
-	echo wp_kses( mankai_portal_pro_install_prompt_icon_html( 56 ), mankai_phone_app_allowed_html() );
+	echo wp_kses( mankai_phone_install_prompt_icon_html( 56 ), mankai_phone_app_allowed_html() );
 	echo '<p class="cp-install__lead">' . esc_html( (string) ( $strings['lead'] ?? '' ) ) . '</p>';
 	echo '</div>';
-	echo wp_kses( mankai_portal_pro_install_prompt_guide_html(), mankai_phone_app_allowed_html() );
+	echo wp_kses( mankai_phone_install_prompt_guide_html(), mankai_phone_app_allowed_html() );
 	echo '<div class="cpm-sheet-form__actions">';
-	echo wp_kses( mankai_portal_pro_install_prompt_buttons_html( $strings, true ), mankai_phone_app_allowed_html() );
+	echo wp_kses( mankai_phone_install_prompt_buttons_html( $strings, true ), mankai_phone_app_allowed_html() );
 	echo '</div>';
 }
 
 /**
  * The desktop card: icon, title, one line, the guide for iPadOS, and the two buttons.
  *
- * @param array<string,string> $strings Sentences from mankai_portal_pro_install_prompt_strings().
+ * @param array<string,string> $strings Sentences from mankai_phone_install_prompt_strings().
  * @return void
  */
-function mankai_portal_pro_install_prompt_print_card( array $strings ) {
+function mankai_phone_install_prompt_print_card( array $strings ) {
 	echo '<div id="cp-install-prompt" class="cp-install-card" role="region" aria-labelledby="cp-install-title" hidden>';
-	echo wp_kses( mankai_portal_pro_install_prompt_icon_html( 44 ), mankai_phone_app_allowed_html() );
+	echo wp_kses( mankai_phone_install_prompt_icon_html( 44 ), mankai_phone_app_allowed_html() );
 	echo '<div class="cp-install__text">';
 	echo '<h2 id="cp-install-title" class="cp-install__title">' . esc_html( $strings['title'] ) . '</h2>';
 	echo '<p class="cp-install__lead" data-cp-install-lead>' . esc_html( $strings['lead'] ) . '</p>';
 	echo '<p class="cp-install__lead" data-cp-install-lead-ios hidden>' . esc_html( $strings['lead_ios'] ) . '</p>';
-	echo wp_kses( mankai_portal_pro_install_prompt_guide_html(), mankai_phone_app_allowed_html() );
+	echo wp_kses( mankai_phone_install_prompt_guide_html(), mankai_phone_app_allowed_html() );
 	echo '</div>';
 	echo '<div class="cp-install__actions">';
-	echo wp_kses( mankai_portal_pro_install_prompt_buttons_html( $strings, false ), mankai_phone_app_allowed_html() );
+	echo wp_kses( mankai_phone_install_prompt_buttons_html( $strings, false ), mankai_phone_app_allowed_html() );
 	echo '</div></div>';
 }
 
@@ -184,21 +184,21 @@ function mankai_portal_pro_install_prompt_print_card( array $strings ) {
  *
  * @return void
  */
-function mankai_portal_pro_install_prompt_print() {
-	if ( ! mankai_portal_pro_install_prompt_active() ) {
+function mankai_phone_install_prompt_print() {
+	if ( ! mankai_phone_install_prompt_active() ) {
 		return;
 	}
-	$phone   = mankai_portal_pro_install_prompt_is_phone();
-	$strings = mankai_portal_pro_install_prompt_strings( $phone );
+	$phone   = mankai_phone_install_prompt_is_phone();
+	$strings = mankai_phone_install_prompt_strings( $phone );
 	if ( $phone ) {
-		mankai_mobile_sheet( 'cpm-install-sheet', $strings['title'], 'mankai_portal_pro_install_prompt_sheet_body', array( 'strings' => $strings ) );
+		mankai_mobile_sheet( 'cpm-install-sheet', $strings['title'], 'mankai_phone_install_prompt_sheet_body', array( 'strings' => $strings ) );
 	} else {
-		mankai_portal_pro_install_prompt_print_card( $strings );
+		mankai_phone_install_prompt_print_card( $strings );
 	}
 	mankai_portal_print_script_file(
 		'mankai-phone-install-prompt',
 		'src/phone-app/install-prompt/install-prompt.js',
-		array( 'mankaiInstallPrompt' => mankai_portal_pro_install_prompt_data( $phone ) )
+		array( 'mankaiInstallPrompt' => mankai_phone_install_prompt_data( $phone ) )
 	);
 }
 
@@ -207,8 +207,8 @@ function mankai_portal_pro_install_prompt_print() {
  *
  * @return void
  */
-function mankai_portal_pro_install_prompt_enqueue_styles() {
-	if ( ! mankai_portal_pro_install_prompt_active() || ! defined( 'MANKAI_PORTAL_URL' ) ) {
+function mankai_phone_install_prompt_enqueue_styles() {
+	if ( ! mankai_phone_install_prompt_active() || ! defined( 'MANKAI_PORTAL_URL' ) ) {
 		return;
 	}
 	$path = __DIR__ . '/install-prompt.css';
@@ -218,7 +218,7 @@ function mankai_portal_pro_install_prompt_enqueue_styles() {
 	wp_enqueue_style(
 		'mankai-phone-install-prompt',
 		trailingslashit( (string) MANKAI_PORTAL_URL ) . 'src/phone-app/install-prompt/install-prompt.css',
-		mankai_portal_pro_install_prompt_is_phone() ? array( 'mankai-mobile-render' ) : array(),
+		mankai_phone_install_prompt_is_phone() ? array( 'mankai-mobile-render' ) : array(),
 		(string) filemtime( $path )
 	);
 }

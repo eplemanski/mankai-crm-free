@@ -1,8 +1,8 @@
 (function() {
-  if (window.cpActionsMenuReady) {
+  if (window.mankaiActionsMenuReady) {
     return;
   }
-  window.cpActionsMenuReady = true;
+  window.mankaiActionsMenuReady = true;
   const MENU = "details.cp-ws-menupop";
   function mine(menu) {
     return !menu.closest("#cp-ws");

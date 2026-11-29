@@ -20,7 +20,7 @@ function mankai_admin_portal_settings_print_availability_script() {
 		'mankai-settings-availability',
 		'assets/js/settings-availability.js',
 		array(
-			'cpSettingsAvailability' => array(
+			'mankaiSettingsAvailability' => array(
 				'ajaxUrl'    => esc_url_raw( admin_url( 'admin-ajax.php' ) ),
 				'nonce'      => wp_create_nonce( 'mankai_cal_nonce' ),
 				'savedTitle' => __( 'Saved', 'mankai-crm' ),
@@ -43,7 +43,7 @@ function mankai_admin_portal_settings_print_watermark_script() {
 		'mankai-settings-watermark',
 		'assets/js/settings-watermark.js',
 		array(
-			'cpSettingsWatermark' => array( 'live' => true ),
+			'mankaiSettingsWatermark' => array( 'live' => true ),
 		)
 	);
 }
@@ -56,7 +56,7 @@ function mankai_admin_portal_settings_print_watermark_script() {
  */
 function mankai_admin_portal_settings_print_gallery_expiry_script() {
 	if ( function_exists( 'mankai_portal_gallery_expiry_script_data' ) ) {
-		mankai_portal_print_script_file( 'mankai-gallery-expiry', 'assets/js/gallery-expiry.js', array( 'cpGalleryExpiry' => mankai_portal_gallery_expiry_script_data() ) );
+		mankai_portal_print_script_file( 'mankai-gallery-expiry', 'assets/js/gallery-expiry.js', array( 'mankaiGalleryExpiry' => mankai_portal_gallery_expiry_script_data() ) );
 	}
 }
 
@@ -73,7 +73,7 @@ function mankai_admin_portal_settings_print_login_script( $not_set, $registratio
 		'mankai-settings-login',
 		'assets/js/settings-login.js',
 		array(
-			'cpSettingsLogin' => array(
+			'mankaiSettingsLogin' => array(
 				'logo'     => __( 'Logo', 'mankai-crm' ),
 				// What the login page shows while its own Logo box is empty.
 				'mainLogo' => function_exists( 'mankai_portal_get_client_logo_url' ) ? esc_url_raw( (string) mankai_portal_get_client_logo_url( 'light' ) ) : '',
@@ -81,8 +81,8 @@ function mankai_admin_portal_settings_print_login_script( $not_set, $registratio
 		)
 	);
 	/**
-	 * Fires right after the login page's script: Mankai Pro prints the script that keeps the preview
-	 * in step with its panels (src/pro/login-design/).
+	 * Fires right after the login page's script: an add-on prints the script that keeps the preview
+	 * in step with its panels.
 	 *
 	 * @param string $not_set          What the summary shows for an empty heading.
 	 * @param bool   $registration_on  Whether clients can create their own account.
@@ -100,5 +100,5 @@ function mankai_admin_portal_settings_print_login_script( $not_set, $registratio
 function mankai_admin_portal_settings_print_script() {
 	wp_enqueue_media(); // The logo, watermark and login photo pickers open the media modal.
 	mankai_portal_print_script_file( 'mankai-settings-drawers', 'assets/js/settings-drawers.js' );
-	mankai_portal_print_script_file( 'mankai-settings', 'assets/js/settings.js', array( 'cpSettings' => mankai_admin_portal_settings_script_data() ) );
+	mankai_portal_print_script_file( 'mankai-settings', 'assets/js/settings.js', array( 'mankaiSettings' => mankai_admin_portal_settings_script_data() ) );
 }

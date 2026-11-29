@@ -104,7 +104,7 @@ function mankai_workspace_clients_snapshot( $force = false ) {
 		$uid  = (int) $user->ID;
 		$m    = isset( $metrics[ $uid ] ) ? $metrics[ $uid ] : array();
 
-		$name = trim( (string) $user->first_name . ' ' . (string) $user->last_name );
+		$name = mankai_i18n_full_name( (string) $user->first_name, (string) $user->last_name );
 		if ( '' === $name ) {
 			$name = (string) $user->display_name;
 		}
@@ -453,11 +453,7 @@ function mankai_workspace_clients_activity_label( $ts ) {
 	if ( $ts <= 0 ) {
 		return '';
 	}
-	return sprintf(
-		/* translators: %s: human time diff */
-		__( '%s ago', 'mankai-crm' ),
-		human_time_diff( $ts, current_time( 'timestamp' ) )
-	);
+	return mankai_portal_time_ago( $ts, current_time( 'timestamp' ) );
 }
 
 /**
@@ -487,8 +483,8 @@ function mankai_workspace_clients_row_story( array $rec ) {
 	// Email-only lead: pipeline stage.
 	if ( 'l' === $rec['t'] ) {
 		$status = isset( $rec['status'] ) ? (string) $rec['status'] : 'new';
-		$label  = ( defined( 'MANKAI_LEAD_STATUSES' ) && isset( MANKAI_LEAD_STATUSES[ $status ] ) )
-			? MANKAI_LEAD_STATUSES[ $status ]
+		$label  = '' !== mankai_fb_lead_status_label( $status )
+			? mankai_fb_lead_status_label( $status )
 			: ucwords( str_replace( '_', ' ', $status ) );
 		return array(
 			'text' => sprintf( /* translators: %s: lead pipeline stage */ __( '%s lead · No account yet', 'mankai-crm' ), $label ),
@@ -521,7 +517,7 @@ function mankai_workspace_clients_row_story( array $rec ) {
 		);
 	}
 	if ( in_array( 'upcoming_session', $att, true ) && '' !== $rec['up'] ) {
-		$when = date_i18n( 'M j', strtotime( $rec['up'] ) );
+		$when = mankai_portal_client_date_wall( 'short', strtotime( $rec['up'] ) );
 		return array(
 			'text' => $due_lbl
 				? sprintf( /* translators: 1: date, 2: money due */ __( 'Session %1$s · %2$s', 'mankai-crm' ), $when, $due_lbl )

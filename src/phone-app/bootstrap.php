@@ -11,7 +11,7 @@
  *  - install-prompt/: the one-time offer to install the CRM as an app.
  *  - privacy/: the notification devices in WordPress's Export and Erase Personal Data tools.
  *
- * Each part's file-level code only adds hooks, and nothing here asks for a licence. The parts load in the order
+ * Each part's file-level code only adds hooks, and nothing here checks for an add-on. The parts load in the order
  * they always have; the calls between them (the login and push files use each other's functions) run later, from
  * hooks, when every part is loaded.
  *

@@ -45,7 +45,8 @@ function mankai_portal_admin_payment_detail_facts( $payment_id ) {
 
 	$paid_display = mankai_portal_admin_payment_detail_paid_display( $payment_id );
 
-	$post_local = get_post_time( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), false, $payment_id, true );
+	$post_ts    = (int) get_post_timestamp( $payment_id );
+	$post_local = $post_ts > 0 ? mankai_portal_client_date( 'long', $post_ts ) . ' ' . mankai_portal_client_date( 'time', $post_ts ) : '';
 
 	$client_name = mankai_portal_admin_payment_detail_client_name( $entity_id );
 	$source_html = mankai_portal_admin_payment_detail_source_html( $payment_id, $entity_id );
@@ -118,11 +119,13 @@ function mankai_portal_admin_payment_detail_paid_display( $payment_id ) {
 		if ( $pdt ) {
 			$paid_display = mankai_portal_datetime_i18n( $pdt );
 		} else {
-			$paid_display = mysql2date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $paid_raw );
+			$paid_stamp   = (int) mysql2date( 'U', $paid_raw );
+			$paid_display = $paid_stamp > 0 ? mankai_portal_client_date_wall( 'long', $paid_stamp ) . ' ' . mankai_portal_client_date_wall( 'time', $paid_stamp ) : '';
 		}
 	}
 	if ( '' === $paid_display ) {
-		$paid_display = get_the_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $payment_id );
+		$created_ts   = (int) get_post_timestamp( $payment_id );
+		$paid_display = $created_ts > 0 ? mankai_portal_client_date( 'long', $created_ts ) . ' ' . mankai_portal_client_date( 'time', $created_ts ) : '';
 	}
 
 	return $paid_display;

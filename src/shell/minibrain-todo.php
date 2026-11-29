@@ -3,7 +3,7 @@
  * Today's Tasks: its list is the Overview To do card's, every row of it, in the card's order.
  *
  * The list is the card's sources (src/features/dashboard/overview-todo*.php, plus whatever a module adds through
- * `mankai_dashboard_overview_todo_groups`: the Pro checklists add the session tasks), every row of them, in the
+ * `mankai_dashboard_overview_todo_groups`: the add-on checklists add the session tasks), every row of them, in the
  * order the card takes its rows. So the card's five rows are the list's first five, the number in the card's
  * heading is the number of items in the list, and the badge on the Today's Tasks button counts the same. The card
  * reads the sources cached for ten minutes, and so does this list.
@@ -29,7 +29,7 @@ function mankai_minibrain_category_labels() {
 		'finance'  => __( 'Finance', 'mankai-crm' ),
 		'session'  => __( 'Session', 'mankai-crm' ),
 		'document' => __( 'Document', 'mankai-crm' ),
-		'quote'    => __( 'Quote', 'mankai-crm' ),
+		'quote'    => _x( 'Quote', 'price quote document', 'mankai-crm' ),
 		'gallery'  => __( 'Gallery', 'mankai-crm' ),
 		'calendar' => __( 'Calendar', 'mankai-crm' ),
 		'client'   => __( 'Client', 'mankai-crm' ),
@@ -160,7 +160,7 @@ function mankai_minibrain_todo_detail( array $row ) {
 /**
  * The button a card carries besides the one that opens it, or nothing.
  *
- * A source describes its own button (the Pro checklists' "Mark done" does, through the handler the session page
+ * A source describes its own button (the add-on checklists' "Mark done" does, through the handler the session page
  * ticks with): its label, what it says while it works, what to tell the viewer afterwards (`ok`) or when it
  * fails (`fail`, with the reason in its %s), the nonce its handler wants (none: Today's Tasks' own), the
  * fields to post, `action` among them, and optionally `undo`: the fields an Undo posts differently.

@@ -20,61 +20,61 @@ function mankai_crm_ux_command_palette_workspace_items() {
 		array(
 			'title'    => __( 'Inbox', 'mankai-crm' ),
 			'url'      => mankai_admin_portal_url( 'communications' ),
-			'keywords' => 'email inbox messages communications',
+			'keywords' => _x( 'email inbox messages communications', 'search keywords for a menu item', 'mankai-crm' ),
 			'group'    => 'nav',
 		),
 		array(
 			'title'    => __( 'Quotes', 'mankai-crm' ),
 			'url'      => mankai_admin_portal_url( 'quotes' ),
-			'keywords' => 'proposal estimate list manage sales finance',
+			'keywords' => _x( 'proposal estimate list manage sales finance', 'search keywords for a menu item', 'mankai-crm' ),
 			'group'    => 'nav',
 		),
 		array(
 			'title'    => __( 'Invoices', 'mankai-crm' ),
 			'url'      => mankai_admin_portal_url( 'invoices' ),
-			'keywords' => 'billing balance due sales finance',
+			'keywords' => _x( 'billing balance due sales finance', 'search keywords for a menu item', 'mankai-crm' ),
 			'group'    => 'nav',
 		),
 		array(
 			'title'    => __( 'Clients', 'mankai-crm' ),
 			'url'      => mankai_admin_portal_url( 'users' ),
-			'keywords' => 'people contacts users leads',
+			'keywords' => _x( 'people contacts users leads', 'search keywords for a menu item', 'mankai-crm' ),
 			'group'    => 'nav',
 		),
 		array(
 			'title'    => __( 'Calendar', 'mankai-crm' ),
 			'url'      => mankai_admin_portal_url( 'calendar' ),
-			'keywords' => 'schedule',
+			'keywords' => _x( 'schedule', 'search keywords for a menu item', 'mankai-crm' ),
 			'group'    => 'nav',
 		),
 		array(
 			'title'    => __( 'Forms', 'mankai-crm' ),
 			'url'      => mankai_admin_portal_url( 'forms' ),
-			'keywords' => 'intake questionnaire automations',
+			'keywords' => _x( 'intake questionnaire automations', 'search keywords for a menu item', 'mankai-crm' ),
 			'group'    => 'nav',
 		),
 		array(
 			'title'    => __( 'Workflows', 'mankai-crm' ),
 			'url'      => mankai_admin_portal_url( 'workflows' ),
-			'keywords' => 'automation automations',
+			'keywords' => _x( 'automation automations', 'search keywords for a menu item', 'mankai-crm' ),
 			'group'    => 'nav',
 		),
 		array(
 			'title'    => __( 'Email customizer', 'mankai-crm' ),
 			'url'      => mankai_admin_portal_url( 'email-customizer' ),
-			'keywords' => 'templates branding messages automations',
+			'keywords' => _x( 'templates branding messages automations', 'search keywords for a menu item', 'mankai-crm' ),
 			'group'    => 'nav',
 		),
 		array(
 			'title'    => __( 'Studio storage', 'mankai-crm' ),
 			'url'      => mankai_admin_portal_url( 'studio-storage' ),
-			'keywords' => 'storage private files leftovers',
+			'keywords' => _x( 'storage private files leftovers', 'search keywords for a menu item', 'mankai-crm' ),
 			'group'    => 'nav',
 		),
 		array(
 			'title'    => __( 'Document templates', 'mankai-crm' ),
 			'url'      => mankai_admin_portal_url( 'doc-templates' ),
-			'keywords' => 'contracts documents automations',
+			'keywords' => _x( 'contracts documents automations', 'search keywords for a menu item', 'mankai-crm' ),
 			'group'    => 'nav',
 		),
 	);
@@ -90,37 +90,37 @@ function mankai_crm_ux_command_palette_money_and_system_items() {
 		array(
 			'title'    => __( 'Expense records', 'mankai-crm' ),
 			'url'      => mankai_admin_portal_url( 'expenses' ),
-			'keywords' => 'costs receipts job spend bookkeeping finance',
+			'keywords' => _x( 'costs receipts job spend bookkeeping finance', 'search keywords for a menu item', 'mankai-crm' ),
 			'group'    => 'nav',
 		),
 		array(
 			'title'    => __( 'Payment records', 'mankai-crm' ),
 			'url'      => mankai_admin_portal_url( 'payment-records' ),
-			'keywords' => 'payments transactions receipts gateway revenue accounting bookkeeping finance',
+			'keywords' => _x( 'payments transactions receipts gateway revenue accounting bookkeeping finance', 'search keywords for a menu item', 'mankai-crm' ),
 			'group'    => 'nav',
 		),
 		array(
 			'title'    => __( 'Coupons', 'mankai-crm' ),
 			'url'      => mankai_admin_portal_url( 'coupons' ),
-			'keywords' => 'discount codes finance',
+			'keywords' => _x( 'discount codes finance', 'search keywords for a menu item', 'mankai-crm' ),
 			'group'    => 'nav',
 		),
 		array(
 			'title'    => __( 'Gift cards', 'mankai-crm' ),
 			'url'      => mankai_admin_portal_url( 'gift-cards' ),
-			'keywords' => 'voucher credit finance',
+			'keywords' => _x( 'voucher credit finance', 'search keywords for a menu item', 'mankai-crm' ),
 			'group'    => 'nav',
 		),
 		array(
 			'title'    => __( 'Settings', 'mankai-crm' ),
 			'url'      => mankai_admin_portal_url( 'settings' ),
-			'keywords' => 'portal shell branding system settings',
+			'keywords' => _x( 'portal shell branding system settings', 'search keywords for a menu item', 'mankai-crm' ),
 			'group'    => 'nav',
 		),
 		array(
 			'title'    => __( 'System health', 'mankai-crm' ),
 			'url'      => mankai_admin_portal_url( 'system-health' ),
-			'keywords' => 'diagnostics status support settings',
+			'keywords' => _x( 'diagnostics status support settings', 'search keywords for a menu item', 'mankai-crm' ),
 			'group'    => 'nav',
 		),
 	);
@@ -138,14 +138,14 @@ function mankai_crm_ux_command_palette_site_items( $items, $route_exists ) {
 	$items[] = array(
 		'title'    => __( 'Media Library', 'mankai-crm' ),
 		'url'      => $fb_url,
-		'keywords' => 'files assets filebase uploads images library',
+		'keywords' => _x( 'files assets filebase uploads images library', 'search keywords for a menu item', 'mankai-crm' ),
 		'group'    => 'nav',
 	);
 	if ( $route_exists( 'website' ) ) {
 		$items[] = array(
 			'title'    => __( 'Website', 'mankai-crm' ),
 			'url'      => mankai_admin_portal_url( 'website' ),
-			'keywords' => 'site pages theme website settings',
+			'keywords' => _x( 'site pages theme website settings', 'search keywords for a menu item', 'mankai-crm' ),
 			'group'    => 'nav',
 		);
 	}
@@ -153,7 +153,7 @@ function mankai_crm_ux_command_palette_site_items( $items, $route_exists ) {
 		$items[] = array(
 			'title'    => __( 'Testimonials', 'mankai-crm' ),
 			'url'      => mankai_admin_portal_url( 'website-testimonials' ),
-			'keywords' => 'reviews social proof website content',
+			'keywords' => _x( 'reviews social proof website content', 'search keywords for a menu item', 'mankai-crm' ),
 			'group'    => 'nav',
 		);
 	}
@@ -161,7 +161,7 @@ function mankai_crm_ux_command_palette_site_items( $items, $route_exists ) {
 		$items[] = array(
 			'title'    => __( 'Blog posts', 'mankai-crm' ),
 			'url'      => mankai_admin_portal_url( 'website-blog' ),
-			'keywords' => 'articles writing website content',
+			'keywords' => _x( 'articles writing website content', 'search keywords for a menu item', 'mankai-crm' ),
 			'group'    => 'nav',
 		);
 	}
@@ -169,7 +169,7 @@ function mankai_crm_ux_command_palette_site_items( $items, $route_exists ) {
 		$items[] = array(
 			'title'    => __( 'Portfolio', 'mankai-crm' ),
 			'url'      => mankai_admin_portal_url( 'website-public-galleries' ),
-			'keywords' => 'public galleries showcase website content',
+			'keywords' => _x( 'public galleries showcase website content', 'search keywords for a menu item', 'mankai-crm' ),
 			'group'    => 'nav',
 		);
 	}
@@ -190,13 +190,13 @@ function mankai_crm_ux_command_palette_module_items( $items, $mods, $route_exist
 		$items[] = array(
 			'title'    => __( 'Sessions', 'mankai-crm' ),
 			'url'      => mankai_admin_portal_url( 'sessions' ),
-			'keywords' => 'shoot bookings',
+			'keywords' => _x( 'shoot bookings', 'search keywords for a menu item', 'mankai-crm' ),
 			'group'    => 'nav',
 		);
 		$items[] = array(
 			'title'    => __( 'Session types', 'mankai-crm' ),
 			'url'      => mankai_admin_portal_url( 'session-types' ),
-			'keywords' => 'pricing packages offerings',
+			'keywords' => _x( 'pricing packages offerings', 'search keywords for a menu item', 'mankai-crm' ),
 			'group'    => 'nav',
 		);
 	}
@@ -204,7 +204,7 @@ function mankai_crm_ux_command_palette_module_items( $items, $mods, $route_exist
 		$items[] = array(
 			'title'    => __( 'Galleries', 'mankai-crm' ),
 			'url'      => mankai_admin_portal_url( 'galleries' ),
-			'keywords' => 'photos delivery proofing downloads client galleries',
+			'keywords' => _x( 'photos delivery proofing downloads client galleries', 'search keywords for a menu item', 'mankai-crm' ),
 			'group'    => 'nav',
 		);
 	}
@@ -213,7 +213,7 @@ function mankai_crm_ux_command_palette_module_items( $items, $mods, $route_exist
 			$items[] = array(
 				'title'    => __( 'Print orders', 'mankai-crm' ),
 				'url'      => mankai_admin_portal_url( 'print-orders' ),
-				'keywords' => 'print shop fulfillment lab orders galleries',
+				'keywords' => _x( 'print shop fulfillment lab orders galleries', 'search keywords for a menu item', 'mankai-crm' ),
 				'group'    => 'nav',
 			);
 		}
@@ -221,7 +221,7 @@ function mankai_crm_ux_command_palette_module_items( $items, $mods, $route_exist
 			$items[] = array(
 				'title'    => __( 'Products', 'mankai-crm' ),
 				'url'      => mankai_admin_portal_url( 'print-products' ),
-				'keywords' => 'print shops print shop catalog store products sizes types frames finish pricing matrix',
+				'keywords' => _x( 'print shops print shop catalog store products sizes types frames finish pricing matrix', 'search keywords for a menu item', 'mankai-crm' ),
 				'group'    => 'nav',
 			);
 		}
@@ -229,7 +229,7 @@ function mankai_crm_ux_command_palette_module_items( $items, $mods, $route_exist
 	$items[] = array(
 		'title'    => __( 'Leads', 'mankai-crm' ),
 		'url'      => mankai_admin_portal_url( 'leads' ),
-		'keywords' => 'inquiry pipeline',
+		'keywords' => _x( 'inquiry pipeline', 'search keywords for a menu item', 'mankai-crm' ),
 		'group'    => 'nav',
 	);
 
@@ -306,7 +306,7 @@ function mankai_crm_ux_command_palette_settings_items( $items ) {
 				'url'      => function_exists( 'mankai_admin_portal_get_settings_tab_url' )
 					? mankai_admin_portal_get_settings_tab_url( sanitize_key( (string) $tab ) )
 					: mankai_admin_portal_url( 'settings', array( 'cps_tab' => sanitize_key( (string) $tab ) ) ),
-				'keywords' => 'settings configuration options ' . strtolower( $label ),
+				'keywords' => _x( 'settings configuration options', 'search keywords for a menu item', 'mankai-crm' ) . ' ' . strtolower( $label ),
 				'group'    => 'nav',
 			);
 		}
@@ -336,7 +336,7 @@ function mankai_crm_ux_command_palette_create_items( $items, $is_photo ) {
 				$items[] = array(
 					'title'    => $label,
 					'url'      => $url,
-					'keywords' => 'new create add ' . strtolower( $label ),
+					'keywords' => _x( 'new create add', 'search keywords for a menu item', 'mankai-crm' ) . ' ' . strtolower( $label ),
 					'group'    => 'actions',
 				);
 			}

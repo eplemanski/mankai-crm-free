@@ -481,7 +481,7 @@ function mankai_coupon_check_and_reserve( string $id, int $user_id = 0 ) {
 	if ( ! $coupon || empty( $coupon['active'] ) ) {
 		return array(
 			'valid' => false,
-			'error' => 'Coupon is no longer active.',
+			'error' => __( 'Coupon is no longer active.', 'mankai-crm' ),
 		);
 	}
 	$max  = (int) ( $coupon['max_uses'] ?? 0 );
@@ -489,14 +489,14 @@ function mankai_coupon_check_and_reserve( string $id, int $user_id = 0 ) {
 	if ( $max > 0 && $used >= $max ) {
 		return array(
 			'valid' => false,
-			'error' => 'This coupon has reached its maximum uses.',
+			'error' => __( 'This coupon has reached its maximum uses.', 'mankai-crm' ),
 		);
 	}
 	$assigned = (int) ( $coupon['assigned_user'] ?? 0 );
 	if ( $assigned > 0 && $user_id !== $assigned ) {
 		return array(
 			'valid' => false,
-			'error' => 'This coupon is not valid for your account.',
+			'error' => __( 'This coupon is not valid for your account.', 'mankai-crm' ),
 		);
 	}
 
@@ -553,13 +553,13 @@ function mankai_coupon_validate( string $code, int $user_id = 0 ) {
 	if ( ! $coupon ) {
 		return array(
 			'valid' => false,
-			'error' => 'Coupon code not found.',
+			'error' => __( 'Coupon code not found.', 'mankai-crm' ),
 		);
 	}
 	if ( empty( $coupon['active'] ) ) {
 		return array(
 			'valid' => false,
-			'error' => 'This coupon is no longer active.',
+			'error' => __( 'This coupon is no longer active.', 'mankai-crm' ),
 		);
 	}
 	$max  = (int) ( $coupon['max_uses'] ?? 0 );
@@ -567,14 +567,14 @@ function mankai_coupon_validate( string $code, int $user_id = 0 ) {
 	if ( $max > 0 && $used >= $max ) {
 		return array(
 			'valid' => false,
-			'error' => 'This coupon has reached its maximum uses.',
+			'error' => __( 'This coupon has reached its maximum uses.', 'mankai-crm' ),
 		);
 	}
 	$assigned = (int) ( $coupon['assigned_user'] ?? 0 );
 	if ( $assigned > 0 && $user_id !== $assigned ) {
 		return array(
 			'valid' => false,
-			'error' => 'This coupon is not valid for your account.',
+			'error' => __( 'This coupon is not valid for your account.', 'mankai-crm' ),
 		);
 	}
 	return array(
@@ -688,7 +688,7 @@ add_action( 'wp_ajax_mankai_coupon_save', 'mankai_coupon_ajax_save' );
  */
 function mankai_coupon_ajax_save() {
 	if ( ! mankai_portal_user_can_manage_finance() ) {
-		wp_send_json_error( array( 'message' => 'Permission denied.' ) );
+		wp_send_json_error( array( 'message' => __( 'Permission denied.', 'mankai-crm' ) ) );
 	}
 	check_ajax_referer( 'mankai_coupon_admin', 'nonce' );
 
@@ -723,7 +723,7 @@ add_action( 'wp_ajax_mankai_coupon_delete', 'mankai_coupon_ajax_delete' );
  */
 function mankai_coupon_ajax_delete() {
 	if ( ! mankai_portal_user_can_manage_finance() ) {
-		wp_send_json_error( array( 'message' => 'Permission denied.' ) );
+		wp_send_json_error( array( 'message' => __( 'Permission denied.', 'mankai-crm' ) ) );
 	}
 	check_ajax_referer( 'mankai_coupon_admin', 'nonce' );
 

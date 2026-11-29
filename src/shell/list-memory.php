@@ -138,7 +138,7 @@ function mankai_admin_portal_list_memory_routes() {
 			'path'   => true,
 			'home'   => 'general',
 			'always' => true,
-			'pages'  => 'mankai_admin_portal_settings_tabs_ordered', // The pages this site has right now (free or Pro); the rest are never followed.
+			'pages'  => 'mankai_admin_portal_settings_tabs_ordered', // The pages this site has right now (core or add-on); the rest are never followed.
 		),
 	);
 	/**
@@ -308,8 +308,8 @@ function mankai_admin_portal_list_memory_calendar_view( array $get, $saved ) {
  */
 function mankai_admin_portal_list_memory_saved() {
 	$name = isset( $_COOKIE[ MANKAI_ADMIN_PORTAL_LIST_MEMORY_COOKIE ] ) ? MANKAI_ADMIN_PORTAL_LIST_MEMORY_COOKIE : MANKAI_ADMIN_PORTAL_LIST_MEMORY_PREVIOUS_COOKIE;
-	$raw  = isset( $_COOKIE[ $name ] ) ? wp_unslash( (string) $_COOKIE[ $name ] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- decoded and checked value by value where it is used.
-	$data = '' !== $raw ? json_decode( $raw, true ) : null;
+	$raw  = isset( $_COOKIE[ $name ] ) ? wp_strip_all_tags( wp_unslash( (string) $_COOKIE[ $name ] ) ) : ''; // The cookie is JSON of percent-encoded query strings, so markup has no place in it; nothing else may change (a text cleaner would delete the %20 of a remembered search).
+	$data = '' !== $raw ? map_deep( json_decode( $raw, true ), 'wp_strip_all_tags' ) : null;
 	$out  = array();
 	foreach ( is_array( $data ) ? $data : array() as $route => $value ) {
 		if ( is_string( $value ) && strlen( $value ) <= 400 ) {
@@ -326,7 +326,7 @@ function mankai_admin_portal_list_memory_saved() {
  */
 function mankai_admin_portal_list_memory_calendar_current() {
 	$saved = mankai_admin_portal_list_memory_saved();
-	$get   = wp_unslash( $_GET ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only the presence of one key is read.
+	$get   = wp_unslash( mankai_request_get_source() ); // Only the presence of one key is read.
 	return mankai_admin_portal_list_memory_calendar_view( is_array( $get ) ? $get : array(), $saved['calendar'] ?? '' );
 }
 
@@ -336,7 +336,7 @@ function mankai_admin_portal_list_memory_calendar_current() {
  * @return array<string,string>|null Null when there is no referrer or it is somewhere else.
  */
 function mankai_admin_portal_list_memory_referrer() {
-	$ref = isset( $_SERVER['HTTP_REFERER'] ) ? wp_unslash( (string) $_SERVER['HTTP_REFERER'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only parsed and compared.
+	$ref = mankai_request_server_url( 'HTTP_REFERER' ); // Only parsed and compared.
 	if ( '' === $ref ) {
 		return null;
 	}
@@ -356,14 +356,15 @@ function mankai_admin_portal_list_memory_referrer() {
  * @return bool
  */
 function mankai_admin_portal_list_memory_is_page_visit() {
-	$server = $_SERVER; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only compared with fixed words.
-	if ( 'GET' !== ( $server['REQUEST_METHOD'] ?? '' ) || ! empty( $server['HTTP_X_CP_LIVE'] ) ) {
+	if ( 'GET' !== mankai_request_method() || ! empty( mankai_request_server_text( 'HTTP_X_CP_LIVE' ) ) ) {
 		return false;
 	}
 	// A navigation is destination "document"; the browser's prerender of a nav link (it makes the plain visit
 	// ahead of the click) says "empty". An iframe (an embed) and a fetch() are neither.
-	$mode = (string) ( $server['HTTP_SEC_FETCH_MODE'] ?? 'navigate' );
-	$dest = (string) ( $server['HTTP_SEC_FETCH_DEST'] ?? 'document' );
+	$mode = mankai_request_server_text( 'HTTP_SEC_FETCH_MODE' );
+	$mode = '' === $mode ? 'navigate' : $mode;
+	$dest = mankai_request_server_text( 'HTTP_SEC_FETCH_DEST' );
+	$dest = '' === $dest ? 'document' : $dest;
 	if ( 'navigate' !== $mode || ! in_array( $dest, array( 'document', 'empty' ), true ) ) {
 		return false;
 	}
@@ -470,7 +471,7 @@ function mankai_admin_portal_list_memory_apply() {
 		mankai_admin_portal_list_memory_drop( $saved, $name ); // Stale: a page this site does not have (or a key it no longer remembers).
 		return;
 	}
-	$get  = wp_unslash( $_GET ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- keys and plainness only; the values come from the cookie checked in resolve().
+	$get  = wp_unslash( mankai_request_get_source() ); // Keys and plainness only; the values come from the cookie checked in resolve().
 	$args = mankai_admin_portal_list_memory_resolve( is_array( $get ) ? array_map( 'strval', array_filter( $get, 'is_scalar' ) ) : array(), $name, $entry, $saved[ $name ] ?? '', mankai_admin_portal_list_memory_referrer(), $pages );
 	if ( ! $args ) {
 		return;
@@ -482,7 +483,7 @@ function mankai_admin_portal_list_memory_apply() {
 	}
 	$query                                 = str_replace( '%2F', '/', http_build_query( array_merge( (array) $get, $args ), '', '&', PHP_QUERY_RFC3986 ) ); // A page of a path-style route keeps its slash (settings/payments).
 	$_SERVER['QUERY_STRING']               = $query; // The page's own links and add_query_arg() build from the address.
-	$_SERVER['REQUEST_URI']                = strtok( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), '?' ) . '?' . $query; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- only its path is kept.
+	$_SERVER['REQUEST_URI']                = strtok( mankai_request_server_uri(), '?' ) . '?' . $query;
 	$GLOBALS['mankai_list_memory_applied'] = $query;
 }
 
@@ -520,7 +521,7 @@ function mankai_admin_portal_list_memory_enqueue() {
 	wp_enqueue_script( 'mankai-list-memory', trailingslashit( MANKAI_PORTAL_URL ) . $rel, array(), mankai_portal_get_asset_version( $rel ), false );
 	wp_localize_script(
 		'mankai-list-memory',
-		'cpListMemoryCfg',
+		'mankaiListMemoryCfg',
 		array(
 			'route'      => $name,
 			'keys'       => array_values( array_map( 'strval', (array) ( $entry['keys'] ?? array() ) ) ),

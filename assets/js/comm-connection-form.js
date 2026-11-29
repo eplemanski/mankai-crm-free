@@ -1,5 +1,5 @@
 (function() {
-  const i18n = window.cpCommSettings.i18n;
+  const i18n = window.mankaiCommSettings.i18n;
   function start() {
     const form = document.getElementById("cp-cs-form");
     const ajaxUrlEl = document.getElementById("cp-cs-ajax-url");
@@ -46,6 +46,6 @@
       delete btn.dataset.cpBound;
     };
   }
-  (window.cpPageScripts = window.cpPageScripts || {}).commConnection = start;
+  (window.mankaiPageScripts = window.mankaiPageScripts || {}).commConnection = start;
   start();
 })();

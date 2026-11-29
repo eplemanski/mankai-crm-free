@@ -14,7 +14,7 @@ import { moneyCard } from './money.js';
 import { websiteCard } from './website.js';
 import { activityCard } from './activity.js';
 import { actionsCard } from './actions.js';
-import { upsellCard } from '../../kit/upsell-card.js';
+import { noteCard } from '../../kit/note-card.js';
 
 /** Each column's cards: the operation, how it is drawn, and its class for a card that failed. */
 const COLUMNS = [
@@ -64,13 +64,13 @@ function heroPart( hero ) {
 
 /**
  * One line under the greeting (dashboard.page's notes), as the page prints it on mankai_dashboard_overview_notes: a
- * module's upgrade card.
+ * note an add-on sends.
  *
- * @param {Object} note { kind: 'upsell', … }.
+ * @param {Object} note { kind: 'note', … }.
  * @return {?HTMLElement} The line.
  */
 function notePart( note ) {
-	return 'upsell' === note.kind ? upsellCard( note ) : null;
+	return 'note' === note.kind ? noteCard( note ) : null;
 }
 
 /**

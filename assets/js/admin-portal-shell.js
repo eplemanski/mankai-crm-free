@@ -1,5 +1,5 @@
-if (!window.cpAdminPortalShellBooted) {
-  window.cpAdminPortalShellBooted = true;
+if (!window.mankaiAdminPortalShellBooted) {
+  window.mankaiAdminPortalShellBooted = true;
   (function() {
     const mq = window.matchMedia("(max-width:1024px)");
     function readCookie(name) {
@@ -558,8 +558,8 @@ if (!window.cpAdminPortalShellBooted) {
         );
         if (searchTrig) {
           searchTrig.addEventListener("click", function() {
-            if (typeof window.cpOpenCommandPalette === "function") {
-              window.cpOpenCommandPalette();
+            if (typeof window.mankaiOpenCommandPalette === "function") {
+              window.mankaiOpenCommandPalette();
             }
           });
         }

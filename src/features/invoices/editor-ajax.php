@@ -238,7 +238,7 @@ function mankai_portal_invoice_editor_posted_lines_exist( $invoice_id, array $in
  */
 function mankai_portal_invoice_editor_save( $invoice_id, $due, $input = null ) {
 	$invoice_id = absint( $invoice_id );
-	$input      = is_array( $input ) ? $input : $_POST; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- the caller verified the nonce; each field is sanitized where it is read.
+	$input      = is_array( $input ) ? $input : wp_slash( mankai_request_post_all() ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- the caller verified the nonce; each field is sanitized where it is read.
 	$allowed    = mankai_portal_invoice_editor_check_access( $invoice_id, true );
 	if ( is_wp_error( $allowed ) ) {
 		return $allowed;
@@ -295,7 +295,7 @@ function mankai_portal_ajax_invoice_editor_preview() {
 	}
 	$invoice_id = isset( $_POST['cp_general_invoice_id'] ) ? absint( wp_unslash( $_POST['cp_general_invoice_id'] ) ) : 0;
 	// The fields go in slashed: mankai_portal_invoice_sheet_model_from_input() unslashes and sanitizes each one, as the save does.
-	mankai_portal_invoice_editor_send( mankai_portal_invoice_editor_preview( $_POST, $invoice_id ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- sanitized field by field downstream.
+	mankai_portal_invoice_editor_send( mankai_portal_invoice_editor_preview( wp_slash( mankai_request_post_all() ), $invoice_id ) );
 }
 
 /**

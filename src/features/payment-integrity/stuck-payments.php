@@ -255,7 +255,7 @@ function mankai_pi_stuck_paid_notice( array $row, array $state ) {
 			: sprintf( __( 'Still held: %1$s %2$s', 'mankai-crm' ), number_format( (float) $held, 2 ), $curr );
 	}
 	/* translators: %s: date and time. */
-	$lines[] = sprintf( __( 'Checkout started: %s', 'mankai-crm' ), wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), (int) ( $row['_created'] ?? time() ) ) );
+	$lines[] = sprintf( __( 'Checkout started: %s', 'mankai-crm' ), mankai_portal_client_date( 'long', (int) ( $row['_created'] ?? time() ) ) . ' ' . mankai_portal_client_date( 'time', (int) ( $row['_created'] ?? time() ) ) );
 	/* translators: 1: Stripe or PayPal, 2: payment reference. */
 	$lines[] = sprintf( __( '%1$s reference: %2$s', 'mankai-crm' ), $where, $ref );
 	$lines[] = '';

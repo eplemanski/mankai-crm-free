@@ -1,7 +1,7 @@
 (function($) {
-  let idx = window.cpSessionPackages.rowCount;
-  const mkCrmStOptions = window.cpSessionPackages.options;
-  const MK_ST_PKG_MAX = window.cpSessionPackages.max;
+  let idx = window.mankaiSessionPackages.rowCount;
+  const mkCrmStOptions = window.mankaiSessionPackages.options;
+  const MK_ST_PKG_MAX = window.mankaiSessionPackages.max;
   function mkStPkgCount() {
     return $("#mk-packages-wrap .mk-package-row").length;
   }
@@ -30,9 +30,9 @@
     if (mkIsRailPackages()) {
       const hlId = "mk-st-pkg-hl-" + rowIdx;
       const closeIcon = '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.53 2.47 8 6.94l4.47-4.47 1.06 1.06L9.06 8l4.47 4.47-1.06 1.06L8 9.06l-4.47 4.47-1.06-1.06L6.94 8 2.47 3.53z"/></svg>';
-      return '<div class="mk-package-row mk-package-row--crm mk-st-package-row mk-session-rail-pkg"><div class="mk-session-rail-pkg__field"><select name="' + pre + '[session_type_key]" id="' + rowId + '" class="cp-doc-editor-rail__control mk-st-package__select" title="' + window.cpSessionPackages.i18n.sessionType + '"><option value="">' + window.cpSessionPackages.i18n.selectSessionType + "</option>" + opts + '</select><button type="button" class="mk-remove-package mk-st-package__remove mk-session-rail-pkg__remove mk-session-rail-icon-btn" aria-label="' + window.cpSessionPackages.i18n.removePackage + '" title="' + window.cpSessionPackages.i18n.remove + '">' + closeIcon + '</button></div><div class="mk-session-rail-pkg__highlight"><input type="hidden" name="' + pre + '[highlight]" value="0" /><div class="mk-session-switch-row mk-session-switch-row--compact"><label class="mk-session-switch-row__title" for="' + hlId + '">' + window.cpSessionPackages.i18n.highlight + '</label><label class="mk-session-switch"><input type="checkbox" class="mk-session-switch__input" name="' + pre + '[highlight]" value="1" id="' + hlId + '" role="switch" /><span class="mk-session-switch__track" aria-hidden="true"></span></label></div></div></div>';
+      return '<div class="mk-package-row mk-package-row--crm mk-st-package-row mk-session-rail-pkg"><div class="mk-session-rail-pkg__field"><select name="' + pre + '[session_type_key]" id="' + rowId + '" class="cp-doc-editor-rail__control mk-st-package__select" title="' + window.mankaiSessionPackages.i18n.sessionType + '"><option value="">' + window.mankaiSessionPackages.i18n.selectSessionType + "</option>" + opts + '</select><button type="button" class="mk-remove-package mk-st-package__remove mk-session-rail-pkg__remove mk-session-rail-icon-btn" aria-label="' + window.mankaiSessionPackages.i18n.removePackage + '" title="' + window.mankaiSessionPackages.i18n.remove + '">' + closeIcon + '</button></div><div class="mk-session-rail-pkg__highlight"><input type="hidden" name="' + pre + '[highlight]" value="0" /><div class="mk-session-switch-row mk-session-switch-row--compact"><label class="mk-session-switch-row__title" for="' + hlId + '">' + window.mankaiSessionPackages.i18n.highlight + '</label><label class="mk-session-switch"><input type="checkbox" class="mk-session-switch__input" name="' + pre + '[highlight]" value="1" id="' + hlId + '" role="switch" /><span class="mk-session-switch__track" aria-hidden="true"></span></label></div></div></div>';
     }
-    return '<div class="mk-package-row mk-package-row--crm mk-st-package-row"><div class="mk-st-package__head"><label class="mk-st-package__label" for="' + rowId + '">' + window.cpSessionPackages.i18n.crmSessionType + '</label><div class="mk-st-package__actions"><label class="mk-st-package__toggle"><span class="mk-st-package__toggle-text">' + window.cpSessionPackages.i18n.highlight + '</span><input type="hidden" name="' + pre + '[highlight]" value="0" /><input type="checkbox" name="' + pre + '[highlight]" value="1" class="mk-st-package__toggle-input" role="switch" /><span class="mk-st-package__toggle-track" aria-hidden="true"><span class="mk-st-package__toggle-thumb"></span></span></label><button type="button" class="mk-remove-package mk-st-package__remove" aria-label="' + window.cpSessionPackages.i18n.removePackage + '" title="' + window.cpSessionPackages.i18n.remove + '"><span class="dashicons dashicons-trash" aria-hidden="true"></span></button></div></div><div class="mk-st-package__select-wrap"><select name="' + pre + '[session_type_key]" id="' + rowId + '" class="mk-st-package__select widefat"><option value="">' + window.cpSessionPackages.i18n.selectPlaceholder + "</option>" + opts + "</select></div></div>";
+    return '<div class="mk-package-row mk-package-row--crm mk-st-package-row"><div class="mk-st-package__head"><label class="mk-st-package__label" for="' + rowId + '">' + window.mankaiSessionPackages.i18n.crmSessionType + '</label><div class="mk-st-package__actions"><label class="mk-st-package__toggle"><span class="mk-st-package__toggle-text">' + window.mankaiSessionPackages.i18n.highlight + '</span><input type="hidden" name="' + pre + '[highlight]" value="0" /><input type="checkbox" name="' + pre + '[highlight]" value="1" class="mk-st-package__toggle-input" role="switch" /><span class="mk-st-package__toggle-track" aria-hidden="true"><span class="mk-st-package__toggle-thumb"></span></span></label><button type="button" class="mk-remove-package mk-st-package__remove" aria-label="' + window.mankaiSessionPackages.i18n.removePackage + '" title="' + window.mankaiSessionPackages.i18n.remove + '"><span class="dashicons dashicons-trash" aria-hidden="true"></span></button></div></div><div class="mk-st-package__select-wrap"><select name="' + pre + '[session_type_key]" id="' + rowId + '" class="mk-st-package__select widefat"><option value="">' + window.mankaiSessionPackages.i18n.selectPlaceholder + "</option>" + opts + "</select></div></div>";
   }
   function mkAddPackageRow() {
     if (!mkCrmStOptions.length) {
@@ -58,7 +58,7 @@
   mkSyncAddPackageBtn();
   let galleryFrame;
   function mkGalleryThumbHtml(id, thumb) {
-    return '<div class="mk-gallery-thumb" data-id="' + id + '" draggable="true"><img src="' + thumb + '" alt="" loading="lazy" decoding="async" draggable="false" /><button type="button" class="mk-gallery-remove mk-session-rail-icon-btn" draggable="false" title="' + window.cpSessionPackages.i18n.remove + '" aria-label="' + window.cpSessionPackages.i18n.removeImage + '"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.53 2.47 8 6.94l4.47-4.47 1.06 1.06L9.06 8l4.47 4.47-1.06 1.06L8 9.06l-4.47 4.47-1.06-1.06L6.94 8 2.47 3.53z"/></svg></button></div>';
+    return '<div class="mk-gallery-thumb" data-id="' + id + '" draggable="true"><img src="' + thumb + '" alt="" loading="lazy" decoding="async" draggable="false" /><button type="button" class="mk-gallery-remove mk-session-rail-icon-btn" draggable="false" title="' + window.mankaiSessionPackages.i18n.remove + '" aria-label="' + window.mankaiSessionPackages.i18n.removeImage + '"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.53 2.47 8 6.94l4.47-4.47 1.06 1.06L9.06 8l4.47 4.47-1.06 1.06L8 9.06l-4.47 4.47-1.06-1.06L6.94 8 2.47 3.53z"/></svg></button></div>';
   }
   function mkBindGallerySort() {
     const $box = $("#mk-gallery-preview");
@@ -133,8 +133,8 @@
       return;
     }
     galleryFrame = wp.media({
-      title: window.cpSessionPackages.i18n.pickTitle,
-      button: { text: window.cpSessionPackages.i18n.pickButton },
+      title: window.mankaiSessionPackages.i18n.pickTitle,
+      button: { text: window.mankaiSessionPackages.i18n.pickButton },
       library: { type: "image" },
       multiple: true
     });

@@ -99,10 +99,10 @@ function mankai_portal_gallery_bill_later_sentence( $gallery_id ) {
 	if ( ! $owed ) {
 		return '';
 	}
-	$words  = mankai_portal_gallery_bill_later_words();
 	$money  = function_exists( 'mankai_portal_format_money' ) ? wp_strip_all_tags( (string) mankai_portal_format_money( $owed['amount'], $owed['currency'] ) ) : number_format( $owed['amount'], 2 );
 	$studio = function_exists( 'mankai_portal_get_studio_name' ) ? mankai_portal_get_studio_name() : get_bloginfo( 'name' );
-	return sprintf( $words[ 1 === $owed['count'] ? 'extraCostOne' : 'extraCost' ], $owed['count'], $money, $studio );
+	/* translators: 1: number of extra photos, 2: their price, 3: the studio's name */
+	return sprintf( _n( 'No payment taken. %3$s will be in touch about your %1$d extra photo (%2$s).', 'No payment taken. %3$s will be in touch about your %1$d extra photos (%2$s).', $owed['count'], 'mankai-crm' ), $owed['count'], $money, $studio );
 }
 
 /**

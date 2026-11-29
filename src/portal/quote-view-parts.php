@@ -21,7 +21,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function mankai_quote_portal_stored_date( $value ) {
 	$value = trim( (string) $value );
-	return '' !== $value ? (string) mysql2date( (string) get_option( 'date_format', 'F j, Y' ), $value ) : '';
+	$when = '' !== $value ? date_create( $value, wp_timezone() ) : false;
+	return $when ? mankai_portal_client_date( 'long', $when->getTimestamp() ) : '';
 }
 
 /**

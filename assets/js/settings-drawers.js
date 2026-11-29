@@ -1,8 +1,8 @@
 (function() {
-  if (window.cpsDrawersBooted) {
+  if (window.mankaiSettingsDrawersBooted) {
     return;
   }
-  window.cpsDrawersBooted = true;
+  window.mankaiSettingsDrawersBooted = true;
   let open = null;
   let opener = null;
   function backdrop() {
@@ -100,6 +100,6 @@
       document.body.classList.remove("cps-drawer-open");
     };
   }
-  (window.cpPageScripts = window.cpPageScripts || {}).settingsDrawers = start;
+  (window.mankaiPageScripts = window.mankaiPageScripts || {}).settingsDrawers = start;
   start();
 })();

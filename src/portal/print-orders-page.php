@@ -192,15 +192,15 @@ function mankai_portal_prints_date_face( $date_ts, $today_start ) {
 	} else {
 		$face = array(
 			'tone'  => '',
-			'month' => function_exists( 'date_i18n' ) ? date_i18n( 'M', $date_ts ) : gmdate( 'M', $date_ts ),
-			'day'   => function_exists( 'date_i18n' ) ? date_i18n( 'j', $date_ts ) : gmdate( 'j', $date_ts ),
+			'month' => mankai_portal_client_date_wall( 'month_abbr', $date_ts ),
+			'day'   => mankai_portal_client_date_wall( 'day_number', $date_ts ),
 			'iso'   => function_exists( 'wp_date' ) ? wp_date( 'Y-m-d', $date_ts ) : gmdate( 'Y-m-d', $date_ts ),
 		);
 	}
 
 	$day_len = defined( 'DAY_IN_SECONDS' ) ? (int) DAY_IN_SECONDS : 86400;
 	$diff    = (int) floor( ( $date_ts - $today_start ) / $day_len );
-	$month   = function_exists( 'date_i18n' ) ? date_i18n( 'M', $date_ts ) : gmdate( 'M', $date_ts );
+	$month   = mankai_portal_client_date_wall( 'month_abbr', $date_ts );
 	$same_mo = ( function_exists( 'date_i18n' ) ? date_i18n( 'Y-n', $date_ts ) : gmdate( 'Y-n', $date_ts ) )
 		=== ( function_exists( 'date_i18n' ) ? date_i18n( 'Y-n', $today_start ) : gmdate( 'Y-n', $today_start ) );
 
@@ -395,10 +395,10 @@ function mankai_portal_prints_order_data( $payment_id, $today_start ) {
 	$total       = mankai_portal_prints_display_total( $payment_id, $items_in );
 	$money       = mankai_portal_prints_money( $total, $currency );
 	$placed      = $date_ts
-		? ( function_exists( 'date_i18n' ) ? date_i18n( 'M j', $date_ts ) : gmdate( 'M j', $date_ts ) )
+		? mankai_portal_client_date_wall( 'short', $date_ts )
 		: '';
 	$placed_full = $date_ts
-		? ( function_exists( 'date_i18n' ) ? date_i18n( 'F j, Y', $date_ts ) : gmdate( 'F j, Y', $date_ts ) )
+		? mankai_portal_client_date_wall( 'long', $date_ts )
 		: '';
 	$meta        = $placed
 		? sprintf(
@@ -439,7 +439,7 @@ function mankai_portal_prints_order_data( $payment_id, $today_start ) {
 		'day'         => (string) ( $face['day'] ?? '' ),
 		'tone'        => (string) ( $face['tone'] ?? '' ),
 		'iso'         => (string) ( $face['iso'] ?? '' ),
-		'month_chip'  => $date_ts ? ( function_exists( 'date_i18n' ) ? date_i18n( 'M', $date_ts ) : gmdate( 'M', $date_ts ) ) : '',
+		'month_chip'  => $date_ts ? mankai_portal_client_date_wall( 'month_abbr', $date_ts ) : '',
 		'image'       => $thumb,
 		'meta'        => $meta,
 		'placed_full' => $placed_full,
@@ -712,7 +712,7 @@ function mankai_portal_prints_page_script( $orders ) {
 		'mankai-portal-print-orders-page',
 		'assets/js/portal-print-orders.js',
 		array(
-			'cpPrintOrders' => array(
+			'mankaiPrintOrders' => array(
 				'orders' => is_array( $orders ) ? $orders : array(),
 				'i18n'   => array(
 					'total'      => __( 'Total', 'mankai-crm' ),
@@ -855,7 +855,7 @@ function mankai_portal_render_print_orders_page( $user_id ) {
 	$html .= '<div class="cp-prints-sheet-handle" aria-hidden="true"></div>';
 	$html .= '<div class="cp-prints-sheet-head">';
 	$html .= '<div>';
-	$html .= '<h2 id="cp-prints-sheet-title">' . esc_html__( 'Order', 'mankai-crm' ) . '</h2>';
+	$html .= '<h2 id="cp-prints-sheet-title">' . esc_html_x( 'Order', 'print order', 'mankai-crm' ) . '</h2>';
 	$html .= '<p data-cp-prints-meta></p>';
 	$html .= '</div>';
 	$html .= '<button class="cp-prints-sheet-x" type="button" data-cp-prints-close aria-label="' . esc_attr__( 'Close', 'mankai-crm' ) . '">';

@@ -2,8 +2,9 @@
 /**
  * Guided chat public REST routes under `mankai-crm/v1/public/guided/`.
  *
- * Open to visitors, so each route verifies itself (session.php): the chat must be on, the request must carry the
- * token `bootstrap` handed out, a write must come from this site, and every route has a rate limit. Answers carry
+ * Open to visitors. Bootstrap, which hands out the signed visitor token, is the only open route; every other route's
+ * permission callback needs the chat to be on and that token (mankai_gchat_rest_visitor_permission()), and each
+ * callback then checks the rest itself (session.php): a write must come from this site, and every route has a rate limit. Answers carry
  * the studio's own data and nothing about anyone else: a day is open or it is not, with no word of who booked it.
  *
  * @package Mankai_CRM
@@ -21,8 +22,17 @@ require_once __DIR__ . '/rest-live.php';
  * @return void
  */
 function mankai_gchat_rest_register() {
+	register_rest_route(
+		'mankai-crm/v1',
+		'/public/guided/bootstrap',
+		array(
+			'methods'             => 'GET',
+			'callback'            => 'mankai_gchat_rest_bootstrap',
+			// Public route: a visitor has nothing yet, so this is where the signed visitor token is handed out. The callback checks that the chat is on and rate limits each address (mankai_gchat_rate_ok()), and it reads only the studio's own greeting and topics.
+			'permission_callback' => '__return_true',
+		)
+	);
 	$routes = array(
-		'bootstrap'   => array( 'GET', 'mankai_gchat_rest_bootstrap' ),
 		'topic'       => array( 'GET', 'mankai_gchat_rest_topic' ),
 		'dates'       => array( 'GET', 'mankai_gchat_rest_dates' ),
 		'day'         => array( 'GET', 'mankai_gchat_rest_day' ),
@@ -39,14 +49,32 @@ function mankai_gchat_rest_register() {
 			array(
 				'methods'             => $route[0],
 				'callback'            => $route[1],
-				// Public route: every callback verifies the caller itself with mankai_gchat_gate() (session.php): the chat is on, the signed visitor token is good, the visitor is inside the rate limit, and a write comes from this site. Bootstrap, which hands the token out, checks that the chat is on and rate limits the address.
-				'permission_callback' => '__return_true',
+				// Needs the chat to be on and the signed visitor token bootstrap handed out (mankai_gchat_rest_visitor_permission()); the callback then checks the topic, the rate limit and, on a write, that it comes from this site (mankai_gchat_gate()).
+				'permission_callback' => 'mankai_gchat_rest_visitor_permission',
 			)
 		);
 	}
 	mankai_gchat_rest_live_register();
 }
 add_action( 'rest_api_init', 'mankai_gchat_rest_register' );
+
+/**
+ * Permission callback for the guided chat's visitor routes: the chat must be on and the request must carry a valid
+ * signed visitor token (the one bootstrap hands out, sent in the X-Mankai-Gchat-Token header). The refusals carry the
+ * same codes the callbacks' own gate uses ('closed', 'token'), so the chat page reads them as before.
+ *
+ * @param WP_REST_Request $request Request.
+ * @return true|WP_Error
+ */
+function mankai_gchat_rest_visitor_permission( $request ) {
+	if ( ! mankai_gchat_is_live() ) {
+		return new WP_Error( 'closed', __( 'The chat is not available.', 'mankai-crm' ), array( 'status' => 403 ) );
+	}
+	if ( '' === mankai_gchat_token_sid( mankai_gchat_request_token( $request ) ) ) {
+		return new WP_Error( 'token', __( 'Please close the chat and open it again.', 'mankai-crm' ), array( 'status' => 403 ) );
+	}
+	return true;
+}
 
 /**
  * Whether the visitor has a conversation to carry on (the chat bubble's own cookie points at a live one).

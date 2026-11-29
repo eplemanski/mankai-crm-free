@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param bool   $primary True for the filled button (the one thing this state asks for).
  * @return string Markup, escaped where it is built.
  */
-function mankai_portal_pro_push_device_desktop_button( $action, $label, $primary = false ) {
+function mankai_phone_push_device_desktop_button( $action, $label, $primary = false ) {
 	$class = $primary ? 'crm-btn crm-btn--primary' : 'crm-btn';
 	return '<button type="button" class="' . esc_attr( $class ) . '" data-cp-push-action="' . esc_attr( $action ) . '"><span class="cpm-push__label">' . esc_html( $label ) . '</span></button>';
 }
@@ -39,7 +39,7 @@ function mankai_portal_pro_push_device_desktop_button( $action, $label, $primary
  * @param bool   $on    Whether it is on.
  * @return string Markup, escaped where it is built.
  */
-function mankai_portal_pro_push_device_desktop_check_html( $key, $title, $hint, $on ) {
+function mankai_phone_push_device_desktop_check_html( $key, $title, $hint, $on ) {
 	$id = 'cp-push-pref-' . str_replace( '_', '-', (string) $key );
 	return '<div class="cpm-push__row">'
 		. '<label class="cpm-push__row-text" for="' . esc_attr( $id ) . '"><span class="cpm-push__row-title">' . esc_html( $title ) . '</span><span class="cpm-push__row-hint">' . esc_html( $hint ) . '</span></label>'
@@ -53,7 +53,7 @@ function mankai_portal_pro_push_device_desktop_check_html( $key, $title, $hint, 
  *
  * @return array<string,array<string,mixed>>
  */
-function mankai_portal_pro_push_device_desktop_states_stuck() {
+function mankai_phone_push_device_desktop_states_stuck() {
 	return array(
 		'denied'      => array(
 			'tone'  => 'blocked',
@@ -82,7 +82,7 @@ function mankai_portal_pro_push_device_desktop_states_stuck() {
  *
  * @return void
  */
-function mankai_portal_pro_push_device_desktop_enqueue_styles() {
+function mankai_phone_push_device_desktop_enqueue_styles() {
 	if ( ! function_exists( 'mankai_admin_portal_is_staff_screen' ) || ! mankai_admin_portal_is_staff_screen() ) {
 		return;
 	}
@@ -94,4 +94,4 @@ function mankai_portal_pro_push_device_desktop_enqueue_styles() {
 	wp_enqueue_style( 'mankai-phone-push-desktop', trailingslashit( (string) MANKAI_PORTAL_URL ) . 'src/phone-app/push/push-desktop.css', array(), $ver );
 }
 
-add_action( 'admin_enqueue_scripts', 'mankai_portal_pro_push_device_desktop_enqueue_styles', 30 );
+add_action( 'admin_enqueue_scripts', 'mankai_phone_push_device_desktop_enqueue_styles', 30 );

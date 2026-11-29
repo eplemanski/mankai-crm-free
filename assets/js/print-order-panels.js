@@ -1,8 +1,8 @@
 (function() {
-  if (window.cpPrintOrderPanelsBound) {
+  if (window.mankaiPrintOrderPanelsBound) {
     return;
   }
-  window.cpPrintOrderPanelsBound = true;
+  window.mankaiPrintOrderPanelsBound = true;
   function toast(variant, title, message) {
     if (window.mankaiPortalToast) {
       window.mankaiPortalToast.show({ variant, title, message });
@@ -14,7 +14,7 @@
       return;
     }
     e.preventDefault();
-    const data = window.cpPrintOrderPanels;
+    const data = window.mankaiPrintOrderPanels;
     const btn = form.querySelector("button[type=submit]");
     if (btn) {
       btn.disabled = true;

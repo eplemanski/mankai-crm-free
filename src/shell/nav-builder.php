@@ -1,24 +1,12 @@
 <?php
 /**
- * MkPortal primary sidebar: flat top-level items (max depth: item → child).
+ * MkPortal top bar: flat top-level items (max depth: item → child).
  *
- * Structure follows the navigation design system (docs/DESIGN-SYSTEM-NAVIGATION.md):
- * the sidebar is a registry of workspace groups (mankai_admin_portal_get_shell_workspaces),
- * with mode-native workspaces injected into reserved slots
- * (mankai_admin_portal_get_native_slot_items).
- *
- * Top bar (what renders while the workspace switcher UI flag is on, the
- * default): Overview · Sessions · Clients · Galleries · Money · Marketing ·
- * Studio, assembled by {@see mankai_admin_portal_get_flat_top_nav_group()} from the
- * *_top_nav_item() builders and handed out by
- * {@see mankai_admin_portal_get_shell_workspaces_for_context()}. Two shapes are
- * special here: heading rows ({@see mankai_admin_portal_nav_heading_row()}) and the
- * Studio mega panel ({@see mankai_admin_portal_get_studio_top_nav_item()}), which
- * absorbed the retired Tools and Content dropdowns.
- *
- * Dual-chrome: Phase 1 Finance/Automations/Library path via
- * {@see mankai_admin_portal_get_shell_workspaces()} remains for flag-off /
- * filter-off rollback. Switcher UI defaults ON.
+ * Overview · Sessions · Clients · Galleries · Money · Marketing · Studio, assembled by
+ * {@see mankai_admin_portal_get_flat_top_nav_group()} from the *_top_nav_item() builders and handed out, with the
+ * Settings footer group (nav-footer.php), by {@see mankai_admin_portal_get_shell_workspaces_for_context()}. Two
+ * shapes are special here: heading rows ({@see mankai_admin_portal_nav_heading_row()}) and the Studio mega panel
+ * ({@see mankai_admin_portal_get_studio_top_nav_item()}), which absorbed the retired Tools and Content dropdowns.
  *
  * @package Mankai
  */
@@ -26,6 +14,8 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+require_once __DIR__ . '/nav-footer.php';
 
 /**
  * Shared SVG icon set for sidebar workspace items.
@@ -264,7 +254,7 @@ function mankai_admin_portal_build_nav_child_route_map( array $sections ) {
 }
 
 /**
- * Badge text for a locked Website nav row.
+ * Badge text for a Website nav row that needs a page builder.
  *
  * D15 §1.6, v1 wording — the only verified consumer. **Plain text, never
  * markup.** It travels in the nav item's own `badge` field, which
@@ -274,12 +264,12 @@ function mankai_admin_portal_build_nav_child_route_map( array $sections ) {
  * (the Content dropdown did exactly that).
  *
  * The banner on the screen itself carries the full sentence, so the nav only
- * needs the product name.
+ * needs a short label.
  *
  * @return string
  */
-function mankai_admin_portal_website_builder_locked_badge_text() {
-	return __( 'Elementor Pro', 'mankai-crm' );
+function mankai_admin_portal_website_builder_needs_builder_badge_text() {
+	return __( 'Needs a page builder', 'mankai-crm' );
 }
 
 /**
@@ -425,8 +415,8 @@ function mankai_admin_portal_get_sessions_top_nav_item( $is_photographer = null 
 			'route' => 'website-session-offerings',
 			'icon'  => $icon['sales'],
 		);
-		if ( function_exists( 'mankai_admin_portal_website_builder_section_locked' ) && mankai_admin_portal_website_builder_section_locked( 'mankai_session' ) ) {
-			$offerings['badge'] = mankai_admin_portal_website_builder_locked_badge_text();
+		if ( function_exists( 'mankai_admin_portal_website_builder_section_needs_builder' ) && mankai_admin_portal_website_builder_section_needs_builder( 'mankai_session' ) ) {
+			$offerings['badge'] = mankai_admin_portal_website_builder_needs_builder_badge_text();
 		}
 		$peers[] = 'website-session-offerings';
 
@@ -842,245 +832,22 @@ function mankai_admin_portal_get_flat_top_nav_group( $is_photographer = null ) {
 }
 
 /**
- * Mode-native workspace items for the reserved slots (between Dashboard/Today
- * and Clients). Sessions / Session Types / Galleries follow module
- * dimmers. Appointments never appear here. Shared workspaces must never
- * live here — see docs/DESIGN-SYSTEM-NAVIGATION.md.
+ * Shell workspace groups: ONE persistent flat group ({@see mankai_admin_portal_get_flat_top_nav_group()}) plus the
+ * Settings footer ({@see mankai_admin_portal_get_shell_footer_group()}). The route does not select which list is
+ * visible: every group is always there, with dropdowns for the ones that have children.
  *
- * @param bool $is_photographer Unused for item selection (kept for signature BC).
+ * @param bool   $is_photographer Photographer vs developer.
+ * @param string $active_route    Current route (handed to the filter).
  * @return array<int, array<string, mixed>>
  */
-function mankai_admin_portal_get_native_slot_items( $is_photographer ) {
-	unset( $is_photographer );
-	$map  = mankai_admin_portal_get_route_map();
-	$has  = static function ( $slug ) use ( $map ) {
-		return isset( $map[ $slug ] );
-	};
-	$icon = mankai_admin_portal_get_nav_icon_set();
-
-	$mod_sessions  = function_exists( 'mankai_portal_module_enabled' ) && mankai_portal_module_enabled( 'sessions' );
-	$mod_galleries = function_exists( 'mankai_portal_module_enabled' ) && mankai_portal_module_enabled( 'galleries' );
-
-	$items = array();
-
-	if ( $mod_sessions ) {
-		$items[] = array(
-			'label' => __( 'Sessions', 'mankai-crm' ),
-			'route' => 'sessions',
-			'icon'  => $icon['sessions'],
-		);
-	}
-
-	if ( $mod_galleries && $has( 'galleries' ) ) {
-		$galleries_peer = array();
-		foreach ( array( 'print-orders', 'print-products' ) as $print_route ) {
-			if ( $has( $print_route ) ) {
-				$galleries_peer[] = $print_route;
-			}
-		}
-		$galleries_item = array(
-			'label' => __( 'Galleries', 'mankai-crm' ),
-			'route' => 'galleries',
-			'icon'  => $icon['gallery'],
-		);
-		if ( ! empty( $galleries_peer ) ) {
-			$galleries_item['peer_routes'] = $galleries_peer;
-		}
-		$items[] = $galleries_item;
-	}
-
-	if ( $mod_sessions && $has( 'session-types' ) ) {
-		$items[] = array(
-			'label' => __( 'Session Types', 'mankai-crm' ),
-			'route' => 'session-types',
-			'icon'  => isset( $icon['session_type'] ) ? $icon['session_type'] : $icon['sessions'],
-		);
-	}
-
-	return $items;
-}
-
-/**
- * Workspace registry: ordered groups of sidebar workspaces for the active
- * shell. This is the single source of truth the sidebar and mobile dock
- * derive from (see docs/DESIGN-SYSTEM-NAVIGATION.md).
- *
- * Phase 1 (navigation redesign): grouped flat sidebar. No `children` arrays —
- * former sub-pages are peer routes (parent highlighting) reachable from their
- * workspace, the command palette, or Settings. The `footer` group is pinned
- * to the sidebar bottom by the renderer.
- *
- * RETAINED as flag-OFF SoT (Prompt 19 dual-chrome). Finance / Automations /
- * Library parents remain for flag-off / dual-chrome rollback.
- *
- * Group shape: array( 'key' => string, 'label' => string, 'items' => array ).
- *
- * @param bool $is_photographer Photographer vs developer workflow.
- * @return array<int, array<string, mixed>>
- */
-function mankai_admin_portal_get_shell_workspaces( $is_photographer ) {
-	$map  = mankai_admin_portal_get_route_map();
-	$has  = static function ( $slug ) use ( $map ) {
-		return isset( $map[ $slug ] );
-	};
-	$icon = mankai_admin_portal_get_nav_icon_set();
-
-	// ── Daily work: Dashboard, native slots, Clients, Inbox, Calendar ──
-	$daily = array();
-
-	$daily[] = array(
-		'label' => __( 'Dashboard', 'mankai-crm' ),
-		'route' => '',
-		'icon'  => $icon['home'],
+function mankai_admin_portal_get_shell_workspaces_for_context( $is_photographer, $active_route = '' ) {
+	$groups = array(
+		mankai_admin_portal_get_flat_top_nav_group( $is_photographer ),
+		mankai_admin_portal_get_shell_footer_group(),
 	);
-
-	foreach ( mankai_admin_portal_get_native_slot_items( $is_photographer ) as $native ) {
-		$daily[] = $native;
-	}
-
-	$daily[] = array(
-		'label'       => __( 'Clients', 'mankai-crm' ),
-		'route'       => 'users',
-		'icon'        => $icon['clients'],
-		'peer_routes' => array( 'leads' ),
-	);
-
-	$daily[] = mankai_admin_portal_get_conversations_nav_item( $icon );
-
-	$daily[] = array(
-		'label' => __( 'Calendar', 'mankai-crm' ),
-		'route' => 'calendar',
-		'icon'  => $icon['calendar'],
-	);
-
-	// ── Business: Finance (absorbs Sales), Website (absorbs Content), Automations ──
-	$business = array();
-
-	$finance_peers = array( 'invoices', 'payment-records', 'billing-status', 'expenses', 'coupons', 'gift-cards' );
-	if ( ! $is_photographer ) {
-		// Photography claims print routes for Galleries; the project shell
-		// keeps any print commerce with the money workspace.
-		foreach ( array( 'print-orders', 'print-products' ) as $print_route ) {
-			if ( $has( $print_route ) ) {
-				$finance_peers[] = $print_route;
-			}
-		}
-	}
-	$business[] = array(
-		'label'       => __( 'Finance', 'mankai-crm' ),
-		'route'       => 'quotes',
-		'icon'        => $icon['finance'],
-		'peer_routes' => $finance_peers,
-	);
-
-	$website_peers = array();
-	foreach ( array( 'website', 'theme-wp-admin', 'website-testimonials', 'website-testimonial-incentives', 'website-blog', 'website-blog-categories', 'website-blog-archives', 'website-public-galleries', 'website-public-galleries-categories', 'website-public-galleries-archives', 'website-session-offerings', 'website-session-offerings-categories', 'website-session-offerings-archives' ) as $web_route ) {
-		if ( $has( $web_route ) ) {
-			$website_peers[] = $web_route;
-		}
-	}
-	$website_route = $has( 'website' ) ? 'website' : '';
-	if ( '' === $website_route ) {
-		// Website hub route absent (theme not active): land on the first
-		// available website content hub so the workspace stays reachable.
-		foreach ( array( 'website-testimonials', 'website-blog', 'website-public-galleries', 'website-session-offerings' ) as $content_route ) {
-			if ( $has( $content_route ) ) {
-				$website_route = $content_route;
-				break;
-			}
-		}
-	}
-	if ( '' !== $website_route ) {
-		$business[] = array(
-			'label'       => __( 'Website', 'mankai-crm' ),
-			'route'       => $website_route,
-			'icon'        => $icon['website'],
-			'peer_routes' => $website_peers,
-		);
-	}
-
-	$business[] = array(
-		'label'       => __( 'Automations', 'mankai-crm' ),
-		'route'       => 'workflows',
-		'icon'        => $icon['automation'],
-		'peer_routes' => array( 'forms', 'email-customizer', 'doc-templates' ),
-	);
-
-	// ── Footer (pinned): Settings ──
-	// One Settings entry. The website hub is a group inside the shared
-	// Settings rail now (see mankai_admin_portal_get_combined_settings_panel_tree),
-	// so a second footer row for it would be a duplicate destination.
-	// UX-001: work-type editors (session/appointment types) now highlight
-	// their owning workspace to match the masthead tab strip; they remain
-	// linked from Settings → Work.
-	$settings_peers = array( 'system-health' );
-	// Appointment Types is hidden (Prompt 15 redirects). Session Types is a
-	// Studio / native-slot direct when the sessions module is on.
-	$footer   = array();
-	$footer[] = array(
-		'label'       => __( 'Settings', 'mankai-crm' ),
-		'route'       => 'settings',
-		'icon'        => $icon['settings'],
-		'peer_routes' => $settings_peers,
-		'side_panel'  => 'studio',
-	);
-
-	$groups   = array(
-		array(
-			'key'   => 'daily',
-			'label' => __( 'Daily work', 'mankai-crm' ),
-			'items' => $daily,
-		),
-		array(
-			'key'   => 'business',
-			'label' => __( 'Business', 'mankai-crm' ),
-			'items' => $business,
-		),
-	);
-	$groups[] = array(
-		'key'   => 'footer',
-		'label' => '',
-		'items' => $footer,
-	);
-
-	return $groups;
-}
-
-/**
- * Shell workspace groups for the current chrome context (flag-aware).
- *
- * Flag off / null route → legacy {@see mankai_admin_portal_get_shell_workspaces()}.
- * Flag on → ONE persistent flat group ({@see mankai_admin_portal_get_flat_top_nav_group()})
- * plus the Settings footer. The route no longer selects which list is visible:
- * every group is always there, with dropdowns for the ones that have children.
- *
- * @param bool        $is_photographer Photographer vs developer.
- * @param string|null $active_route    Current route; null = always legacy (dock/mobile helpers).
- * @return array<int, array<string, mixed>>
- */
-function mankai_admin_portal_get_shell_workspaces_for_context( $is_photographer, $active_route = null ) {
-	if ( null === $active_route
-		|| ! function_exists( 'mankai_admin_portal_is_workspace_switcher_ui_enabled' )
-		|| ! mankai_admin_portal_is_workspace_switcher_ui_enabled() ) {
-		return mankai_admin_portal_get_shell_workspaces( $is_photographer );
-	}
-
-	$primary = mankai_admin_portal_get_flat_top_nav_group( $is_photographer );
-	if ( empty( $primary['items'] ) ) {
-		return mankai_admin_portal_get_shell_workspaces( $is_photographer );
-	}
-
-	$groups = array( $primary );
-	$legacy = mankai_admin_portal_get_shell_workspaces( $is_photographer );
-	foreach ( $legacy as $group ) {
-		if ( isset( $group['key'] ) && 'footer' === $group['key'] ) {
-			$groups[] = $group;
-			break;
-		}
-	}
 
 	/**
-	 * Filter shell groups when the flat top bar is active.
+	 * Filter the shell groups of the top bar.
 	 *
 	 * @param array<int, array<string, mixed>> $groups Groups.
 	 * @param bool                             $is_photographer Mode.

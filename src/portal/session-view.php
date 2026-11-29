@@ -408,12 +408,7 @@ function mankai_portal_format_session_time_range( $raw_time, $duration_min = 0, 
 	$mi = (int) $m[2];
 
 	$fmt_ampm = function ( $hour, $min ) {
-		$ampm = $hour >= 12 ? 'PM' : 'AM';
-		$h12  = $hour % 12;
-		if ( 0 === $h12 ) {
-			$h12 = 12;
-		}
-		return $h12 . ':' . str_pad( (string) $min, 2, '0', STR_PAD_LEFT ) . ' ' . $ampm;
+		return mankai_portal_client_date_wall( 'time_fixed', gmmktime( (int) $hour, (int) $min, 0, 1, 1, 2000 ) );
 	};
 
 	$start_str    = $fmt_ampm( $h, $mi );
@@ -614,7 +609,7 @@ function mankai_portal_handle_session_ics_download() {
 	header( 'Content-Type: text/calendar; charset=utf-8' );
 	header( 'Content-Disposition: attachment; filename="session-' . $session_id . '.ics"' );
 	header( 'Cache-Control: no-store' );
-	echo $body; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	echo $body; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- an .ics calendar file sent as text/calendar, not HTML: each text field is escaped for iCalendar where the file is built.
 	exit;
 }
 

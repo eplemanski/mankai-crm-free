@@ -32,7 +32,7 @@ function mankai_portal_admin_session_payment_page_redirect() {
 	}
 	$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a link; it only redirects.
 	$id   = isset( $_GET['cp_session_payment'] ) ? absint( wp_unslash( $_GET['cp_session_payment'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a link; it only redirects.
-	if ( $id < 1 || ! in_array( $page, array( 'mankai', 'cp-ledger-portal', 'cp-ledger-portal-sessions' ), true ) || MANKAI_PORTAL_SESSION_CPT !== get_post_type( $id ) ) {
+	if ( $id < 1 || ! in_array( $page, array( 'mankai', 'mankai-crm-menu', 'mankai-crm-menu-sessions' ), true ) || MANKAI_PORTAL_SESSION_CPT !== get_post_type( $id ) ) {
 		return;
 	}
 	if ( function_exists( 'mankai_admin_portal_is_mobile_surface' ) && mankai_admin_portal_is_mobile_surface() ) {

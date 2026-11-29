@@ -9,7 +9,7 @@
  *   links `data-mankai-app-sheet`; `mankaiApp.screens[route].css` is the route bundle followed by their addresses as
  *   WordPress prints them, so the router loads them before an in-place visit and takes them away after.
  *
- * Nothing here names a module or asks about a licence.
+ * Nothing here names a module.
  *
  * @package Mankai_CRM
  */
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * A screen's chunk from a folder's own build: `<dir>/app/dist/manifest.json` names it. The module's manifest and the
  * free one carry the id of the build that made them (assets/build/bundle-app.mjs); when the two differ, or either has
- * none, the paid chunk would import shared chunks of another build, so the screen is not offered and the route stays
+ * none, the add-on chunk would import shared chunks of another build, so the screen is not offered and the route stays
  * on its PHP page.
  *
  * @param string $dir   The folder on disk (with or without a trailing slash).

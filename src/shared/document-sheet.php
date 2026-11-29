@@ -70,8 +70,15 @@ function mankai_portal_doc_sheet_document( $title, $context, $footer, $card, $cs
 	}
 	$lang = function_exists( 'get_bloginfo' ) ? (string) get_bloginfo( 'language' ) : '';
 
+	$sheet_css = mankai_portal_doc_sheet_css( $css );
+	if ( 'pdf' === $context ) {
+		// A language Helvetica and DejaVu can't draw (Chinese, Japanese, Korean) gets its own font first.
+		require_once __DIR__ . '/pdf-fonts.php';
+		$sheet_css = mankai_pdf_css_with_font( $sheet_css );
+	}
+
 	// rules-allow: inline-style dompdf needs the sheet's CSS inside the document; the CSS itself lives in assets/css/document-sheet.css
-	$style = '<style>' . mankai_portal_doc_sheet_css( $css ) . '</style>';
+	$style = '<style>' . $sheet_css . '</style>';
 
 	return '<!DOCTYPE html>' . "\n"
 		. '<html lang="' . esc_attr( '' !== $lang ? $lang : 'en' ) . '"><head><meta charset="UTF-8">'
@@ -180,6 +187,11 @@ function mankai_portal_doc_sheet_accent_ink( $hex ) {
  * @return string
  */
 function mankai_portal_doc_sheet_classes( $classes, $text ) {
+	// Set in one CJK font throughout, there is no mixed line to put back on its baseline.
+	require_once __DIR__ . '/pdf-fonts.php';
+	if ( mankai_pdf_cjk_in_use() ) {
+		return $classes;
+	}
 	return mankai_portal_doc_sheet_needs_fallback_font( $text ) ? $classes . ' cp-doc-sheet__fallback-font' : $classes;
 }
 
@@ -365,7 +377,7 @@ function mankai_portal_doc_sheet_items_html( $rows, $empty_text, $heading = '', 
 	return '<table class="cp-doc-sheet__grid cp-doc-sheet__table cp-doc-sheet__items' . esc_attr( '' !== $extra ? ' ' . $extra : '' ) . '"><thead><tr>'
 		. '<th class="cp-doc-sheet__th cp-doc-sheet__th--desc">' . esc_html( $heading ) . '</th>'
 		. '<th class="cp-doc-sheet__th cp-doc-sheet__th--qty">' . esc_html__( 'Qty', 'mankai-crm' ) . '</th>'
-		. '<th class="cp-doc-sheet__th cp-doc-sheet__th--rate">' . esc_html__( 'Rate', 'mankai-crm' ) . '</th>'
+		. '<th class="cp-doc-sheet__th cp-doc-sheet__th--rate">' . esc_html_x( 'Rate', 'price per unit on a document line', 'mankai-crm' ) . '</th>'
 		. '<th class="cp-doc-sheet__th cp-doc-sheet__th--amount">' . esc_html__( 'Amount', 'mankai-crm' ) . '</th>'
 		. '</tr></thead><tbody>' . $rows . '</tbody></table>';
 }
@@ -469,7 +481,8 @@ function mankai_portal_doc_sheet_pdf_page_numbers( $dompdf ) {
 	$label   = sprintf( __( 'Page %1$s of %2$s', 'mankai-crm' ), '{PAGE_NUM}', '{PAGE_COUNT}' );
 	$metrics = $dompdf->getFontMetrics();
 	// Helvetica, as the footer; DejaVu Sans when a translation needs a glyph Helvetica lacks.
-	$font = $metrics->getFont( mankai_portal_doc_sheet_needs_fallback_font( $label ) ? 'DejaVu Sans' : 'Helvetica' );
+	require_once __DIR__ . '/pdf-fonts.php';
+	$font = $metrics->getFont( mankai_pdf_canvas_font_name( 'Helvetica', mankai_portal_doc_sheet_needs_fallback_font( $label ) ) );
 	$size = 9.0; // Points: the footer's 12px.
 
 	$width = $metrics->getTextWidth( str_replace( array( '{PAGE_NUM}', '{PAGE_COUNT}' ), (string) $pages, $label ), $font, $size );

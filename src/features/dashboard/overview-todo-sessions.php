@@ -339,10 +339,10 @@ function mankai_dashboard_overview_todo_session_url( $session_id ) {
  */
 function mankai_dashboard_overview_todo_when_text( $start, $timed = true ) {
 	if ( ! $timed ) {
-		return wp_date( 'D, M j', (int) $start );
+		return mankai_portal_client_date( 'weekday_short', (int) $start );
 	}
 	/* translators: 1: weekday and date, e.g. "Sun, Nov 1", 2: time, e.g. "10:00 am" */
-	return sprintf( __( '%1$s at %2$s', 'mankai-crm' ), wp_date( 'D, M j', (int) $start ), wp_date( (string) get_option( 'time_format' ), (int) $start ) );
+	return sprintf( __( '%1$s at %2$s', 'mankai-crm' ), mankai_portal_client_date( 'weekday_short', (int) $start ), mankai_portal_client_date( 'time', (int) $start ) );
 }
 
 /**
@@ -405,7 +405,7 @@ function mankai_dashboard_overview_todo_prep( $limit = 5, $now = 0 ) {
 			$when = __( 'Tomorrow', 'mankai-crm' );
 		} else {
 			/* translators: %d: days until the session */
-			$when = sprintf( __( 'In %d days', 'mankai-crm' ), $days );
+			$when = sprintf( _n( 'In %d day', 'In %d days', $days, 'mankai-crm' ), $days );
 		}
 		$rows[] = array(
 			'id'          => 'sess_prep_' . $rec['id'],
@@ -440,10 +440,11 @@ function mankai_dashboard_overview_todo_sessions_kept( $now = 0 ) {
 	$now    = $now > 0 ? (int) $now : mankai_dashboard_overview_todo_clock();
 	$day    = wp_date( 'Y-m-d', $now );
 	$cached = get_transient( 'mankai_dash_todo_sessions_v1' );
-	if ( is_array( $cached ) && ( $cached['day'] ?? '' ) === $day && isset( $cached['outcomes'], $cached['prep'] ) ) {
+	if ( is_array( $cached ) && ( $cached['day'] ?? '' ) === $day && isset( $cached['outcomes'], $cached['prep'] ) && mankai_dashboard_overview_todo_cache_lang_ok( $cached ) ) {
 		return $cached;
 	}
 	$data = array(
+		'lang'     => mankai_dashboard_overview_todo_cache_lang(),
 		'day'      => $day,
 		'outcomes' => mankai_dashboard_overview_todo_outcomes_data( $now ),
 		'prep'     => mankai_dashboard_overview_todo_prep_data( $now ),

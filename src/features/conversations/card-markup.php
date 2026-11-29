@@ -233,8 +233,7 @@ function mankai_conv_card_when_html( array $view, array $card ) {
 	if ( ! $ts ) {
 		return '';
 	}
-	$fmt = function_exists( 'get_option' ) ? (string) get_option( 'date_format', 'F j, Y' ) : 'F j, Y';
-	$day = function_exists( 'wp_date' ) ? (string) wp_date( $fmt, $ts ) : gmdate( $fmt, $ts );
+	$day = mankai_portal_client_date( 'long', $ts );
 	/* translators: 1: state such as Done, Paid or Cancelled, 2: date */
 	return '<p class="cp-conv-card__when">' . $calendar . '<span>' . esc_html( sprintf( __( '%1$s on %2$s', 'mankai-crm' ), (string) ( $view['state_label'] ?? '' ), $day ) ) . '</span></p>';
 }
@@ -308,9 +307,9 @@ function mankai_conv_card_staff_tools_html( array $view, $audience, array $card 
 	$note = '';
 	$last = trim( (string) ( $card['last_nudged_at'] ?? '' ) );
 	$ts   = '' !== $last ? strtotime( $last . ' UTC' ) : false;
-	if ( $ts && function_exists( 'human_time_diff' ) ) {
-		/* translators: %s: relative time, e.g. "3 hours" */
-		$note = sprintf( __( 'Last reminder %s ago', 'mankai-crm' ), human_time_diff( $ts, time() ) );
+	if ( $ts ) {
+		/* translators: %s: how long ago, e.g. "3 hours ago" */
+		$note = sprintf( __( 'Last reminder %s', 'mankai-crm' ), mankai_portal_time_ago( $ts, time() ) );
 	}
 	$wait = function_exists( 'mankai_conv_card_nudge_wait_seconds' ) ? mankai_conv_card_nudge_wait_seconds( $card ) : 0;
 	if ( $wait > 0 ) {

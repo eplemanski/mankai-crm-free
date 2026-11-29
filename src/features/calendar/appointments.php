@@ -62,12 +62,11 @@ function mankai_portal_render_dashboard_appointments( $user_id, $skip_title = fa
 			$date_display = '';
 			$time_display = '';
 			if ( $start_ts ) {
-				$date_display = esc_html( wp_date( get_option( 'date_format' ), $start_ts ) );
-				$time_fmt     = get_option( 'time_format', 'g:i A' );
-				$start_fmt    = wp_date( $time_fmt, $start_ts );
+				$date_display = esc_html( mankai_portal_client_date( 'long', $start_ts ) );
+				$start_fmt    = mankai_portal_client_date( 'time', $start_ts );
 				$end_ts_val   = absint( $item['end_ts'] ?? 0 );
 				if ( $end_ts_val && $end_ts_val > $start_ts ) {
-					$time_display = esc_html( $start_fmt . ' - ' . wp_date( $time_fmt, $end_ts_val ) );
+					$time_display = esc_html( $start_fmt . ' - ' . mankai_portal_client_date( 'time', $end_ts_val ) );
 				} else {
 					$time_display = esc_html( $start_fmt );
 				}
@@ -112,7 +111,7 @@ function mankai_portal_render_dashboard_appointments( $user_id, $skip_title = fa
 			$html .= '<span class="cp-appt-badge cp-appt-badge--' . esc_attr( $badge_mod ) . '">' . esc_html( $status_label ) . '</span>';
 
 			if ( $cal_url ) {
-				$html .= '<a class="cp-appt-cal" href="' . esc_url( $cal_url ) . '" target="_blank" rel="noopener noreferrer">' . $icon_cal . ' Add</a>';
+				$html .= '<a class="cp-appt-cal" href="' . esc_url( $cal_url ) . '" target="_blank" rel="noopener noreferrer">' . $icon_cal . ' ' . esc_html_x( 'Add', 'link: add the appointment to your calendar', 'mankai-crm' ) . '</a>';
 			}
 
 			$html .= '</div>';
@@ -259,7 +258,7 @@ function mankai_portal_get_user_appointments_from_native( $user_id, $limit ) {
 			continue;
 		}
 
-		$title = get_the_title( $p->ID ) ?: 'Appointment';
+		$title = '' !== (string) get_the_title( $p->ID ) ? get_the_title( $p->ID ) : __( 'Appointment', 'mankai-crm' );
 
 		$items[] = array(
 			'id'       => $p->ID,

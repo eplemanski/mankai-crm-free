@@ -31,7 +31,7 @@ function mankai_portal_admin_dashboard_page() {
 	$total_primary  = $session_total;
 
 	$primary_cpt   = $session_cpt;
-	$primary_label = 'Sessions';
+	$primary_label = __( 'Sessions', 'mankai-crm' );
 
 	// ── Onboarding banner (dismissible) ─────────────────────
 	$onboard_key = 'mankai_portal_onboard_dismissed';
@@ -42,16 +42,16 @@ function mankai_portal_admin_dashboard_page() {
 	$show_onboard = ( '1' === (string) $wizard_done && ! get_option( $onboard_key ) && $total_primary < 1 );
 	if ( $show_onboard ) {
 		$dismiss_url = wp_nonce_url( add_query_arg( 'mankai_dismiss_onboard', '1' ), 'mankai_dismiss_onboard' );
-		$help_url    = admin_url( 'admin.php?page=cp-ledger-portal-help' );
-		$found_url   = admin_url( 'admin.php?page=cp-ledger-portal-setup' );
+		$help_url    = admin_url( 'admin.php?page=mankai-crm-menu-help' );
+		$found_url   = admin_url( 'admin.php?page=mankai-crm-menu-setup' );
 		echo '<div style="background:linear-gradient(135deg,#0a0a0a 0%,#1a1a2e 100%);border-radius:14px;padding:28px 32px;margin-bottom:24px;color:#fff;position:relative;">';
-		echo '<a href="' . esc_url( $dismiss_url ) . '" style="position:absolute;top:14px;right:18px;color:rgba(255,255,255,.5);font-size:18px;text-decoration:none;line-height:1;" title="Dismiss">&times;</a>';
-		echo '<h2 style="margin:0 0 8px;font-size:20px;font-weight:800;color:#fff;">Welcome to Mankai CRM</h2>';
-		echo '<p style="margin:0 0 18px;font-size:14px;color:rgba(255,255,255,.7);max-width:600px;">Your setup is complete. Here are the next steps to get your first client onboarded:</p>';
+		echo '<a href="' . esc_url( $dismiss_url ) . '" style="position:absolute;top:14px;right:18px;color:rgba(255,255,255,.5);font-size:18px;text-decoration:none;line-height:1;" title="' . esc_attr__( 'Dismiss', 'mankai-crm' ) . '">&times;</a>';
+		echo '<h2 style="margin:0 0 8px;font-size:20px;font-weight:800;color:#fff;">' . esc_html__( 'Welcome to Mankai CRM', 'mankai-crm' ) . '</h2>';
+		echo '<p style="margin:0 0 18px;font-size:14px;color:rgba(255,255,255,.7);max-width:600px;">' . esc_html__( 'Your setup is complete. Here are the next steps to get your first client onboarded:', 'mankai-crm' ) . '</p>';
 		echo '<div style="display:flex;gap:10px;flex-wrap:wrap;">';
-		echo '<a href="' . esc_url( mankai_admin_portal_url( 'sessions', array( 'cp_add_session' => '1' ) ) ) . '" style="display:inline-flex;align-items:center;gap:6px;padding:8px 20px;background:#fff;color:#0a0a0a;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;">Create your first session &rarr;</a>';
-		echo '<a href="' . esc_url( $found_url ) . '" style="display:inline-flex;align-items:center;gap:6px;padding:8px 20px;background:rgba(255,255,255,.12);color:#fff;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;">Review settings</a>';
-		echo '<a href="' . esc_url( $help_url ) . '" style="display:inline-flex;align-items:center;gap:6px;padding:8px 20px;background:rgba(255,255,255,.12);color:#fff;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;">Help Center</a>';
+		echo '<a href="' . esc_url( mankai_admin_portal_url( 'sessions', array( 'cp_add_session' => '1' ) ) ) . '" style="display:inline-flex;align-items:center;gap:6px;padding:8px 20px;background:#fff;color:#0a0a0a;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;">' . esc_html__( 'Create your first session', 'mankai-crm' ) . ' &rarr;</a>';
+		echo '<a href="' . esc_url( $found_url ) . '" style="display:inline-flex;align-items:center;gap:6px;padding:8px 20px;background:rgba(255,255,255,.12);color:#fff;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;">' . esc_html__( 'Review settings', 'mankai-crm' ) . '</a>';
+		echo '<a href="' . esc_url( $help_url ) . '" style="display:inline-flex;align-items:center;gap:6px;padding:8px 20px;background:rgba(255,255,255,.12);color:#fff;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;">' . esc_html__( 'Help Center', 'mankai-crm' ) . '</a>';
 		echo '</div>';
 		echo '</div>';
 	}
@@ -126,37 +126,37 @@ function mankai_portal_admin_dashboard_page() {
 
 	$quick_links_primary = array(
 		array(
-			'label' => 'Sessions',
+			'label' => __( 'Sessions', 'mankai-crm' ),
 			'icon'  => 'dashicons-camera',
 			'url'   => mankai_admin_portal_url( 'sessions' ),
 		),
 		array(
-			'label' => 'Add Session',
+			'label' => __( 'Add Session', 'mankai-crm' ),
 			'icon'  => 'dashicons-plus-alt',
 			'url'   => mankai_admin_portal_url( 'sessions', array( 'cp_add_session' => '1' ) ),
 		),
 		array(
-			'label' => 'Galleries',
+			'label' => __( 'Galleries', 'mankai-crm' ),
 			'icon'  => 'dashicons-format-gallery',
 			'url'   => mankai_admin_portal_url( 'galleries' ),
 		),
 		array(
-			'label' => 'Print Shop',
+			'label' => __( 'Print Shop', 'mankai-crm' ),
 			'icon'  => 'dashicons-cart',
 			'url'   => mankai_admin_portal_url( 'print-orders' ),
 		),
 		array(
-			'label' => 'Calendar',
+			'label' => __( 'Calendar', 'mankai-crm' ),
 			'icon'  => 'dashicons-calendar-alt',
 			'url'   => mankai_admin_portal_url( 'calendar' ),
 		),
 		array(
-			'label' => 'Session Types',
+			'label' => __( 'Session Types', 'mankai-crm' ),
 			'icon'  => 'dashicons-tag',
 			'url'   => mankai_admin_portal_url( 'session-types' ),
 		),
 		array(
-			'label' => 'Forms',
+			'label' => __( 'Forms', 'mankai-crm' ),
 			'icon'  => 'dashicons-feedback',
 			'url'   => mankai_admin_portal_url( 'forms' ),
 		),
@@ -169,49 +169,49 @@ function mankai_portal_admin_dashboard_page() {
 			'url'   => mankai_admin_portal_url( 'invoices' ),
 		),
 		array(
-			'label' => 'Payment Records',
+			'label' => __( 'Payment Records', 'mankai-crm' ),
 			'icon'  => 'dashicons-money-alt',
 			'url'   => mankai_admin_portal_url( 'payment-records' ),
 		),
 		array(
-			'label' => 'Expense Records',
+			'label' => __( 'Expense Records', 'mankai-crm' ),
 			'icon'  => 'dashicons-cart',
 			'url'   => mankai_admin_portal_url( 'expenses' ),
 		),
 		array(
-			'label' => 'Gift Cards',
+			'label' => __( 'Gift Cards', 'mankai-crm' ),
 			'icon'  => 'dashicons-tickets-alt',
 			'url'   => mankai_admin_portal_url( 'gift-cards' ),
 		),
 		array(
-			'label' => 'Coupons',
+			'label' => __( 'Coupons', 'mankai-crm' ),
 			'icon'  => 'dashicons-tag',
 			'url'   => mankai_admin_portal_url( 'coupons' ),
 		),
 		array(
-			'label' => 'Email Customizer',
+			'label' => __( 'Email Customizer', 'mankai-crm' ),
 			'icon'  => 'dashicons-email-alt',
 			'url'   => mankai_admin_portal_url( 'email-customizer' ),
 		),
 		array(
-			'label' => 'Workflows',
+			'label' => __( 'Workflows', 'mankai-crm' ),
 			'icon'  => 'dashicons-randomize',
 			'url'   => mankai_admin_portal_url( 'workflows' ),
 		),
 		array(
-			'label' => 'Login Page',
+			'label' => __( 'Login Page', 'mankai-crm' ),
 			'icon'  => 'dashicons-admin-users',
-			'url'   => admin_url( 'admin.php?page=cp-ledger-portal-login' ),
+			'url'   => admin_url( 'admin.php?page=mankai-crm-menu-login' ),
 		),
 		array(
-			'label' => 'Setup Wizard',
+			'label' => __( 'Setup Wizard', 'mankai-crm' ),
 			'icon'  => 'dashicons-admin-settings',
-			'url'   => admin_url( 'admin.php?page=cp-ledger-portal-setup' ),
+			'url'   => admin_url( 'admin.php?page=mankai-crm-menu-setup' ),
 		),
 		array(
-			'label' => 'Help Center',
+			'label' => __( 'Help Center', 'mankai-crm' ),
 			'icon'  => 'dashicons-sos',
-			'url'   => admin_url( 'admin.php?page=cp-ledger-portal-help' ),
+			'url'   => admin_url( 'admin.php?page=mankai-crm-menu-help' ),
 		),
 		array(
 			'label'   => __( 'See client experience', 'mankai-crm' ),
@@ -228,13 +228,13 @@ function mankai_portal_admin_dashboard_page() {
 				<h1 style="font-size:22px;font-weight:700;color:var(--cpa-text);margin:0 0 4px;">
 					Mankai CRM
 				</h1>
-				<p style="margin:0;font-size:13px;color:var(--cpa-text-muted);">Overview of your client portal account.</p>
+				<p style="margin:0;font-size:13px;color:var(--cpa-text-muted);"><?php echo esc_html__( 'Overview of your client portal account.', 'mankai-crm' ); ?></p>
 			</div>
 			<div style="display:flex;gap:8px;align-items:center;">
 				<a href="<?php echo esc_url( $portal_url ); ?>" class="crm-btn crm-btn--secondary crm-btn--sm" target="_blank" rel="noopener noreferrer" title="<?php echo esc_attr__( 'Preview the client portal (opens in a new tab)', 'mankai-crm' ); ?>">
 					<span class="dashicons dashicons-external" style="font-size:14px;width:14px;height:14px;margin-right:4px;"></span><?php echo esc_html__( 'See client experience', 'mankai-crm' ); ?><span class="screen-reader-text"> <?php echo esc_html__( '(opens in a new tab)', 'mankai-crm' ); ?></span>
 				</a>
-				<a href="<?php echo esc_url( mankai_admin_portal_url( 'sessions', array( 'cp_add_session' => '1' ) ) ); ?>" class="crm-btn crm-btn--primary crm-btn--sm">+ Add Session</a>
+				<a href="<?php echo esc_url( mankai_admin_portal_url( 'sessions', array( 'cp_add_session' => '1' ) ) ); ?>" class="crm-btn crm-btn--primary crm-btn--sm">+ <?php echo esc_html__( 'Add Session', 'mankai-crm' ); ?></a>
 			</div>
 		</div>
 
@@ -248,9 +248,9 @@ function mankai_portal_admin_dashboard_page() {
 			</a>
 			<?php endif; ?>
 			<a href="<?php echo esc_url( mankai_admin_portal_url( 'payment-records' ) ); ?>" class="cp-admin-dash-stat">
-				<span class="cp-admin-dash-stat__label">Payments</span>
+				<span class="cp-admin-dash-stat__label"><?php echo esc_html__( 'Payments', 'mankai-crm' ); ?></span>
 				<span class="cp-admin-dash-stat__value"><?php echo esc_html( (string) $total_payments ); ?></span>
-				<span class="cp-admin-dash-stat__sub">Recorded</span>
+				<span class="cp-admin-dash-stat__sub"><?php echo esc_html__( 'Recorded', 'mankai-crm' ); ?></span>
 			</a>
 			<a href="<?php echo esc_url( mankai_admin_portal_url( 'payment-records' ) ); ?>" class="cp-admin-dash-stat">
 				<span class="cp-admin-dash-stat__label"><?php echo esc_html__( 'Past due', 'mankai-crm' ); ?></span>
@@ -258,14 +258,14 @@ function mankai_portal_admin_dashboard_page() {
 					$overdue = mankai_workspace_invoices_overdue_count();
 					echo esc_html( (string) $overdue );
 				?></span>
-				<span class="cp-admin-dash-stat__sub" style="color:<?php echo $overdue > 0 ? 'var(--cpa-danger)' : 'var(--cpa-success)'; ?>;"><?php echo $overdue > 0 ? 'Overdue accounts' : 'All current'; ?></span>
+				<span class="cp-admin-dash-stat__sub" style="color:<?php echo $overdue > 0 ? 'var(--cpa-danger)' : 'var(--cpa-success)'; ?>;"><?php echo $overdue > 0 ? esc_html__( 'Overdue accounts', 'mankai-crm' ) : esc_html__( 'All current', 'mankai-crm' ); ?></span>
 			</a>
 			<a href="<?php echo esc_url( mankai_admin_portal_url( 'gift-cards' ) ); ?>" class="cp-admin-dash-stat">
-				<span class="cp-admin-dash-stat__label">Portal</span>
+				<span class="cp-admin-dash-stat__label"><?php echo esc_html__( 'Portal', 'mankai-crm' ); ?></span>
 				<span class="cp-admin-dash-stat__value" style="font-size:16px;">
 					<span class="dashicons dashicons-admin-links" style="font-size:22px;width:22px;height:22px;color:var(--cpa-text-muted);vertical-align:middle;"></span>
 				</span>
-				<span class="cp-admin-dash-stat__sub">Gift Cards &amp; Coupons</span>
+				<span class="cp-admin-dash-stat__sub"><?php echo esc_html__( 'Gift Cards & Coupons', 'mankai-crm' ); ?></span>
 			</a>
 		</div>
 
@@ -274,11 +274,11 @@ function mankai_portal_admin_dashboard_page() {
 			<?php // ── Recent sessions ──────── ?>
 			<div class="cp-admin-card">
 				<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
-					<h2 class="cp-admin-card__title" style="margin:0;">Recent <?php echo esc_html( $primary_label ); ?></h2>
-					<a href="<?php echo esc_url( mankai_admin_portal_url( 'sessions' ) ); ?>" class="crm-btn crm-btn--sm crm-btn--outline">View All</a>
+					<h2 class="cp-admin-card__title" style="margin:0;"><?php echo esc_html__( 'Recent Sessions', 'mankai-crm' ); ?></h2>
+					<a href="<?php echo esc_url( mankai_admin_portal_url( 'sessions' ) ); ?>" class="crm-btn crm-btn--sm crm-btn--outline"><?php echo esc_html__( 'View All', 'mankai-crm' ); ?></a>
 				</div>
 				<?php if ( empty( $recent_primary ) ) : ?>
-					<p style="font-size:13px;color:var(--cpa-text-muted);margin:0;">No <?php echo esc_html( strtolower( $primary_label ) ); ?> yet.</p>
+					<p style="font-size:13px;color:var(--cpa-text-muted);margin:0;"><?php echo esc_html__( 'No sessions yet.', 'mankai-crm' ); ?></p>
 				<?php else : ?>
 				<div class="cp-admin-table-responsive">
 				<table class="cp-admin-table" style="margin:0;">
@@ -298,7 +298,7 @@ function mankai_portal_admin_dashboard_page() {
 					<tr>
 						<td><a href="<?php echo esc_url( $edit_url ); ?>" class="cp-admin-project-name" style="font-weight:600;"><?php echo esc_html( $item->post_title ); ?></a></td>
 						<td><span class="cp-admin-status cp-admin-status--<?php echo esc_attr( $status_key ); ?>"><?php echo esc_html( $status_lbl ); ?></span></td>
-						<td style="white-space:nowrap;color:var(--cpa-text-muted);font-size:12px;"><?php echo esc_html( date_i18n( 'M j, Y', strtotime( $item->post_date ) ) ); ?></td>
+						<td style="white-space:nowrap;color:var(--cpa-text-muted);font-size:12px;"><?php echo esc_html( mankai_portal_client_date_wall( 'short_year', strtotime( $item->post_date ) ) ); ?></td>
 					</tr>
 					<?php endforeach; ?>
 					</tbody>
@@ -310,11 +310,11 @@ function mankai_portal_admin_dashboard_page() {
 			<?php // ── Calendar / Upcoming ─────────────────────────────── ?>
 			<div class="cp-admin-card">
 				<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
-					<h2 class="cp-admin-card__title" style="margin:0;">Upcoming Sessions</h2>
-					<a href="<?php echo esc_url( mankai_admin_portal_url( 'calendar' ) ); ?>" class="crm-btn crm-btn--sm crm-btn--outline">Calendar</a>
+					<h2 class="cp-admin-card__title" style="margin:0;"><?php echo esc_html__( 'Upcoming Sessions', 'mankai-crm' ); ?></h2>
+					<a href="<?php echo esc_url( mankai_admin_portal_url( 'calendar' ) ); ?>" class="crm-btn crm-btn--sm crm-btn--outline"><?php echo esc_html__( 'Calendar', 'mankai-crm' ); ?></a>
 				</div>
 				<?php if ( empty( $calendar_events ) ) : ?>
-					<p style="font-size:13px;color:var(--cpa-text-muted);margin:0;">No upcoming sessions in the next 30 days.</p>
+					<p style="font-size:13px;color:var(--cpa-text-muted);margin:0;"><?php echo esc_html__( 'No upcoming sessions in the next 30 days.', 'mankai-crm' ); ?></p>
 				<?php else : ?>
 				<div class="cp-admin-dash-cal-list">
 				<?php
@@ -329,9 +329,9 @@ function mankai_portal_admin_dashboard_page() {
 					$ev_dt   = ( '' !== $ev_ymd )
 						? DateTimeImmutable::createFromFormat( 'Y-m-d', $ev_ymd, wp_timezone() )
 						: false;
-					$date_ts = $ev_dt ? $ev_dt->setTime( 12, 0 )->getTimestamp() : 0;
-					$day_num = $date_ts ? wp_date( 'j', $date_ts ) : '-';
-					$mon_str = $date_ts ? wp_date( 'M', $date_ts ) : '';
+						$date_ts = $ev_dt ? $ev_dt->setTime( 12, 0 )->getTimestamp() : 0;
+						$day_num = $date_ts ? mankai_portal_client_date( 'day_number', $date_ts ) : '-';
+						$mon_str = $date_ts ? mankai_portal_client_date( 'month_abbr', $date_ts ) : '';
 					$ev_link = mankai_admin_portal_url( 'sessions', array( 'cp_edit_session' => (int) $ev['id'] ) );
 					?>
 				<div class="cp-admin-dash-cal-item">
@@ -357,8 +357,8 @@ function mankai_portal_admin_dashboard_page() {
 		<?php // ── Recent Payments ──────────────────────────────────── ?>
 		<div class="cp-admin-card" style="margin-bottom:16px;">
 			<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
-				<h2 class="cp-admin-card__title" style="margin:0;">Recent Payments</h2>
-				<a href="<?php echo esc_url( mankai_admin_portal_url( 'payment-records' ) ); ?>" class="crm-btn crm-btn--sm crm-btn--outline">Payment Records</a>
+				<h2 class="cp-admin-card__title" style="margin:0;"><?php echo esc_html__( 'Recent Payments', 'mankai-crm' ); ?></h2>
+				<a href="<?php echo esc_url( mankai_admin_portal_url( 'payment-records' ) ); ?>" class="crm-btn crm-btn--sm crm-btn--outline"><?php echo esc_html__( 'Payment Records', 'mankai-crm' ); ?></a>
 			</div>
 			<?php if ( ! empty( $recent_payments ) ) : ?>
 			<div class="cp-admin-table-responsive">
@@ -377,7 +377,7 @@ function mankai_portal_admin_dashboard_page() {
 					$p_cur    = function_exists( 'mankai_portal_admin_effective_display_currency' ) ? mankai_portal_admin_effective_display_currency( $p_cur ) : $p_cur;
 					$p_status = sanitize_key( (string) get_post_meta( $pay->ID, 'mankai_payment_status', true ) );
 					$p_txn    = (string) get_post_meta( $pay->ID, 'mankai_gateway_transaction_id', true );
-					$p_date   = date_i18n( 'M j, Y', strtotime( $pay->post_date ) );
+					$p_date   = mankai_portal_client_date_wall( 'short_year', strtotime( $pay->post_date ) );
 					?>
 				<tr>
 					<td style="white-space:nowrap;"><?php echo esc_html( $p_date ); ?></td>
@@ -396,10 +396,10 @@ function mankai_portal_admin_dashboard_page() {
 
 		<?php // ── Quick Links Grid ─────────────────────────────────── ?>
 		<div class="cp-admin-card">
-			<h2 class="cp-admin-card__title">Quick Access</h2>
-			<p style="font-size:12px;color:var(--cpa-text-muted);margin:-4px 0 14px;">Jump to any section of your portal from here.</p>
+			<h2 class="cp-admin-card__title"><?php echo esc_html__( 'Quick Access', 'mankai-crm' ); ?></h2>
+			<p style="font-size:12px;color:var(--cpa-text-muted);margin:-4px 0 14px;"><?php echo esc_html__( 'Jump to any section of your portal from here.', 'mankai-crm' ); ?></p>
 			<div style="margin-bottom:10px;">
-				<p style="font-size:11px;font-weight:700;color:var(--cpa-text-muted);margin:0 0 8px;"><?php echo esc_html( $primary_label ); ?> &amp; Content</p>
+				<p style="font-size:11px;font-weight:700;color:var(--cpa-text-muted);margin:0 0 8px;"><?php echo esc_html__( 'Sessions & Content', 'mankai-crm' ); ?></p>
 				<div class="cp-admin-dash-quick-links">
 					<?php foreach ( $quick_links_primary as $link ) : ?>
 					<a href="<?php echo esc_url( $link['url'] ); ?>" class="cp-admin-dash-quick-link">
@@ -411,7 +411,7 @@ function mankai_portal_admin_dashboard_page() {
 			</div>
 			<hr style="border:0;border-top:1px solid var(--cpa-border-light);margin:16px 0;" />
 			<div>
-				<p style="font-size:11px;font-weight:700;color:var(--cpa-text-muted);margin:0 0 8px;">Settings &amp; Finance</p>
+				<p style="font-size:11px;font-weight:700;color:var(--cpa-text-muted);margin:0 0 8px;"><?php echo esc_html__( 'Settings & Finance', 'mankai-crm' ); ?></p>
 				<div class="cp-admin-dash-quick-links">
 					<?php foreach ( $quick_links_shared as $link ) : ?>
 					<?php

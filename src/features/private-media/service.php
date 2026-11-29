@@ -465,7 +465,7 @@ function mankai_private_media_deny( $code, $attachment_id, $reason ) {
 		header( 'Cache-Control: private, no-store, max-age=0' );
 		header( 'Content-Type: text/plain; charset=utf-8' );
 	}
-	echo 'Forbidden';
+	echo esc_html__( 'Forbidden', 'mankai-crm' );
 	exit;
 }
 

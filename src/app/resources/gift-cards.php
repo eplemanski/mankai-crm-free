@@ -103,7 +103,7 @@ function mankai_app_shape_gift_cards_history( array $history, $currency ) {
 			'credit'  => $amount < 0,
 			'amount'  => array_merge( $money, array( 'text' => ( $amount < 0 ? '+' : '-' ) . $money['text'] ) ),
 			'balance' => mankai_app_money( abs( (float) ( $h['balance'] ?? 0 ) ), $currency ),
-			'note'    => (string) ( $h['description'] ?? '' ),
+			'note'    => function_exists( 'mankai_gc_history_text' ) ? mankai_gc_history_text( (string) ( $h['description'] ?? '' ) ) : (string) ( $h['description'] ?? '' ), // Stored in English: shown in the reader's language.
 		);
 	}
 	return $out;

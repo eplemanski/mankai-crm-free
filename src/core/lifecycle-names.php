@@ -31,14 +31,22 @@ function mankai_portal_lifecycle_cron_hooks() {
 			'cp_portal_pro_push_drain',
 			'cp_portal_pro_push_sweep',
 			'cp_portal_pro_push_reminders',
+			// The phone app's push events since the rename from mankai_portal_pro_push_* (src/phone-app/push/cron-rename.php).
+			'mankai_phone_push_drain',
+			'mankai_phone_push_sweep',
+			'mankai_phone_push_reminders',
 			// One-off events the plugin queues for itself. Each queues itself again on the next admin load while it
 			// still has work, so clearing them on deactivation loses nothing; after a wipe nothing would be left to run them.
 			'cp_portal_activity_log_backfill',
 			'cp_gallery_preview_rebuild_run',
+			'mankai_gallery_preview_warm_run', // A gallery's photo sizes made ahead of time (src/features/galleries/preview-warm.php).
 			'cp_portal_storage_scan_tick',
 			'mankai_undo_finalize',
 			'mankai_static_mirror_check',
 			'mankai_private_media_move_tick', // The Move files job (src/features/private-media/storage-move-admin.php).
+			'mankai_light_images_backfill_run', // Lighter copies of the photos already in the library (src/features/light-images/backfill.php).
+			'mankai_light_images_webp_backfill_run', // WebP copies of the photos already in the library (src/features/light-images/webp-queue.php).
+			'mankai_light_images_webp_photo', // The WebP copies of one new photo, queued with its ID (src/features/light-images/webp-queue.php).
 		)
 	);
 }
@@ -90,6 +98,8 @@ function mankai_portal_lifecycle_option_prefixes() {
 			'cp_mail_settings',
 			'cp_mail_override_seen',
 			'cp_mail_no_studio_seen',
+			// From, Reply-To and the sender name of the CRM's email (src/core/mail-sender.php).
+			'cp_mail_sender',
 
 			/*
 			 * Left behind by a wipe until now (measured on a clean install of the free zip, then read from the code):
@@ -117,13 +127,22 @@ function mankai_portal_lifecycle_option_prefixes() {
 			'cp_file_folder_children',
 			'mankai_session_type_children',
 			'mankai_undo_', // The records behind the Undo toast (src/shared/undo-store.php), each gone within minutes.
+			'mankai_email_consent_box', // The marketing box on the contact and booking forms (src/features/forms/consent-box.php).
+			'mankai_abandoned_checkouts', // Unpaid online bookings, kept only while the API listens (src/features/payment-integrity/abandoned-checkouts.php).
 			'mankai_gchat_', // The guided chat: its settings and wording (src/features/guided-chat/).
-			'mankai_static_mirror', // Whether the copies of the CSS and JS are in use (src/core/static-mirror.php).
+			'mankai_phone_push_cron_renamed', // The day the phone app's push events moved to their new hook names (src/phone-app/push/cron-rename.php).
+			'mankai_static_mirror', // The state of the CSS and JS copies earlier versions made (removed once; src/core/static-urls.php).
 			'mankai_stored_names', // The move to the prefixed record names (src/core/stored-names-migration.php).
 			'mankai_prefixed_names', // The move to the mankai_ prefix and its lock (src/core/prefixed-names-migration.php).
+			'mankai_legacy_shortcodes', // The old shortcode tags an older site's content still holds (src/core/legacy-shortcodes-in-use.php).
 			'mankai_capability_names_moved', // The move of the capabilities to their prefixed names (src/core/prefixed-names-capabilities.php).
 			'mankai_system_page_meta_backfill_v1', // cp_mankai_system_page_meta_backfill_v1 before the prefix.
 			'mankai_app_', // The browser-drawn app: its route switch (mankai_app_routes) and its locks (mankai_app_refund_*).
+			'mankai_light_images_', // Where the job making the library's photo copies lighter stands (src/features/light-images/backfill.php).
+			'mankai_api_', // The Mankai API's connected apps (src/api/connections.php).
+			'mankai_consent_db_version', // The consent and suppression tables' version (src/features/consent/schema.php).
+			'mankai_marketing_', // Mankai Marketing's drafts, their pictures and its brand (its uninstall reads the setting this wipe deletes).
+			'mankai_email_looks_', // The studio's own email Looks and the move to them (src/features/email-studio/looks.php).
 		)
 	);
 
@@ -176,6 +195,9 @@ function mankai_portal_lifecycle_transient_prefixes() {
 			'mankai_stored_names_lock', // One runner at a time for the move to the prefixed record names.
 			'mankai_prefixed_names_batch_lock', // One runner at a time for the posts' share of the move to the mankai_ prefix.
 			'mankai_app_', // The browser-drawn app: its kept screen facts (mankai_app_screens_*) and write claims (mankai_app_req_*).
+			'mankai_marketing_', // Mankai Marketing's once-a-day sweep of drafts no list names (its src/drafts.php).
+			'mankai_light_images_', // One runner at a time for the job making the library's photo copies lighter.
+			'mankai_api_', // The Mankai API: a write's first answer for its idempotency key, a new key shown once (src/api/).
 			// Calendar, Messages, galleries, website, print shop.
 			'cp_cal_geocode_',
 			'cp_cal_gh_',
@@ -229,6 +251,9 @@ function mankai_portal_lifecycle_transient_prefixes() {
  * The removed website system marked its pages with the first, and the client portal pages carry the other two. The
  * pages the studio edited stay, since they are the studio's pages; a full wipe takes the plugin's marks off them.
  *
+ * Mankai Marketing, which runs on this plugin, is named here and in the other lists: its own uninstall reads
+ * mankai_portal_wipe_on_uninstall, which this wipe deletes, and this plugin usually goes first (Marketing needs it).
+ *
  * @return string[]
  */
 function mankai_portal_lifecycle_postmeta_prefixes() {
@@ -238,6 +263,9 @@ function mankai_portal_lifecycle_postmeta_prefixes() {
 			// The marks on the client portal pages (src/portal/routing.php): the pages the studio edited stay, unmarked.
 			'_cp_portal_managed_route',
 			'_mankai_system_page',
+			'_mankai_light_webp', // Which of a photo's resized copies have a WebP beside them (src/features/light-images/webp.php).
+			'_mankai_marketing_', // Mankai Marketing's mark on a photo uploaded to it, which stays in the Media Library (its upload.php).
+			'mankai_marketing_', // Mankai Marketing's "OK to use in marketing" on a gallery, with who and when (its consent.php).
 		)
 	);
 
@@ -274,6 +302,10 @@ function mankai_portal_lifecycle_usermeta_prefixes() {
 			'cp_client_notes',
 			'_mk_testimonial_incentive_grant',
 			'mankai_phone',
+			'mankai_marketing_', // Whether a person put off Mankai Marketing's intro (its brand.php).
+			'mankai_area_', // Each person's last page in each workspace (src/shell/area-memory.php).
+			// Whether a person has seen the note on the move to email Looks (src/features/email-studio/looks-migrate.php).
+			'mankai_email_looks_',
 		)
 	);
 

@@ -2,6 +2,7 @@ const MANKAI_PORTAL_SW_VERSION = self.mankaiPortalSw.version;
 const CACHE_PREFIX = "cp-portal-pwa-assets-";
 const MANKAI_OFFLINE_URL = self.mankaiPortalSw.offlineUrl;
 const MANKAI_PLUGIN_PATH = self.mankaiPortalSw.pluginPath;
+const MANKAI_REST_PATH = self.mankaiPortalSw.restPath || "/wp-json/";
 self.addEventListener("install", function(e) {
   self.skipWaiting();
   if (MANKAI_OFFLINE_URL) {
@@ -48,7 +49,7 @@ self.addEventListener("fetch", function(event) {
     return;
   }
   const path = url.pathname;
-  if (path.indexOf("admin-ajax.php") !== -1 || path.indexOf("admin-post.php") !== -1 || path.indexOf("/wp-json/") !== -1) {
+  if (path.indexOf("admin-ajax.php") !== -1 || path.indexOf("admin-post.php") !== -1 || path.indexOf(MANKAI_REST_PATH) === 0) {
     return;
   }
   if (req.mode === "navigate") {
@@ -66,7 +67,7 @@ self.addEventListener("fetch", function(event) {
     return;
   }
   const isStatic = /\.(css|js|mjs|woff2?)(\?.*)?$/i.test(path);
-  const isOurs = path.indexOf(MANKAI_PLUGIN_PATH) !== -1 || path.indexOf("/mankai-crm-static/") !== -1;
+  const isOurs = path.indexOf(MANKAI_PLUGIN_PATH) !== -1;
   if (!isStatic || !isOurs) {
     return;
   }

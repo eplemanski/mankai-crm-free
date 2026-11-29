@@ -79,16 +79,12 @@ function mankai_portal_email_house_set() {
  * @return array<string, array<string, mixed>>
  */
 function mankai_portal_email_palette_builtins() {
-	$t           = static function ( $s ) {
-		// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- every caller passes a string literal; this only guards a missing translation API.
-		return function_exists( '__' ) ? __( $s, 'mankai-crm' ) : $s;
-	};
 	$system_sans = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif";
 
 	return array(
 		'classic' => array(
-			'label'            => $t( 'Classic' ),
-			'blurb'            => $t( 'Grey page, white card, soft corners.' ),
+			'label'            => __( 'Classic', 'mankai-crm' ),
+			'blurb'            => __( 'Grey page, white card, soft corners.', 'mankai-crm' ),
 			'surface.page'     => '#f4f4f5',
 			'surface.card'     => '#ffffff',
 			'surface.inset'    => '#fafafa',
@@ -118,8 +114,8 @@ function mankai_portal_email_palette_builtins() {
 			'button.width'     => 'auto',
 		),
 		'paper'   => array(
-			'label'            => $t( 'Paper' ),
-			'blurb'            => $t( 'White page, no card, Georgia serif heading, hairline rules, line rows, square corners, text-link CTA.' ),
+			'label'            => __( 'Paper', 'mankai-crm' ),
+			'blurb'            => __( 'White page, no card, Georgia serif heading, hairline rules, line rows, square corners, text-link CTA.', 'mankai-crm' ),
 			'surface.page'     => '#ffffff',
 			'surface.card'     => '#ffffff',
 			'surface.inset'    => '#ffffff',
@@ -149,8 +145,8 @@ function mankai_portal_email_palette_builtins() {
 			'button.width'     => 'auto',
 		),
 		'band'    => array(
-			'label'            => $t( 'Band' ),
-			'blurb'            => $t( 'Solid accent header band, square corners, bordered row grid, solid full-width button, inset footer.' ),
+			'label'            => __( 'Band', 'mankai-crm' ),
+			'blurb'            => __( 'Solid accent header band, square corners, bordered row grid, solid full-width button, inset footer.', 'mankai-crm' ),
 			'surface.page'     => '#ffffff',
 			'surface.card'     => '#ffffff',
 			'surface.inset'    => '#f5f5f5',
@@ -182,8 +178,8 @@ function mankai_portal_email_palette_builtins() {
 			'button.width'     => 'full',
 		),
 		'plain'   => array(
-			'label'            => $t( 'Plain' ),
-			'blurb'            => $t( 'Monochrome, no fills, no stripe, wordmark only, line rows, outline button. Fewest bytes.' ),
+			'label'            => __( 'Plain', 'mankai-crm' ),
+			'blurb'            => __( 'Monochrome, no fills, no stripe, wordmark only, line rows, outline button. Fewest bytes.', 'mankai-crm' ),
 			'surface.page'     => '#ffffff',
 			'surface.card'     => '#ffffff',
 			'surface.inset'    => '#ffffff',

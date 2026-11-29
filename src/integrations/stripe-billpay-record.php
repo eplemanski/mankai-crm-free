@@ -16,7 +16,7 @@
  * its own (kind `tip`). A tip becomes its own payment row
  * (features/payment-records/tips.php) and fires mankai_portal_tip_recorded, never
  * mankai_portal_payment_recorded. This is free code on purpose: a tip checkout
- * started before a licence lapses still records correctly after it.
+ * started while a tip add-on was active still records correctly after it is switched off.
  *
  * @package Mankai_CRM
  */

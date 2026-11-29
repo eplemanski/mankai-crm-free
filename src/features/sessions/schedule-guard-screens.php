@@ -111,8 +111,7 @@ function mankai_portal_session_slot_check_form( $kind, $session_id ) {
 		);
 		return mankai_portal_session_slot_would_conflict( $session_id, $changes, mankai_portal_session_change_context( $session_id, $changes ) );
 	}
-	// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each field is sanitized in mankai_portal_session_new_changes().
-	$raw = isset( $_POST['cp_portal_session_meta'] ) && is_array( $_POST['cp_portal_session_meta'] ) ? wp_unslash( $_POST['cp_portal_session_meta'] ) : array();
+	$raw = mankai_request_post_form( 'cp_portal_session_meta' );
 	// phpcs:enable WordPress.Security.NonceVerification.Missing
 	return mankai_portal_session_slot_would_conflict( 0, mankai_portal_session_new_changes( $raw ), array( 'reason' => 'new' ) );
 }

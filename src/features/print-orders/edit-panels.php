@@ -68,7 +68,7 @@ function mankai_portal_admin_print_order_view_panel_url( $order_id, $panel = '' 
 		return (string) mankai_admin_portal_url( 'print-orders', $args );
 	}
 	if ( function_exists( 'admin_url' ) && function_exists( 'add_query_arg' ) ) {
-		return (string) add_query_arg( array_merge( array( 'page' => 'cp-ledger-portal-print-orders' ), $args ), admin_url( 'admin.php' ) );
+		return (string) add_query_arg( array_merge( array( 'page' => 'mankai-crm-menu-print-orders' ), $args ), admin_url( 'admin.php' ) );
 	}
 	return '';
 }
@@ -291,10 +291,10 @@ function mankai_portal_admin_print_order_print_panel( array $data ) {
  */
 function mankai_portal_admin_print_print_order_panel_save_script( $ajax_url ) {
 	mankai_portal_print_script_file_inline(
-		'cp-print-order-panels',
+		'mankai-print-order-panels',
 		'assets/js/print-order-panels.js',
 		array(
-			'cpPrintOrderPanels' => array(
+			'mankaiPrintOrderPanels' => array(
 				'ajaxUrl' => (string) $ajax_url,
 				'i18n'    => mankai_portal_print_order_panel_words(),
 			),

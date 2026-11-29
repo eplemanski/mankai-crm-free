@@ -1,6 +1,6 @@
 (function() {
   "use strict";
-  const D = window.cpTasksDeck = window.cpTasksDeck || {};
+  const D = window.mankaiTasksDeck = window.mankaiTasksDeck || {};
   D.parts = D.parts || {};
   if (D.parts.later || !D.parts.flows) {
     return;

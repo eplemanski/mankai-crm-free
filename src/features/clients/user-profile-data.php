@@ -48,7 +48,7 @@ function mankai_admin_portal_user_profile_list_args() {
 function mankai_admin_portal_user_profile_identity( $user_id, $user ) {
 	$first_name = get_user_meta( $user_id, 'first_name', true );
 	$last_name  = get_user_meta( $user_id, 'last_name', true );
-	$full_name  = trim( $first_name . ' ' . $last_name );
+	$full_name  = mankai_i18n_full_name( $first_name, $last_name );
 	if ( '' === $full_name ) {
 		$full_name = $user->display_name;
 	}
@@ -414,7 +414,7 @@ function mankai_admin_portal_user_profile_lead_appointments( $work, $leads ) {
 			}
 			$sort_ts             = strtotime( $appt_date . ' ' . $appt_time );
 			$st                  = sanitize_key( (string) get_post_meta( $lid, 'mankai_lead_status', true ) );
-			$st_lbl              = ( defined( 'MANKAI_LEAD_STATUSES' ) && isset( MANKAI_LEAD_STATUSES[ $st ] ) ) ? MANKAI_LEAD_STATUSES[ $st ] : ucfirst( $st ? $st : __( 'Lead', 'mankai-crm' ) );
+			$st_lbl              = '' !== mankai_fb_lead_status_label( $st ) ? mankai_fb_lead_status_label( $st ) : ucfirst( $st ? $st : __( 'Lead', 'mankai-crm' ) );
 			$lead_appointments[] = array(
 				'lead_id'    => $lid,
 				'title'      => get_the_title( $lead_post ),

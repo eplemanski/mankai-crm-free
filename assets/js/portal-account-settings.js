@@ -21,7 +21,7 @@
     });
   }
   function bindGiftCardCode() {
-    const text = window.cpPortalAccount.i18n;
+    const text = window.mankaiPortalAccount.i18n;
     const gcCode = document.getElementById("cp-as-gc-code");
     const gcBtn = document.getElementById("cp-as-gc-addbtn");
     const gcMsg = document.getElementById("cp-as-gc-msg");
@@ -55,10 +55,10 @@
       gcMsg.style.display = "none";
       const fd = new FormData();
       fd.append("action", "mankai_gc_add_to_account");
-      fd.append("_nonce", window.cpPortalAccount.giftNonce);
+      fd.append("_nonce", window.mankaiPortalAccount.giftNonce);
       fd.append("gc_code", code);
       const xhr = new XMLHttpRequest();
-      xhr.open("POST", window.cpPortalAccount.ajaxUrl, true);
+      xhr.open("POST", window.mankaiPortalAccount.ajaxUrl, true);
       xhr.withCredentials = true;
       xhr.onload = function() {
         try {
@@ -113,7 +113,7 @@
     }
     if (p.save) {
       p.save.disabled = false;
-      p.save.textContent = window.cpPortalAccount.i18n.savePhoto;
+      p.save.textContent = window.mankaiPortalAccount.i18n.savePhoto;
     }
     if (p.hero) {
       p.hero.focus();
@@ -142,7 +142,7 @@
   }
   function photoFailed(p, txt) {
     p.save.disabled = false;
-    p.save.textContent = window.cpPortalAccount.i18n.savePhoto;
+    p.save.textContent = window.mankaiPortalAccount.i18n.savePhoto;
     if (p.msg) {
       p.msg.className = "cp-as-msg cp-as-msg--err";
       p.msg.textContent = txt;
@@ -170,7 +170,7 @@
     }
   }
   function savePhoto(p) {
-    const text = window.cpPortalAccount.i18n;
+    const text = window.mankaiPortalAccount.i18n;
     if (!p.pending || p.save.disabled) {
       return;
     }
@@ -181,10 +181,10 @@
     }
     const fd = new FormData();
     fd.append("action", "mankai_portal_profile_update");
-    fd.append("_nonce", window.cpPortalAccount.nonce);
+    fd.append("_nonce", window.mankaiPortalAccount.nonce);
     fd.append("avatar", p.pending, p.pending.name);
     const xhr = new XMLHttpRequest();
-    xhr.open("POST", window.cpPortalAccount.ajaxUrl, true);
+    xhr.open("POST", window.mankaiPortalAccount.ajaxUrl, true);
     xhr.withCredentials = true;
     if (xhr.upload) {
       xhr.upload.addEventListener("progress", function(ev) {
@@ -242,7 +242,7 @@
     }
   }
   function bindProfileForm() {
-    const text = window.cpPortalAccount.i18n;
+    const text = window.mankaiPortalAccount.i18n;
     const form = document.getElementById("cp-settings-form");
     if (!form) {
       return;
@@ -279,15 +279,15 @@
         const fd = new FormData(form);
         fd.append("action", "mankai_portal_profile_update");
         const xhr = new XMLHttpRequest();
-        xhr.open("POST", window.cpPortalAccount.ajaxUrl, true);
+        xhr.open("POST", window.mankaiPortalAccount.ajaxUrl, true);
         xhr.withCredentials = true;
         xhr.onload = function() {
           setBtns(false, text.save);
           try {
             const d = JSON.parse(xhr.responseText);
             if (d.success) {
-              if (window.cpPortalUnsavedGuard) {
-                window.cpPortalUnsavedGuard.saved(form);
+              if (window.mankaiPortalUnsavedGuard) {
+                window.mankaiPortalUnsavedGuard.saved(form);
               }
               setMsgs("cp-as-msg--ok", d.data || text.saved);
             } else {

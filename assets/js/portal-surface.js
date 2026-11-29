@@ -1,5 +1,5 @@
 (function() {
-  const data = window.cpPortalSurface;
+  const data = window.mankaiPortalSurface;
   const mq = window.matchMedia("(max-width:1024px)");
   const surface = mq.matches ? "pwa" : "desktop";
   const reloadKey = "cp_portal_surface_reloaded_" + window.location.pathname;

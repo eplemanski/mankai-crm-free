@@ -1,10 +1,10 @@
 /**
  * Workflows (route `workflows`): the studio's workflows, a page at a time, Custom or System, filtered from the search and
- * the column headers, each with its Run history. A custom workflow's row has the controls a paid module adds (Edit and
+ * the column headers, each with its Run history. A custom workflow's row has the controls an add-on adds (Edit and
  * Delete, and New workflow in the bar), which arrive as data. Drawn from the resource `workflows`
  * (src/app/resources/workflows.php); the PHP page it replaces is src/features/workflows/workflows-page.php with
  * assets/js/workflows-list.js. The route's builder addresses are not this screen's, apart from a system workflow's
- * summary and the paid-builder page (detail.js), which are page loads.
+ * summary and the add-on builder page (detail.js), which are page loads.
  *
  * Delete goes where the PHP page's link goes: to the plain list, with the Undo offer where Undo works and the
  * "Deleted" toast where it does not. The list has no control that switches a workflow on or off.
@@ -38,7 +38,7 @@ function landing( meta, keep ) {
 }
 
 /**
- * The screen's jobs: Run history, and a paid control that runs the row action (Delete).
+ * The screen's jobs: Run history, and an add-on control that runs the row action (Delete).
  *
  * @param {Object} ctx   The screen's context.
  * @param {Object} parts { list, history, meta: () => the list's meta now }.

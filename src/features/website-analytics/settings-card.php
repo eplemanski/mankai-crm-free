@@ -24,7 +24,7 @@ function mankai_portal_analytics_settings_koko_card( $state ) {
 	$short = array(
 		'missing'  => __( 'Install', 'mankai-crm' ),
 		'inactive' => __( 'Activate', 'mankai-crm' ),
-		'outdated' => __( 'Update', 'mankai-crm' ),
+		'outdated' => _x( 'Update', 'button: update the plugin', 'mankai-crm' ),
 	);
 	$card  = array(
 		'mark'    => trailingslashit( MANKAI_PORTAL_URL ) . 'assets/img/integrations/koko-analytics.svg',

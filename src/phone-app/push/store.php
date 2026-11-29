@@ -25,7 +25,7 @@ if ( ! defined( 'MANKAI_PORTAL_PUSH_DB_VERSION' ) ) {
  *
  * @return string
  */
-function mankai_portal_pro_push_table() {
+function mankai_phone_push_table() {
 	global $wpdb;
 	return $wpdb->prefix . 'mankai_portal_push_subscriptions';
 }
@@ -35,8 +35,8 @@ function mankai_portal_pro_push_table() {
  *
  * @return string
  */
-function mankai_portal_pro_push_schema_key() {
-	return 'mankai_schema_ok_' . md5( mankai_portal_pro_push_table() . '|' . MANKAI_PORTAL_PUSH_DB_VERSION );
+function mankai_phone_push_schema_key() {
+	return 'mankai_schema_ok_' . md5( mankai_phone_push_table() . '|' . MANKAI_PORTAL_PUSH_DB_VERSION );
 }
 
 /**
@@ -44,7 +44,7 @@ function mankai_portal_pro_push_schema_key() {
  *
  * @return string
  */
-function mankai_portal_pro_push_db_now() {
+function mankai_phone_push_db_now() {
 	return gmdate( 'Y-m-d H:i:s' );
 }
 
@@ -54,11 +54,11 @@ function mankai_portal_pro_push_db_now() {
  *
  * @return bool True when the table exists after the call.
  */
-function mankai_portal_pro_push_install() {
+function mankai_phone_push_install() {
 	global $wpdb;
 
-	$table  = mankai_portal_pro_push_table();
-	$ok_key = mankai_portal_pro_push_schema_key();
+	$table  = mankai_phone_push_table();
+	$ok_key = mankai_phone_push_schema_key();
 	if ( get_transient( $ok_key ) ) {
 		return true;
 	}
@@ -106,22 +106,22 @@ function mankai_portal_pro_push_install() {
  *
  * @return bool Table usable.
  */
-function mankai_portal_pro_push_ready() {
+function mankai_phone_push_ready() {
 	static $ready = null;
 	if ( null !== $ready ) {
 		return $ready;
 	}
 	global $wpdb;
 
-	$table  = mankai_portal_pro_push_table();
-	$ok_key = mankai_portal_pro_push_schema_key();
+	$table  = mankai_phone_push_table();
+	$ok_key = mankai_phone_push_schema_key();
 	if ( get_transient( $ok_key ) ) {
 		$ready = true;
 		return $ready;
 	}
 	$ready = ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) === $table ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	if ( ! $ready ) {
-		$ready = mankai_portal_pro_push_install();
+		$ready = mankai_phone_push_install();
 	} else {
 		set_transient( $ok_key, 1, 12 * HOUR_IN_SECONDS );
 	}
@@ -133,7 +133,7 @@ function mankai_portal_pro_push_ready() {
  *
  * @return string[]
  */
-function mankai_portal_pro_push_extra_hosts() {
+function mankai_phone_push_extra_hosts() {
 	$extra = function_exists( 'apply_filters' ) ? apply_filters( 'mankai_portal_push_endpoint_hosts', array() ) : array();
 	if ( ! is_array( $extra ) ) {
 		return array();
@@ -151,7 +151,7 @@ function mankai_portal_pro_push_extra_hosts() {
  * @param string $endpoint Push service URL.
  * @return bool
  */
-function mankai_portal_pro_push_endpoint_allowed( $endpoint ) {
+function mankai_phone_push_endpoint_allowed( $endpoint ) {
 	if ( ! is_string( $endpoint ) || '' === $endpoint || ! function_exists( 'wp_parse_url' ) ) {
 		return false;
 	}
@@ -179,7 +179,7 @@ function mankai_portal_pro_push_endpoint_allowed( $endpoint ) {
 			'updates.push.services.mozilla.com',
 			'web.push.apple.com',
 		),
-		mankai_portal_pro_push_extra_hosts()
+		mankai_phone_push_extra_hosts()
 	);
 	if ( in_array( $host, $allowed, true ) ) {
 		return true;
@@ -196,14 +196,14 @@ function mankai_portal_pro_push_endpoint_allowed( $endpoint ) {
  * @param string $auth     Client auth secret.
  * @return true|WP_Error
  */
-function mankai_portal_pro_push_validate_subscription( $user_id, $endpoint, $p256dh, $auth ) {
+function mankai_phone_push_validate_subscription( $user_id, $endpoint, $p256dh, $auth ) {
 	if ( 1 > (int) $user_id ) {
 		return new WP_Error( 'cp_push_user', __( 'A staff member is required.', 'mankai-crm' ) );
 	}
 	if ( ! is_string( $endpoint ) || '' === $endpoint ) {
 		return new WP_Error( 'cp_push_endpoint', __( 'A push address is required.', 'mankai-crm' ) );
 	}
-	if ( ! mankai_portal_pro_push_endpoint_allowed( $endpoint ) ) {
+	if ( ! mankai_phone_push_endpoint_allowed( $endpoint ) ) {
 		return new WP_Error( 'cp_push_endpoint', __( 'That push address is not allowed.', 'mankai-crm' ) );
 	}
 	if ( ! is_string( $p256dh ) || '' === $p256dh || 100 < strlen( $p256dh ) ) {
@@ -221,7 +221,7 @@ function mankai_portal_pro_push_validate_subscription( $user_id, $endpoint, $p25
  * @param mixed $label Label from the caller.
  * @return string
  */
-function mankai_portal_pro_push_label( $label ) {
+function mankai_phone_push_label( $label ) {
 	if ( ! is_string( $label ) ) {
 		$label = is_scalar( $label ) ? (string) $label : '';
 	}
@@ -234,7 +234,7 @@ function mankai_portal_pro_push_label( $label ) {
  * @param string $endpoint Push service URL.
  * @return string
  */
-function mankai_portal_pro_push_endpoint_hash( $endpoint ) {
+function mankai_phone_push_endpoint_hash( $endpoint ) {
 	return hash( 'sha256', (string) $endpoint );
 }
 
@@ -248,12 +248,12 @@ function mankai_portal_pro_push_endpoint_hash( $endpoint ) {
  * @param string $label    Device label.
  * @return int|WP_Error
  */
-function mankai_portal_pro_push_upsert( $user_id, $endpoint, $p256dh, $auth, $label ) {
+function mankai_phone_push_upsert( $user_id, $endpoint, $p256dh, $auth, $label ) {
 	global $wpdb;
 
-	$table = mankai_portal_pro_push_table();
-	$hash  = mankai_portal_pro_push_endpoint_hash( $endpoint );
-	$now   = mankai_portal_pro_push_db_now();
+	$table = mankai_phone_push_table();
+	$hash  = mankai_phone_push_endpoint_hash( $endpoint );
+	$now   = mankai_phone_push_db_now();
 
 	for ( $attempt = 0; $attempt < 2; $attempt++ ) {
 		$row = $wpdb->get_row( $wpdb->prepare( "SELECT id FROM {$table} WHERE endpoint_hash = %s LIMIT 1", $hash ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
@@ -308,14 +308,14 @@ function mankai_portal_pro_push_upsert( $user_id, $endpoint, $p256dh, $auth, $la
  * @param int $user_id User ID.
  * @return void
  */
-function mankai_portal_pro_push_trim_devices( $user_id ) {
+function mankai_phone_push_trim_devices( $user_id ) {
 	global $wpdb;
 
 	$user_id = (int) $user_id;
 	if ( 1 > $user_id ) {
 		return;
 	}
-	$table = mankai_portal_pro_push_table();
+	$table = mankai_phone_push_table();
 	$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT id FROM {$table} WHERE user_id = %d ORDER BY last_seen_at ASC, id ASC", $user_id ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	if ( ! is_array( $rows ) || 10 >= count( $rows ) ) {
 		return;
@@ -340,19 +340,19 @@ function mankai_portal_pro_push_trim_devices( $user_id ) {
  * @param string $label    Device label.
  * @return int|WP_Error
  */
-function mankai_portal_pro_push_save_subscription( $user_id, $endpoint, $p256dh, $auth, $label ) {
-	if ( ! mankai_portal_pro_push_ready() ) {
+function mankai_phone_push_save_subscription( $user_id, $endpoint, $p256dh, $auth, $label ) {
+	if ( ! mankai_phone_push_ready() ) {
 		return new WP_Error( 'cp_push_store', __( 'Push storage is not ready.', 'mankai-crm' ) );
 	}
-	$checked = mankai_portal_pro_push_validate_subscription( $user_id, $endpoint, $p256dh, $auth );
+	$checked = mankai_phone_push_validate_subscription( $user_id, $endpoint, $p256dh, $auth );
 	if ( $checked instanceof WP_Error ) {
 		return $checked;
 	}
-	$saved = mankai_portal_pro_push_upsert( (int) $user_id, $endpoint, $p256dh, $auth, mankai_portal_pro_push_label( $label ) );
+	$saved = mankai_phone_push_upsert( (int) $user_id, $endpoint, $p256dh, $auth, mankai_phone_push_label( $label ) );
 	if ( $saved instanceof WP_Error ) {
 		return $saved;
 	}
-	mankai_portal_pro_push_trim_devices( (int) $user_id );
+	mankai_phone_push_trim_devices( (int) $user_id );
 	return $saved;
 }
 
@@ -363,15 +363,15 @@ function mankai_portal_pro_push_save_subscription( $user_id, $endpoint, $p256dh,
  * @param string $endpoint Push service URL.
  * @return void
  */
-function mankai_portal_pro_push_delete_subscription( $user_id, $endpoint ) {
+function mankai_phone_push_delete_subscription( $user_id, $endpoint ) {
 	global $wpdb;
 
 	$user_id = (int) $user_id;
-	if ( 1 > $user_id || ! is_string( $endpoint ) || '' === $endpoint || ! is_object( $wpdb ) || ! mankai_portal_pro_push_ready() ) {
+	if ( 1 > $user_id || ! is_string( $endpoint ) || '' === $endpoint || ! is_object( $wpdb ) || ! mankai_phone_push_ready() ) {
 		return;
 	}
-	$table = mankai_portal_pro_push_table();
-	$hash  = mankai_portal_pro_push_endpoint_hash( $endpoint );
+	$table = mankai_phone_push_table();
+	$hash  = mankai_phone_push_endpoint_hash( $endpoint );
 	$wpdb->query( $wpdb->prepare( "DELETE FROM {$table} WHERE user_id = %d AND endpoint_hash = %s", $user_id, $hash ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 }
 
@@ -387,16 +387,16 @@ function mankai_portal_pro_push_delete_subscription( $user_id, $endpoint ) {
  * @param string $keep_endpoint Push service URL of the device that stays subscribed, or '' for none.
  * @return int|null Rows deleted, or null when the table could not be used (nothing is known to be deleted).
  */
-function mankai_portal_pro_push_delete_other_subscriptions( $user_id, $keep_endpoint ) {
+function mankai_phone_push_delete_other_subscriptions( $user_id, $keep_endpoint ) {
 	global $wpdb;
 
 	$user_id = (int) $user_id;
-	if ( 1 > $user_id || ! is_object( $wpdb ) || ! mankai_portal_pro_push_ready() ) {
+	if ( 1 > $user_id || ! is_object( $wpdb ) || ! mankai_phone_push_ready() ) {
 		return null;
 	}
-	$table = mankai_portal_pro_push_table();
+	$table = mankai_phone_push_table();
 	if ( is_string( $keep_endpoint ) && '' !== $keep_endpoint ) {
-		$deleted = $wpdb->query( $wpdb->prepare( "DELETE FROM {$table} WHERE user_id = %d AND endpoint_hash <> %s", $user_id, mankai_portal_pro_push_endpoint_hash( $keep_endpoint ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$deleted = $wpdb->query( $wpdb->prepare( "DELETE FROM {$table} WHERE user_id = %d AND endpoint_hash <> %s", $user_id, mankai_phone_push_endpoint_hash( $keep_endpoint ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	} else {
 		$deleted = $wpdb->query( $wpdb->prepare( "DELETE FROM {$table} WHERE user_id = %d", $user_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	}
@@ -413,15 +413,15 @@ function mankai_portal_pro_push_delete_other_subscriptions( $user_id, $keep_endp
  * @param string $endpoint Push service URL.
  * @return bool|null
  */
-function mankai_portal_pro_push_has_subscription( $user_id, $endpoint ) {
+function mankai_phone_push_has_subscription( $user_id, $endpoint ) {
 	global $wpdb;
 
 	$user_id = (int) $user_id;
-	if ( 1 > $user_id || ! is_string( $endpoint ) || '' === $endpoint || ! is_object( $wpdb ) || ! mankai_portal_pro_push_ready() ) {
+	if ( 1 > $user_id || ! is_string( $endpoint ) || '' === $endpoint || ! is_object( $wpdb ) || ! mankai_phone_push_ready() ) {
 		return null;
 	}
-	$table = mankai_portal_pro_push_table();
-	$found = $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$table} WHERE user_id = %d AND endpoint_hash = %s LIMIT 1", $user_id, mankai_portal_pro_push_endpoint_hash( $endpoint ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+	$table = mankai_phone_push_table();
+	$found = $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$table} WHERE user_id = %d AND endpoint_hash = %s LIMIT 1", $user_id, mankai_phone_push_endpoint_hash( $endpoint ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	if ( null === $found && ! empty( $wpdb->last_error ) ) {
 		return null;
 	}
@@ -436,14 +436,14 @@ function mankai_portal_pro_push_has_subscription( $user_id, $endpoint ) {
  * @param int $user_id User ID.
  * @return array<int,array<string,mixed>>|null
  */
-function mankai_portal_pro_push_user_subscriptions( $user_id ) {
+function mankai_phone_push_user_subscriptions( $user_id ) {
 	global $wpdb;
 
 	$user_id = (int) $user_id;
-	if ( 1 > $user_id || ! is_object( $wpdb ) || ! mankai_portal_pro_push_ready() ) {
+	if ( 1 > $user_id || ! is_object( $wpdb ) || ! mankai_phone_push_ready() ) {
 		return null;
 	}
-	$table = mankai_portal_pro_push_table();
+	$table = mankai_phone_push_table();
 	$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$table} WHERE user_id = %d", $user_id ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	return is_array( $rows ) ? $rows : null;
 }
@@ -455,15 +455,15 @@ function mankai_portal_pro_push_user_subscriptions( $user_id ) {
  * @param string $result Either success or fail.
  * @return void
  */
-function mankai_portal_pro_push_touch_subscription( $id, $result ) {
+function mankai_phone_push_touch_subscription( $id, $result ) {
 	global $wpdb;
 
 	$id = absint( $id );
-	if ( 1 > $id || ! is_object( $wpdb ) || ! mankai_portal_pro_push_ready() ) {
+	if ( 1 > $id || ! is_object( $wpdb ) || ! mankai_phone_push_ready() ) {
 		return;
 	}
-	$table = mankai_portal_pro_push_table();
-	$now   = mankai_portal_pro_push_db_now();
+	$table = mankai_phone_push_table();
+	$now   = mankai_phone_push_db_now();
 	if ( 'success' === $result ) {
 		$wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$table,

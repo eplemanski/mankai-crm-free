@@ -90,17 +90,17 @@ function mankai_portal_get_default_print_catalog() {
 		'product_types'    => array(
 			array(
 				'key'     => 'print',
-				'label'   => 'Print',
+				'label'   => _x( 'Print', 'a product type in the print shop', 'mankai-crm' ),
 				'enabled' => true,
 			),
 			array(
 				'key'     => 'canvas',
-				'label'   => 'Canvas',
+				'label'   => __( 'Canvas', 'mankai-crm' ),
 				'enabled' => true,
 			),
 			array(
 				'key'     => 'framed_print',
-				'label'   => 'Framed Print',
+				'label'   => __( 'Framed Print', 'mankai-crm' ),
 				'enabled' => true,
 			),
 		),
@@ -144,31 +144,31 @@ function mankai_portal_get_default_print_catalog() {
 		'variation_groups' => array(
 			array(
 				'key'        => 'frame_type',
-				'label'      => 'Frame Type',
+				'label'      => __( 'Frame Type', 'mankai-crm' ),
 				'group_kind' => 'frame',
 				'applies_to' => array( 'framed_print' ),
 				'options'    => array(
 					array(
 						'key'          => 'wood',
-						'label'        => 'Wood',
+						'label'        => __( 'Wood', 'mankai-crm' ),
 						'border_color' => '#8B6914',
 						'border_width' => 8,
 					),
 					array(
 						'key'          => 'metal',
-						'label'        => 'Metal',
+						'label'        => __( 'Metal', 'mankai-crm' ),
 						'border_color' => '#A8A8A8',
 						'border_width' => 4,
 					),
 					array(
 						'key'          => 'black',
-						'label'        => 'Black',
+						'label'        => __( 'Black', 'mankai-crm' ),
 						'border_color' => '#1a1a1a',
 						'border_width' => 6,
 					),
 					array(
 						'key'          => 'white',
-						'label'        => 'White',
+						'label'        => __( 'White', 'mankai-crm' ),
 						'border_color' => '#f5f5f5',
 						'border_width' => 6,
 					),
@@ -176,17 +176,17 @@ function mankai_portal_get_default_print_catalog() {
 			),
 			array(
 				'key'        => 'finish',
-				'label'      => 'Finish',
+				'label'      => __( 'Finish', 'mankai-crm' ),
 				'group_kind' => 'finish',
 				'applies_to' => array( 'print', 'canvas', 'framed_print' ),
 				'options'    => array(
 					array(
 						'key'   => 'matte',
-						'label' => 'Matte',
+						'label' => __( 'Matte', 'mankai-crm' ),
 					),
 					array(
 						'key'   => 'glossy',
-						'label' => 'Glossy',
+						'label' => __( 'Glossy', 'mankai-crm' ),
 					),
 				),
 			),
@@ -236,7 +236,7 @@ function mankai_portal_get_print_catalog() {
 		}
 		$catalog['variation_groups'][ $i ]['group_kind'] = $gk;
 	}
-	return $catalog;
+	return mankai_portal_print_catalog_follow_stock( $catalog );
 }
 
 /**
@@ -332,7 +332,7 @@ add_action( 'wp_ajax_mankai_unified_cart_add', 'mankai_portal_ajax_unified_cart_
 function mankai_portal_ajax_unified_cart_add() {
 	check_ajax_referer( 'mankai_gallery_frontend', 'nonce' );
 	if ( ! is_user_logged_in() ) {
-		wp_send_json_error( 'Not logged in.' );
+		wp_send_json_error( __( 'Not logged in.', 'mankai-crm' ) );
 	}
 
 	$user_id       = get_current_user_id();
@@ -343,18 +343,18 @@ function mankai_portal_ajax_unified_cart_add() {
 	$size_key      = sanitize_key( wp_unslash( $_POST['size_key'] ?? '' ) );
 	$variations    = array();
 	if ( isset( $_POST['variations'] ) ) {
-		$raw_vars = wp_unslash( $_POST['variations'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- array or JSON; only its finish and frame_type keys are read, each through sanitize_key() below.
+		$raw_vars = map_deep( wp_unslash( $_POST['variations'] ), 'sanitize_text_field' );
 		if ( is_array( $raw_vars ) ) {
 			$variations = $raw_vars;
 		} else {
-			$decoded    = json_decode( (string) $raw_vars, true );
+			$decoded    = mankai_request_sanitize_decoded( json_decode( (string) $raw_vars, true ) );
 			$variations = is_array( $decoded ) ? $decoded : array();
 		}
 	}
 	$qty = max( 1, absint( $_POST['qty'] ?? 1 ) );
 
 	if ( ! $gallery_id || ( ! $attachment_id && ! $blob_id ) || ! $shop_id || ! $size_key ) {
-		wp_send_json_error( 'Missing required fields.' );
+		wp_send_json_error( __( 'Missing required fields.', 'mankai-crm' ) );
 	}
 
 	$gallery = function_exists( 'mankai_portal_get_gallery' ) ? mankai_portal_get_gallery( $gallery_id ) : false;
@@ -373,7 +373,7 @@ function mankai_portal_ajax_unified_cart_add() {
 			),
 			true
 		) ) {
-		wp_send_json_error( 'That photo is not in this gallery.' );
+		wp_send_json_error( __( 'That photo is not in this gallery.', 'mankai-crm' ) );
 	}
 
 	$finish_id = isset( $variations['finish'] ) ? sanitize_key( (string) $variations['finish'] ) : '';
@@ -382,10 +382,10 @@ function mankai_portal_ajax_unified_cart_add() {
 		? mankai_portal_print_shop_compile_cart_line( $shop_id, $size_key, $finish_id, $frame_id, $qty )
 		: array(
 			'ok'    => false,
-			'error' => 'No price configured for this combination.',
+			'error' => __( 'No price configured for this combination.', 'mankai-crm' ),
 		);
 	if ( empty( $compiled['ok'] ) ) {
-		wp_send_json_error( isset( $compiled['error'] ) ? $compiled['error'] : 'No price configured for this combination.' );
+		wp_send_json_error( isset( $compiled['error'] ) ? $compiled['error'] : __( 'No price configured for this combination.', 'mankai-crm' ) );
 	}
 	$price            = (float) $compiled['unit_price'];
 	$shop             = $compiled['shop'];
@@ -447,7 +447,7 @@ add_action( 'wp_ajax_mankai_unified_cart_get', 'mankai_portal_ajax_unified_cart_
 function mankai_portal_ajax_unified_cart_get() {
 	check_ajax_referer( 'mankai_gallery_frontend', 'nonce' );
 	if ( ! is_user_logged_in() ) {
-		wp_send_json_error( 'Not logged in.' );
+		wp_send_json_error( __( 'Not logged in.', 'mankai-crm' ) );
 	}
 
 	$gallery_id = absint( $_POST['gallery_id'] ?? 0 );
@@ -516,12 +516,12 @@ add_action( 'wp_ajax_mankai_unified_cart_remove', 'mankai_portal_ajax_unified_ca
 function mankai_portal_ajax_unified_cart_remove() {
 	check_ajax_referer( 'mankai_gallery_frontend', 'nonce' );
 	if ( ! is_user_logged_in() ) {
-		wp_send_json_error( 'Not logged in.' );
+		wp_send_json_error( __( 'Not logged in.', 'mankai-crm' ) );
 	}
 
 	$item_id = sanitize_text_field( wp_unslash( $_POST['item_id'] ?? '' ) );
 	if ( ! $item_id ) {
-		wp_send_json_error( 'Missing item ID.' );
+		wp_send_json_error( __( 'Missing item ID.', 'mankai-crm' ) );
 	}
 
 	$user_id    = get_current_user_id();
@@ -529,10 +529,10 @@ function mankai_portal_ajax_unified_cart_remove() {
 	if ( $gallery_id > 0 ) {
 		$gallery = function_exists( 'mankai_portal_get_gallery' ) ? mankai_portal_get_gallery( $gallery_id ) : false;
 		if ( ! $gallery ) {
-			wp_send_json_error( 'Gallery not found.' );
+			wp_send_json_error( __( 'Gallery not found.', 'mankai-crm' ) );
 		}
 		if ( ! mankai_portal_unified_cart_user_can_access_gallery( $user_id, $gallery ) ) {
-			wp_send_json_error( 'You do not have access to this gallery.' );
+			wp_send_json_error( __( 'You do not have access to this gallery.', 'mankai-crm' ) );
 		}
 	}
 	$cart_key = $gallery_id ? 'mankai_ucart_' . $user_id . '_' . $gallery_id : 'mankai_ucart_' . $user_id;
@@ -570,14 +570,14 @@ add_action( 'wp_ajax_mankai_unified_cart_update', 'mankai_portal_ajax_unified_ca
 function mankai_portal_ajax_unified_cart_update() {
 	check_ajax_referer( 'mankai_gallery_frontend', 'nonce' );
 	if ( ! is_user_logged_in() ) {
-		wp_send_json_error( 'Not logged in.' );
+		wp_send_json_error( __( 'Not logged in.', 'mankai-crm' ) );
 	}
 
 	$item_id = sanitize_text_field( wp_unslash( $_POST['item_id'] ?? '' ) );
 	$new_qty = max( 1, absint( $_POST['qty'] ?? 1 ) );
 
 	if ( ! $item_id ) {
-		wp_send_json_error( 'Missing item ID.' );
+		wp_send_json_error( __( 'Missing item ID.', 'mankai-crm' ) );
 	}
 
 	$user_id    = get_current_user_id();
@@ -585,10 +585,10 @@ function mankai_portal_ajax_unified_cart_update() {
 	if ( $gallery_id > 0 ) {
 		$gallery = function_exists( 'mankai_portal_get_gallery' ) ? mankai_portal_get_gallery( $gallery_id ) : false;
 		if ( ! $gallery ) {
-			wp_send_json_error( 'Gallery not found.' );
+			wp_send_json_error( __( 'Gallery not found.', 'mankai-crm' ) );
 		}
 		if ( ! mankai_portal_unified_cart_user_can_access_gallery( $user_id, $gallery ) ) {
-			wp_send_json_error( 'You do not have access to this gallery.' );
+			wp_send_json_error( __( 'You do not have access to this gallery.', 'mankai-crm' ) );
 		}
 	}
 	$cart_key = $gallery_id ? 'mankai_ucart_' . $user_id . '_' . $gallery_id : 'mankai_ucart_' . $user_id;
@@ -879,20 +879,20 @@ add_action( 'wp_ajax_mankai_unified_cart_checkout', 'mankai_portal_ajax_unified_
 function mankai_portal_ajax_unified_cart_checkout() {
 	check_ajax_referer( 'mankai_gallery_frontend', 'nonce' );
 	if ( ! is_user_logged_in() ) {
-		wp_send_json_error( 'Not logged in.' );
+		wp_send_json_error( __( 'Not logged in.', 'mankai-crm' ) );
 	}
 
 	$user_id    = get_current_user_id();
 	$gallery_id = absint( $_POST['gallery_id'] ?? 0 );
 	if ( ! $gallery_id ) {
-		wp_send_json_error( array( 'message' => 'Gallery ID is missing.' ) );
+		wp_send_json_error( array( 'message' => __( 'Gallery ID is missing.', 'mankai-crm' ) ) );
 	}
 
 	$cart_key = 'mankai_ucart_' . $user_id . '_' . $gallery_id;
 	$cart     = get_transient( $cart_key );
 
 	if ( ! is_array( $cart ) || empty( $cart ) ) {
-		wp_send_json_error( array( 'message' => 'Your cart is empty.' ) );
+		wp_send_json_error( array( 'message' => __( 'Your cart is empty.', 'mankai-crm' ) ) );
 	}
 
 	$gallery = function_exists( 'mankai_portal_get_gallery' ) ? mankai_portal_get_gallery( $gallery_id ) : false;
@@ -907,7 +907,7 @@ function mankai_portal_ajax_unified_cart_checkout() {
 	$charge_total = $tax_tot['grand_total'];
 
 	if ( $charge_total <= 0 ) {
-		wp_send_json_error( array( 'message' => 'Cart total is invalid.' ) );
+		wp_send_json_error( array( 'message' => __( 'Cart total is invalid.', 'mankai-crm' ) ) );
 	}
 
 	$session_id = (int) ( $gallery['session_id'] ?? 0 );
@@ -932,7 +932,7 @@ function mankai_portal_ajax_unified_cart_checkout() {
 
 	update_user_meta( $user_id, '_mankai_portal_shipping_address', $shipping_address );
 
-	$desc = 'Print order - ' . get_the_title( $gallery_id );
+	$desc = sprintf( /* translators: %s: the gallery's title */ __( 'Print order - %s', 'mankai-crm' ), get_the_title( $gallery_id ) );
 
 	// Only the older PayPal API path (no order context) reads these; every other payment keeps its own cart.
 	$ucart_ttl = function_exists( 'mankai_portal_stripe_checkout_ttl' ) ? mankai_portal_stripe_checkout_ttl() : 259200;
@@ -1289,7 +1289,7 @@ function mankai_portal_record_unified_print_order( $gallery_id, $user_id, $cart,
 		array(
 			'post_type'   => defined( 'MANKAI_PORTAL_PAYMENT_CPT' ) ? MANKAI_PORTAL_PAYMENT_CPT : 'mankai_crm_payment',
 			'post_status' => 'publish',
-			'post_title'  => 'Print Order - ' . get_the_title( $gallery_id ),
+			'post_title'  => mankai_i18n_payment_title( 'print_order', get_the_title( $gallery_id ) ),
 		),
 		true
 	);

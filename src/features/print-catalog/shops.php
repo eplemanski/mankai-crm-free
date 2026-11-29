@@ -337,14 +337,14 @@ function mankai_portal_print_offered_shops() {
 function mankai_portal_print_shop_validate( $shop ) {
 	$messages = array();
 	if ( ! is_array( $shop ) ) {
-		return array( 'Name is required' );
+		return array( __( 'Name is required', 'mankai-crm' ) );
 	}
 	$name = trim( (string) ( $shop['name'] ?? '' ) );
 	if ( '' === $name ) {
-		$messages[] = 'Name is required';
+		$messages[] = __( 'Name is required', 'mankai-crm' );
 	}
 	if ( (float) ( $shop['base'] ?? 0 ) < 0 ) {
-		$messages[] = 'Base must be 0 or more';
+		$messages[] = __( 'Base must be 0 or more', 'mankai-crm' );
 	}
 
 	$seen_wh = array();
@@ -356,7 +356,7 @@ function mankai_portal_print_shop_validate( $shop ) {
 		$w = isset( $size['w'] ) ? $size['w'] : ( $size['width'] ?? 0 );
 		$h = isset( $size['h'] ) ? $size['h'] : ( $size['height'] ?? 0 );
 		if ( ! is_numeric( $w ) || ! is_numeric( $h ) || (int) $w < 1 || (int) $h < 1 || (int) $w != $w || (int) $h != $h ) {
-			$messages[] = 'A size must have width and height of at least 1';
+			$messages[] = __( 'A size must have width and height of at least 1', 'mankai-crm' );
 			continue;
 		}
 		$w     = (int) $w;
@@ -364,15 +364,15 @@ function mankai_portal_print_shop_validate( $shop ) {
 		$label = $w . 'x' . $h;
 		$wh    = $label;
 		if ( isset( $seen_wh[ $wh ] ) ) {
-			$messages[] = $label . ' is a duplicate size';
+			$messages[] = sprintf( /* translators: %s: a print size such as 8x10 */ __( '%s is a duplicate size', 'mankai-crm' ), $label );
 		}
 		$seen_wh[ $wh ] = true;
 		$price          = (float) ( $size['price'] ?? 0 );
 		if ( $price < 0 ) {
-			$messages[] = 'Price for ' . $label . ' must be 0 or more';
+			$messages[] = sprintf( /* translators: %s: a print size such as 8x10 */ __( 'Price for %s must be 0 or more', 'mankai-crm' ), $label );
 		}
 		if ( ! empty( $size['enabled'] ) && $price <= 0 ) {
-			$messages[] = $label . ' is on but has no price';
+			$messages[] = sprintf( /* translators: %s: a print size such as 8x10 */ __( '%s is on but has no price', 'mankai-crm' ), $label );
 		}
 	}
 
@@ -383,7 +383,7 @@ function mankai_portal_print_shop_validate( $shop ) {
 		}
 		$fname = trim( (string) ( $finish['name'] ?? '' ) );
 		if ( (float) ( $finish['extra'] ?? 0 ) < 0 ) {
-			$messages[] = ( '' !== $fname ? $fname : 'Finish' ) . ' extra must be 0 or more';
+			$messages[] = sprintf( /* translators: %s: the name of a print finish */ __( '%s extra must be 0 or more', 'mankai-crm' ), '' !== $fname ? $fname : __( 'Finish', 'mankai-crm' ) );
 		}
 	}
 
@@ -393,17 +393,17 @@ function mankai_portal_print_shop_validate( $shop ) {
 			continue;
 		}
 		$fname = trim( (string) ( $frame['name'] ?? '' ) );
-		$who   = '' !== $fname ? $fname : 'Frame';
+		$who   = '' !== $fname ? $fname : __( 'Frame', 'mankai-crm' );
 		if ( (float) ( $frame['extra'] ?? 0 ) < 0 ) {
-			$messages[] = $who . ' extra must be 0 or more';
+			$messages[] = sprintf( /* translators: %s: the name of a print frame */ __( '%s extra must be 0 or more', 'mankai-crm' ), $who );
 		}
 		$color = (string) ( $frame['color'] ?? '' );
 		if ( ! preg_match( '/^#[0-9a-fA-F]{6}$/', $color ) ) {
-			$messages[] = $who . ' color must be #rrggbb';
+			$messages[] = sprintf( /* translators: %s: the name of a print frame */ __( '%s color must be #rrggbb', 'mankai-crm' ), $who );
 		}
 		$width = $frame['width'] ?? 0;
 		if ( ! is_numeric( $width ) || (int) $width < 0 || (int) $width > 20 || (int) $width != $width ) {
-			$messages[] = $who . ' border width must be 0-20';
+			$messages[] = sprintf( /* translators: %s: the name of a print frame */ __( '%s border width must be 0-20', 'mankai-crm' ), $who );
 		}
 	}
 
@@ -787,7 +787,7 @@ function mankai_portal_print_shop_compile_cart_line( $shop_id, $size_id, $finish
 
 	$fail = array(
 		'ok'    => false,
-		'error' => 'No price configured for this combination.',
+		'error' => __( 'No price configured for this combination.', 'mankai-crm' ),
 	);
 
 	$shop = function_exists( 'mankai_portal_print_shop' ) ? mankai_portal_print_shop( $shop_id ) : null;

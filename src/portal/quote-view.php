@@ -45,7 +45,7 @@ add_action( 'wp_enqueue_scripts', 'mankai_quote_portal_enqueue_style', 1000 );
 
 /**
  * Enqueue the page script (in the footer) with its data
- * (window.cpQuotePortal). The page renders before wp_head(), ahead of
+ * (window.mankaiQuotePortal). The page renders before wp_head(), ahead of
  * wp_enqueue_scripts, so the script is registered here, not on that hook.
  *
  * @return void
@@ -55,7 +55,7 @@ function mankai_quote_portal_enqueue_script() {
 	wp_enqueue_script( 'mankai-portal-quote', trailingslashit( MANKAI_PORTAL_URL ) . $js, array(), mankai_portal_get_asset_version( $js, MANKAI_PORTAL_VERSION ), true );
 	wp_localize_script(
 		'mankai-portal-quote',
-		'cpQuotePortal',
+		'mankaiQuotePortal',
 		array(
 			'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 			'nonce'   => wp_create_nonce( 'mankai_quote_portal' ),
@@ -301,7 +301,8 @@ function mankai_quote_portal_echo_page( array $ctx ) {
 		mankai_portal_sheet_page_html(
 			array(
 				'class' => 'cp-quote-view-page' . ( $ctx['is_pwa'] ? ' cp-quote-view-page--pwa' : '' ),
-				'attrs' => ' data-cp-quote-id="' . esc_attr( (string) $ctx['id'] ) . '"',
+				// The version of the terms drawn here goes back with Accept (quote-view-ajax.php).
+				'attrs' => ' data-cp-quote-id="' . esc_attr( (string) $ctx['id'] ) . '" data-cpq-version="' . esc_attr( mankai_quote_client_version( $ctx['quote'] ) ) . '"',
 				'top'   => mankai_quote_portal_back_html( $ctx ) . '<h1 class="screen-reader-text">' . esc_html( $name ) . '</h1>',
 				'sheet' => mankai_portal_sheet_page_frame_html( mankai_quote_portal_sheet_html( $ctx['quote'] ), $name ),
 				'panel' => $panel,

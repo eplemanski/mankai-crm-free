@@ -106,10 +106,10 @@ function mankai_cal_pdf_month_span( $start, $end ) {
 function mankai_cal_pdf_range_heading( $start, $end ) {
 	$mid = mankai_cal_pdf_range_midpoint( $start, $end );
 	if ( ! $mid ) {
-		return 'Calendar';
+		return __( 'Calendar', 'mankai-crm' );
 	}
 	if ( function_exists( 'wp_date' ) ) {
-		return (string) wp_date( 'F Y', $mid->getTimestamp() );
+		return (string) mankai_portal_client_date( 'month_year', $mid->getTimestamp() );
 	}
 	return $mid->format( 'F Y' );
 }
@@ -286,12 +286,12 @@ function mankai_cal_pdf_build_html( $start, $end, array $events ) {
 	ob_start();
 	?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<?php echo esc_attr( mankai_portal_document_lang_tag() ); ?>">
 <head>
 <meta charset="utf-8" />
 <title><?php echo esc_html( $heading ); ?></title>
 <style>
-body.cp-cal-pdf{margin:0;padding:0;font-family:DejaVu Sans,Helvetica,Arial,sans-serif;color:#0a0a0a;font-size:11px;line-height:1.35;}
+body.cp-cal-pdf{margin:0;padding:0;font-family:<?php echo esc_html( function_exists( 'mankai_pdf_font_stack' ) ? mankai_pdf_font_stack( 'sans', 'DejaVu Sans,Helvetica,Arial,sans-serif' ) : 'DejaVu Sans,Helvetica,Arial,sans-serif' ); ?>;color:#0a0a0a;font-size:11px;line-height:1.35;}
 .cp-cal-pdf__wrap{padding:22px 24px 18px;}
 .cp-cal-pdf__brand{margin:0 0 4px;font-size:10px;color:#64748b;}
 .cp-cal-pdf__title{margin:0 0 14px;font-size:22px;font-weight:700;letter-spacing:-0.03em;color:#0a0a0a;}
@@ -384,10 +384,10 @@ function mankai_cal_pdf_generate( $start, $end ) {
 		$start = $span[0];
 		$end   = $span[1];
 	}
+	require_once trailingslashit( MANKAI_PORTAL_DIR ) . 'src/features/private-media/pdf-security.php';
 	$events = mankai_cal_get_session_and_unmigrated_lead_events( $start, $end );
 	$html   = mankai_cal_pdf_build_html( $start, $end, is_array( $events ) ? $events : array() );
 
-	require_once trailingslashit( MANKAI_PORTAL_DIR ) . 'src/features/private-media/pdf-security.php';
 	if ( function_exists( 'mankai_pdf_inline_local_images' ) ) {
 		$html = mankai_pdf_inline_local_images( $html );
 	}
@@ -401,6 +401,8 @@ function mankai_cal_pdf_generate( $start, $end ) {
 			)
 			: array();
 		$dompdf = new \Dompdf\Dompdf( $opts );
+		$html = mankai_pdf_prepare_html( $html );
+		mankai_pdf_register_fonts( $dompdf );
 		$dompdf->loadHtml( $html );
 		$dompdf->render();
 		return array(

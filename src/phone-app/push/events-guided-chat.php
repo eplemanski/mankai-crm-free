@@ -29,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param string $answer `accept`, or empty for the notice itself.
  * @return string
  */
-function mankai_portal_pro_push_chat_request_url( $id, $answer = '' ) {
+function mankai_phone_push_chat_request_url( $id, $answer = '' ) {
 	$query = array( 'gchat_request' => sanitize_key( (string) $id ) );
 	if ( '' !== $answer ) {
 		$query['gchat_answer'] = sanitize_key( (string) $answer );
@@ -38,7 +38,7 @@ function mankai_portal_pro_push_chat_request_url( $id, $answer = '' ) {
 			$query['gchat_key'] = mankai_gchat_live_accept_key( $id );
 		}
 	}
-	return mankai_portal_pro_push_events_url( 'communications', $query );
+	return mankai_phone_push_events_url( 'communications', $query );
 }
 
 /**
@@ -46,7 +46,7 @@ function mankai_portal_pro_push_chat_request_url( $id, $answer = '' ) {
  *
  * @return int[]
  */
-function mankai_portal_pro_push_chat_request_staff() {
+function mankai_phone_push_chat_request_staff() {
 	return function_exists( 'mankai_gchat_live_staff_ids' ) ? array_values( array_map( 'absint', (array) mankai_gchat_live_staff_ids() ) ) : array();
 }
 
@@ -56,29 +56,29 @@ function mankai_portal_pro_push_chat_request_staff() {
  * @param array<string,mixed> $request The request (id, name, summary, expires).
  * @return void
  */
-function mankai_portal_pro_push_on_live_request( $request ) {
-	mankai_portal_pro_push_events_guard(
+function mankai_phone_push_on_live_request( $request ) {
+	mankai_phone_push_events_guard(
 		static function () use ( $request ) {
 			$request = is_array( $request ) ? $request : array();
 			$name    = trim( (string) ( $request['name'] ?? '' ) );
 			$summary = trim( (string) ( $request['summary'] ?? '' ) );
 			$id      = sanitize_key( (string) ( $request['id'] ?? '' ) );
-			$staff   = mankai_portal_pro_push_chat_request_staff();
+			$staff   = mankai_phone_push_chat_request_staff();
 			if ( '' === $id || ! $staff ) {
-				mankai_portal_pro_push_chat_request_log( $id, $staff, array() );
+				mankai_phone_push_chat_request_log( $id, $staff, array() );
 				return;
 			}
 			$body = '' !== $name ? $name : __( 'A visitor on your website', 'mankai-crm' );
 			if ( '' !== $summary ) {
 				$body .= '. ' . $summary;
 			}
-			$jobs = mankai_portal_pro_push_events_send(
+			$jobs = mankai_phone_push_events_send(
 				'chat.request',
 				__( 'Someone wants to chat live', 'mankai-crm' ),
 				$body,
 				__( 'A visitor wants to chat live.', 'mankai-crm' ),
 				array(
-					'url'           => mankai_portal_pro_push_chat_request_url( $id ),
+					'url'           => mankai_phone_push_chat_request_url( $id ),
 					'tag'           => 'gchat-live-' . $id,
 					'urgency'       => 'high',
 					'ttl'           => max( 10, min( 120, (int) ( $request['expires'] ?? 0 ) - time() ) ),
@@ -90,7 +90,7 @@ function mankai_portal_pro_push_on_live_request( $request ) {
 						array(
 							'action' => 'accept',
 							'title'  => __( 'Accept', 'mankai-crm' ),
-							'url'    => mankai_portal_pro_push_chat_request_url( $id, 'accept' ),
+							'url'    => mankai_phone_push_chat_request_url( $id, 'accept' ),
 						),
 						array(
 							'action' => 'decline',
@@ -102,13 +102,13 @@ function mankai_portal_pro_push_on_live_request( $request ) {
 			);
 			// The request waits about a minute: its notices go out when the visitor's own request ends, not on WP-Cron.
 			if ( $jobs ) {
-				mankai_portal_pro_push_send_after_response();
+				mankai_phone_push_send_after_response();
 			}
-			mankai_portal_pro_push_chat_request_log( $id, $staff, $jobs );
+			mankai_phone_push_chat_request_log( $id, $staff, $jobs );
 		}
 	);
 }
-add_action( 'mankai_gchat_live_requested', 'mankai_portal_pro_push_on_live_request' );
+add_action( 'mankai_gchat_live_requested', 'mankai_phone_push_on_live_request' );
 
 /**
  * One line in the plugin's debug log (src/core/log.php, off unless MANKAI_DEBUG_LOG or the WordPress debug log is on)
@@ -120,7 +120,7 @@ add_action( 'mankai_gchat_live_requested', 'mankai_portal_pro_push_on_live_reque
  * @param int[]|int $jobs  Notices queued.
  * @return void
  */
-function mankai_portal_pro_push_chat_request_log( $id, array $staff, $jobs ) {
+function mankai_phone_push_chat_request_log( $id, array $staff, $jobs ) {
 	if ( function_exists( 'mankai_log' ) ) {
 		mankai_log( sprintf( 'Push: chat request %s, people who get chat requests [%s], %d notice(s) queued and sent when the request ends.', $id, implode( ',', $staff ), count( (array) $jobs ) ), 'debug' );
 	}
@@ -134,13 +134,13 @@ function mankai_portal_pro_push_chat_request_log( $id, array $staff, $jobs ) {
  * @param mixed $staff     Staff who get live chat requests.
  * @return int[]
  */
-function mankai_portal_pro_push_chat_reachable( $reachable, $staff ) {
+function mankai_phone_push_chat_reachable( $reachable, $staff ) {
 	$out = is_array( $reachable ) ? array_map( 'absint', $reachable ) : array();
 	foreach ( is_array( $staff ) ? $staff : array() as $user_id ) {
-		if ( function_exists( 'mankai_portal_pro_push_user_can_receive' ) && mankai_portal_pro_push_user_can_receive( absint( $user_id ), 'chat_requests', true, 0 ) ) {
+		if ( function_exists( 'mankai_phone_push_user_can_receive' ) && mankai_phone_push_user_can_receive( absint( $user_id ), 'chat_requests', true, 0 ) ) {
 			$out[] = absint( $user_id );
 		}
 	}
 	return array_values( array_unique( $out ) );
 }
-add_filter( 'mankai_gchat_live_reachable_staff', 'mankai_portal_pro_push_chat_reachable', 10, 2 );
+add_filter( 'mankai_gchat_live_reachable_staff', 'mankai_phone_push_chat_reachable', 10, 2 );

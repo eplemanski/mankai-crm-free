@@ -1,4 +1,4 @@
-window.cpFbParts = (function() {
+window.mankaiFbParts = (function() {
   "use strict";
   function genId(p) {
     return (p || "f") + "_" + Math.random().toString(36).substr(2, 12);

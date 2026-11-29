@@ -1,5 +1,5 @@
 (function() {
-  if (window.cpPortalSheetPage) {
+  if (window.mankaiPortalSheetPage) {
     return;
   }
   const page = document.querySelector(".cp-sheet-page");
@@ -51,5 +51,5 @@
       out.textContent = amount;
     }
   }
-  window.cpPortalSheetPage = { setSheet, setBar };
+  window.mankaiPortalSheetPage = { setSheet, setBar };
 })();

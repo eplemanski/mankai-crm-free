@@ -27,9 +27,14 @@ function media( row, t ) {
 		},
 		listSelectCheck( row.select_label, true ),
 		row.thumb
-			? h(
+			? // The title's link goes to the same place and says where: the picture's is skipped by keys and readers.
+				h(
 					'a',
-					{ href: row.urls.edit },
+					{
+						href: row.urls.edit,
+						tabindex: '-1',
+						'aria-hidden': 'true',
+					},
 					h( 'img', { src: row.thumb, alt: '', loading: 'lazy' } )
 				)
 			: h( 'a', {

@@ -85,7 +85,7 @@ function mankai_app_coupons_row_version( array $coupon ) {
 }
 
 /**
- * One coupon, as its row prints it, with what the edit dialog is filled with (coupons.js, cpCpnEdit()).
+ * One coupon, as its row prints it, with what the edit dialog is filled with (coupons.js, mankaiCpnEdit()).
  *
  * @param array<string,mixed> $c Coupon row.
  * @return array<string,mixed>
@@ -258,7 +258,7 @@ function mankai_app_coupons_op_save( array $args ) {
  * `delete`: one coupon (its id and `version`), through the page's delete: hidden while its Undo offer lasts.
  *
  * @param array<string,mixed> $args id, version.
- * @return array<string,mixed> meta.undo: the Undo offer for cpUndo.offer(), or null where Undo does not work.
+ * @return array<string,mixed> meta.undo: the Undo offer for mankaiUndo.offer(), or null where Undo does not work.
  */
 function mankai_app_coupons_op_delete( array $args ) {
 	$refused = mankai_app_coupons_refusal( $args );

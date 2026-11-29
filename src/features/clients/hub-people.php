@@ -39,7 +39,7 @@ function mankai_admin_portal_clients_hub_read( $kind, $id ) {
  * @param int                  $id     User or lead ID.
  * @param array<string, mixed> $fields first, last, email, phone (sanitized, unslashed); notes (null: not sent, leave as
  *                                     is); password (as WordPress delivers $_POST: slashed, never sanitized; null: not
- *                                     sent).
+ *                                     sent); language (a lead's, lead-locale.php; not sent: leave as is).
  * @return array<string, mixed>|WP_Error The pane as it now is.
  */
 function mankai_admin_portal_clients_hub_save( $kind, $id, array $fields ) {
@@ -56,7 +56,7 @@ function mankai_admin_portal_clients_hub_save( $kind, $id, array $fields ) {
 	$notes = $fields['notes'] ?? null;
 
 	if ( 'lead' === $kind ) {
-		return mankai_admin_portal_clients_hub_save_lead( $id, trim( $first . ' ' . $last ), $email, $phone, $notes );
+		return mankai_admin_portal_clients_hub_save_lead( $id, mankai_i18n_full_name( $first, $last ), $email, $phone, $notes, $fields['language'] ?? null );
 	}
 	if ( ! function_exists( 'mankai_portal_save_user_edit_core' ) ) {
 		return new WP_Error( 'unavailable', __( 'Could not save this person.', 'mankai-crm' ) );
@@ -65,7 +65,7 @@ function mankai_admin_portal_clients_hub_save( $kind, $id, array $fields ) {
 	$_POST['cp_user_email']         = wp_slash( $email ); // Slashed again, as WordPress delivers $_POST: mankai_portal_save_user_edit_core() unslashes every field it reads.
 	$_POST['cp_user_first_name']    = wp_slash( $first );
 	$_POST['cp_user_last_name']     = wp_slash( $last );
-	$_POST['cp_user_display_name']  = wp_slash( trim( $first . ' ' . $last ) );
+	$_POST['cp_user_display_name']  = wp_slash( mankai_i18n_full_name( $first, $last ) );
 	$_POST['cp_user_billing_phone'] = wp_slash( $phone );
 	if ( null !== $notes ) {
 		$_POST['cp_user_internal_notes'] = wp_slash( (string) $notes );
@@ -92,10 +92,11 @@ function mankai_admin_portal_clients_hub_save( $kind, $id, array $fields ) {
  * @param string      $name  First and last name.
  * @param string      $email Email.
  * @param string      $phone Phone ('' clears it).
- * @param string|null $notes Notes, or null to leave them (the phone's Edit details sends none).
+ * @param string|null $notes    Notes, or null to leave them (the phone's Edit details sends none).
+ * @param string|null $language The lead's language (a listed locale, '' for the studio's default), or null to leave it.
  * @return array<string, mixed>|WP_Error The pane as it now is.
  */
-function mankai_admin_portal_clients_hub_save_lead( $id, $name, $email, $phone, $notes ) {
+function mankai_admin_portal_clients_hub_save_lead( $id, $name, $email, $phone, $notes, $language = null ) {
 	if ( ! function_exists( 'mankai_fb_update_lead' ) ) {
 		return new WP_Error( 'unavailable', __( 'Could not save this lead.', 'mankai-crm' ) );
 	}
@@ -106,6 +107,10 @@ function mankai_admin_portal_clients_hub_save_lead( $id, $name, $email, $phone, 
 	);
 	if ( null !== $notes ) {
 		$fields['notes'] = (string) $notes;
+	}
+	// A language Mankai has no words for (the site's own, saved from a form) stays as it is until staff pick another.
+	if ( null !== $language && function_exists( 'mankai_lead_locale_clean' ) && mankai_lead_locale( (int) $id ) !== (string) $language ) {
+		$fields['lead_locale'] = mankai_lead_locale_clean( $language );
 	}
 	$res = mankai_fb_update_lead( $id, $fields );
 	if ( is_wp_error( $res ) ) {
@@ -132,7 +137,7 @@ function mankai_admin_portal_clients_hub_create( array $fields ) {
 	$email = (string) ( $fields['email'] ?? '' );
 	$phone = (string) ( $fields['phone'] ?? '' );
 	$notes = (string) ( $fields['notes'] ?? '' );
-	$name  = trim( $first . ' ' . $last );
+	$name  = mankai_i18n_full_name( $first, $last );
 	if ( ! is_email( $email ) || '' === $name ) {
 		return new WP_Error( 'invalid', __( 'Add a name and a valid email.', 'mankai-crm' ) );
 	}

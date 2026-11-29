@@ -34,7 +34,7 @@ function mankai_workspace_sessions_provider() {
 			: array( 'cancelled', 'canceled', 'no_show', 'delivered', 'shoot_completed', 'completed', 'editing', 'culling', 'awaiting_gallery' ),
 		'default_view'          => 'upcoming',
 		'views'                 => array(
-			'upcoming' => __( 'Upcoming', 'mankai-crm' ),
+			'upcoming' => _x( 'Upcoming', 'sessions still ahead', 'mankai-crm' ),
 			'nodate'   => __( 'No date', 'mankai-crm' ),
 			'past'     => __( 'Past', 'mankai-crm' ),
 			'all'      => __( 'All sessions', 'mankai-crm' ),
@@ -541,7 +541,7 @@ function mankai_workspace_sessions_toolbar_actions( $sid ) {
 		} elseif ( $client_email ) {
 			$comm_base = ( defined( 'MANKAI_ADMIN_PORTAL_ACTIVE' ) && MANKAI_ADMIN_PORTAL_ACTIVE && function_exists( 'mankai_admin_portal_url' ) )
 				? mankai_admin_portal_url( 'communications' )
-				: admin_url( 'admin.php?page=cp-ledger-portal-communications' );
+				: admin_url( 'admin.php?page=mankai-crm-menu-communications' );
 			$inbox_url = add_query_arg( 'csearch', $client_email, $comm_base );
 		}
 		if ( $inbox_url ) {
@@ -639,7 +639,7 @@ function mankai_workspace_sessions_action_sheet_args( $sid ) {
 		} elseif ( $client_email ) {
 			$comm_base           = ( defined( 'MANKAI_ADMIN_PORTAL_ACTIVE' ) && MANKAI_ADMIN_PORTAL_ACTIVE && function_exists( 'mankai_admin_portal_url' ) )
 				? mankai_admin_portal_url( 'communications' )
-				: admin_url( 'admin.php?page=cp-ledger-portal-communications' );
+				: admin_url( 'admin.php?page=mankai-crm-menu-communications' );
 			$email_client_action = add_query_arg( 'csearch', $client_email, $comm_base );
 		}
 	}
@@ -811,9 +811,9 @@ function mankai_workspace_sessions_next_up() {
 	$sid  = (int) $ids[0];
 	$date = (string) get_post_meta( $sid, 'mankai_session_date', true );
 	$time = (string) get_post_meta( $sid, 'mankai_session_time', true );
-	$when = $date ? date_i18n( 'l, M j', strtotime( $date ) ) : '';
+	$when = $date ? mankai_portal_client_date_wall( 'weekday_name_short', (int) strtotime( $date ) ) : '';
 	if ( $time ) {
-		$when .= ' · ' . date_i18n( get_option( 'time_format', 'g:i a' ), strtotime( $date . ' ' . $time ) );
+		$when .= ' · ' . mankai_portal_client_date_wall( 'time', (int) strtotime( $date . ' ' . $time ) );
 	}
 	return array(
 		'id'    => $sid,

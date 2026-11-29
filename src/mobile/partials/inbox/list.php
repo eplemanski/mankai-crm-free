@@ -216,7 +216,7 @@ $mankai_compose_primary = $mankai_compose_available
 			<form id="<?php echo esc_attr( $mankai_form_id ); ?>" class="cpm-sheet-form" novalidate>
 				<p id="cpm-inbox-compose-error" class="cpm-form-msg" role="alert" hidden></p>
 				<div class="cpm-field">
-					<label class="cpm-label" for="cpm-ic-to"><?php esc_html_e( 'To', 'mankai-crm' ); ?> <span class="cpm-label__req" aria-hidden="true">*</span></label>
+					<label class="cpm-label" for="cpm-ic-to"><?php echo esc_html_x( 'To', 'email recipient', 'mankai-crm' ); ?> <span class="cpm-label__req" aria-hidden="true">*</span></label>
 					<input class="cpm-input" type="email" id="cpm-ic-to" name="to" required inputmode="email"
 						value="<?php echo esc_attr( $mankai_pf_to ); ?>" autocomplete="email"
 						placeholder="<?php echo esc_attr__( 'jane@example.com', 'mankai-crm' ); ?>" />

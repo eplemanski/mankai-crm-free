@@ -859,14 +859,10 @@ function mankai_portal_format_relative_time( $timestamp ) {
 
 	// Earlier today, or within the last week.
 	if ( $event_day === $today || ( $now - $ts ) < 7 * DAY_IN_SECONDS ) {
-		return sprintf(
-			/* translators: %s: human-readable time span, e.g. "2 hours" */
-			__( '%s ago', 'mankai-crm' ),
-			human_time_diff( $ts, $now )
-		);
+		return mankai_portal_time_ago( $ts, $now );
 	}
 
-	return wp_date( get_option( 'date_format' ), $ts );
+	return mankai_portal_client_date( 'long', $ts );
 }
 
 /*

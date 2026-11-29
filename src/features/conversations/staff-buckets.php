@@ -27,7 +27,7 @@ function mankai_conv_staff_workspace_buckets() {
 	return array(
 		'needs_reply' => __( 'Needs Reply', 'mankai-crm' ),
 		'waiting'     => __( 'Waiting on Client', 'mankai-crm' ),
-		'closed'      => __( 'Closed', 'mankai-crm' ),
+		'closed'      => _x( 'Closed', 'conversation status: closed', 'mankai-crm' ),
 	);
 }
 

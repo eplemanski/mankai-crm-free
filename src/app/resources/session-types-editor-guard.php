@@ -2,7 +2,7 @@
 /**
  * Resource `session-types`, operation `editor`: what the drawers' element trees may hold.
  *
- * The drawers are printed by the page's functions, and a paid module prints into them through hooks. The trees are
+ * The drawers are printed by the page's functions, and an add-on prints into them through hooks. The trees are
  * drawn live by the browser (assets/js/src/app/screens/session-types/drawer-tree.js, which checks again with the same
  * lists), so a drawer that holds anything the drawers do not print is refused whole and never sent: the editor
  * answers with a failure and the PHP page stays the way to edit. Scripts and styles are left out of the trees before

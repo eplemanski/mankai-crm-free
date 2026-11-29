@@ -1182,7 +1182,7 @@ function mankai_conv_mail_fallback_shell( $fragment_html, array $args = array() 
 	$name      = $brand['name'];
 	$year      = function_exists( 'gmdate' ) ? gmdate( 'Y' ) : date( 'Y' ); // phpcs:ignore WordPress.DateTime.RestrictedFunctions.date_date -- fallback when gmdate is unavailable.
 
-	$out  = '<!doctype html><html lang="en"><head><meta charset="UTF-8" />';
+	$out  = '<!doctype html><html lang="' . mankai_conv_mail_esc_attr( mankai_portal_document_lang_tag() ) . '"><head><meta charset="UTF-8" />';
 	$out .= '<meta name="viewport" content="width=device-width,initial-scale=1" />';
 	$out .= '<title>' . mankai_conv_mail_esc_html( $subject ) . '</title></head>';
 	$out .= '<body style="margin:0;padding:0;background-color:#f4f4f5;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Oxygen,Ubuntu,sans-serif;">';
@@ -1521,18 +1521,15 @@ function mankai_conv_notify_local_time( $utc, $timezone = '' ) {
 	if ( ! $ts ) {
 		return '';
 	}
-	$format = get_option( 'date_format', 'M j, Y' ) . ' ' . get_option( 'time_format', 'g:i a' );
-
+	$zone = null;
 	if ( '' !== $timezone ) {
 		try {
-			$dt = new DateTime( '@' . $ts );
-			$dt->setTimezone( new DateTimeZone( $timezone ) );
-			return $dt->format( $format );
+			$zone = new DateTimeZone( $timezone );
 		} catch ( \Exception $e ) {
 			unset( $e );
 		}
 	}
-	return function_exists( 'wp_date' ) ? (string) wp_date( $format, $ts ) : gmdate( $format, $ts );
+	return mankai_portal_client_date( 'long', $ts, $zone ) . ' ' . mankai_portal_client_date( 'time', $ts, $zone );
 }
 
 /**

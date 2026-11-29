@@ -3,7 +3,7 @@
  * Download all for a delivered gallery: the gallery page's Download all button (gallery-page-parts.php)
  * links here (?cp_deliv_zip=<gallery>), and the photos stream to the browser as one ZIP, or in parts past
  * 2 GB. The parameter keeps its old name so links already sent keep working; the client's Galleries page
- * (gallery-list.php) lists every gallery.
+ * (dashboard-home.php) lists every gallery.
  *
  * @package Mankai_CRM
  */

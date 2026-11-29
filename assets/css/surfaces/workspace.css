@@ -607,6 +607,7 @@ body.cp-portal-layout--builder .cp-ws-list__search input[type='search']:focus-vi
 
 .cp-ws-row__sub {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
 	gap: 6px;
 	min-width: 0;
@@ -623,7 +624,7 @@ body.cp-portal-layout--builder .cp-ws-list__search input[type='search']:focus-vi
 }
 
 .cp-ws-row__client {
-	flex: 1;
+	flex: 1 1 auto;
 	min-width: 0;
 	font-weight: 400;
 
@@ -641,10 +642,6 @@ body.cp-portal-layout--builder .cp-ws-list__search input[type='search']:focus-vi
 	font-weight: 500;
 	color: #475569;
 	white-space: nowrap;
-}
-
-.cp-ws-row__time::before {
-	content: none;
 }
 
 .cp-ws-row__bottom {
@@ -2612,9 +2609,8 @@ body.cp-admin-portal.cp-admin-portal--print-orders .cp-ws-embed:has(.cp-ws-pod) 
 
 .cp-ws-row--porder .cp-ws-row__client {
 	min-width: 0;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
+	white-space: normal;
+	overflow-wrap: anywhere;
 }
 
 .cp-ws-row--porder .cp-ws-row__story {

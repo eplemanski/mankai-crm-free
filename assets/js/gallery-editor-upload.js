@@ -1,6 +1,6 @@
 (function() {
   const HANDLE = "mankai-gallery-editor-upload";
-  const parts = window.CpGalleryEditorParts = window.CpGalleryEditorParts || {};
+  const parts = window.MankaiGalleryEditorParts = window.MankaiGalleryEditorParts || {};
   if (parts[HANDLE]) {
     return;
   }
@@ -590,11 +590,11 @@
     }
     started = true;
     generation++;
-    cfg = window.cpGalleryUpload || {};
+    cfg = window.mankaiGalleryUpload || {};
     T = cfg.i18n || {};
-    tiles = window.cpGalleryUploadTiles({ cfg, T, fmt, size, byId });
-    window.cpGalleryUploadRecount = tiles.recount;
-    window.cpGIngestFiles = add;
+    tiles = window.mankaiGalleryUploadTiles({ cfg, T, fmt, size, byId });
+    window.mankaiGalleryUploadRecount = tiles.recount;
+    window.mankaiGIngestFiles = add;
     if ("loading" === document.readyState) {
       const ready = () => bind();
       document.addEventListener("DOMContentLoaded", ready);
@@ -629,11 +629,11 @@
       tray.remove();
       tray = null;
     }
-    if (window.cpGIngestFiles === add) {
-      delete window.cpGIngestFiles;
+    if (window.mankaiGIngestFiles === add) {
+      delete window.mankaiGIngestFiles;
     }
-    if (window.cpGalleryUploadRecount === tiles.recount) {
-      delete window.cpGalleryUploadRecount;
+    if (window.mankaiGalleryUploadRecount === tiles.recount) {
+      delete window.mankaiGalleryUploadRecount;
     }
     tiles = null;
   }

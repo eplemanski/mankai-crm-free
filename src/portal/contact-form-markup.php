@@ -125,6 +125,20 @@ function mankai_fb_render_contact_form_field_groups( array $fields ) {
 }
 
 /**
+ * Prints the contact form's fields, then the marketing box when the studio turned it on for this form
+ * (mankai_consent_box_html(), src/features/forms/consent-box.php): after the last field, before the button. While it
+ * is off nothing more is printed.
+ *
+ * @param array<int,mixed> $fields The fields from mankai_fb_contact_form_flat_fields().
+ */
+function mankai_fb_render_contact_form_fields_and_box( array $fields ) {
+	mankai_fb_render_contact_form_field_groups( $fields );
+	if ( function_exists( 'mankai_consent_box_html' ) ) {
+		echo mankai_consent_box_html( 'inquiry' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in mankai_consent_box_html().
+	}
+}
+
+/**
  * Returns the data the contact form script is given.
  *
  * @param string $cf_draft_scope Device draft key: per site, form and mode.
@@ -143,6 +157,8 @@ function mankai_fb_contact_form_script_data( $cf_draft_scope, $ajax_url, $btn_te
 			'network'   => __( 'We couldn’t reach the website. Check your internet connection and try again - your message is saved on this device.', 'mankai-crm' ),
 			'badReply'  => __( 'The website didn’t respond properly. Please try again in a moment - your message is saved on this device.', 'mankai-crm' ),
 			'failed'    => __( 'Something went wrong while sending. Please try again - your message is saved on this device.', 'mankai-crm' ),
+			'required'  => __( 'Please fill in all required fields.', 'mankai-crm' ),
+			'sending'   => __( 'Sending...', 'mankai-crm' ),
 		),
 	);
 }

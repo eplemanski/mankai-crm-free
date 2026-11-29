@@ -104,7 +104,7 @@ function mankai_portal_admin_session_render_package_panel( $session_id ) {
 	}
 	echo '</div></section>';
 	/**
-	 * More sections of the panel (the Pro client online changes: this session's override and its change
+	 * More sections of the panel (the add-on client online changes: this session's override and its change
 	 * history). Their fields post inside cp_session_package[...]; save them on mankai_portal_session_details_edit_saved.
 	 *
 	 * @param int                 $session_id Session post ID.
@@ -144,7 +144,7 @@ function mankai_portal_session_details_edit_number( $field, $label, $value, $hel
 function mankai_portal_persist_session_package_from_post( $session_id ) {
 	$session_id = absint( $session_id );
 	// mankai_portal_ajax_save_session_panel() verified the nonce; every field is sanitized below.
-	$raw = isset( $_POST['cp_session_package'] ) && is_array( $_POST['cp_session_package'] ) ? wp_unslash( $_POST['cp_session_package'] ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- see above.
+	$raw = mankai_request_post_form( 'cp_session_package' ); // Cleaned as it is read, then field by field below.
 	if ( ! function_exists( 'mankai_portal_session_lock_package' ) ) {
 		return new WP_Error( 'cp_package_unavailable', __( 'Save is unavailable.', 'mankai-crm' ) );
 	}

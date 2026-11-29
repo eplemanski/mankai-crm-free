@@ -166,7 +166,7 @@ function mankai_app_website_editors_blog_strings() {
 		'taxonomy_hint'     => __( 'Organize where this post appears on the public site.', 'mankai-crm' ),
 		'categories'        => __( 'Categories', 'mankai-crm' ),
 		'no_categories'     => __( 'No categories yet.', 'mankai-crm' ),
-		'tags'              => __( 'Tags', 'mankai-crm' ),
+		'tags'              => _x( 'Tags', 'blog post tags', 'mankai-crm' ),
 		'tags_placeholder'  => __( 'Separate tags with commas', 'mankai-crm' ),
 		'meta_hint'         => __( 'Optional summary used in lists, cards, and SEO snippets.', 'mankai-crm' ),
 		'excerpt'           => __( 'Excerpt', 'mankai-crm' ),

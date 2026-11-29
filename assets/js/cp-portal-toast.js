@@ -5,16 +5,27 @@
     destructive: { icon: "\u2716", cls: "cp-portal-toast--destructive" },
     error: { icon: "\u26A0", cls: "cp-portal-toast--error" }
   };
+  const L = window.mankaiToastLabels || {};
   const DEFAULT_DURATION = 4500;
   let host = null;
   let undoHost = null;
   let escapeToastHandler = null;
   let escapeToastEl = null;
+  const DURATION_KEY = "mankai_toast_duration_ms";
+  function migrateDurationKey() {
+    const legacy = window.localStorage.getItem("cp_toast_duration_ms");
+    if (legacy === null) {
+      return;
+    }
+    if (window.localStorage.getItem(DURATION_KEY) === null) {
+      window.localStorage.setItem(DURATION_KEY, legacy);
+    }
+    window.localStorage.removeItem("cp_toast_duration_ms");
+  }
   function preferredDuration() {
     try {
-      const stored = window.localStorage.getItem(
-        "cp_toast_duration_ms"
-      );
+      migrateDurationKey();
+      const stored = window.localStorage.getItem(DURATION_KEY);
       if (stored !== null && stored !== "") {
         const n = parseInt(stored, 10);
         if (!isNaN(n) && n >= 0) {
@@ -216,7 +227,7 @@
       const btn = document.createElement("button");
       btn.className = "cp-portal-toast__close";
       btn.type = "button";
-      btn.setAttribute("aria-label", "Dismiss");
+      btn.setAttribute("aria-label", L.dismiss || "Dismiss");
       btn.innerHTML = "&times;";
       btn.addEventListener("click", function() {
         dismiss(el);
@@ -247,206 +258,206 @@
   const LEGACY_MAP = {
     cp_session_saved: {
       variant: "success",
-      title: "Saved",
-      message: "Session saved successfully."
+      title: L.saved || "Saved",
+      message: L.sessionSavedSuccessfully || "Session saved successfully."
     },
     cp_settings_saved: {
       variant: "success",
-      title: "Saved",
-      message: "Settings saved."
+      title: L.saved || "Saved",
+      message: L.settingsSaved || "Settings saved."
     },
     cp_portal_saved: {
       variant: "success",
-      title: "Saved",
-      message: "Integrations saved."
+      title: L.saved || "Saved",
+      message: L.integrationsSaved || "Integrations saved."
     },
     cp_st_saved: {
       variant: "success",
-      title: "Saved",
-      message: "Session type saved."
+      title: L.saved || "Saved",
+      message: L.sessionTypeSaved || "Session type saved."
     },
     cp_appt_saved: {
       variant: "success",
-      title: "Saved",
-      message: "Appointment saved."
+      title: L.saved || "Saved",
+      message: L.appointmentSaved || "Appointment saved."
     },
     cp_payment_plan_presets_saved: {
       variant: "success",
-      title: "Saved",
-      message: "Payment plan presets saved."
+      title: L.saved || "Saved",
+      message: L.paymentPlanPresetsSaved || "Payment plan presets saved."
     },
     cp_cal_home_saved: {
       variant: "success",
-      title: "Saved",
-      message: "Home location saved."
+      title: L.saved || "Saved",
+      message: L.homeLocationSaved || "Home location saved."
     },
     cp_cal_settings_saved: {
       variant: "success",
-      title: "Saved",
-      message: "Home location saved."
+      title: L.saved || "Saved",
+      message: L.homeLocationSaved || "Home location saved."
     },
     cp_cal_ics_regen: {
       variant: "success",
-      title: "Done",
-      message: "New calendar link made. Give it to your calendar app."
+      title: L.done || "Done",
+      message: L.newCalendarLinkMadeGive || "New calendar link made. Give it to your calendar app."
     },
     cp_ex_saved: {
       variant: "success",
-      title: "Saved",
-      message: "Expense saved."
+      title: L.saved || "Saved",
+      message: L.expenseSaved || "Expense saved."
     },
     cp_email_saved: {
       variant: "success",
-      title: "Saved",
-      message: "Email event settings saved."
+      title: L.saved || "Saved",
+      message: L.emailEventSettingsSaved || "Email event settings saved."
     },
     cp_portal_doc_saved: {
       variant: "success",
-      title: "Saved",
-      message: "Document template saved."
+      title: L.saved || "Saved",
+      message: L.documentTemplateSaved || "Document template saved."
     },
     cp_wf_saved: {
       variant: "success",
-      title: "Saved",
-      message: "Workflow saved."
+      title: L.saved || "Saved",
+      message: L.workflowSaved || "Workflow saved."
     },
     cp_payment_added: {
       variant: "success",
-      title: "Done",
-      message: "Payment recorded."
+      title: L.done || "Done",
+      message: L.paymentRecorded || "Payment recorded."
     },
     cp_gallery_created: {
       variant: "success",
-      title: "Done",
-      message: "Gallery created."
+      title: L.done || "Done",
+      message: L.galleryCreated || "Gallery created."
     },
     cp_gallery_delivered: {
       variant: "success",
-      title: "Done",
-      message: "Gallery selections delivered."
+      title: L.done || "Done",
+      message: L.gallerySelectionsDelivered || "Gallery selections delivered."
     },
     ec_saved: {
       variant: "success",
-      title: "Saved",
-      message: "Email template saved."
+      title: L.saved || "Saved",
+      message: L.emailTemplateSaved || "Email template saved."
     },
     saved: {
       variant: "success",
-      title: "Saved",
-      message: "Preferences saved."
+      title: L.saved || "Saved",
+      message: L.preferencesSaved || "Preferences saved."
     },
     settings_saved: {
       variant: "success",
-      title: "Saved",
-      message: "Settings saved."
+      title: L.saved || "Saved",
+      message: L.settingsSaved || "Settings saved."
     },
     cp_comm_saved: {
       variant: "success",
-      title: "Saved",
-      message: "Communication settings saved."
+      title: L.saved || "Saved",
+      message: L.communicationSettingsSaved || "Communication settings saved."
     },
     cp_conv_saved: {
       variant: "success",
-      title: "Saved",
-      message: "Chat settings saved."
+      title: L.saved || "Saved",
+      message: L.chatSettingsSaved || "Chat settings saved."
     },
     cp_deleted: {
       variant: "destructive",
-      title: "Deleted",
-      message: "Item moved to trash."
+      title: L.deleted || "Deleted",
+      message: L.itemMovedToTrash || "Item moved to trash."
     },
     cp_ex_deleted: {
       variant: "destructive",
-      title: "Deleted",
-      message: "Expense moved to trash."
+      title: L.deleted || "Deleted",
+      message: L.expenseMovedToTrash || "Expense moved to trash."
     },
     cp_portal_doc_deleted: {
       variant: "destructive",
-      title: "Deleted",
-      message: "Document template deleted."
+      title: L.deleted || "Deleted",
+      message: L.documentTemplateDeleted || "Document template deleted."
     },
     cp_wf_deleted: {
       variant: "destructive",
-      title: "Deleted",
-      message: "Workflow deleted."
+      title: L.deleted || "Deleted",
+      message: L.workflowDeleted || "Workflow deleted."
     },
     ec_deleted: {
       variant: "destructive",
-      title: "Deleted",
-      message: "Email template deleted."
+      title: L.deleted || "Deleted",
+      message: L.emailTemplateDeleted || "Email template deleted."
     },
     cp_form_deleted: {
       variant: "destructive",
-      title: "Deleted",
-      message: "Form deleted."
+      title: L.deleted || "Deleted",
+      message: L.formDeleted || "Form deleted."
     }
   };
   const NATIVE_MAP = {
     payment_added: {
       variant: "success",
-      title: "Done",
-      message: "Payment recorded."
+      title: L.done || "Done",
+      message: L.paymentRecorded || "Payment recorded."
     },
     payment_added_amount_clamped: {
       variant: "success",
-      title: "Done",
-      message: "Payment recorded.",
-      suggestion: "The amount was reduced to the remaining balance because it exceeded what was owed."
+      title: L.done || "Done",
+      message: L.paymentRecorded || "Payment recorded.",
+      suggestion: L.theAmountWasReducedTo || "The amount was reduced to the remaining balance because it exceeded what was owed."
     },
     payment_error_invalid_project: {
       variant: "error",
-      title: "Error",
-      message: "Invalid record for payment.",
-      suggestion: "Check the record and try again."
+      title: L.error || "Error",
+      message: L.invalidRecordForPayment || "Invalid record for payment.",
+      suggestion: L.checkTheRecordAndTry || "Check the record and try again."
     },
     payment_error_invalid_amount: {
       variant: "error",
-      title: "Error",
-      message: "Invalid payment amount.",
-      suggestion: "Enter a valid amount."
+      title: L.error || "Error",
+      message: L.invalidPaymentAmount || "Invalid payment amount.",
+      suggestion: L.enterAValidAmount || "Enter a valid amount."
     },
     payment_error_create_failed: {
       variant: "error",
-      title: "Error",
-      message: "Could not create payment record.",
-      suggestion: "Try again or contact support."
+      title: L.error || "Error",
+      message: L.couldNotCreatePaymentRecord || "Could not create payment record.",
+      suggestion: L.tryAgainOrContactSupport || "Try again or contact support."
     },
     update_error: {
       variant: "error",
-      title: "Error",
-      message: "Could not post update.",
-      suggestion: "Please try again."
+      title: L.error || "Error",
+      message: L.couldNotPostUpdate || "Could not post update.",
+      suggestion: L.pleaseTryAgain || "Please try again."
     },
     session_update_added: {
       variant: "success",
-      title: "Done",
-      message: "Session update posted."
+      title: L.done || "Done",
+      message: L.sessionUpdatePosted || "Session update posted."
     },
     session_meta_updated: {
       variant: "success",
-      title: "Saved",
-      message: "Session details updated."
+      title: L.saved || "Saved",
+      message: L.sessionDetailsUpdated || "Session details updated."
     },
     session_update_error_empty: {
       variant: "error",
-      title: "Error",
-      message: "Update cannot be empty.",
-      suggestion: "Write a message and try again."
+      title: L.error || "Error",
+      message: L.updateCannotBeEmpty || "Update cannot be empty.",
+      suggestion: L.writeAMessageAndTry || "Write a message and try again."
     },
     session_update_error_invalid_session: {
       variant: "error",
-      title: "Error",
-      message: "Invalid session.",
-      suggestion: "Go back and try again."
+      title: L.error || "Error",
+      message: L.invalidSession || "Invalid session.",
+      suggestion: L.goBackAndTryAgain || "Go back and try again."
     }
   };
   const WORDS = window.mankaiToastWords || {};
   const REDIRECT_TOASTS = WORDS.redirect || [];
   const REDIRECT_FALLBACK = {
-    success: { title: "Done", message: "" },
-    destructive: { title: "Deleted", message: "" },
+    success: { title: L.done || "Done", message: "" },
+    destructive: { title: L.deleted || "Deleted", message: "" },
     error: {
-      title: "Error",
+      title: L.error || "Error",
       message: WORDS.plainError || "Something went wrong. Please try again."
     }
   };
@@ -469,8 +480,8 @@
     if (val === "deleted") {
       return {
         variant: "destructive",
-        title: "Deleted",
-        message: "Session type deleted."
+        title: L.deleted || "Deleted",
+        message: L.sessionTypeDeleted || "Session type deleted."
       };
     }
     const native = params.get("cp_native_notice");
@@ -528,9 +539,9 @@
       }
       toastData = {
         variant: "error",
-        title: "Appointment error",
+        title: L.appointmentError || "Appointment error",
         message: (WORDS.apptErrors || []).indexOf(apptErr) !== -1 ? apptErr : WORDS.apptPlain || "Could not create appointment.",
-        suggestion: "Check the fields and try again."
+        suggestion: L.checkTheFieldsAndTry || "Check the fields and try again."
       };
       keysToStrip.push("cp_appt_err");
     }
@@ -539,26 +550,26 @@
       if (!toastData) {
         toastData = {
           variant: "success",
-          title: "Done",
-          message: "Appointment booked and notification sent."
+          title: L.done || "Done",
+          message: L.appointmentBookedAndNotificationSent || "Appointment booked and notification sent."
         };
       }
     }
     if (params.has("cp_ex_err") && params.get("cp_ex_err") === "1") {
       toastData = {
         variant: "error",
-        title: "Error",
-        message: "Could not save expense.",
-        suggestion: "Please try again."
+        title: L.error || "Error",
+        message: L.couldNotSaveExpense || "Could not save expense.",
+        suggestion: L.pleaseTryAgain || "Please try again."
       };
       keysToStrip.push("cp_ex_err");
     }
     if (params.has("cp_payment_error") && params.get("cp_payment_error") === "1") {
       toastData = {
         variant: "error",
-        title: "Payment error",
-        message: "Could not record payment.",
-        suggestion: "Please try again or contact support."
+        title: L.paymentError || "Payment error",
+        message: L.couldNotRecordPayment || "Could not record payment.",
+        suggestion: L.pleaseTryAgainOrContact || "Please try again or contact support."
       };
       keysToStrip.push("cp_payment_error");
     }
@@ -617,49 +628,49 @@
   }
   const ERROR_TAXONOMY = {
     nonce: {
-      title: "Session expired",
-      message: "This page was open too long, so it needs a reload.",
-      suggestion: "Reload the page and try again."
+      title: L.sessionExpired || "Session expired",
+      message: L.thisPageWasOpenToo || "This page was open too long, so it needs a reload.",
+      suggestion: L.reloadThePageAndTry || "Reload the page and try again."
     },
     login: {
-      title: "Not logged in",
-      message: "Your session may have ended.",
-      suggestion: "Log in again and retry."
+      title: L.notLoggedIn || "Not logged in",
+      message: L.yourSessionMayHaveEnded || "Your session may have ended.",
+      suggestion: L.logInAgainAndRetry || "Log in again and retry."
     },
     permission: {
-      title: "Permission denied",
-      message: "You do not have access to this action.",
-      suggestion: "Contact an administrator."
+      title: L.permissionDenied || "Permission denied",
+      message: L.youDoNotHaveAccess || "You do not have access to this action.",
+      suggestion: L.contactAnAdministrator || "Contact an administrator."
     },
     network: {
-      title: "Network error",
-      message: "Could not reach the server.",
-      suggestion: "Check your internet connection and try again."
+      title: L.networkError || "Network error",
+      message: L.couldNotReachTheServer || "Could not reach the server.",
+      suggestion: L.checkYourInternetConnectionAnd || "Check your internet connection and try again."
     },
     server: {
-      title: "Server error",
-      message: "Something went wrong on the server.",
-      suggestion: "Try again in a moment or contact support."
+      title: L.serverError || "Server error",
+      message: L.somethingWentWrongOnThe || "Something went wrong on the server.",
+      suggestion: L.tryAgainInAMoment || "Try again in a moment or contact support."
     },
     timeout: {
-      title: "Request timed out",
-      message: "The server took too long to respond.",
-      suggestion: "Try again or contact support."
+      title: L.requestTimedOut || "Request timed out",
+      message: L.theServerTookTooLong || "The server took too long to respond.",
+      suggestion: L.tryAgainOrContactSupport || "Try again or contact support."
     },
     validation: {
-      title: "Check your input",
-      message: "Some fields need correcting before saving.",
-      suggestion: "Review the highlighted fields and try again."
+      title: L.checkYourInput || "Check your input",
+      message: L.someFieldsNeedCorrectingBefore || "Some fields need correcting before saving.",
+      suggestion: L.reviewTheHighlightedFieldsAnd || "Review the highlighted fields and try again."
     },
     not_found: {
-      title: "Not found",
-      message: "The requested item could not be found.",
-      suggestion: "It may have been deleted. Refresh the page."
+      title: L.notFound || "Not found",
+      message: L.theRequestedItemCouldNot || "The requested item could not be found.",
+      suggestion: L.itMayHaveBeenDeleted || "It may have been deleted. Refresh the page."
     },
     generic: {
-      title: "Error",
-      message: "Something went wrong.",
-      suggestion: "Try again or contact support."
+      title: L.error || "Error",
+      message: L.somethingWentWrong || "Something went wrong.",
+      suggestion: L.tryAgainOrContactSupport || "Try again or contact support."
     }
   };
   function expiredNonceBody(responseData) {
@@ -716,7 +727,7 @@
       variant: "error",
       title: entry.title,
       message: customMessage || entry.message,
-      suggestion: entry.suggestion + " (Ref: " + ref + ")",
+      suggestion: entry.suggestion + " " + (L.ref || "(Ref: %s)").replace("%s", ref),
       durationMs: 0
     });
     return ref;
@@ -727,7 +738,7 @@
       return;
     }
     try {
-      window.localStorage.setItem("cp_toast_duration_ms", String(n));
+      window.localStorage.setItem(DURATION_KEY, String(n));
     } catch (e) {
     }
   }

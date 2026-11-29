@@ -233,12 +233,12 @@ function mankai_website_builder_exposure_enabled() {
 /**
  * How much of a MkPortal Website section this install may show.
  *
- * `full` — the editors. `locked` — the explainer plus a "Requires Elementor
- * Pro" badge. Legacy theme mode is always `full` and never sees a badge.
+ * `full` — the editors. `needs_builder` — the explainer plus a "Needs a page
+ * builder" badge. Legacy theme mode is always `full` and never sees a badge.
  *
  * @param string $type `mankai_session` or `mankai_portfolio`. Accepted so call
  *                     sites read straight and the two can diverge later.
- * @return string `full` or `locked`.
+ * @return string `full` or `needs_builder`.
  */
 function mankai_website_builder_section_state( $type = '' ) {
 	$type = (string) $type;
@@ -247,12 +247,12 @@ function mankai_website_builder_section_state( $type = '' ) {
 		return 'full';
 	}
 
-	$state = mankai_website_builder_exposure_enabled() ? 'full' : 'locked';
+	$state = mankai_website_builder_exposure_enabled() ? 'full' : 'needs_builder';
 
 	if ( function_exists( 'apply_filters' ) ) {
 		$state = (string) apply_filters( 'mankai_website_builder_section_state', $state, $type );
 	}
-	return ( 'full' === $state ) ? 'full' : 'locked';
+	return ( 'full' === $state ) ? 'full' : 'needs_builder';
 }
 
 /**

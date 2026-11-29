@@ -1,7 +1,7 @@
 (function() {
   "use strict";
   const HANDLE = "mankai-portal-gallery-tiles";
-  const parts = window.CpGalleryEditorParts = window.CpGalleryEditorParts || {};
+  const parts = window.MankaiGalleryEditorParts = window.MankaiGalleryEditorParts || {};
   if (parts[HANDLE]) {
     return;
   }

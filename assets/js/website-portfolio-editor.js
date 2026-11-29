@@ -5,14 +5,14 @@
     return;
   }
   const page = document.querySelector(".mk-portfolio-editor-page");
-  const cfg = window.cpPortfolioEditor.cfg;
-  const editingTpl = window.cpPortfolioEditor.editingTpl;
-  const untitledLbl = window.cpPortfolioEditor.untitledLbl;
-  const savingLbl = window.cpPortfolioEditor.savingLbl;
-  const saveLbl = window.cpPortfolioEditor.saveLbl;
-  const savedTitle = window.cpPortfolioEditor.savedTitle;
-  const errTitle = window.cpPortfolioEditor.errTitle;
-  const genericErr = window.cpPortfolioEditor.genericErr;
+  const cfg = window.mankaiPortfolioEditor.cfg;
+  const editingTpl = window.mankaiPortfolioEditor.editingTpl;
+  const untitledLbl = window.mankaiPortfolioEditor.untitledLbl;
+  const savingLbl = window.mankaiPortfolioEditor.savingLbl;
+  const saveLbl = window.mankaiPortfolioEditor.saveLbl;
+  const savedTitle = window.mankaiPortfolioEditor.savedTitle;
+  const errTitle = window.mankaiPortfolioEditor.errTitle;
+  const genericErr = window.mankaiPortfolioEditor.genericErr;
   let saving = false;
   const tabs = shell.querySelectorAll(".cp-doc-editor-rail__tab");
   const panels = shell.querySelectorAll(".cp-doc-editor-rail__panel");
@@ -155,7 +155,7 @@
       if (d.previewUrl) {
         bpEnsureFrame(d.previewUrl);
       }
-      window.cpPortalUnsavedGuard.saved(form);
+      window.mankaiPortalUnsavedGuard.saved(form);
       toast({
         variant: "success",
         title: savedTitle,

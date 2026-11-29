@@ -68,21 +68,21 @@ function mankai_portal_email_layout_block_types() {
 		// ---- Layout blocks -------------------------------------------------
 		'head'  => array(
 			'kind'  => 'layout',
-			'label' => 'Heading',
+			'label' => __( 'Heading', 'mankai-crm' ),
 			'props' => array(
 				'html' => array( 'type' => 'prose' ),
 			),
 		),
 		'text'  => array(
 			'kind'  => 'layout',
-			'label' => 'Text',
+			'label' => __( 'Text', 'mankai-crm' ),
 			'props' => array(
 				'html' => array( 'type' => 'prose' ),
 			),
 		),
 		'img'   => array(
 			'kind'  => 'layout',
-			'label' => 'Image',
+			'label' => __( 'Image', 'mankai-crm' ),
 			'props' => array(
 				'attachment_id' => array(
 					'type' => 'int',
@@ -98,7 +98,7 @@ function mankai_portal_email_layout_block_types() {
 		),
 		'cols'  => array(
 			'kind'     => 'layout',
-			'label'    => 'Two columns',
+			'label'    => __( 'Two columns', 'mankai-crm' ),
 			'children' => true,
 			'props'    => array(
 				'split' => array(
@@ -109,12 +109,12 @@ function mankai_portal_email_layout_block_types() {
 		),
 		'div'   => array(
 			'kind'  => 'layout',
-			'label' => 'Divider',
+			'label' => __( 'Divider', 'mankai-crm' ),
 			'props' => array(),
 		),
 		'space' => array(
 			'kind'  => 'layout',
-			'label' => 'Spacer',
+			'label' => __( 'Spacer', 'mankai-crm' ),
 			'props' => array(
 				'size' => array(
 					'type'   => 'enum',
@@ -126,21 +126,21 @@ function mankai_portal_email_layout_block_types() {
 		// ---- Content blocks ------------------------------------------------
 		'greet' => array(
 			'kind'   => 'content',
-			'label'  => 'Greeting',
+			'label'  => __( 'Greeting', 'mankai-crm' ),
 			'single' => true,
 			'field'  => 'greeting',
 			'props'  => array(),
 		),
 		'msg'   => array(
 			'kind'   => 'content',
-			'label'  => 'Message',
+			'label'  => __( 'Message', 'mankai-crm' ),
 			'single' => true,
 			'field'  => 'body_text',
 			'props'  => array(),
 		),
 		'rows'  => array(
 			'kind'   => 'content',
-			'label'  => 'Detail rows',
+			'label'  => __( 'Detail rows', 'mankai-crm' ),
 			'single' => true,
 			'field'  => 'data_rows',
 			'props'  => array(
@@ -155,14 +155,14 @@ function mankai_portal_email_layout_block_types() {
 		// default layout cannot reach parity without it. See NOTES-A.md.
 		'next'  => array(
 			'kind'   => 'content',
-			'label'  => 'What happens next',
+			'label'  => __( 'What happens next', 'mankai-crm' ),
 			'single' => true,
 			'field'  => 'next_steps',
 			'props'  => array(),
 		),
 		'cta'   => array(
 			'kind'   => 'content',
-			'label'  => 'Button',
+			'label'  => __( 'Button', 'mankai-crm' ),
 			'single' => true,
 			'field'  => 'cta_label',
 			'props'  => array(
@@ -179,7 +179,7 @@ function mankai_portal_email_layout_block_types() {
 		),
 		'hero'  => array(
 			'kind'   => 'content',
-			'label'  => 'Hero image',
+			'label'  => __( 'Hero image', 'mankai-crm' ),
 			'single' => true,
 			'field'  => '',
 			'props'  => array(
@@ -200,7 +200,7 @@ function mankai_portal_email_layout_block_types() {
 		),
 		'sign'  => array(
 			'kind'   => 'content',
-			'label'  => 'Sign-off',
+			'label'  => __( 'Sign-off', 'mankai-crm' ),
 			'single' => true,
 			'field'  => 'closing_text',
 			'props'  => array(),
@@ -216,7 +216,7 @@ function mankai_portal_email_layout_block_types() {
 		// no `msg`. Registered here so tooling can see it exists.
 		'frag'  => array(
 			'kind'   => 'content',
-			'label'  => 'Message body (system)',
+			'label'  => __( 'Message body (system)', 'mankai-crm' ),
 			'single' => true,
 			'system' => true,
 			'field'  => '_fragment_html',

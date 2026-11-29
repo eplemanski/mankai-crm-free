@@ -96,7 +96,7 @@ function mankai_fb_booking_contract_deposit_values( array $session_type_data, $c
 		$bf_dep = $bf_base;
 	}
 	if ( $bf_dep > 0 ) {
-		$bf_dep_fmt                          = strtoupper( (string) $currency ) . ' ' . number_format( $bf_dep, 2 );
+		$bf_dep_fmt                          = mankai_portal_money_text( $bf_dep, strtoupper( (string) $currency ), 2 );
 		$contract_extra['deposit']           = $bf_dep_fmt;
 		$contract_extra['retainer']          = $bf_dep_fmt;
 		$contract_extra['retainer_amount']   = $bf_dep_fmt;

@@ -211,7 +211,7 @@ function mankai_website_blog_edit_echo_taxonomy_panel( array $view ) {
 	}
 	echo '</div>';
 	echo '<div class="cp-doc-editor-rail__field">';
-	echo '<label class="cp-doc-editor-rail__label" for="mk_tags_input">' . esc_html__( 'Tags', 'mankai-crm' ) . '</label>';
+	echo '<label class="cp-doc-editor-rail__label" for="mk_tags_input">' . esc_html_x( 'Tags', 'blog post tags', 'mankai-crm' ) . '</label>';
 	echo '<input type="text" name="tags_input" id="mk_tags_input" class="cp-doc-editor-rail__control" value="' . esc_attr( $tag_str ) . '" placeholder="' . esc_attr__( 'Separate tags with commas', 'mankai-crm' ) . '" />';
 	echo '</div>';
 	echo '</div>';
@@ -353,7 +353,7 @@ function mankai_website_blog_edit_print_script( $st_opts ) {
 		'mankai-website-blog-editor',
 		'assets/js/website-blog-editor.js',
 		array(
-			'cpBlogEditor' => array(
+			'mankaiBlogPostEditor' => array(
 				'cfg'         => $ajax_cfg,
 				'editingTpl'  => $editing_tpl,
 				'untitledLbl' => $untitled_lbl,

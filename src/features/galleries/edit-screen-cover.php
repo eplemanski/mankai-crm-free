@@ -37,7 +37,7 @@ function mankai_gallery_editor_cover_picker_enqueue( $gallery_id ) {
 	wp_enqueue_script( 'mankai-gallery-editor-cover', trailingslashit( MANKAI_PORTAL_URL ) . $js, array(), mankai_portal_get_asset_version( $js ), true );
 	wp_localize_script(
 		'mankai-gallery-editor-cover',
-		'cpGalleryEditorCover',
+		'mankaiGalleryEditorCover',
 		array(
 			'galleryId' => absint( $gallery_id ),
 			'i18n'      => array(

@@ -1,7 +1,7 @@
 (function() {
-  var form = document.getElementById(window.cpSessionPanelSave.formId);
+  var form = document.getElementById(window.mankaiSessionPanelSave.formId);
   if (!form) return;
-  var ajaxUrl = window.cpSessionPanelSave.ajaxUrl;
+  var ajaxUrl = window.mankaiSessionPanelSave.ajaxUrl;
   form.addEventListener("submit", function(e) {
     e.preventDefault();
     var btn = form.querySelector("button[type=submit]");
@@ -19,8 +19,8 @@
         if (window.mankaiPortalToast)
           window.mankaiPortalToast.show({
             variant: "success",
-            title: window.cpSessionPanelSave.saved,
-            message: d.data && d.data.message || window.cpSessionPanelSave.sessionSaved
+            title: window.mankaiSessionPanelSave.saved,
+            message: d.data && d.data.message || window.mankaiSessionPanelSave.sessionSaved
           });
         if (d.data && d.data.needs_reschedule && d.data.reload_url) {
           setTimeout(function() {
@@ -33,22 +33,22 @@
         }, 400);
         return;
       }
-      window.cpPortalUnsavedGuard.dirty(form);
-      var msg = d && d.data && (d.data.message || d.data) || window.cpSessionPanelSave.saveFailed;
+      window.mankaiPortalUnsavedGuard.dirty(form);
+      var msg = d && d.data && (d.data.message || d.data) || window.mankaiSessionPanelSave.saveFailed;
       if (window.mankaiPortalToast)
         window.mankaiPortalToast.show({
           variant: "error",
-          title: window.cpSessionPanelSave.error,
+          title: window.mankaiSessionPanelSave.error,
           message: String(msg)
         });
       if (btn) btn.disabled = false;
     }).catch(function() {
-      window.cpPortalUnsavedGuard.dirty(form);
+      window.mankaiPortalUnsavedGuard.dirty(form);
       if (window.mankaiPortalToast)
         window.mankaiPortalToast.show({
           variant: "error",
-          title: window.cpSessionPanelSave.error,
-          message: window.cpSessionPanelSave.networkError
+          title: window.mankaiSessionPanelSave.error,
+          message: window.mankaiSessionPanelSave.networkError
         });
       if (btn) btn.disabled = false;
     });

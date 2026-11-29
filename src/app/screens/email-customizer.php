@@ -4,8 +4,8 @@
  * `email-customizer` resource it reads and writes (the list, its words, and each email's on/off switch). The resource's
  * callbacks are in ../resources/email-customizer.php, read only when one of its operations is asked for.
  *
- * The editor the Pro module adds (`ec_design`, `ec_edit`, `ec_new`) shares the route's address and is a screen of the
- * module's own (email-editor, registered while the editor is licensed), which keeps its PHP page for mankai_app=0 and a
+ * The editor the add-on adds (`ec_design`, `ec_edit`, `ec_new`) shares the route's address and is a screen of the
+ * module's own (email-editor, registered while the editor is installed), which keeps its PHP page for mankai_app=0 and a
  * build that is not on disk.
  *
  * Listed in ../screens.php. See CONTRACT.md section 4, "How to add a screen", and screens/email-customizer.md.

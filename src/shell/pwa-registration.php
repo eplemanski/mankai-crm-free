@@ -186,6 +186,9 @@ function mankai_admin_portal_pwa_send_sw() {
 		'offlineUrl'     => (string) $offline_url,
 		'adminPhpPath'   => (string) $admin_php,
 		'placeholderUrl' => (string) $placeholder,
+		'staticPaths'    => mankai_admin_portal_pwa_static_paths(),
+		'restPath'       => mankai_portal_url_path( home_url( rest_get_url_prefix() ) ),
+		'imagePaths'     => array_values( array_filter( array( mankai_portal_url_path( plugins_url() ), mankai_portal_url_path( includes_url() ) ) ) ),
 		'pagesPrefix'    => 'cp-mankai-pages-',
 		'iconUrl'        => (string) $icon_url,
 		'startUrl'       => (string) $start_url,
@@ -193,9 +196,9 @@ function mankai_admin_portal_pwa_send_sw() {
 		'pushBody'       => __( 'You have a new update.', 'mankai-crm' ),
 		'savedOffline'   => __( 'Saved for offline.', 'mankai-crm' ),
 		// The filter tabs of the phone lists that have a saved page each (src/phone-app/offline/pack.php).
-		'listFilters'    => function_exists( 'mankai_portal_pro_offline_list_filters' ) ? mankai_portal_pro_offline_list_filters() : array(),
+		'listFilters'    => function_exists( 'mankai_phone_offline_list_filters' ) ? mankai_phone_offline_list_filters() : array(),
 		// The only query keys an address may carry and still be answered from a saved page (src/phone-app/offline/page-header.php).
-		'savedKeys'      => function_exists( 'mankai_portal_pro_offline_saved_keys' ) ? mankai_portal_pro_offline_saved_keys() : array(),
+		'savedKeys'      => function_exists( 'mankai_phone_offline_saved_keys' ) ? mankai_phone_offline_saved_keys() : array(),
 	);
 
 	echo 'self.mankaiStaffSw = ' . wp_json_encode( $config, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ";\n";
@@ -204,6 +207,24 @@ function mankai_admin_portal_pwa_send_sw() {
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- application/javascript body.
 		echo $body . "\n";
 	}
+}
+
+/**
+ * The URL paths whose CSS, JS, fonts and images the worker keeps in its cache: plugins and WordPress's own scripts
+ * and styles. Worked out from where
+ * WordPress says each folder is, so a site with its folders elsewhere still matches.
+ *
+ * @return string[]
+ */
+function mankai_admin_portal_pwa_static_paths() {
+	$paths = array(
+		mankai_portal_url_path( plugins_url() ),
+		mankai_portal_url_path( includes_url( 'js/' ) ),
+		mankai_portal_url_path( includes_url( 'css/' ) ),
+		mankai_portal_url_path( admin_url( 'css/' ) ),
+		mankai_portal_url_path( admin_url( 'js/' ) ),
+	);
+	return array_values( array_filter( $paths ) );
 }
 
 /**
@@ -260,8 +281,8 @@ function mankai_admin_portal_pwa_print_sw_registration() {
 	$legacy_slug = defined( 'MANKAI_ADMIN_PORTAL_SLUG' ) ? (string) MANKAI_ADMIN_PORTAL_SLUG : 'mkportal';
 	$allow_local = function_exists( 'mankai_admin_portal_pwa_allow_local_host' )
 		&& mankai_admin_portal_pwa_allow_local_host();
-	$offline_key = function_exists( 'mankai_portal_pro_offline_user_key' )
-		? (string) mankai_portal_pro_offline_user_key()
+	$offline_key = function_exists( 'mankai_phone_offline_user_key' )
+		? (string) mankai_phone_offline_user_key()
 		: '';
 	$logout_path = '';
 	if ( function_exists( 'wp_logout_url' ) && function_exists( 'wp_parse_url' ) ) {

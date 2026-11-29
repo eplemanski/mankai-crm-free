@@ -148,7 +148,7 @@ function mankai_portal_admin_session_redirect_edit_to_panels_early() {
 		return;
 	}
 	$page = isset( $_GET['page'] ) ? sanitize_key( (string) wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-	if ( ! in_array( $page, array( 'mankai', 'cp-ledger-portal', 'cp-ledger-portal-sessions' ), true ) ) {
+	if ( ! in_array( $page, array( 'mankai', 'mankai-crm-menu', 'mankai-crm-menu-sessions' ), true ) ) {
 		return;
 	}
 	if ( 'mankai' === $page ) {
@@ -170,7 +170,7 @@ function mankai_portal_admin_session_redirect_edit_to_panels_early() {
 function mankai_portal_session_edit_module_rows( $slugs = null ) {
 	$catalog = mankai_portal_session_edit_panel_catalog();
 	// The Add-ons panel's form is the add-ons module's: no menu row opens it without one.
-	if ( ! function_exists( 'mankai_session_addons_offered' ) || ! mankai_session_addons_offered() ) {
+	if ( ! has_action( 'mankai_portal_session_addons_panel' ) ) {
 		unset( $catalog['addons'] );
 	}
 	if ( null === $slugs ) {
@@ -279,7 +279,7 @@ function mankai_portal_ajax_save_session_panel() {
 	}
 
 	// A move from a panel opened before the session changed writes nothing, not its length or add-ons either (stale-forms.php).
-	$posted = isset( $_POST['cp_portal_session_meta'] ) && is_array( $_POST['cp_portal_session_meta'] ) ? wp_unslash( $_POST['cp_portal_session_meta'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only compared with the session; the save below sanitizes each field.
+	$posted = mankai_request_post_form( 'cp_portal_session_meta' ); // Cleaned as it is read; only compared with the session's own values here.
 	if ( 'reschedule' === $panel && mankai_portal_session_form_is_stale( $post_id, $posted ) ) {
 		wp_send_json_error( array( 'message' => mankai_portal_session_stale_drop_message() ) );
 	}
@@ -425,10 +425,10 @@ function mankai_portal_admin_print_session_panel_save_script( $form_id, $ajax_ur
 		return;
 	}
 	mankai_portal_print_script_file_inline(
-		'cp-session-panel-save',
+		'mankai-session-panel-save',
 		'assets/js/session-panel-save.js',
 		array(
-			'cpSessionPanelSave' => array(
+			'mankaiSessionPanelSave' => array(
 				'formId'       => $form_id,
 				'ajaxUrl'      => $ajax_url,
 				'saved'        => __( 'Saved', 'mankai-crm' ),
@@ -642,7 +642,7 @@ function mankai_portal_admin_session_render_addons_panel( $session_id ) {
 
 	// Without the add-ons module (no menu row opens this then, but an old link can): the add-ons booked on this
 	// session, as the session page lists them, and no form.
-	if ( function_exists( 'mankai_session_addons_offered' ) && ! mankai_session_addons_offered() ) {
+	if ( ! has_action( 'mankai_portal_session_addons_panel' ) ) {
 		echo '<div class="cp-entity-panel-embed cp-entity-panel-embed--basics cp-entity-panel-embed--session-addons">';
 		echo '<div class="cp-ep-basics-panel">';
 		echo '<header class="cp-ep-basics-panel__header">';
@@ -657,6 +657,6 @@ function mankai_portal_admin_session_render_addons_panel( $session_id ) {
 		return;
 	}
 
-	// The form: the catalog's add-ons to tick, and Save (the Pro module's, src/pro/session-addons/panel.php).
+	// The form: the catalog's add-ons to tick, and Save (the add-on's).
 	do_action( 'mankai_portal_session_addons_panel', $ctx );
 }

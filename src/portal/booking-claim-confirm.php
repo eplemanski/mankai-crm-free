@@ -493,7 +493,6 @@ function mankai_bf_claim_on_code_verified( $user, $selector ) {
  * @return void
  */
 function mankai_bf_ajax_claim_confirm() {
-	mankai_bf_ajax_output_guard();
 	if ( ! mankai_bf_request_nonce_valid( 'nonce' ) ) {
 		mankai_bf_send_nonce_error();
 	}

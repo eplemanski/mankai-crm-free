@@ -55,7 +55,7 @@ function mankai_portal_client_profile_url( $user_id ) {
 	}
 	return add_query_arg(
 		array(
-			'page'       => 'cp-ledger-portal-users',
+			'page'       => 'mankai-crm-menu-users',
 			'cp_user_id' => $user_id,
 		),
 		admin_url( 'admin.php' )
@@ -114,10 +114,10 @@ function mankai_crm_ux_render_lead_timeline( $lead_id, array $lead ) {
 	}
 	$created_fmt = function_exists( 'mankai_up_story_fmt_date' )
 		? mankai_up_story_fmt_date( $created_raw )
-		: ( $created_raw ? date_i18n( 'M j, Y', strtotime( $created_raw ) ) : '' );
+		: ( $created_raw ? mankai_portal_client_date_wall( 'short_year', strtotime( $created_raw ) ) : '' );
 
 	$mod_ts  = strtotime( $p->post_modified_gmt . ' GMT' );
-	$mod_fmt = $mod_ts ? date_i18n( 'M j, Y', $mod_ts ) : '';
+	$mod_fmt = $mod_ts ? mankai_portal_client_date_wall( 'short_year', $mod_ts ) : '';
 
 	$from_intake = ( '' !== trim( (string) ( $lead['created_at'] ?? '' ) ) )
 		|| absint( $lead['intake_form_id'] ?? 0 ) > 0
@@ -374,7 +374,7 @@ function mankai_crm_ux_command_palette_items() {
 		array(
 			'title'    => __( 'Dashboard', 'mankai-crm' ),
 			'url'      => mankai_admin_portal_url( '' ),
-			'keywords' => 'home overview',
+			'keywords' => _x( 'home overview', 'search keywords for a menu item', 'mankai-crm' ),
 			'group'    => 'nav',
 		),
 	);
@@ -658,7 +658,7 @@ function mankai_get_comm_status_label( $slug ) {
 		$map = array(
 			'open'           => __( 'Open', 'mankai-crm' ),
 			'snoozed'        => __( 'Snoozed', 'mankai-crm' ),
-			'closed'         => __( 'Closed', 'mankai-crm' ),
+			'closed'         => _x( 'Closed', 'conversation status: closed', 'mankai-crm' ),
 			'archived'       => __( 'Archived', 'mankai-crm' ),
 			'spam'           => __( 'Spam', 'mankai-crm' ),
 			'new_inquiry'    => __( 'New Inquiry', 'mankai-crm' ),
@@ -733,12 +733,12 @@ function mankai_crm_ux_contact_row_when( $ts ) {
 	// $ts is a real (UTC) timestamp, so the age is against time() and wp_date() puts it in the studio's timezone.
 	$age = max( 0, time() - $ts );
 	if ( $age < DAY_IN_SECONDS ) {
-		return wp_date( get_option( 'time_format' ), $ts );
+		return mankai_portal_client_date( 'time', $ts );
 	}
 	if ( $age < 6 * DAY_IN_SECONDS ) {
-		return wp_date( 'D g:ia', $ts );
+		return mankai_portal_client_date( 'weekday_time', $ts );
 	}
-	return wp_date( 'M j', $ts );
+	return mankai_portal_client_date( 'short', $ts );
 }
 
 /**

@@ -61,7 +61,7 @@ function mankai_portal_sessions_print_quick_session_create_hub() {
 		'mankai-sessions-quick-hub',
 		'assets/js/sessions-quick-hub.js',
 		array(
-			'cpQuickSessionHub' => array(
+			'mankaiQuickSessionHub' => array(
 				'ajaxUrl'      => $ajax_url,
 				'nonce'        => $nonce,
 				'todayYmd'     => $today_ymd,

@@ -36,7 +36,7 @@ function mankai_app_settings_pages() {
  * The Settings pages a module adds that the browser draws: page slug => the function that builds the page's nodes
  * (the one its PHP page prints). A page is kept only when it is also one of the pages modules add to the Settings
  * rail (mankai_admin_portal_settings_module_pages()), is not a built-in page, and its builder can be called. With the
- * module absent or unlicensed nothing answers the filter, so the page is a PHP page or no page, as before.
+ * module absent nothing answers the filter, so the page is a PHP page or no page, as before.
  *
  * @return array<string,callable>
  */

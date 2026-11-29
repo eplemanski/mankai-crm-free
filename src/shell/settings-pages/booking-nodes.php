@@ -109,7 +109,7 @@ function mankai_admin_portal_settings_cal_availability_day_node( $dow, $label, a
 	};
 	$open      = ! empty( $row['is_available'] );
 	$id        = 'cps-cal-avail-on-' . $dow;
-	$times     = array( mankai_settings_n_el( 'span', array( 'class' => 'cps-avail__closed' ), array( __( 'Closed', 'mankai-crm' ) ) ) );
+	$times     = array( mankai_settings_n_el( 'span', array( 'class' => 'cps-avail__closed' ), array( _x( 'Closed', 'calendar: a day with no bookable hours', 'mankai-crm' ) ) ) );
 	$set       = array(
 		array( 'start', $normalize( $row['start_time'] ?? '09:00', '09:00' ), __( 'Opens at', 'mankai-crm' ) ),
 		array( 'end', $normalize( $row['end_time'] ?? '17:00', '17:00' ), __( 'Closes at', 'mankai-crm' ) ),

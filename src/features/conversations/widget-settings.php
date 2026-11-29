@@ -29,7 +29,7 @@ function mankai_conv_widget_settings_return_url() {
 			return $url;
 		}
 	}
-	return admin_url( 'admin.php?page=cp-ledger-portal-settings' );
+	return admin_url( 'admin.php?page=mankai-crm-menu-settings' );
 }
 
 /**
@@ -51,7 +51,7 @@ function mankai_conv_render_widget_settings_form( array $args = array() ) {
 		mankai_conv_widget_settings_nodes(
 			array(
 				'nonce'   => wp_create_nonce( 'mankai_conv_save_widget_settings' ),
-				'referer' => wp_unslash( $_SERVER['REQUEST_URI'] ?? '' ), // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- printed escaped as an attribute value, as wp_referer_field() does.
+				'referer' => mankai_request_server_uri(), // Printed escaped as an attribute value, as wp_referer_field() does.
 			),
 			! empty( $args['hide_inline_save'] )
 		)
@@ -106,7 +106,7 @@ function mankai_conv_handle_save_widget_settings() {
 	}
 	check_admin_referer( 'mankai_conv_save_widget_settings' );
 
-	mankai_conv_save_widget_settings( wp_unslash( $_POST ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- the nonce was checked above; every value is cleaned where it is stored.
+	mankai_conv_save_widget_settings( mankai_request_post_all() ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- the nonce was checked above; every value is cleaned where it is stored.
 
 	wp_safe_redirect( add_query_arg( 'cp_conv_saved', 1, mankai_conv_widget_settings_return_url() ) );
 	exit;

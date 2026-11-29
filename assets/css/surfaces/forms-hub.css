@@ -424,10 +424,13 @@ body.wp-admin .wrap.cp-forms-list-page .cp-fb-card--dim {
 
 body.cp-admin-portal.cp-admin-portal--forms:not(.cp-portal-layout--builder) .cp-forms-list-page .cp-fb-card__header,
 body.wp-admin .wrap.cp-forms-list-page .cp-fb-card__header {
-	position: relative;
-	display: flex;
-	align-items: flex-start;
-	gap: 12px;
+	display: grid;
+	grid-template-areas:
+		"icon . badge"
+		"text text text";
+	grid-template-columns: 36px minmax(0, 1fr) auto;
+	align-items: start;
+	gap: 10px 12px;
 	padding: 16px 16px 12px !important;
 	border-bottom: 1px solid rgba(15, 23, 42, 0.06) !important;
 	background: transparent;
@@ -435,6 +438,7 @@ body.wp-admin .wrap.cp-forms-list-page .cp-fb-card__header {
 
 body.cp-admin-portal.cp-admin-portal--forms:not(.cp-portal-layout--builder) .cp-forms-list-page .cp-fb-card__icon,
 body.wp-admin .wrap.cp-forms-list-page .cp-fb-card__icon {
+	grid-area: icon;
 	width: 36px !important;
 	height: 36px !important;
 	border-radius: 10px !important;
@@ -463,9 +467,8 @@ body.wp-admin .wrap.cp-forms-list-page .cp-fb-card__icon--photo img {
 
 body.cp-admin-portal.cp-admin-portal--forms:not(.cp-portal-layout--builder) .cp-forms-list-page .cp-fb-card__head-text,
 body.wp-admin .wrap.cp-forms-list-page .cp-fb-card__head-text {
-	flex: 1 1 auto;
+	grid-area: text;
 	min-width: 0;
-	padding-right: 72px;
 }
 
 body.cp-admin-portal.cp-admin-portal--forms:not(.cp-portal-layout--builder) .cp-forms-list-page .cp-fb-card__title,
@@ -491,9 +494,8 @@ body.wp-admin .wrap.cp-forms-list-page .cp-fb-card__type-label {
 
 body.cp-admin-portal.cp-admin-portal--forms:not(.cp-portal-layout--builder) .cp-forms-list-page .cp-fb-card__header .cp-fb-card__badge,
 body.wp-admin .wrap.cp-forms-list-page .cp-fb-card__header .cp-fb-card__badge {
-	position: absolute;
-	top: 14px;
-	right: 14px;
+	grid-area: badge;
+	align-self: center;
 	margin: 0;
 	padding: 3px 8px !important;
 	border: none !important;

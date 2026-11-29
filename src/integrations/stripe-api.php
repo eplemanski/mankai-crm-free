@@ -52,12 +52,12 @@ function mankai_portal_stripe_endpoint_is_safe( $endpoint ) {
  */
 function mankai_portal_stripe_api_request( $endpoint, $body = array(), $method = 'POST', $extra_headers = array() ) {
 	if ( ! mankai_portal_stripe_endpoint_is_safe( $endpoint ) ) {
-		return new WP_Error( 'stripe_bad_endpoint', 'Invalid Stripe request.' );
+		return new WP_Error( 'stripe_bad_endpoint', __( 'Invalid Stripe request.', 'mankai-crm' ) );
 	}
 
 	$sk = mankai_portal_gateway_secret_get( MANKAI_PORTAL_OPT_STRIPE_SK );
 	if ( ! $sk ) {
-		return new WP_Error( 'stripe_no_key', 'Stripe secret key is not configured.' );
+		return new WP_Error( 'stripe_no_key', __( 'Stripe secret key is not configured.', 'mankai-crm' ) );
 	}
 
 	$headers = array(
@@ -88,7 +88,7 @@ function mankai_portal_stripe_api_request( $endpoint, $body = array(), $method =
 	$data = json_decode( wp_remote_retrieve_body( $response ), true );
 
 	if ( $code >= 400 ) {
-		$msg = isset( $data['error']['message'] ) ? $data['error']['message'] : 'Stripe API error (HTTP ' . $code . ')';
+		$msg = isset( $data['error']['message'] ) ? $data['error']['message'] : sprintf( /* translators: %d: the HTTP status code Stripe answered with */ __( 'Stripe API error (HTTP %d)', 'mankai-crm' ), $code );
 		return new WP_Error( 'stripe_api_error', $msg, $data );
 	}
 

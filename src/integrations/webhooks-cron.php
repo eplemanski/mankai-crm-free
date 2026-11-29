@@ -16,11 +16,11 @@ add_filter( 'cron_schedules', 'mankai_portal_add_cron_schedules' );
 function mankai_portal_add_cron_schedules( $schedules ) {
 	$schedules['mankai_every_3_hours'] = array(
 		'interval' => 3 * HOUR_IN_SECONDS,
-		'display'  => 'Every 3 Hours (Mankai)',
+		'display'  => __( 'Every 3 Hours (Mankai)', 'mankai-crm' ),
 	);
 	$schedules['mankai_every_hour']    = array(
 		'interval' => HOUR_IN_SECONDS,
-		'display'  => 'Every Hour (Mankai Automation)',
+		'display'  => __( 'Every Hour (Mankai Automation)', 'mankai-crm' ),
 	);
 	return $schedules;
 }

@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Prints one email's accordion: the on/off status, the content and sender fields (the Pro email customizer's), the merge tags, the buttons and the preview.
+ * Prints one email's accordion: the on/off status, the content and sender fields (the add-on email customizer's), the merge tags, the buttons and the preview.
  *
  * @param string               $event_key    Event key.
  * @param array<string, mixed> $def          The event definition.
@@ -37,7 +37,7 @@ function mankai_portal_email_events_render_accordion( $event_key, $def, $event_c
 
 	/**
 	 * Prints the email's content and sender fields (subject, greeting, message, detail rows, next steps, button,
-	 * closing note, sender overrides). The Pro email customizer answers it; without it the screen shows the
+	 * closing note, sender overrides). The add-on email customizer answers it; without it the screen shows the
 	 * switch and the preview, and a save keeps every saved email as it is.
 	 *
 	 * @param array<string, mixed> $event_cfg The event's saved config.
@@ -91,8 +91,8 @@ function mankai_portal_email_events_render_accordion_open( $event_key, $ek, $lab
 function mankai_portal_email_events_render_status_field( $event_cfg, $ek, $fp, $is_on ) {
 	// Enabled
 	echo '<div class="cp-ee-field-group">';
-	echo '<label class="cp-ee-field-label">Status</label>';
-	echo '<label><input type="hidden" name="' . esc_attr( $fp ) . '[' . esc_attr( $ek ) . '][enabled]" value="0" /><input type="checkbox" name="' . esc_attr( $fp ) . '[' . esc_attr( $ek ) . '][enabled]" value="1" class="cp-ee-preview-trigger" ' . checked( $is_on, true, false ) . ' /> Send this event when triggered</label>';
+	echo '<label class="cp-ee-field-label">' . esc_html__( 'Status', 'mankai-crm' ) . '</label>';
+	echo '<label><input type="hidden" name="' . esc_attr( $fp ) . '[' . esc_attr( $ek ) . '][enabled]" value="0" /><input type="checkbox" name="' . esc_attr( $fp ) . '[' . esc_attr( $ek ) . '][enabled]" value="1" class="cp-ee-preview-trigger" ' . checked( $is_on, true, false ) . ' /> ' . esc_html__( 'Send this event when triggered', 'mankai-crm' ) . '</label>';
 	echo '</div>';
 }
 

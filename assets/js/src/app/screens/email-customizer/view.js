@@ -1,7 +1,7 @@
 /**
  * The Emails page (src/features/email-customizer/renderer.php, mankai_admin_portal_email_list()): the hub bar (search,
  * title, Email design and New email template), the page frame, the records surface (the type tabs, the table with its
- * empty state inside it, then the pages) and, where emails can't be edited, the upgrade card under it, laid out by the
+ * empty state inside it, then the pages) and, where emails can't be edited, the note under it, laid out by the
  * kit's list view.
  */
 import { h } from '../../shell/dom.js';
@@ -32,7 +32,7 @@ function carried( f ) {
 }
 
 /**
- * The hub bar's right-hand items: Email design and New email template, where the Pro module that edits emails gave
+ * The hub bar's right-hand items: Email design and New email template, where the add-on that edits emails gave
  * their addresses.
  *
  * @param {Function} t    Words.

@@ -43,7 +43,7 @@ function mankai_illust_catalog() {
 
 /**
  * Illustrations that live in the folder of the module that uses them instead of in assets/illustrations/
- * (the Pro document library's covers are in src/pro/doc-starter-library/illustrations/). A module adds its own
+ * (a document library add-on keeps its covers in its own folder). A module adds its own
  * with the `mankai_illust_module_files` filter, so the free pack never names a file the Free ZIP does not ship.
  *
  * @return array<string, string> Key => path from the plugin folder, without the extension.

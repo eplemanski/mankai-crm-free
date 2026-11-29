@@ -202,7 +202,7 @@ function mankai_mobile_dashboard_get_unanswered_messages() {
 			'title'           => $name,
 			'contact_email'   => $email,
 			'preview'         => (string) ( $c['preview'] ?? '' ),
-			'time'            => $last ? ( human_time_diff( strtotime( $last . ' UTC' ), time() ) . ' ' . __( 'ago', 'mankai-crm' ) ) : '',
+			'time'            => $last ? mankai_portal_time_ago( (int) strtotime( $last . ' UTC' ), time() ) : '',
 			'url'             => $url,
 			'unread'          => ! empty( $c['unread'] ),
 			'avatar_url'      => (string) ( $avatar['avatar_url'] ?? '' ),
@@ -288,7 +288,7 @@ function mankai_mobile_session_when_labels( $session_id ) {
 	if ( $sdate && $sdate === $today ) {
 		$date = __( 'Today', 'mankai-crm' );
 	} else {
-		$date = $dt_ts ? wp_date( 'D, M j', $dt_ts ) : '';
+		$date = $dt_ts ? mankai_portal_client_date( 'weekday_short', $dt_ts ) : '';
 	}
 	return array(
 		'date' => $date,
@@ -320,10 +320,10 @@ function mankai_mobile_date_badge_parts( $ymd ) {
 			'day'   => '',
 		);
 	}
-	$month = wp_date( 'M', $ts );
+	$month = mankai_portal_client_date( 'month_abbr', $ts );
 	return array(
 		'month' => (string) $month,
-		'day'   => wp_date( 'j', $ts ),
+		'day'   => mankai_portal_client_date( 'day_number', $ts ),
 	);
 }
 
@@ -375,7 +375,7 @@ function mankai_mobile_render_sessions( $route_slug, $data ) {
 			? mankai_admin_portal_url( 'sessions', array( 'cp_surface' => 'mobile' ) )
 			: add_query_arg(
 				array(
-					'page'       => 'cp-ledger-portal-sessions',
+					'page'       => 'mankai-crm-menu-sessions',
 					'cp_surface' => 'mobile',
 				),
 				admin_url( 'admin.php' )
@@ -461,7 +461,7 @@ function mankai_mobile_data_users( $route_slug, $route_config ) {
 		? mankai_admin_portal_url( 'users', array( 'cp_surface' => 'mobile' ) )
 		: add_query_arg(
 			array(
-				'page'       => 'cp-ledger-portal-users',
+				'page'       => 'mankai-crm-menu-users',
 				'cp_surface' => 'mobile',
 			),
 			admin_url( 'admin.php' )
@@ -510,7 +510,7 @@ function mankai_mobile_render_users( $route_slug, $data ) {
 			? mankai_admin_portal_url( 'users', array( 'cp_surface' => 'mobile' ) )
 			: add_query_arg(
 				array(
-					'page'       => 'cp-ledger-portal-users',
+					'page'       => 'mankai-crm-menu-users',
 					'cp_surface' => 'mobile',
 				),
 				admin_url( 'admin.php' )
@@ -539,7 +539,7 @@ function mankai_mobile_render_users( $route_slug, $data ) {
 				? mankai_admin_portal_url( 'users', array( 'cp_surface' => 'mobile' ) )
 				: add_query_arg(
 					array(
-						'page'       => 'cp-ledger-portal-users',
+						'page'       => 'mankai-crm-menu-users',
 						'cp_surface' => 'mobile',
 					),
 					admin_url( 'admin.php' )
@@ -625,7 +625,7 @@ function mankai_mobile_communications_thread_url( $conversation_id ) {
 			? mankai_admin_portal_url( 'communications', array( 'cp_surface' => 'mobile' ) )
 			: add_query_arg(
 				array(
-					'page'       => 'cp-ledger-portal-communications',
+					'page'       => 'mankai-crm-menu-communications',
 					'cp_surface' => 'mobile',
 				),
 				admin_url( 'admin.php' )
@@ -642,7 +642,7 @@ function mankai_mobile_communications_thread_url( $conversation_id ) {
 	}
 	return add_query_arg(
 		array(
-			'page'         => 'cp-ledger-portal-communications',
+			'page'         => 'mankai-crm-menu-communications',
 			'conversation' => $conversation_id,
 			'cp_surface'   => 'mobile',
 		),
@@ -729,7 +729,7 @@ function mankai_mobile_data_communications( $route_slug, $route_config ) {
 		? mankai_admin_portal_url( 'communications', array( 'cp_surface' => 'mobile' ) )
 		: add_query_arg(
 			array(
-				'page'       => 'cp-ledger-portal-communications',
+				'page'       => 'mankai-crm-menu-communications',
 				'cp_surface' => 'mobile',
 			),
 			admin_url( 'admin.php' )
@@ -783,7 +783,7 @@ function mankai_mobile_render_communications( $route_slug, $data ) {
 			? mankai_admin_portal_url( 'communications', array( 'cp_surface' => 'mobile' ) )
 			: add_query_arg(
 				array(
-					'page'       => 'cp-ledger-portal-communications',
+					'page'       => 'mankai-crm-menu-communications',
 					'cp_surface' => 'mobile',
 				),
 				admin_url( 'admin.php' )
@@ -988,7 +988,7 @@ function mankai_mobile_calendar_format_hhmm( $hhmm ) {
 			sprintf( '2000-01-01 %02d:%02d:00', $h, $i ),
 			wp_timezone()
 		);
-		return wp_date( get_option( 'time_format' ), $dt->getTimestamp() );
+		return mankai_portal_client_date( 'time', $dt->getTimestamp() );
 	} catch ( Exception $e ) {
 		return $hhmm;
 	}

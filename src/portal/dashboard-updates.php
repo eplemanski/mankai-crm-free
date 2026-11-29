@@ -265,7 +265,7 @@ function mankai_portal_updates_document_rows( $sid, $sess_label, $sess_url, $ses
 					__( '%s - Signed', 'mankai-crm' ),
 					$d_title
 				),
-				'message'     => $s_ts ? sprintf( /* translators: %s: date the document was signed */ __( 'Signed %s', 'mankai-crm' ), wp_date( 'M j', $s_ts ) ) : '',
+				'message'     => $s_ts ? sprintf( /* translators: %s: date the document was signed */ __( 'Signed %s', 'mankai-crm' ), mankai_portal_client_date( 'short', $s_ts ) ) : '',
 			);
 		} else {
 			$updates[] = array(

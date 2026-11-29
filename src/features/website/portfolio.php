@@ -25,7 +25,11 @@ require_once __DIR__ . '/portfolio-save.php';
  * @return true|\WP_Error
  */
 function mankai_website_persist_portfolio_from_request( $post_id ) {
-	return mankai_website_save_portfolio( $post_id, wp_unslash( $_POST ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified in mankai_website_handle_save_portfolio() / mankai_website_ajax_save_portfolio() before this runs.
+	$kinds = array(
+		'html' => array( 'post_content', '_mankai_session_story', '_mankai_gallery_description' ),
+		'url'  => array( '_mankai_nudge_cta_url', '_mankai_gallery_cta_url' ),
+	);
+	return mankai_website_save_portfolio( $post_id, mankai_request_post_all( $kinds ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified in mankai_website_handle_save_portfolio().
 }
 
 /**
@@ -187,7 +191,7 @@ function mankai_website_portfolio_print_gallery_sortable_scripts() {
 		'mankai-website-portfolio-gallery',
 		'assets/js/website-portfolio-gallery.js',
 		array(
-			'cpPortfolioGallery' => array(
+			'mankaiPortfolioGallery' => array(
 				'i18n' => array(
 					'remove'      => esc_attr__( 'Remove', 'mankai-crm' ),
 					'removeImage' => esc_attr__( 'Remove image', 'mankai-crm' ),

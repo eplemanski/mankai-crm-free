@@ -4,7 +4,7 @@ Tags: crm, client portal, photography, invoices, booking
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.1.8
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,10 +32,10 @@ It covers everything from first inquiry to delivered photos, with no trial perio
 * **Client portal.** Each client gets an account on your site with their sessions, what they owe, invoices, quotes, documents, galleries and messages, and signs in with a password or a six-digit code emailed to them.
 * **Messages.** A conversation thread per client with attachments, internal notes and quick replies. An optional chat bubble for visitors on your public site (off until you turn it on). Replies sent by email are not synced back into Messages.
 * **Automatic emails and reminders.** Booking, payment, document, questionnaire, gallery and gift card emails and reminders, each of which can be switched off, sent through WordPress's mail function and run on WP-Cron. Every saved workflow that is switched on runs, including ones written with Mankai Pro's workflow builder.
-* **Staff phone app.** On a phone, staff get the CRM as a phone app: today's tasks, the calendar, sessions, clients, messages and expenses. It can be added to the home screen, keeps the pages a staff member saved readable offline, and can show notifications on the devices a staff member turns them on for. Screens the phone app does not have ask for a bigger screen.
+* **Staff phone app.** On a phone, staff get the CRM as a phone app: today's tasks, the calendar, sessions, clients, messages and expenses. It can be added to the home screen, keeps the pages a staff member saved readable offline, and can show notifications on the devices a staff member turns them on for. Screens the phone app does not have offer "Open the full page", which opens the full CRM.
 * **Website analytics.** If the free Koko Analytics plugin is installed, Mankai shows where visitors came from and how many reached the booking page.
 * **Setup and care.** A setup wizard, System Health checks with connection tests, a client CSV import, and WordPress's personal data tools.
-* **For site builders.** Elementor widgets for testimonials, a contact form, a gift card page, studio identity, a call to action and session packages (Elementor 3.18 or newer), and the `[mankai_crm_booking_form]`, `[mankai_crm_intake_form]` and `[mankai_crm_contact_form]` shortcodes. Sites that had Mankai before this release keep the older `[booking_form]`, `[intake_form]` and `[contact_form]` tags where no other plugin uses them.
+* **For site builders.** Elementor widgets for testimonials, a contact form, a gift card page, studio identity, a call to action and session packages (Elementor 3.18 or newer), and the `[mankai_crm_booking_form]`, `[mankai_crm_intake_form]` and `[mankai_crm_contact_form]` shortcodes. On a site that ran Mankai 1.1.3 or earlier, the older `[booking_form]`, `[intake_form]` and `[contact_form]` tags in its pages are rewritten to these once, unless another plugin uses the same tag.
 
 = Mankai Pro =
 
@@ -55,39 +55,11 @@ Mankai Pro is a separate paid version sold at https://mankaicrm.com/pricing/ and
 * Tips at checkout
 * The document starter library
 
-The free plugin shows one small, dismissible note on the screen of a Pro feature, and nothing on other WordPress screens.
+The free plugin names Mankai Pro in one place: a single line on the welcome step of the setup wizard. It shows no note, banner or locked screen anywhere else in WordPress.
 
-= Changes to the rest of WordPress =
+= Privacy and changes to WordPress =
 
-Mankai can change how the rest of WordPress looks and behaves. One setting controls the changes listed first, in the CRM under Settings, General, "WordPress admin": "Use Mankai in place of the WordPress screens". When it is on:
-
-* signing in and the WordPress Dashboard open the CRM
-* the Posts menu is hidden and the Posts screens open the CRM's Website > Blog
-* the Mankai logo appears in the WordPress menu and toolbar
-* long dashes in posts, pages and titles become hyphens
-* accounts that are not administrators are sent to the client portal and have no toolbar
-* privacy request emails use the studio's email style (those from a client's pane always do)
-
-The setting is off on a new install. A site that already used Mankai CRM keeps it on. The "Powered by Mankai CRM" line under the form on the studio's own login page is not part of it: that has its own checkbox (Settings, General), off on every site until you turn it on. Not part of the setting: the CRM's own screens, the client portal, the sign-in lockout (five failed attempts in 15 minutes), the lost-password form that answers the same way for unknown and known accounts, and these:
-
-* **Client portal pages.** On activation Mankai creates 18 published pages for the client portal: the home page at `/account/` and 17 pages under it. It hides them from theme menus, page lists, REST page queries, sitemaps and the front page choice, and the Pages screen groups them under "Mankai CRM System". They stay when you delete the plugin; with "Delete all CRM data too" on, the ones you never changed go to the Trash.
-* **Theme styles and scripts.** On those pages Mankai removes the styles and scripts your theme and other plugins added, except a few it needs (jQuery, the toolbar, WordPress's block styles) and its own. The filter `mankai_portal_strip_theme_assets` turns this off. No other page is touched.
-* **Service worker.** On those pages Mankai registers a service worker (by default at `/account/sw.js`) so clients can install the portal. Pages and admin-ajax, admin-post and REST requests always use the network; Mankai caches only its own styles, scripts and fonts and an offline page.
-* **Staff app.** The staff phone app, and the CRM installed as an app on a desktop, register their own service worker for the CRM's pages, which keeps the pages a staff member saved for offline on that device. A staff member who signs in from the app with "Remember me" ticked stays signed in for 90 days while they keep opening it; client logins and ordinary browser logins keep WordPress's own lengths.
-* **Email.** Mankai records every email the site sends through `wp_mail()`, from any plugin, in the email log (see Privacy). It adds a `text/html` Content-Type to a message whose body is a whole HTML document and has no Content-Type or a plain-text one. An SMTP account saved by an earlier version (there is no screen for it now) is applied to every email unless a known mail plugin, such as WP Mail SMTP or FluentSMTP, is active and set up.
-
-= Privacy =
-
-Mankai CRM keeps your clients' information in your site's database and in a private folder on your hosting. It does not send that information to Mankai.
-
-* **Accounts.** Each client gets a WordPress user account with a client role, so they can sign in to the portal.
-* **Private storage.** Client uploads, gallery photos and message attachments are stored in a protected folder in uploads, `wp-content/uploads/mankai-crm/mankai-vault-<random>/mankai-private`, with deny files for Apache and IIS and an `index.php` in every folder the plugin makes there (System Health writes back any that go missing); on a server that ignores the deny files, such as nginx, the unguessable folder name is the protection, System Health tests whether the folder can be fetched directly and shows the server rule to add if it can, and the folder's name is never shown or copied into a report. Files are opened through signed links, not public addresses. A site that used an earlier version keeps its folder (beside WordPress or in `wp-content`) until you move it from System Health, which copies and checks every file and leaves the old folder for you to delete.
-* **Personal data export and erase.** Mankai registers exporters and erasers with WordPress's Export and Erase Personal Data tools for accounts, leads, sessions, invoices, quotes, payments, gift cards, galleries, messages, uploaded files, testimonials and activity. Erasing removes a person's details and keeps what business records need: invoices, payments, quotes and sessions stay in the books without the person's name, email address, notes and shipping address, and signed agreements stay as they were signed.
-* **Suggested privacy policy text.** Mankai adds text to Settings, Privacy, Policy Guide listing what it stores, the cookies it sets and the services in External services.
-* **Cookies and browser storage.** The chat (`mankai_conv_visitor`, up to one year, and a cookie that keeps a conversation open after an email link), a gallery unlock (30 days; a signed token, not the gallery password), a screen-size marker that picks the phone or desktop layout (1 day), the sign-out chat clear (5 minutes), a staff-only cookie that remembers the filters, sort and tab of the CRM's lists (`mankai_list_memory`, up to one year, sent only to the CRM's own pages), a staff-only marker set when the CRM runs as an installed app or on a phone (`mankai_staff_app`, no secret, as long as the login), `mk_announce_dismissed` (14 days by default, set when a visitor closes an announcement bar; Mankai prints none itself) and WordPress's own sign-in cookies. Booking, contact and questionnaire forms, and the Messages reply box, keep a draft of what was typed in the browser for up to 7 days.
-* **Guided chat.** With the chat bubble on, its guided topics answer from your own settings and calendar and set no cookie. The page gets a visitor token that lasts 4 hours; short-lived records on your site (request counts by IP address, a held time, a live chat request with any name typed) expire within a day. A message left, or a live chat staff accept, becomes a Messages conversation.
-* **What is kept about a person.** Signed agreements keep the typed name, time, IP address and browser. Messages keep a hashed form of the IP address and the browser type. The email log keeps one row for every email the site sends, from any plugin: a masked recipient (like `j***@example.com`) and a hash of it, the subject, who sent it, what caused it (a scheduled job, WP-CLI, a signed-in user's ID or a visitor), the From address and the result, never the message. Rows are deleted after 90 days.
-* **Uninstall.** Deleting the plugin removes only scheduled tasks and cached data. Records and files stay unless you first switch on "Delete all CRM data too" under Settings, System Health, Data management, which erases the plugin's tables, settings and private folder (and, after a move, the folder it was moved from, when that is still the plugin's own `mankai-private` folder; a folder of any other name is left alone), removes `uploads/mankai-crm`, and trashes the portal pages you never changed.
+Your clients' information stays in your site's database and in a private folder on your hosting, and none of it is sent to Mankai. The FAQ sets out what is kept, where and for how long, and everything Mankai changes in the rest of WordPress, including the one setting for the admin changes, which is off on a new install.
 
 == External services ==
 
@@ -101,9 +73,9 @@ Mankai CRM connects to the outside services below. Mankai itself operates no ser
 = Payments, once you enter the keys =
 
 * **Stripe** (api.stripe.com), card payments. Used only after you choose Stripe and enter your API keys. When a client pays, the plugin sends Stripe the amount, the currency, a description of what is being paid for, the client's email address and reference numbers (such as the booking token, user ID and gallery or session ID), then sends the client to Stripe's hosted payment page. The plugin later reads the payment back and sends refund requests when you refund a payment. While a Stripe booking checkout or payment is unfinished, a background task that runs every three hours asks Stripe for its status. Stripe also calls a webhook address on your site. Card numbers are typed on Stripe's page and never reach your site. The System Health connection test also contacts Stripe when you press it. [Terms](https://stripe.com/legal/ssa) | [Privacy](https://stripe.com/privacy)
-* **PayPal** (api-m.paypal.com, or api-m.sandbox.paypal.com in test mode, and www.paypal.com), PayPal payments. Used only after you choose PayPal and enter your client ID and secret. A page that shows the PayPal button (the booking page and the gift card page) loads PayPal's JavaScript from www.paypal.com in the visitor's browser, so PayPal receives the visitor's IP address and browser details, with your client ID and currency. Your site sends PayPal the amount, currency, description, reference numbers and the return address to create, read and capture orders and to send refunds. While a PayPal order is unfinished, the same three-hourly background task asks PayPal for its status. PayPal also calls a webhook address on your site, and the plugin asks PayPal to verify each call. The System Health connection test also contacts PayPal when you press it. [User Agreement](https://www.paypal.com/us/legalhub/useragreement-full) | [Privacy Statement](https://www.paypal.com/us/legalhub/privacy-full)
+* **PayPal** (api-m.paypal.com, or api-m.sandbox.paypal.com in test mode, and www.paypal.com), PayPal payments. Used only after you choose PayPal and enter your client ID and secret. A page that shows the PayPal button (the booking page and the gift card page) loads PayPal's JavaScript from www.paypal.com in the visitor's browser, so PayPal receives the visitor's IP address and browser details, with your client ID and currency. Your site sends PayPal the amount, currency, description, reference numbers and the return address to create, read and capture orders and to send refunds. While a PayPal order is unfinished, the same three-hourly background task asks PayPal for its status. PayPal also calls a webhook address on your site, and the plugin asks PayPal to verify each call. The System Health connection test also contacts PayPal when you press it. [User Agreement](https://www.paypal.com/us/legalhub/paypal/useragreement-full) | [Privacy Statement](https://www.paypal.com/us/legalhub/paypal/privacy-full)
 
-= Account and licence =
+= Account =
 
 * **Freemius** (api.freemius.com and wp.freemius.com), the account library bundled with the plugin. This free version gets its updates from WordPress.org. On activation an opt-in screen offers "Allow & Continue" or "Skip". Nothing is sent to Freemius unless the site owner chooses Allow & Continue. If allowed, Freemius receives the administrator's first name, last name and email address, the site address, the WordPress and PHP versions, the site language and title, and when the plugin is activated, deactivated or uninstalled, plus (optional on that screen) the names, versions and active state of installed plugins and themes. It receives nothing about your clients. [Terms](https://freemius.com/terms/) | [Privacy Policy](https://freemius.com/privacy/)
 
@@ -118,12 +90,19 @@ Mankai CRM connects to the outside services below. Mankai itself operates no ser
   * Apple (Safari on iPhone, iPad and Mac), web.push.apple.com. [Terms](https://www.apple.com/legal/internet-services/terms/site.html) | [Privacy Policy](https://www.apple.com/legal/privacy/)
   * Microsoft (Edge on Windows), *.notify.windows.com. [Terms](https://www.microsoft.com/servicesagreement) | [Privacy Policy](https://privacy.microsoft.com/privacystatement)
 
+= Apps you connect (the Mankai API, Settings, Connected apps) =
+
+Nothing is sent to an app, and no app can read anything, until the studio connects one. Connecting is a choice the studio makes for each app, and pausing or removing the app stops everything below at once.
+
+* **Outside services and AI assistants that sign in.** A service or an AI assistant (through WordPress's [Abilities API](https://developer.wordpress.org/apis/abilities-api/) and its [MCP adapter](https://github.com/WordPress/mcp-adapter), WordPress 6.9 or newer, or the plugin's REST address) signs in with a WordPress application password that the studio creates and approves. It then receives what it asks for, as answers to its own requests: only the records its approved permissions cover, and never more than the staff member it acts as may see. A client marked "Keep away from AI" never reaches an AI assistant. The data goes to wherever that service or assistant runs (for an AI assistant, usually the AI provider the studio uses), under that provider's terms.
+* **Webhooks.** If the studio gives a connected app a web address, Mankai posts each event the app's permissions cover (for example a session booked or a payment received) to that address: the event's name and time and the record's IDs and plain facts, such as a status, a date or an amount. An event never carries a client's words, name or email address (an address appears only as a one-way hash). Each post is signed with the app's secret and sent from a background task, not while a page loads, and a failed one is tried again up to 5 times over about 15 hours. Only public https addresses are accepted, checked before every send, with redirects off. Who receives the data, and under what terms, is up to the address the studio chose.
+
 Links that only open another site when clicked: "Add to Google Calendar" (calendar.google.com).
 
 == Installation ==
 
 1. Upload the plugin folder to `wp-content/plugins/`, or install it from Plugins, Add New.
-2. Activate "Mankai CRM". An opt-in screen from Freemius may appear; you can choose Skip. Activating creates the client portal pages (see "Changes to the rest of WordPress").
+2. Activate "Mankai CRM". An opt-in screen from Freemius may appear; you can choose Skip. Activating creates the client portal pages (see "What does Mankai change in the rest of WordPress?" in the FAQ).
 3. Open Mankai CRM and run the Setup Wizard: studio name, branding, payments and email.
 4. Connect Stripe or PayPal under Settings if you want to take payments online.
 5. Check System Health, which tests permalinks, private storage, email, WP-Cron and the payment connections.
@@ -155,19 +134,47 @@ Mankai sends through WordPress's mail function. Many hosts send poorly or not at
 
 = Where are client photos and uploads stored? =
 
-On your own hosting, in the private folder described under Privacy. They are not stored in the Media Library and not sent to a cloud service.
+On your own hosting, in the private folder described under "What does Mankai keep about people, and where?". They are not stored in the Media Library and not sent to a cloud service.
 
-= Why are some of Mankai's styles and scripts in the uploads folder? =
+= What does Mankai keep about people, and where? =
 
-Some hosts cache static files without looking at `?ver=`, and would keep serving the old files after an update. So Mankai serves its CSS and JS (and those of the Mankai Photography theme, when it is active) from copies in `wp-content/uploads/mankai-crm-static/`, under paths that change whenever a file changes. It uses them only after checking once per version that your host serves them, and otherwise loads them from the plugin folder as before. The staff screens' combined stylesheets are made there the same way: each joins the plugin's own files in `assets/css/` in the order `assets/css/staff-css-bundles.json` lists (`assets/build/bundle-staff-css.mjs` does the same for development), so the zip does not carry a second copy of them. To turn this off, add `define( 'MANKAI_STATIC_MIRROR', false );` to wp-config.php. Deleting the plugin removes the folder.
+Mankai CRM keeps your clients' information in your site's database and in a private folder on your hosting. It does not send that information to Mankai.
+
+* **Accounts.** Each client gets a WordPress user account with a client role, so they can sign in to the portal.
+* **Private storage.** Client uploads, gallery photos and message attachments are stored in a protected folder in uploads, `wp-content/uploads/mankai-crm/mankai-vault-<random>/mankai-private`, with deny files for Apache and IIS and an `index.php` in every folder the plugin makes there (System Health writes back any that go missing); on a server that ignores the deny files, such as nginx, the unguessable folder name is the protection, System Health tests whether the folder can be fetched directly and shows the server rule to add if it can, and the folder's name is never shown or copied into a report. Files are opened through signed links, not public addresses. Everything Mankai writes goes under `wp-content/uploads/mankai-crm/`. On a site that used an earlier version, which kept client files beside WordPress or in `wp-content`, new files go to the folder in uploads and the old folder is only read from (a file used from it is copied into uploads first) until you move the rest from System Health, which copies and checks every file and leaves the old folder for you to delete.
+* **Personal data export and erase.** Mankai registers exporters and erasers with WordPress's Export and Erase Personal Data tools for accounts, leads, sessions, invoices, quotes, payments, gift cards, galleries, messages, uploaded files, testimonials and activity. Erasing removes a person's details and keeps what business records need: invoices, payments, quotes and sessions stay in the books without the person's name, email address, notes and shipping address, and signed agreements stay as they were signed.
+* **Suggested privacy policy text.** Mankai adds text to Settings, Privacy, Policy Guide listing what it stores, the cookies it sets and the services in External services.
+* **Cookies and browser storage.** The chat (`mankai_conv_visitor`, up to 30 days, and a cookie that keeps a conversation open after an email link), a gallery unlock (30 days; a signed token, not the gallery password), a screen-size marker that picks the phone or desktop layout (1 day), the sign-out chat clear (5 minutes), a staff-only cookie that remembers the filters, sort and tab of the CRM's lists (`mankai_list_view`, up to one year, sent only to the CRM's own pages), a staff-only marker set when the CRM runs as an installed app or on a phone (`mankai_staff_app`, no secret, as long as the login), `mankai_announce_dismissed` (14 days by default, set when a visitor closes an announcement bar; Mankai prints none itself) and WordPress's own sign-in cookies. Booking, contact and questionnaire forms, and the Messages reply box, keep a draft of what was typed in the browser for up to 7 days.
+* **Guided chat.** With the chat bubble on, its guided topics answer from your own settings and calendar and set no cookie. The page gets a visitor token that lasts 4 hours; short-lived records on your site (request counts by IP address, a held time, a live chat request with any name typed) expire within a day. A message left, or a live chat staff accept, becomes a Messages conversation.
+* **What is kept about a person.** Signed agreements keep the typed name, time, IP address and browser. Messages keep a hashed form of the IP address and the browser type. The email log keeps one row for every email the site sends, from any plugin: a masked recipient (like `j***@example.com`) and a hash of it, the subject, who sent it, what caused it (a scheduled job, WP-CLI, a signed-in user's ID or a visitor), the From address and the result, never the message. Rows are deleted after 90 days.
+* **Uninstall.** Deleting the plugin removes only scheduled tasks and cached data. Records and files stay unless you first switch on "Delete all CRM data too" under Settings, System Health, Data management, which erases the plugin's tables, settings and private folder (and, after a move, the folder it was moved from, when that is still the plugin's own `mankai-private` folder; a folder of any other name is left alone), removes `uploads/mankai-crm`, and trashes the portal pages you never changed.
+
+= My host keeps serving old styles after an update. What can I do? =
+
+Mankai loads its CSS and JS from the plugin folder, with `?ver=` on each address, and never copies them anywhere else. Some hosts cache static files without looking at `?ver=`: on such a host, clear the host's cache after an update (most hosting control panels have a button for it). Copies an earlier version made in `wp-content/uploads/mankai-crm-static/` or `wp-content/uploads/mankai-crm/static/` are removed once when you update.
 
 = Can I use the CRM on my phone? =
 
-Yes. On a phone the CRM opens as the staff phone app, which you can add to your home screen. Screens it does not have ask for a bigger screen. Your clients can use the client portal on any phone.
+Yes. On a phone the CRM opens as the staff phone app, which you can add to your home screen. Screens it does not have offer "Open the full page", which opens the full CRM. Your clients can use the client portal on any phone.
 
-= Does Mankai change my WordPress admin or hide Posts? =
+= What does Mankai change in the rest of WordPress? =
 
-The admin changes happen only if the "Use Mankai in place of the WordPress screens" setting is on, and it is off on new installs. The client portal pages, the email log and the other items listed under "Changes to the rest of WordPress" do not depend on it.
+Mankai can change how the rest of WordPress looks and behaves. One setting controls the changes listed first, in the CRM under Settings, General, "WordPress admin": "Use Mankai in place of the WordPress screens". When it is on:
+
+* signing in and the WordPress Dashboard open the CRM
+* the Posts menu is hidden and the Posts screens open the CRM's Website > Blog
+* the Mankai logo appears in the WordPress menu and toolbar
+* long dashes in posts, pages and titles become hyphens
+* accounts that are not administrators are sent to the client portal and have no toolbar
+* privacy request emails use the studio's email style (those from a client's pane always do)
+
+The setting is off on a new install. A site that already used Mankai CRM keeps it on. The "Powered by Mankai CRM" line under the form on the studio's own login page is not part of it: that has its own checkbox (Settings, General), off on every site until you turn it on. Not part of the setting: the CRM's own screens, the client portal, the sign-in lockout (five failed attempts in 15 minutes), the lost-password form that answers the same way for unknown and known accounts, and these:
+
+* **Client portal pages.** On activation Mankai creates 18 published pages for the client portal: the home page at `/account/` and 17 pages under it. It hides them from theme menus, page lists, REST page queries, sitemaps and the front page choice, and the Pages screen groups them under "Mankai CRM System". They stay when you delete the plugin; with "Delete all CRM data too" on, the ones you never changed go to the Trash.
+* **Theme styles and scripts.** On those pages Mankai removes the styles and scripts your theme and other plugins added, except a few it needs (jQuery, the toolbar, WordPress's block styles) and its own. The filter `mankai_portal_strip_theme_assets` turns this off. No other page is touched.
+* **Service worker.** On those pages Mankai registers a service worker (by default at `/account/sw.js`) so clients can install the portal. Pages and admin-ajax, admin-post and REST requests always use the network; Mankai caches only its own styles, scripts and fonts and an offline page.
+* **Staff app.** The staff phone app, and the CRM installed as an app on a desktop, register their own service worker for the CRM's pages, which keeps the pages a staff member saved for offline on that device. A staff member who signs in from the app with "Remember me" ticked stays signed in for 90 days while they keep opening it; client logins and ordinary browser logins keep WordPress's own lengths.
+* **Email.** Mankai records every email the site sends through `wp_mail()`, from any plugin, in the email log (see "What does Mankai keep about people, and where?"). It adds a `text/html` Content-Type to a message whose body is a whole HTML document and has no Content-Type or a plain-text one. An SMTP account saved by an earlier version (there is no screen for it now) is applied to every email unless a known mail plugin, such as WP Mail SMTP or FluentSMTP, is active and set up.
 
 = Does it work with my theme? =
 
@@ -199,11 +206,11 @@ To rebuild it, from the plugin folder: `npm install`, then `node assets/build/bu
 
 The scripts in `assets/js/dist/app/` (the staff screens the browser draws) are built, and minified, from the plugin's own readable source, which is not in this zip. It is public at https://github.com/eplemanski/mankai-crm-free for this version of the plugin, together with the build script and a short README. To build the scripts yourself: download that source, run `npm ci`, then `node assets/build/bundle-app.mjs`; the build writes the scripts into `assets/js/dist/app/`. The build is esbuild, and no library is bundled into the scripts. `assets/build/bundle-app.mjs` in this zip is the same build file. Because the scripts of the paid add-on are built in the same run, the file names and the way the shared pieces are split differ from the ones here; the code of the screens is the same.
 
-The staff screens' combined stylesheets are not in the zip: the plugin joins the files under `assets/css/` at run time, in the order `assets/css/staff-css-bundles.json` lists (`node assets/build/bundle-staff-css.mjs` does the same for development). The email builder editor that belongs to Mankai Pro is built from source that ships with Pro.
+The staff screens' combined stylesheets are not in the zip: the plugin joins the files under `assets/css/` at run time, in the order `assets/css/staff-css-bundles.json` lists (a development script, not in the zip, does the same). The email builder editor that belongs to Mankai Pro is built from source that ships with Pro.
 
 = What third-party code and assets does it include? =
 
-* Dompdf, with php-font-lib and php-svg-lib (LGPL), sabberworm/php-css-parser (MIT), masterminds/html5 (MIT) and thecodingmachine/safe (MIT), for PDF files.
+* Dompdf, with php-font-lib and php-svg-lib (LGPL), sabberworm/php-css-parser (MIT) and masterminds/html5 (MIT), for PDF files.
 * DejaVu fonts, shipped with Dompdf, so PDFs can draw accented and non-Latin text.
 * Freemius WordPress SDK (GPL-3.0).
 * TipTap and ProseMirror (MIT), inside the compiled editor file.
@@ -228,6 +235,39 @@ Use the support forum on this plugin's page. Documentation is at https://mankaic
 
 == Changelog ==
 
+= 1.2.1 =
+
+* Everything Mankai writes goes under `wp-content/uploads/mankai-crm/`. On a site that used an earlier version and kept client files beside WordPress or in `wp-content`, new files go to the folder in uploads and the old folder is only read from: a file used from it is copied into uploads first, and System Health moves the rest.
+* Mankai loads its CSS and JS only from the plugin folder and never writes code into uploads. The copies in uploads that earlier versions could make, for hosts that ignore `?ver=`, are gone, and a site that has some has them removed once.
+* The website chat and the booking chat check the visitor before answering anything that reads or changes a conversation.
+* Page titles, excerpts and the sign-in page title that Mankai sets are escaped before WordPress prints them.
+* Every function, class, constant, option, transient, meta key, shortcode, AJAX action, REST namespace, script handle, localized script object, scheduled event hook, post type, capability and cookie Mankai defines for itself carries its own prefix (`mankai_`, `mankai-`, `Mankai_` or `MANKAI_`): the trip records' capabilities are now `edit_mankai_trip` and the like, and the announcement bar cookie is now `mankai_announce_dismissed`. Two browser storage keys were renamed too, to `mankai_toast_duration_ms` and `mankai_onboarding_collapsed` (a choice saved under an old name moves over once). On a site that ran 1.1.3 or earlier, the old `[booking_form]`, `[intake_form]`, `[contact_form]` and `cp_` tags in its pages are rewritten to the prefixed tags once, and links already sent under the old names (unsubscribe links, calendar feeds, private file links, the Stripe and PayPal webhook addresses) are answered by the prefixed ones. A new install does none of this.
+* The stored email Looks (the colour and font sets of studio emails) now accept new, renamed and deleted Looks by default: this was built but switched off. This plugin has no screen of its own for editing Looks. A site can turn the editing off with the `mankai_email_studio_editing_allowed` filter.
+* The public booking page no longer shows a sunrise-sunset.org link under its golden hour times; the studio's own calendar and session pages credit it.
+* For developers: WordPress's own admin files are loaded only when what they define is missing, every output buffer the plugin opens is closed by the function that opened it and buffers other code opened are left alone (only a gallery download ends them before it sends the file), the plugin reads none of WordPress's folder constants (language packs are found through WordPress's translation registry), and the Mankai API's REST routes check the caller's access to each ability in their permission callback. The readme's External services section describes the Mankai API's connected apps and webhooks.
+
+= 1.2.0 =
+
+* Contact and booking forms can show a Marketing emails box, so a client can agree to hear from you by email. It is off until you switch it on in Settings, it is never required, and each agreement is kept with the words the client saw.
+* Every email Mankai sends first checks a list of addresses that asked to stop. An unsubscribe stops marketing email only; an address that bounces or is invalid stops every email. The list is on Settings, Email delivery, Unsubscribes and bounces.
+* Unsubscribe links work the standard way, so Gmail, Yahoo and other mail apps can show their own Unsubscribe button. The unsubscribe page has a proper heading and button.
+* Leads keep the language their form was shown in, and Mankai's emails about a lead reach them in that language.
+* The privacy eraser keeps a checkout that can still be paid (started or changed in the last day) and says so, so a payment finished after an erase is never charged with nothing booked. Bookings left unpaid and checkouts waiting for payment are part of WordPress's privacy export and erase tools.
+* For developers: the Mankai API is version 1.1. New abilities for leads, contacts, consent, email and payments.get, ten new events, add-ons that declare themselves and act as themselves, an hourly slot, add-on screens, emails an add-on can take over, and add-on text domains that follow Mankai's language switch. message.received also says whether the writer's identity is proven (identity_proven). Nothing that existed changes shape.
+
+= 1.1.9 =
+
+* On a phone, a screen the phone app does not have now offers Open the full page, which opens the computer version of the CRM. Back to the phone app, in the account menu, returns.
+* Workflows: the Custom tab shows only when the site has custom workflows. A custom workflow shows what it does, with its switch and Delete.
+* Workflows that were switched on but had never run are paused once when you update, on every site. A notice lists them with Turn on.
+* A session type set to weekly hours or limited dates can be switched back to the studio calendar.
+* Package cards show your own add-ons text, and add-ons already booked on a session still show and count.
+* The CRM's menu address in WordPress changed from cp-ledger-portal to mankai-crm-menu. Old links and bookmarks still open the right page.
+* The sign-in code link has a new address. A code sent just before the update stops working, as codes do after 15 minutes: ask for a new one.
+* What is typed into forms and screens is cleaned as it arrives, saved form and print shop data is cleaned as it is read, and page titles are made safe before they are shown.
+* The readme's privacy section and the list of changes to the rest of WordPress moved to the FAQ, so the plugin page shows the whole description.
+* For developers: the phone app's functions are named mankai_phone_ (were mankai_portal_pro_), its filters mankai_phone_login_length and mankai_phone_login_renew_window, and its push events mankai_phone_push_ (moved automatically). Script globals that started with cp, CP or mk now start with mankai or MANKAI.
+
 = 1.1.8 =
 
 * Most staff screens are now drawn by your browser from your data: moving between them no longer reloads the page, and a screen you came from opens again at once. This is on for every site; a site that had saved its own list of screens keeps it.
@@ -243,11 +283,12 @@ Use the support forum on this plugin's page. Documentation is at https://mankaic
 * A permission check was tightened.
 * A font is offered only when its files are installed; a saved choice for a font that is not there shows in Montserrat.
 * Three sample photos without a recorded source are replaced with documented public domain and CC0 pictures.
+* For developers: six Settings hooks that printed cards and panels now hand back nodes under new filter names (mankai_admin_portal_settings_booking_card_nodes, _gallery_uploads_card_nodes, _integrations_card_nodes, _login_look_start_nodes, _login_look_end_nodes, _login_drawer_nodes; the login rows filter is _login_summary_part_nodes); code still on the old names keeps working, printing in the same place with the same arguments.
 
 = 1.1.7 =
 
-* The staff phone app is part of the free plugin. On a phone, staff get today's tasks, the calendar, sessions, clients, messages and expenses; the app can be added to the home screen, keeps saved pages readable offline, and can show notifications on the devices a staff member turns them on for. Phones no longer see a Pro note in its place.
-* Every saved workflow that is switched on runs in the free plugin, including workflows written with Mankai Pro's workflow builder. The Workflows list turns one on or off, deletes it with Undo and shows what it does. Writing workflows stays in Pro. On a site without the builder, workflows that were switched on are paused once at this update so they do not suddenly start emailing clients; the Workflows list says which, with Turn on for each and Turn all on. A site with Mankai Pro keeps its workflows running.
+* The staff phone app is part of the free plugin. On a phone, staff get today's tasks, the calendar, sessions, clients, messages and expenses; the app can be added to the home screen, keeps saved pages readable offline, and can show notifications on the devices a staff member turns them on for.
+* Every saved workflow that is switched on runs in the free plugin, including workflows written with Mankai Pro's workflow builder. The Workflows list turns one on or off, deletes it with Undo and shows what it does. Writing new workflows is done in the separate Mankai Pro plugin. At this update, a custom workflow that is switched on but has never run is paused once, so it does not suddenly start emailing clients; the Workflows list names each one, with Turn on for each and Turn all on. A workflow that has run keeps running, with or without any add-on.
 * New sites keep private client files in a protected folder inside uploads (uploads/mankai-crm/). Existing sites keep their private files where they are, and nothing moves by itself. Move files in System Health tests the server first and asks before moving where that would weaken protection; a move copies every file, checks each copy, switches over only when all of them match, and leaves the old folder for the studio to delete. System Health also checks the protected folder and repairs a missing guard file.
 * System Health no longer shows or copies the private folder's full path.
 * System Health's Private media vault row says OK when the files are outside uploads and cannot be reached from the web, instead of a yellow warning.
@@ -265,7 +306,7 @@ Use the support forum on this plugin's page. Documentation is at https://mankaic
 * The old Deliverables page keeps only its redirect: its address still opens Galleries, and gallery emails use {{galleries_url}} ({{deliverables_url}} still works in emails a studio saved).
 * "Delete all CRM data too" also removes the plugin's folder in uploads and, after a move, the folder the files were moved from. It deletes only folders the plugin made and named.
 * Removing the plugin with "Delete all CRM data too" also removes what Marketing and Tips keep (saved drafts and their pictures, brand settings and the marks they leave), and a scheduled Move files job is no longer left behind.
-* Nothing in the free plugin mentions or asks about a licence: locked features are left out instead of shown with an upgrade note. A session type saved with weekly hours or limited dates keeps them for booking, and videos already in a gallery stay visible and playable, with or without Mankai Pro.
+* The free plugin has no licence check of any kind, and the screens of features that live in the separate Mankai Pro plugin are not part of it. A session type saved with weekly hours or limited dates keeps them for booking, and videos already in a gallery stay visible and playable, with or without that plugin.
 * The readme lists every outside service the plugin can contact, with what is sent, when, and links to each one's terms and privacy policy; the suggested privacy policy text does the same.
 * Many small fixes and a tidier code base: requests are read and output escaped in one way throughout.
 * Links in the contact form keep characters such as %20.
@@ -273,7 +314,6 @@ Use the support forum on this plugin's page. Documentation is at https://mankaic
 * The notices at the top of the CRM (the email-moving notice, the plain-permalinks alert and Mankai needs attention) now span the page on Sessions, Invoices and Quotes instead of sitting in the narrow list column.
 * System Health tests the private folder again a minute after it said the folder was open, and always after Force refresh, and its notice no longer says its sentence twice.
 * The setup wizard's welcome names the number of steps it really has.
-* On a site with Mankai Pro installed but not licensed, the Workflows list says the licence is not active instead of calling Pro a separate plugin.
 * Workflows, Run history shows a session title with a dash as typed. Two emails (the client message email and the setup wizard's test email) use the studio's name instead of the site title.
 * A client who opens an invoice on a site with no payment processor connected reads one plain line, Online payment is not set up yet, with the Apply a gift card link, instead of a PayPal panel that says PayPal is not configured.
 
@@ -322,17 +362,25 @@ Use the support forum on this plugin's page. Documentation is at https://mankaic
 * The Messages chat bubble for visitors is off on new installs until you turn it on.
 * The chat bubble can answer common questions on its own (dates, packages, booking, hours) from your own CRM data, with no AI, and hand the visitor to you live.
 * Quotes, coupons, gift cards and expenses are in the free plugin.
-* Upgrade notes for Mankai Pro are small, appear on the screen of the feature they describe, and can be dismissed.
 * Freemius is opt-in: nothing is sent until you choose Allow & Continue.
 * Code names (functions, hooks, constants and classes) now use the `mankai_` prefix, and the text domain is `mankai-crm`.
 
 == Upgrade Notice ==
 
+= 1.2.1 =
+Client files are written only to the protected folder in uploads, and the chat checks every visitor request. Older sites keep reading their old private folder until it is moved, and their pages' old form tags are rewritten once. Back up first.
+
+= 1.2.0 =
+A Marketing emails box for your forms (off until you turn it on), a list of addresses that asked to stop that every email checks, standard unsubscribe links, and leads in their own language. Back up first.
+
+= 1.1.9 =
+Safer handling of everything typed in, clearer names throughout, and on a phone, screens the phone app does not have can open the full page. Back up first.
+
 = 1.1.8 =
 Staff screens are now drawn by your browser and switched on for every site; if one misbehaves, System Health > Browser-drawn screens > Turn off brings back the classic pages. The phone app has a new bottom bar and More page. Back up first.
 
 = 1.1.7 =
-The phone app and saved workflows are free now. Without Mankai Pro, workflows that were on are paused once; address lookups, sun times and the login credit are off until you switch them on. Update at a quiet hour; back up first.
+The phone app and saved workflows are free now. Workflows that were switched on but had never run are paused once; address lookups, sun times and the login credit are off until you switch them on. Update at a quiet hour; back up first.
 
 = 1.1.6 =
 The client's Deliverables page becomes Galleries, and old Deliverables links open it. Updating from 1.1.3 or earlier moves the plugin's stored data to prefixed names once, automatically. Back up your site before updating.

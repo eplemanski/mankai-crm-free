@@ -120,9 +120,10 @@ function mankai_portal_wf_messages_action_send( $action, $entity_id, $entity_typ
  * @param array<string,mixed> $conversation Conversation row.
  * @param string              $body         Message text.
  * @param int                 $entity_id    The run's record.
+ * @param string              $surface      Where the message was written from, as the conversation shows it.
  * @return array<string,mixed> Run-log row.
  */
-function mankai_portal_wf_messages_action_deliver( array $conversation, $body, $entity_id ) {
+function mankai_portal_wf_messages_action_deliver( array $conversation, $body, $entity_id, $surface = 'workflow' ) {
 	$conversation_id = absint( $conversation['id'] ?? 0 );
 	$status          = (string) ( $conversation['status'] ?? '' );
 
@@ -137,7 +138,7 @@ function mankai_portal_wf_messages_action_deliver( array $conversation, $body, $
 		}
 	}
 
-	$message_id = mankai_portal_wf_messages_action_post( $conversation, $body, $entity_id );
+	$message_id = mankai_portal_wf_messages_action_post( $conversation, $body, $entity_id, $surface );
 	$extra      = array(
 		'conversation_id' => $conversation_id,
 		'message_id'      => $message_id,
@@ -160,9 +161,10 @@ function mankai_portal_wf_messages_action_deliver( array $conversation, $body, $
  * @param array<string,mixed> $conversation Conversation row.
  * @param string              $body         Message text.
  * @param int                 $entity_id    The run's record.
+ * @param string              $surface      Where the message was written from (`workflow`, or `api` for a connected app).
  * @return int Message ID, or 0.
  */
-function mankai_portal_wf_messages_action_post( array $conversation, $body, $entity_id ) {
+function mankai_portal_wf_messages_action_post( array $conversation, $body, $entity_id, $surface = 'workflow' ) {
 	$conversation_id = absint( $conversation['id'] ?? 0 );
 	$verified        = mankai_portal_wf_messages_action_is_verified( $conversation );
 
@@ -178,7 +180,7 @@ function mankai_portal_wf_messages_action_post( array $conversation, $body, $ent
 		'author_label' => mankai_portal_wf_messages_action_author(),
 		'body_text'    => $body,
 		'ctx_auth'     => 'staff',
-		'ctx_surface'  => 'workflow',
+		'ctx_surface'  => sanitize_key( (string) $surface ),
 	);
 	// About a session: tag it, as the reschedule note does. Only in a verified
 	// client's conversation, so no chat is tied to a record it didn't come from.

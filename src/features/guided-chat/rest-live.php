@@ -28,8 +28,8 @@ function mankai_gchat_rest_live_register() {
 			array(
 				'methods'             => $route[0],
 				'callback'            => $route[1],
-				// Public route: every callback verifies the caller itself with mankai_gchat_gate() (session.php): the chat is on, the signed visitor token is good, the visitor is inside the rate limit, and a write comes from this site.
-				'permission_callback' => '__return_true',
+				// Needs the chat to be on and the signed visitor token (mankai_gchat_rest_visitor_permission(), rest.php); the callback then checks the rate limit and, on a write, that it comes from this site (mankai_gchat_gate()).
+				'permission_callback' => 'mankai_gchat_rest_visitor_permission',
 			)
 		);
 	}

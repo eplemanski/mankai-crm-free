@@ -1,6 +1,6 @@
 (function() {
   const HANDLE = "mankai-gallery-pick-names";
-  const parts = window.CpGalleryEditorParts = window.CpGalleryEditorParts || {};
+  const parts = window.MankaiGalleryEditorParts = window.MankaiGalleryEditorParts || {};
   if (parts[HANDLE]) {
     return;
   }

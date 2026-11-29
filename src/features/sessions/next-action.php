@@ -200,7 +200,7 @@ function mankai_portal_session_booking_pill_date( $when ) {
 		return '';
 	}
 	$same_year = date_i18n( 'Y', $ts ) === date_i18n( 'Y' );
-	return (string) date_i18n( $same_year ? 'M j' : 'M j, Y', $ts );
+	return mankai_portal_client_date_wall( $same_year ? 'short' : 'short_year', (int) $ts );
 }
 
 /**
@@ -613,7 +613,7 @@ function mankai_portal_session_render_edit_phase_billing_fields( $session_id = 0
 		'mankai-session-milestones',
 		'assets/js/session-milestones.js',
 		array(
-			'cpSeMsCfg' => array(
+			'mankaiSeMsCfg' => array(
 				'max'                  => $ms_max,
 				'phTitle'              => __( 'e.g. Booking · Gallery', 'mankai-crm' ),
 				'phDesc'               => __( 'Extra detail on the invoice', 'mankai-crm' ),
@@ -1068,7 +1068,7 @@ function mankai_portal_session_open_custom_card_teasers( $session_id, $limit = 8
 		if ( '' !== $due ) {
 			$ts = strtotime( $due );
 			if ( $ts ) {
-				$date = function_exists( 'wp_date' ) ? (string) wp_date( 'M j, Y', $ts ) : gmdate( 'M j, Y', $ts );
+				$date = function_exists( 'wp_date' ) ? (string) mankai_portal_client_date( 'short_year', $ts ) : gmdate( 'M j, Y', $ts );
 			}
 		}
 		$cid   = absint( $card['conversation_id'] ?? 0 );

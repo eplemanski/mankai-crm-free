@@ -1,6 +1,7 @@
 (function() {
-  const AJAX = window.cpGcPurchase.ajaxUrl;
-  const NONCE = window.cpGcPurchase.nonce;
+  const AJAX = window.mankaiGcPurchase.ajaxUrl;
+  const NONCE = window.mankaiGcPurchase.nonce;
+  const L = window.mankaiGcPurchase.i18n || {};
   const amountInput = document.getElementById("cp-gc-amount");
   const presets = document.querySelectorAll(".cp-gc-preset");
   const msgEl = document.getElementById("cp-gc-msg");
@@ -38,12 +39,18 @@
   function validate() {
     const a = getAmount();
     if (a < 10 || a > 5e3) {
-      showMsg("Amount must be between $10 and $5,000.", false);
+      showMsg(
+        L.amountRange || "Amount must be between $10 and $5,000.",
+        false
+      );
       return false;
     }
     const email = fieldValue("cp-gc-recipient");
     if (!email || email.indexOf("@") < 1) {
-      showMsg("Please enter a valid recipient email.", false);
+      showMsg(
+        L.recipientEmail || "Please enter a valid recipient email.",
+        false
+      );
       return false;
     }
     hideMsg();
@@ -84,13 +91,13 @@
       } else {
         stripeBtn.disabled = false;
         showMsg(
-          resp.data && resp.data.message || "Could not start checkout.",
+          resp.data && resp.data.message || L.checkoutFailed || "Could not start checkout.",
           false
         );
       }
     }).catch(function() {
       stripeBtn.disabled = false;
-      showMsg("Network error.", false);
+      showMsg(L.network || "Network error.", false);
     });
   }
   function createPayPalOrder() {
@@ -103,7 +110,7 @@
           return resp.data.order_id;
         }
         showMsg(
-          resp && resp.data && resp.data.message || "Could not start checkout.",
+          resp && resp.data && resp.data.message || L.checkoutFailed || "Could not start checkout.",
           false
         );
         return Promise.reject();
@@ -123,15 +130,15 @@
         ).textContent = resp.data.code;
       } else {
         showMsg(
-          resp.data.message || "Something went wrong.",
+          resp.data.message || L.wrong || "Something went wrong.",
           false
         );
       }
     }).catch(function() {
-      showMsg("Network error.", false);
+      showMsg(L.network || "Network error.", false);
     });
   }
-  if (window.cpGcPurchase.stripe) {
+  if (window.mankaiGcPurchase.stripe) {
     const stripeBtn = document.getElementById("cp-gc-stripe-btn");
     if (stripeBtn) {
       stripeBtn.addEventListener("click", function() {
@@ -139,9 +146,9 @@
       });
     }
   }
-  if (window.cpGcPurchase.paypal) {
+  if (window.mankaiGcPurchase.paypal) {
     const ppWait = setInterval(function() {
-      const payPal = window.cpGcPayPal;
+      const payPal = window.mankaiGcPayPal;
       if (typeof payPal === "undefined" || !payPal.Buttons) {
         return;
       }
@@ -156,10 +163,16 @@
         createOrder: createPayPalOrder,
         onApprove: completePayPalPurchase,
         onError() {
-          showMsg("Payment failed. Please try again.", false);
+          showMsg(
+            L.payFailed || "Payment failed. Please try again.",
+            false
+          );
         },
         onCancel() {
-          showMsg("Payment cancelled.", false);
+          showMsg(
+            L.payCancelled || "Payment cancelled.",
+            false
+          );
         }
       }).render("#cp-gc-paypal");
     }, 200);

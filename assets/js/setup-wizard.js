@@ -1,5 +1,5 @@
 (function() {
-  const data = window.cpSetupWizard;
+  const data = window.mankaiSetupWizard;
   const root = document.getElementById("cp-setup");
   const form = document.getElementById("cp-setup-form");
   if (!data || !root || !form) {
@@ -68,7 +68,7 @@
       saveTimer = setTimeout(() => setSaveState("", ""), 2600);
     }).catch(() => setSaveState(i18n.saveFailed, "is-error"));
   }
-  const guardApi = window.cpPortalUnsavedGuard;
+  const guardApi = window.mankaiPortalUnsavedGuard;
   const guard = guardApi && typeof guardApi.init === "function" ? guardApi.init({
     root,
     exitSelector: "",

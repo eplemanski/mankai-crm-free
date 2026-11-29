@@ -1,6 +1,7 @@
 /**
  * The two pages of a builder address the free plugin makes where no workflow builder is installed (system-view.php and
- * custom-view.php): a workflow's read-only summary under the builder's bar (Back, the title, "view only"); a custom one
+ * custom-view.php): a workflow's read-only summary under the builder's bar (Back, the title, and "view only" for a system
+ * workflow or "Written with the workflow builder" for a custom one); a custom one
  * also has Turn on / Turn off and Delete (list-manage.php). Every word and value comes from PHP; the links are plain
  * links (page loads, as on the PHP page).
  */
@@ -17,9 +18,10 @@ import { barSpacer } from '../../kit/hub-bar.js';
  * @param {string}   title The workflow's title.
  * @param {string}   back  The list's address.
  * @param {string}   hint  The hint on the right ("System workflow (view only)").
+ * @param {boolean}  lock  Whether the hint wears a padlock (a system workflow's does).
  * @return {HTMLElement[]} [ spacer, bar ].
  */
-function readonlyBar( t, title, back, hint ) {
+function readonlyBar( t, title, back, hint, lock ) {
 	const col = ( side, ...kids ) =>
 		h(
 			'div',
@@ -90,11 +92,13 @@ function readonlyBar( t, title, back, hint ) {
 						h(
 							'span',
 							{ class: 'cp-wfb-shell-readonly-hint' },
-							h( 'span', {
-								class: 'dashicons dashicons-lock',
-								'aria-hidden': 'true',
-							} ),
-							' ' + hint
+							lock
+								? h( 'span', {
+										class: 'dashicons dashicons-lock',
+										'aria-hidden': 'true',
+									} )
+								: null,
+							( lock ? ' ' : '' ) + hint
 						)
 					)
 				)
@@ -222,7 +226,7 @@ export function drawDetail( ctx, list ) {
 	if ( 'system' === meta.view ) {
 		bar = setCommandBar(
 			ctx.root,
-			readonlyBar( t, p.title, meta.back, t( 'readonly' ) )
+			readonlyBar( t, p.title, meta.back, t( 'readonly' ), true )
 		);
 		cls += 'cp-wf-system-view';
 		body = card( {
@@ -239,7 +243,7 @@ export function drawDetail( ctx, list ) {
 	} else {
 		bar = setCommandBar(
 			ctx.root,
-			readonlyBar( t, p.title, meta.back, t( 'readonly_custom' ) )
+			readonlyBar( t, p.title, meta.back, t( 'readonly_custom' ), false )
 		);
 		cls += 'cp-wf-system-view cp-wf-custom-view';
 		body = customCard( p, meta.back, t( 'back_to' ) );

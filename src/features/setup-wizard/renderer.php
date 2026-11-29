@@ -1,6 +1,6 @@
 <?php
 /**
- * Setup wizard page (admin.php?page=cp-ledger-portal-setup): the frame.
+ * Setup wizard page (admin.php?page=mankai-crm-menu-setup): the frame.
  *
  * Steps on a rail at the left, the current step on the right, Back / Continue
  * underneath. The steps themselves are in steps.php, the add-on steps in
@@ -30,7 +30,7 @@ add_filter( 'admin_body_class', 'mankai_portal_setup_wizard_body_class' );
  */
 function mankai_portal_setup_wizard_is_screen() {
 	global $plugin_page;
-	return 'cp-ledger-portal-setup' === $plugin_page;
+	return 'mankai-crm-menu-setup' === $plugin_page;
 }
 
 /**
@@ -186,7 +186,7 @@ function mankai_portal_setup_wizard_body_class( $classes ) {
 
 /**
  * Load the wizard's stylesheet and script, and hand the script its data as
- * window.cpSetupWizard.
+ * window.mankaiSetupWizard.
  *
  * The stylesheets are queued after the wp-admin cascade (admin.css, the
  * shell base sheets, the desktop sheets), so they print last: the add-on steps' sheet,
@@ -237,7 +237,7 @@ function mankai_portal_setup_wizard_enqueue() {
 	$state = mankai_portal_setup_wizard_state();
 	wp_localize_script(
 		'mankai-setup-wizard',
-		'cpSetupWizard',
+		'mankaiSetupWizard',
 		array(
 			'ajaxUrl'          => admin_url( 'admin-ajax.php' ),
 			'stepNonce'        => wp_create_nonce( 'mankai_portal_wizard_step_save' ),
@@ -271,7 +271,7 @@ function mankai_portal_setup_wizard_i18n() {
 		'sendTest'       => __( 'Send a test', 'mankai-crm' ),
 		'testFailed'     => __( 'Your site couldn’t send it.', 'mankai-crm' ),
 		'emailSettings'  => __( 'Set up FluentSMTP', 'mankai-crm' ),
-		'upload'         => __( 'Upload', 'mankai-crm' ),
+		'upload'         => _x( 'Upload', 'button: upload a file', 'mankai-crm' ),
 		'replace'        => __( 'Replace', 'mankai-crm' ),
 		'chooseLogo'     => __( 'Choose logo', 'mankai-crm' ),
 		'useLogo'        => __( 'Use this logo', 'mankai-crm' ),

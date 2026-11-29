@@ -15,7 +15,7 @@ require_once dirname( __DIR__, 2 ) . '/shared/document-instance.php';
  *
  * On upgrade, `mankai_manage_document_templates` is added to Administrator and to every role that
  * already has `manage_options`. You may assign only this cap for delegated editors; they can use
- * `admin.php?page=cp-ledger-portal-doc-templates` if the top-level CRM menu is hidden. The staff
+ * `admin.php?page=mankai-crm-menu-doc-templates` if the top-level CRM menu is hidden. The staff
  * portal (`/mkportal/`) still requires `manage_options` unless extended separately.
  *
  * @return bool
@@ -295,15 +295,15 @@ function mankai_portal_doc_resolve_macros( $body, $project_id = 0, $extra = arra
 			$raw_time     = (string) get_post_meta( $project_id, 'mankai_session_time', true );
 			$dur_min      = absint( get_post_meta( $project_id, 'mankai_session_duration', true ) );
 
-			$session_date = $raw_date ? date_i18n( get_option( 'date_format' ), strtotime( $raw_date ) ) : '';
+			$session_date = $raw_date ? mankai_portal_client_date_wall( 'long', strtotime( $raw_date ) ) : '';
 
 			if ( $raw_time ) {
 				$start_ts     = strtotime( $raw_time );
-				$session_time = $start_ts ? date_i18n( get_option( 'time_format' ), $start_ts ) : $raw_time;
+				$session_time = $start_ts ? mankai_portal_client_date_wall( 'time', $start_ts ) : $raw_time;
 
 				if ( $dur_min > 0 && $start_ts ) {
 					$end_ts             = $start_ts + ( $dur_min * 60 );
-					$session_time_range = date_i18n( get_option( 'time_format' ), $start_ts ) . ' - ' . date_i18n( get_option( 'time_format' ), $end_ts );
+					$session_time_range = mankai_portal_client_date_wall( 'time', $start_ts ) . ' - ' . mankai_portal_client_date_wall( 'time', $end_ts );
 				} else {
 					$session_time_range = $session_time;
 				}
@@ -396,7 +396,7 @@ function mankai_portal_doc_resolve_macros( $body, $project_id = 0, $extra = arra
 		'deliverables'       => $deliverables,
 		'remaining'          => $generic_remaining,
 		'status'             => $generic_status,
-		'today'              => date_i18n( get_option( 'date_format' ) ),
+		'today'              => mankai_portal_client_date_wall( 'long' ),
 		'year'               => date_i18n( 'Y' ),
 		'site_name'          => get_bloginfo( 'name' ),
 		'studio_name'        => $studio_name,
@@ -603,13 +603,13 @@ function mankai_portal_doc_get_categories() {
 	return apply_filters(
 		'mankai_portal_doc_categories',
 		array(
-			'general'   => 'General',
-			'contract'  => 'Contract',
-			'proposal'  => 'Proposal',
-			'agreement' => 'Agreement',
-			'scope'     => 'Scope of Work',
-			'handoff'   => 'Handoff / Credentials',
-			'invoice'   => 'Invoice',
+			'general'   => __( 'General', 'mankai-crm' ),
+			'contract'  => __( 'Contract', 'mankai-crm' ),
+			'proposal'  => __( 'Proposal', 'mankai-crm' ),
+			'agreement' => __( 'Agreement', 'mankai-crm' ),
+			'scope'     => __( 'Scope of Work', 'mankai-crm' ),
+			'handoff'   => __( 'Handoff / Credentials', 'mankai-crm' ),
+			'invoice'   => __( 'Invoice', 'mankai-crm' ),
 		)
 	);
 }
@@ -740,17 +740,17 @@ add_action( 'wp_ajax_mankai_portal_doc_delete_instance', 'mankai_portal_ajax_doc
  */
 function mankai_portal_ajax_doc_delete_instance() {
 	if ( ! mankai_portal_user_can_manage_document_templates() ) {
-		wp_send_json_error( 'Permission denied.' );
+		wp_send_json_error( __( 'Permission denied.', 'mankai-crm' ) );
 	}
 	if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_nonce'] ?? '' ) ), 'mankai_portal_doc_templates' ) ) {
-		wp_send_json_error( 'Security check failed. Please reload the page and try again.' );
+		wp_send_json_error( __( 'Security check failed. Please reload the page and try again.', 'mankai-crm' ) );
 	}
 
 	$project_id  = absint( wp_unslash( $_POST['project_id'] ?? 0 ) );
 	$instance_id = sanitize_key( (string) wp_unslash( $_POST['instance_id'] ?? '' ) );
 
 	if ( ! $project_id || '' === $instance_id ) {
-		wp_send_json_error( 'Missing session or instance.' );
+		wp_send_json_error( __( 'Missing session or instance.', 'mankai-crm' ) );
 	}
 
 	// Unsigned only. Once a client has signed, the instance *is* the signed
@@ -762,7 +762,7 @@ function mankai_portal_ajax_doc_delete_instance() {
 	// is here and not in mankai_portal_doc_delete_instance().
 	$instance = mankai_portal_doc_get_instance( $project_id, $instance_id );
 	if ( ! $instance ) {
-		wp_send_json_error( 'Instance not found.' );
+		wp_send_json_error( __( 'Instance not found.', 'mankai-crm' ) );
 	}
 	if ( mankai_portal_doc_is_signed( $instance ) ) {
 		wp_send_json_error( __( 'This document has been signed, so it cannot be deleted. It is the only copy of what the client agreed to.', 'mankai-crm' ) );
@@ -770,10 +770,10 @@ function mankai_portal_ajax_doc_delete_instance() {
 
 	$deleted = mankai_portal_doc_delete_instance( $project_id, $instance_id );
 	if ( ! $deleted ) {
-		wp_send_json_error( 'Instance not found.' );
+		wp_send_json_error( __( 'Instance not found.', 'mankai-crm' ) );
 	}
 
-	wp_send_json_success( array( 'message' => 'Document removed.' ) );
+	wp_send_json_success( array( 'message' => __( 'Document removed.', 'mankai-crm' ) ) );
 }
 
 
@@ -787,10 +787,10 @@ add_action( 'wp_ajax_mankai_portal_doc_sign', 'mankai_portal_ajax_doc_sign' );
  */
 function mankai_portal_ajax_doc_sign() {
 	if ( ! is_user_logged_in() ) {
-		wp_send_json_error( 'Not logged in.' );
+		wp_send_json_error( __( 'Not logged in.', 'mankai-crm' ) );
 	}
 	if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_nonce'] ?? '' ) ), 'mankai_portal_doc_sign' ) ) {
-		wp_send_json_error( 'Security check failed. Please reload the page.' );
+		wp_send_json_error( __( 'Security check failed. Please reload the page.', 'mankai-crm' ) );
 	}
 
 	$project_id  = absint( wp_unslash( $_POST['project_id'] ?? 0 ) );
@@ -798,10 +798,10 @@ function mankai_portal_ajax_doc_sign() {
 	$signer_name = sanitize_text_field( (string) wp_unslash( $_POST['signer_name'] ?? '' ) );
 
 	if ( ! $project_id || '' === $instance_id ) {
-		wp_send_json_error( 'Missing document reference.' );
+		wp_send_json_error( __( 'Missing document reference.', 'mankai-crm' ) );
 	}
 	if ( '' === trim( $signer_name ) ) {
-		wp_send_json_error( 'Please type your full name to sign.' );
+		wp_send_json_error( __( 'Please type your full name to sign.', 'mankai-crm' ) );
 	}
 
 	$user    = wp_get_current_user();
@@ -809,7 +809,7 @@ function mankai_portal_ajax_doc_sign() {
 
 	$entity_post = get_post( $project_id );
 	if ( ! $entity_post ) {
-		wp_send_json_error( 'Invalid document reference.' );
+		wp_send_json_error( __( 'Invalid document reference.', 'mankai-crm' ) );
 	}
 
 	$entity_pt = (string) $entity_post->post_type;
@@ -869,14 +869,14 @@ function mankai_portal_ajax_doc_sign() {
 	unset( $inst );
 
 	if ( ! $found ) {
-		wp_send_json_error( 'Document not found.' );
+		wp_send_json_error( __( 'Document not found.', 'mankai-crm' ) );
 	}
 
 	mankai_portal_doc_save_project_instances( $project_id, $instances );
 
 	do_action( 'mankai_portal_document_signed', $instance_id, $project_id, $user_id );
 
-	wp_send_json_success( array( 'message' => 'Document signed.' ) );
+	wp_send_json_success( array( 'message' => __( 'Document signed.', 'mankai-crm' ) ) );
 }
 
 
@@ -1069,10 +1069,10 @@ function mankai_portal_doc_staff_view_fields( $entity_id, array $instance ) {
 		'from_booking' => 'booking' === ( $instance['source'] ?? '' ) || 'booking' === ( $instance['signed_via'] ?? '' ),
 		'signed'       => mankai_portal_doc_is_signed( $instance ),
 		'sent_ts'      => $sent_ts ? (int) $sent_ts : 0,
-		'sent_date'    => $sent_ts ? date_i18n( 'M j, Y', $sent_ts ) : '',
+		'sent_date'    => $sent_ts ? mankai_portal_client_date_wall( 'short_year', $sent_ts ) : '',
 		'signed_ts'    => $signed_ts ? (int) $signed_ts : 0,
-		'signed_date'  => $signed_ts ? date_i18n( 'M j, Y', $signed_ts ) : '',
-		'signed_when'  => $signed_ts ? date_i18n( 'M j, Y \a\t g:i A', $signed_ts ) : '',
+		'signed_date'  => $signed_ts ? mankai_portal_client_date_wall( 'short_year', $signed_ts ) : '',
+		'signed_when'  => $signed_ts ? mankai_portal_client_date_wall( 'short_year_at', $signed_ts ) : '',
 		'signer_name'  => $signer,
 		'signer_email' => $email,
 		'signed_as'    => '' !== $signer ? $signer : $email,
@@ -1129,7 +1129,7 @@ function mankai_portal_doc_get_admin_view_url( $project_id, $instance_id ) {
 	}
 	return add_query_arg(
 		array(
-			'page'            => 'cp-ledger-portal-sessions',
+			'page'            => 'mankai-crm-menu-sessions',
 			'cp_doc_view'     => $project_id,
 			'cp_doc_instance' => $instance_id,
 		),
@@ -1283,7 +1283,7 @@ function mankai_portal_doc_consume_post_sign_banner_payload( $entity_id ) {
 					? mankai_admin_portal_url( 'galleries', array( 'cp_edit_gallery' => $gal_id ) )
 					: add_query_arg(
 						array(
-							'page'            => 'cp-ledger-portal-galleries',
+							'page'            => 'mankai-crm-menu-galleries',
 							'cp_edit_gallery' => $gal_id,
 						),
 						admin_url( 'admin.php' )
@@ -1310,7 +1310,7 @@ function mankai_portal_doc_consume_post_sign_banner_payload( $entity_id ) {
 		);
 		$doc_url  = $use_portal
 			? mankai_admin_portal_url( 'sessions', $doc_args )
-			: add_query_arg( array_merge( array( 'page' => 'cp-ledger-portal-sessions' ), $doc_args ), admin_url( 'admin.php' ) );
+			: add_query_arg( array_merge( array( 'page' => 'mankai-crm-menu-sessions' ), $doc_args ), admin_url( 'admin.php' ) );
 	}
 
 	return array(
@@ -1336,25 +1336,21 @@ function mankai_portal_on_document_sent( $instance, $project_id ) {
 		return;
 	}
 
-	$doc_title  = sanitize_text_field( $instance['title'] ?? 'Document' );
+	$doc_title  = sanitize_text_field( $instance['title'] ?? __( 'Document', 'mankai-crm' ) );
 	$category   = $instance['category'] ?? '';
-	$categories = mankai_portal_doc_get_categories();
+	$categories = mankai_i18n_with( 'client', 'mankai_portal_doc_get_categories' );
 	$cat_label  = isset( $categories[ $category ] ) ? $categories[ $category ] : '';
 	$view_url   = mankai_portal_doc_get_view_url( $project_id, $instance['instance_id'] ?? '' );
 
 	if ( function_exists( 'mankai_portal_append_project_update_row' ) ) {
-		$msg = 'A new document has been shared with you: <strong>' . esc_html( $doc_title ) . '</strong>.';
-		if ( $cat_label ) {
-			$msg .= ' <em>(' . esc_html( $cat_label ) . ')</em>';
-		}
-		$msg .= ' <a href="' . esc_url( $view_url ) . '">Review &amp; Sign</a>';
+		$update = mankai_portal_doc_sent_update( $doc_title, $cat_label, $view_url );
 
 		mankai_portal_append_project_update_row(
 			$project_id,
 			array(
 				'date'    => current_time( 'Y-m-d' ),
-				'title'   => 'New Document: ' . $doc_title,
-				'message' => $msg,
+				'title'   => $update['title'],
+				'message' => $update['message'],
 			),
 			array( 'source' => 'document_sent' )
 		);
@@ -1366,8 +1362,8 @@ function mankai_portal_on_document_sent( $instance, $project_id ) {
 			array(
 				'project_id'      => $project_id,
 				'document_name'   => $doc_title,
-				'document_type'   => $cat_label ? $cat_label : 'Document',
-				'document_status' => 'Needs Signature',
+				'document_type'   => $cat_label ? $cat_label : mankai_portal_doc_mail_word( 'document' ),
+				'document_status' => mankai_portal_doc_mail_word( 'needs_signature' ),
 				'document_url'    => $view_url,
 			)
 		);
@@ -1403,28 +1399,24 @@ function mankai_portal_on_document_signed( $instance_id, $project_id, $user_id )
 		return;
 	}
 
-	$doc_title   = sanitize_text_field( $instance['title'] ?? 'Document' );
+	$doc_title   = sanitize_text_field( $instance['title'] ?? __( 'Document', 'mankai-crm' ) );
 	$category    = $instance['category'] ?? '';
-	$categories  = mankai_portal_doc_get_categories();
+	$categories  = mankai_i18n_with( 'client', 'mankai_portal_doc_get_categories' );
 	$cat_label   = isset( $categories[ $category ] ) ? $categories[ $category ] : '';
 	$view_url    = mankai_portal_doc_get_view_url( $project_id, $instance_id );
 	$signer_name = sanitize_text_field( $instance['signature'] ?? '' );
 	$signed_at   = $instance['signed_at'] ?? '';
-	$signed_date = $signed_at ? date_i18n( 'F j, Y g:i A', strtotime( $signed_at ) ) : '';
+	$signed_date = $signed_at ? mankai_portal_client_date_wall( 'datetime', strtotime( $signed_at ) ) : '';
 
 	if ( function_exists( 'mankai_portal_append_project_update_row' ) ) {
-		$msg = '<strong>' . esc_html( $doc_title ) . '</strong> has been signed by ' . esc_html( $signer_name ) . '.';
-		if ( $cat_label ) {
-			$msg .= ' <em>(' . esc_html( $cat_label ) . ')</em>';
-		}
-		$msg .= ' <a href="' . esc_url( $view_url ) . '">View signed document</a>';
+		$update = mankai_portal_doc_signed_update( $doc_title, $signer_name, $cat_label, $view_url );
 
 		mankai_portal_append_project_update_row(
 			$project_id,
 			array(
 				'date'    => current_time( 'Y-m-d' ),
-				'title'   => 'Document Signed: ' . $doc_title,
-				'message' => $msg,
+				'title'   => $update['title'],
+				'message' => $update['message'],
 			),
 			array( 'source' => 'document_signed' )
 		);
@@ -1436,8 +1428,8 @@ function mankai_portal_on_document_signed( $instance_id, $project_id, $user_id )
 			array(
 				'project_id'      => $project_id,
 				'document_name'   => $doc_title,
-				'document_type'   => $cat_label ? $cat_label : 'Document',
-				'document_status' => 'Signed',
+				'document_type'   => $cat_label ? $cat_label : mankai_portal_doc_mail_word( 'document' ),
+				'document_status' => mankai_portal_doc_mail_word( 'signed' ),
 				'document_url'    => $view_url,
 				'signer_name'     => $signer_name,
 				'signed_date'     => $signed_date,
@@ -1480,7 +1472,7 @@ function mankai_portal_admin_render_document_view( $entity_id, $instance_id ) {
 			? mankai_admin_portal_url( 'sessions', array( 'cp_doc_manage' => $entity_id ) )
 			: add_query_arg(
 				array(
-					'page'          => 'cp-ledger-portal-sessions',
+					'page'          => 'mankai-crm-menu-sessions',
 					'cp_doc_manage' => $entity_id,
 				),
 				admin_url( 'admin.php' )
@@ -1713,13 +1705,13 @@ function mankai_portal_admin_render_session_document_panel( $session_id, $instan
 		);
 		// This panel is re-injected (and its scripts re-run) on every open, so the
 		// binding is guarded the same way the Manage documents list guards its own.
-		// Strings are passed in rather than read from cpSeI18n: the panel also
+		// Strings are passed in rather than read from mankaiSeI18n: the panel also
 		// renders on surfaces that never print that global.
 		mankai_portal_print_script_file(
 			'mankai-doc-instance-delete',
 			'assets/js/doc-instance-delete.js',
 			array(
-				'cpDocInstanceDelete' => array(
+				'mankaiDocInstanceDelete' => array(
 					'strings' => $doc_del_strings,
 					'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				),

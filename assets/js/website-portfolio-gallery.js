@@ -220,7 +220,7 @@
     function thumbHtml(id, url, ar) {
       if (inEditor) {
         const editorAr = typeof ar === "number" && ar > 0 ? ar : 1;
-        return '<li class="mk-gallery-thumb" data-id="' + id + '" style="--ar:' + editorAr + '" draggable="true"><img src="' + url + '" alt="" loading="lazy" decoding="async" draggable="false" /><button type="button" class="mk-gallery-remove mk-session-rail-icon-btn" draggable="false" title="' + window.cpPortfolioGallery.i18n.remove + '" aria-label="' + window.cpPortfolioGallery.i18n.removeImage + '"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.53 2.47 8 6.94l4.47-4.47 1.06 1.06L9.06 8l4.47 4.47-1.06 1.06L8 9.06l-4.47 4.47-1.06-1.06L6.94 8 2.47 3.53z"/></svg></button></li>';
+        return '<li class="mk-gallery-thumb" data-id="' + id + '" style="--ar:' + editorAr + '" draggable="true"><img src="' + url + '" alt="" loading="lazy" decoding="async" draggable="false" /><button type="button" class="mk-gallery-remove mk-session-rail-icon-btn" draggable="false" title="' + window.mankaiPortfolioGallery.i18n.remove + '" aria-label="' + window.mankaiPortfolioGallery.i18n.removeImage + '"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.53 2.47 8 6.94l4.47-4.47 1.06 1.06L9.06 8l4.47 4.47-1.06 1.06L8 9.06l-4.47 4.47-1.06-1.06L6.94 8 2.47 3.53z"/></svg></button></li>';
       }
       const ratio = typeof ar === "number" && ar > 0 ? ar : 1;
       return '<li class="mk-gallery-thumb" data-id="' + id + '" style="--ar:' + ratio + '" draggable="true"><div class="mk-gallery-thumb__media"><img src="' + url + '" alt="" /></div><button type="button" class="mk-gallery-remove" title="Remove from gallery"><span class="dashicons dashicons-trash" aria-hidden="true"></span></button></li>';
@@ -236,8 +236,8 @@
         return;
       }
       frame = wp.media({
-        title: window.cpPortfolioGallery.i18n.pickTitle,
-        button: { text: window.cpPortfolioGallery.i18n.pickButton },
+        title: window.mankaiPortfolioGallery.i18n.pickTitle,
+        button: { text: window.mankaiPortfolioGallery.i18n.pickButton },
         multiple: true,
         library: { type: "image" }
       });

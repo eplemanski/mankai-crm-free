@@ -6,11 +6,11 @@
   const form = document.getElementById("cp-qc-expense-form");
   const errEl = document.getElementById("cp-qc-expense-error");
   const submitBtn = document.getElementById("cp-qc-expense-submit");
-  const ajaxUrl = window.cpQcExpense.ajaxUrl;
-  const nonce = window.cpQcExpense.nonce;
-  const today = window.cpQcExpense.today;
-  const hasAccounts = window.cpQcExpense.hasAccounts;
-  const i18n = window.cpQcExpense.i18n;
+  const ajaxUrl = window.mankaiQcExpense.ajaxUrl;
+  const nonce = window.mankaiQcExpense.nonce;
+  const today = window.mankaiQcExpense.today;
+  const hasAccounts = window.mankaiQcExpense.hasAccounts;
+  const i18n = window.mankaiQcExpense.i18n;
   function toast(variant, title, message) {
     if (window.mankaiPortalToast) {
       window.mankaiPortalToast.show({

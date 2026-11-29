@@ -223,7 +223,7 @@ function mankai_minibrain_ajax_get_count() {
 /**
  * A new deck nonce for a page that has been open long, through WordPress's Heartbeat (the same filter that brings the
  * app's, mankai_app_refresh_nonces()): the app draws screens in place, so a page is not reloaded for days and the
- * deck's nonce, made when the page loaded, would lapse. The deck's script takes it on `heartbeat-tick`.
+ * deck's nonce, made when the page loaded, would expire. The deck's script takes it on `heartbeat-tick`.
  *
  * @param array<string,mixed> $response The Heartbeat answer.
  * @return array<string,mixed>
@@ -524,7 +524,7 @@ function mankai_admin_portal_render_minibrain_trigger_button( $variant = 'header
  * The "Today's Tasks" overlay shell: the header (Close and the title; at the top right the deck's count and progress
  * bar, put in `[data-deck-progress-slot]` by the script, and how many are open) and an empty room the deck script
  * builds the cards in (`[data-deck-root]`). The script is assets/js/todays-tasks-deck.js; the request address and
- * nonce reach it through window.cpTasksDeckConfig.
+ * nonce reach it through window.mankaiTasksDeckConfig.
  *
  * The phone prints no overlay: its Tasks page carries a `[data-cp-tasks-deck-host]` the script starts the deck in.
  *

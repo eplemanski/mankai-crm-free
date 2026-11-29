@@ -630,7 +630,7 @@ function mankai_portal_admin_expenses_form_print_receipts_script( $mankai_expens
 		'mankai-expense-receipts',
 		'assets/js/expense-receipts.js',
 		array(
-			'cpExpenseReceipts' => array(
+			'mankaiExpenseReceipts' => array(
 				'uploadCfg' => $mankai_expense_upload_cfg,
 				'i18n'      => array(
 					'pdfReceipt'   => __( 'PDF receipt', 'mankai-crm' ),

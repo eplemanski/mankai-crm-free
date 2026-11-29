@@ -47,11 +47,15 @@ function mankai_admin_portal_handle_save_settings() {
 	}
 	check_admin_referer( 'mankai_admin_portal_settings', 'cp_admin_portal_settings_nonce' );
 
-	$data  = isset( $_POST['cps'] ) && is_array( $_POST['cps'] ) ? wp_unslash( $_POST['cps'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each field is sanitised where a save step reads it, and mankai_portal_sanitize_portal_foundation_settings() cleans the whole tree before it is saved.
+	$kinds = array(
+		'html' => array( 'description' ),
+		'url'  => array( 'default_redirect', 'logo_url', 'logo_url_light', 'login_logo_url', 'sidebar_cta_url', 'support_cta_image' ),
+	);
+	$data  = mankai_request_post_form( 'cps', $kinds ); // Cleaned as it is read, then by each save step and mankai_portal_sanitize_portal_foundation_settings().
 	$extra = array();
 	foreach ( mankai_admin_portal_settings_posted_extra_keys() as $key ) {
 		if ( isset( $_POST[ $key ] ) && is_array( $_POST[ $key ] ) ) {
-			$extra[ $key ] = wp_unslash( $_POST[ $key ] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized by the save step that reads it (mankai_portal_sanitize_upsell_pricing(), a fixed list and sanitize_textarea_field()).
+			$extra[ $key ] = mankai_request_post_form( $key ); // Cleaned as it is read, then by the save step that uses it (mankai_portal_sanitize_upsell_pricing(), a fixed list and sanitize_textarea_field()).
 		}
 	}
 	$tab = mankai_admin_portal_settings_save_posted( $data, $extra );
@@ -170,6 +174,8 @@ function mankai_admin_portal_settings_save_general( array $settings, array $data
 			update_option( 'timezone_string', $timezone );
 		}
 	}
+
+	mankai_i18n_settings_save( $data );
 
 	foreach ( array( 'logo_url', 'logo_url_light' ) as $key ) {
 		if ( isset( $data[ $key ] ) ) {
@@ -314,8 +320,7 @@ function mankai_admin_portal_settings_update_login_row( array $values ) {
  * Free saves its own keys (on or off, address, logo, button colors, sign-in codes) and carries
  * every other key of the row forward untouched, so a studio's saved look (layout, fonts, button
  * shape, spacing, screen text, background photos) is never wiped by a save, whether or not the
- * advanced design is available. The filter is where Mankai Pro writes those keys
- * (src/pro/login-design/settings-save.php).
+ * advanced design is available. The filter is where an add-on writes those keys.
  *
  * The login address (Links & embeds) and Allow registration (Client portal)
  * are edited on other pages, so they carry forward.
@@ -348,7 +353,7 @@ function mankai_admin_portal_settings_save_login( array $settings, array $data )
 	);
 
 	/**
-	 * Filters the login row before the Login page saves it: Mankai Pro writes the advanced design keys
+	 * Filters the login row before the Login page saves it: an add-on writes the advanced design keys
 	 * (layout, fonts, button shape, spacing, screen text, background photos) from the posted fields.
 	 *
 	 * @param array<string,mixed> $row    The row to save: what is stored, with this save's free keys on top.
@@ -481,7 +486,7 @@ function mankai_admin_portal_settings_save_integrations( array $settings, array 
 /**
  * Gallery (Image protection, Upselling, Print shipping, Uploads). Each writes
  * its own option, and only when its page posted it: saving Print shipping used
- * to turn image protection off and zero the upsell prices. Image protection also
+ * to turn image protection off and zero the extra-photo prices. Image protection also
  * holds what a gallery shows after its closing date
  * (mankai_portal_gallery_expired_mode: closed, the default, or view_only); Uploads
  * the largest photo (mankai_portal_gallery_max_photo_mb).

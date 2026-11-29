@@ -8,7 +8,7 @@
  * (mankai_portal_admin_document_template_row()), the Category column filter's options and addresses
  * (mankai_portal_admin_document_templates_category_filter_args()), twenty to a page (mankai_ap_paginate_items()), and
  * the New template dialog's cards (mankai_portal_doc_start_choice_spec()): Start from scratch and the starts a module
- * adds, or no dialog where no module adds one, as the page's function answers it; nothing here asks about a licence. The list has no write: a row's Edit link opens the
+ * adds, or no dialog where no module adds one, as the page's function answers it; nothing here depends on which add-ons are active. The list has no write: a row's Edit link opens the
  * editor and its Delete link is the page's own admin-post link with its nonce and the CRM's confirm.
  *
  * Read only when an operation of this resource is asked for (src/app/dispatch.php).

@@ -9,6 +9,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once __DIR__ . '/stock-text.php';
+
 define( 'MANKAI_COMM_QE_OPTION', 'mankai_comm_quick_emails' );
 
 /**
@@ -22,22 +24,19 @@ function mankai_comm_install_default_quick_emails() {
 		return;
 	}
 
-	$defaults = array(
-		array(
-			'id'    => 'qe_' . wp_generate_password( 8, false ),
-			'title' => __( 'Thank You & Confirmation', 'mankai-crm' ),
-			'body'  => __( "Hi there!\n\nThank you for reaching out. I've received your message and will get back to you within 24-48 hours.\n\nIf you have anything else to add in the meantime, feel free to reply to this email.\n\nBest regards", 'mankai-crm' ),
-		),
-		array(
-			'id'    => 'qe_' . wp_generate_password( 8, false ),
-			'title' => __( 'Follow-Up Reminder', 'mankai-crm' ),
-			'body'  => __( "Hi!\n\nI just wanted to follow up on my previous message. I want to make sure everything is going well and see if you have any questions.\n\nPlease let me know when you get a chance - happy to help!\n\nBest regards", 'mankai-crm' ),
-		),
-		array(
-			'id'    => 'qe_' . wp_generate_password( 8, false ),
-			'title' => __( 'Session Info Request', 'mankai-crm' ),
-			'body'  => __( "Hi!\n\nThank you for your interest in booking a session. I'd love to learn more about what you're looking for!\n\nCould you share a few details:\n- Preferred date/time\n- Location preference\n- Number of people\n- Any specific style or ideas you have in mind\n\nLooking forward to hearing from you!\n\nBest regards", 'mankai-crm' ),
-		),
+	// Stored in English (the shipped text); each reader sees it in its own language (stock-text.php).
+	$defaults = mankai_i18n_in_english(
+		static function () {
+			$rows = array();
+			foreach ( mankai_comm_quick_email_stock_set() as $stock ) {
+				$rows[] = array(
+					'id'    => 'qe_' . wp_generate_password( 8, false ),
+					'title' => (string) $stock['title'](),
+					'body'  => (string) $stock['body'](),
+				);
+			}
+			return $rows;
+		}
 	);
 
 	update_option( MANKAI_COMM_QE_OPTION, $defaults, false );

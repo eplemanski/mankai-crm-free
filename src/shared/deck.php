@@ -62,13 +62,33 @@ function mankai_portal_deck_range_for( $days, $today ) {
  * moment, so it never slips a day in a timezone far from UTC.
  *
  * @param string $ymd    Y-m-d, or Y-m for a month.
- * @param string $format Date format.
+ * @param string $format A date kind of mankai_portal_client_date_format() (long, short, month_name...), or one of the English
+ *                       patterns the reports use (M j, F j, Y, F Y, F, M, D, l...), which is written as its kind so it follows
+ *                       the language of the reader.
  * @return string
  */
 function mankai_portal_deck_day( $ymd, $format ) {
-	$ymd = substr( (string) $ymd, 0, 10 );
-	$ts  = strtotime( ( 7 === strlen( $ymd ) ? $ymd . '-01' : $ymd ) . ' 12:00:00 UTC' );
-	return false === $ts ? '' : (string) wp_date( $format, $ts, new DateTimeZone( 'UTC' ) );
+	$ymd   = substr( (string) $ymd, 0, 10 );
+	$ts    = strtotime( ( 7 === strlen( $ymd ) ? $ymd . '-01' : $ymd ) . ' 12:00:00 UTC' );
+	$kinds = array(
+		'M j'    => 'short',
+		'M j, Y' => 'short_year',
+		'F j'    => 'month_day',
+		'F j, Y' => 'long_fixed',
+		'F Y'    => 'month_year',
+		'M Y'    => 'month_abbr_year',
+		'D, M j' => 'weekday_short',
+		'F'      => 'month_name',
+		'M'      => 'month_abbr',
+		'D'      => 'weekday_abbr',
+		'l'      => 'weekday_name',
+	);
+	$named = array( 'long', 'time', 'long_weekday', 'datetime', 'short_year_at', 'time_fixed', 'day_number', 'weekday_time' );
+	$kind  = $kinds[ $format ] ?? ( in_array( $format, array_merge( array_values( $kinds ), $named ), true ) ? $format : '' );
+	if ( false === $ts ) {
+		return '';
+	}
+	return '' !== $kind ? mankai_portal_client_date( $kind, $ts, new DateTimeZone( 'UTC' ) ) : (string) wp_date( $format, $ts, new DateTimeZone( 'UTC' ) );
 }
 
 /**

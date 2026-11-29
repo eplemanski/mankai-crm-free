@@ -25,10 +25,10 @@ function mankai_portal_paypal_create_order_check_amount( $project_id, $amount ) 
 	$remaining = mankai_portal_calc_remaining( $project_id );
 
 	if ( $amount < ( $min_due - MANKAI_PORTAL_TOLERANCE ) ) {
-		wp_send_json_error( 'Payment must be at least ' . mankai_portal_format_money( $min_due, mankai_portal_get_currency( $project_id ) ) . '.' );
+		wp_send_json_error( sprintf( /* translators: %s: the smallest payment allowed, as money */ __( 'Payment must be at least %s.', 'mankai-crm' ), mankai_portal_format_money( $min_due, mankai_portal_get_currency( $project_id ) ) ) );
 	}
 	if ( $amount > ( $remaining + MANKAI_PORTAL_TOLERANCE ) ) {
-		wp_send_json_error( 'Payment cannot exceed remaining balance.' );
+		wp_send_json_error( __( 'Payment cannot exceed remaining balance.', 'mankai-crm' ) );
 	}
 }
 

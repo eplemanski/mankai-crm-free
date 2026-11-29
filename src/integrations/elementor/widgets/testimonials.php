@@ -419,7 +419,7 @@ class Mankai_Elementor_Widget_Testimonials extends Mankai_Elementor_Widget_Base 
 	 */
 	private function register_quote_style_controls() {
 		// ── Quote ───────────────────────────────────────────────────────
-		$this->mk_style_section( 'ts_style_quote', esc_html__( 'Quote', 'mankai-crm' ) );
+		$this->mk_style_section( 'ts_style_quote', esc_html_x( 'Quote', 'testimonial: the quote text', 'mankai-crm' ) );
 		$this->mk_text( 'ts_quote', '{{WRAPPER}} .mk-testimonial-card__quote' );
 		$this->mk_color(
 			'ts_quote_mark_color',

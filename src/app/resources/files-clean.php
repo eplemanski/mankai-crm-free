@@ -337,7 +337,7 @@ function mankai_app_files_clean_closed( array $clean ) {
 		(int) $clean['closed']['bytes'],
 		/* translators: %s: number of galleries */
 		sprintf( _n( '%s gallery', '%s galleries', (int) $clean['closed']['galleries'], 'mankai-crm' ), number_format_i18n( (int) $clean['closed']['galleries'] ) ),
-		mankai_app_files_clean_columns( __( 'Gallery', 'mankai-crm' ), __( 'Closed', 'mankai-crm' ), __( 'Last added', 'mankai-crm' ) ),
+		mankai_app_files_clean_columns( __( 'Gallery', 'mankai-crm' ), _x( 'Closed', 'gallery status: closed to new uploads', 'mankai-crm' ), __( 'Last added', 'mankai-crm' ) ),
 		$rows
 	);
 }
@@ -404,16 +404,23 @@ function mankai_app_files_op_ticked( array $args ) {
  * @return array<string,mixed>
  */
 function mankai_app_shape_files_ticked( array $figures ) {
-	$what = array();
-	if ( $figures['folders'] ) {
-		/* translators: %s: a number of folders */
-		$what[] = 1 === (int) $figures['folders'] ? __( '1 folder', 'mankai-crm' ) : str_replace( '{n}', (string) $figures['folders'], __( '{n} folders', 'mankai-crm' ) );
+	$folders = (int) $figures['folders'];
+	$sets    = (int) $figures['sets'];
+	/* translators: %d: a number of folders */
+	$folders_words = sprintf( _n( '%d folder', '%d folders', $folders, 'mankai-crm' ), $folders );
+	/* translators: %d: a number of sets of copies */
+	$sets_words = sprintf( _n( '%d set of copies', '%d sets of copies', $sets, 'mankai-crm' ), $sets );
+	$what       = $folders ? $folders_words : '';
+	if ( $folders && $sets ) {
+		/* translators: 1: a count of folders, for example "3 folders", 2: a count of sets of copies, for example "2 sets of copies" */
+		$what = sprintf( __( '%1$s and %2$s', 'mankai-crm' ), $folders_words, $sets_words );
+	} elseif ( $sets ) {
+		$what = $sets_words;
 	}
-	if ( $figures['sets'] ) {
-		$what[] = 1 === (int) $figures['sets'] ? __( '1 set of copies', 'mankai-crm' ) : str_replace( '{n}', (string) $figures['sets'], __( '{n} sets of copies', 'mankai-crm' ) );
-	}
-	$words = 1 === (int) $figures['files'] ? __( '1 file', 'mankai-crm' ) : str_replace( '{n}', (string) $figures['files'], __( '{n} files', 'mankai-crm' ) );
-	$fill  = static fn( $template ) => str_replace( array( '{what}', '{files}', '{size}' ), array( implode( ' ' . __( 'and', 'mankai-crm' ) . ' ', $what ), $words, mankai_studio_storage_format_bytes( (int) $figures['bytes'] ) ), $template );
+	$files = (int) $figures['files'];
+	/* translators: %d: a number of files */
+	$words = sprintf( _n( '%d file', '%d files', $files, 'mankai-crm' ), $files );
+	$fill  = static fn( $template ) => str_replace( array( '{what}', '{files}', '{size}' ), array( $what, $words, mankai_studio_storage_format_bytes( (int) $figures['bytes'] ) ), $template );
 	$names = array_values( $figures['names'] );
 	return array(
 		'any'     => ( $figures['folders'] + $figures['sets'] ) > 0,

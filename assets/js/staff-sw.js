@@ -40,8 +40,9 @@ function mankaiStaffSwStaticAllowed(path) {
   if (!isStatic) {
     return false;
   }
-  return path.indexOf("/wp-content/plugins/") !== -1 || // Copies of the plugin's CSS and JS in uploads (src/core/static-mirror.php).
-  path.indexOf("/mankai-crm-static/") !== -1 || path.indexOf("/wp-includes/js/") !== -1 || path.indexOf("/wp-includes/css/") !== -1 || path.indexOf("/wp-admin/css/") !== -1 || path.indexOf("/wp-admin/js/") !== -1;
+  return (self.mankaiStaffSw.staticPaths || []).some(function(prefix) {
+    return prefix !== "" && path.indexOf(prefix) === 0;
+  });
 }
 function mankaiStaffSwStatic(event, req, path) {
   if (!mankaiStaffSwStaticAllowed(path)) {
@@ -325,7 +326,7 @@ self.addEventListener("fetch", function(event) {
   if (path.indexOf("admin-post.php") !== -1) {
     return;
   }
-  if (path.indexOf("/wp-json/") !== -1) {
+  if (path.indexOf(self.mankaiStaffSw.restPath || "/wp-json/") === 0) {
     return;
   }
   if (/\.php$/i.test(path) && path !== ADMIN_PHP_PATH) {

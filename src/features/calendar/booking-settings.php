@@ -27,11 +27,11 @@ add_action( 'admin_menu', 'mankai_fb_register_hidden_admin_pages', 50 );
  */
 function mankai_fb_register_hidden_admin_pages() {
 	add_submenu_page(
-		null,
-		'View Questionnaire',
-		'View Questionnaire',
+		'',
+		__( 'View Questionnaire', 'mankai-crm' ),
+		__( 'View Questionnaire', 'mankai-crm' ),
 		'manage_options',
-		'cp-ledger-portal-questionnaire',
+		'mankai-crm-menu-questionnaire',
 		'mankai_portal_admin_view_questionnaire_page'
 	);
 }

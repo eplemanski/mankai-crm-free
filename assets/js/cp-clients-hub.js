@@ -1,6 +1,6 @@
 (function() {
   "use strict";
-  const cfg = window.cpClientsHub || {};
+  const cfg = window.mankaiClientsHub || {};
   const ajaxUrl = cfg.ajaxUrl || "";
   const nonce = cfg.nonce || "";
   const i18n = cfg.i18n || {};
@@ -555,7 +555,7 @@
         return;
       }
       toast(i18n.created);
-      window.cpPortalUnsavedGuard.saved(addRoot);
+      window.mankaiPortalUnsavedGuard.saved(addRoot);
       reloadTo(d.data.kind, d.data.id);
     }).catch(function() {
       toast(i18n.failed, "error");

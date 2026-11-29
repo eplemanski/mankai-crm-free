@@ -1332,9 +1332,6 @@ function mankai_portal_obligation_reminder_cta_state( $kind, $entity_id, $args =
 	$posted_ts   = mankai_portal_obligation_posted_ts( $kind, $entity_id, $args );
 	$interval    = mankai_portal_obligation_recommend_remind_interval_seconds( $kind );
 	$now         = time();
-	$date_fmt    = get_option( 'date_format' );
-	$time_fmt    = get_option( 'time_format' );
-	$dt_fmt      = trim( $date_fmt . ' ' . $time_fmt );
 
 	$state = array(
 		'label'             => __( 'Send reminder', 'mankai-crm' ),
@@ -1356,7 +1353,7 @@ function mankai_portal_obligation_reminder_cta_state( $kind, $entity_id, $args =
 		$state['hint']              = sprintf(
 			/* translators: %s: localized date/time of last reminder */
 			__( 'Last reminded %s', 'mankai-crm' ),
-			date_i18n( $dt_fmt, $last_ts )
+			mankai_portal_client_date_wall( 'long', $last_ts ) . ' ' . mankai_portal_client_date_wall( 'time', $last_ts )
 		);
 		if ( $state['recommend_now'] ) {
 			$state['recommend_line'] = __( 'Follow-up suggested', 'mankai-crm' );
@@ -1365,7 +1362,7 @@ function mankai_portal_obligation_reminder_cta_state( $kind, $entity_id, $args =
 		$state['hint'] = sprintf(
 			/* translators: %s: localized date/time task posted to Messages */
 			__( 'In Messages since %s', 'mankai-crm' ),
-			date_i18n( $dt_fmt, $posted_ts )
+			mankai_portal_client_date_wall( 'long', $posted_ts ) . ' ' . mankai_portal_client_date_wall( 'time', $posted_ts )
 		);
 	} else {
 		$state['hint'] = __( 'Posts in Messages and emails the client', 'mankai-crm' );
@@ -1382,13 +1379,12 @@ function mankai_portal_obligation_reminder_cta_state( $kind, $entity_id, $args =
  * @return string
  */
 function mankai_portal_obligation_reminder_row_sub( $base_sub, array $state ) {
-	$date_fmt = get_option( 'date_format' );
 	$last_ts  = absint( $state['last_ts'] ?? 0 );
 	if ( $last_ts > 0 ) {
 		$line = sprintf(
 			/* translators: %s: localized date */
 			__( 'Last reminded %s', 'mankai-crm' ),
-			date_i18n( $date_fmt, $last_ts )
+			mankai_portal_client_date_wall( 'long', $last_ts )
 		);
 		if ( ! empty( $state['recommend_now'] ) && ! empty( $state['recommend_line'] ) ) {
 			$line .= ' · ' . (string) $state['recommend_line'];
@@ -1400,7 +1396,7 @@ function mankai_portal_obligation_reminder_row_sub( $base_sub, array $state ) {
 		return sprintf(
 			/* translators: %s: localized date */
 			__( 'In Messages since %s', 'mankai-crm' ),
-			date_i18n( $date_fmt, $posted_ts )
+			mankai_portal_client_date_wall( 'long', $posted_ts )
 		);
 	}
 	return trim( (string) $base_sub );
@@ -1577,7 +1573,7 @@ function mankai_portal_obligation_session_when( $session_id ) {
 	if ( ! $ts ) {
 		return '';
 	}
-	return function_exists( 'date_i18n' ) ? (string) date_i18n( 'M j', $ts ) : gmdate( 'M j', $ts );
+	return mankai_portal_client_date_wall( 'short', $ts );
 }
 
 /**

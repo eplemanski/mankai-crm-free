@@ -382,7 +382,7 @@ function mankai_gchat_preset_short() {
 		'label_packages'    => __( 'Prices', 'mankai-crm' ),
 		'label_how'         => __( 'Booking', 'mankai-crm' ),
 		'label_where'       => __( 'Locations', 'mankai-crm' ),
-		'label_hours'       => __( 'Hours', 'mankai-crm' ),
+		'label_hours'       => _x( 'Hours', 'business opening hours', 'mankai-crm' ),
 		'label_portal'      => __( 'Gallery or order', 'mankai-crm' ),
 		'label_message'     => __( 'Other question', 'mankai-crm' ),
 		'label_live'        => __( 'Ask a person', 'mankai-crm' ),

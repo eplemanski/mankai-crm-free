@@ -79,7 +79,7 @@ export function bindPricing( ctx, form, drawers, live ) {
 	function reindex() {
 		const all = cards();
 		all.forEach( ( card, place ) => {
-			window.cpStEditorRules.numberPhase( card, place );
+			window.mankaiStEditorRules.numberPhase( card, place );
 			const up = card.querySelector( '.cp-ste-ms-up' );
 			const down = card.querySelector( '.cp-ste-ms-down' );
 			up.disabled = 0 === place;

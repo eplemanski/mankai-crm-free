@@ -1,4 +1,4 @@
-window.CpConvPageHost.register("draft", function(host) {
+window.MankaiConvPageHost.register("draft", function(host) {
   "use strict";
   if (!window.mankaiDraft) {
     return;
@@ -58,4 +58,4 @@ window.CpConvPageHost.register("draft", function(host) {
   host.observe(document.body, { childList: true, subtree: true }, onChange);
   restore();
 });
-window.CpConvPageHost.auto();
+window.MankaiConvPageHost.auto();

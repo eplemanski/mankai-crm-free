@@ -1,8 +1,7 @@
 <?php
 /**
- * Appointment types: the old staff route. Appointment types became session types
- * (src/core/appt-type-migrate.php), so the route sends staff to Session types; the stored rows are
- * still read through features/appointment-types/domain.php.
+ * Appointment types: the old staff route. Appointment types became session types (September 2026), so the
+ * route sends staff to Session types; the stored rows are still read through features/appointment-types/domain.php.
  *
  * @package Mankai_CRM
  */

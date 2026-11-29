@@ -238,7 +238,7 @@ function mankai_portal_admin_session_type_render_phase_billing_fields( $item ) {
 	echo '<p id="cp-st-ms-max-note" class="cp-ste-help" hidden>' . esc_html(
 		sprintf(
 			/* translators: %d: max phase count */
-			__( 'Maximum %d phases.', 'mankai-crm' ),
+			_n( 'Maximum %d phase.', 'Maximum %d phases.', (int) $ms_max, 'mankai-crm' ),
 			$ms_max
 		)
 	) . '</p>';

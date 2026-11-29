@@ -38,9 +38,11 @@ function mankai_app_forms_may_view( array $args ) {
  * @return string[]
  */
 function mankai_app_forms_stats( $fields, $steps ) {
-	$out = array( $fields . ' ' . _n( 'field', 'fields', $fields, 'mankai-crm' ) );
+	/* translators: %d: number of fields in a form */
+	$out = array( sprintf( _n( '%d field', '%d fields', $fields, 'mankai-crm' ), $fields ) );
 	if ( $steps >= 0 ) {
-		$out[] = $steps . ' ' . _n( 'step', 'steps', $steps, 'mankai-crm' );
+		/* translators: %d: number of steps in a form */
+		$out[] = sprintf( _n( '%d step', '%d steps', $steps, 'mankai-crm' ), $steps );
 	}
 	return $out;
 }

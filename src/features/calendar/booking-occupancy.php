@@ -59,15 +59,17 @@ function mankai_bf_civil_ymd_from_booking_date( $date ) {
  * A type books on its own availability exactly as it was saved: the studio calendar, weekly hours (its own
  * weekdays and hours) or limited dates (the days it is offered, each with its own times). The free plugin honours
  * all three (features/calendar/session-type-availability*.php); only choosing and editing weekly hours and limited
- * dates is the separate Pro plugin's. A saved mode therefore never opens times the studio closed, with or without Pro.
+ * dates is a separate add-on plugin's. A saved mode therefore never opens times the studio closed, with or without an add-on.
  *
- * The add-on catalog reads as empty unless the add-ons module supplies the booking step (it is still stored).
+ * The add-on catalog is not on the row booking reads: the add-ons module puts it there through the filter below,
+ * from the stored row (it is always stored).
  *
  * @param array<string, mixed> $st Session type row.
  * @return array<string, mixed>
  */
 function mankai_bf_session_type_for_booking( array $st ) {
 	$stored = $st;
+	unset( $st['addon_items'] );
 
 	/**
 	 * Filters the session type row booking reads.
@@ -75,12 +77,7 @@ function mankai_bf_session_type_for_booking( array $st ) {
 	 * @param array<string, mixed> $st     The row as booking reads it.
 	 * @param array<string, mixed> $stored The row as stored.
 	 */
-	$st = apply_filters( 'mankai_bf_session_type_for_booking', $st, $stored );
-
-	if ( ! function_exists( 'mankai_session_addons_offered' ) || ! mankai_session_addons_offered() ) {
-		$st['addon_items'] = array();
-	}
-	return $st;
+	return apply_filters( 'mankai_bf_session_type_for_booking', $st, $stored );
 }
 
 /**

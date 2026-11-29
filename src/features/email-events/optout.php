@@ -1,6 +1,9 @@
 <?php
 /**
- * Email opt-outs: the unsubscribe link, its endpoint, and the stored list of opted-out addresses.
+ * Email opt-outs: the old unsubscribe link, its endpoint, and the stored list of opted-out addresses.
+ *
+ * New marketing email carries the unsubscribe link of src/features/consent/unsubscribe.php instead (streams.php
+ * picks it). The old links already in clients' inboxes keep working here and keep writing this list.
  *
  * The list holds only a keyed hash of each address, never the address. A hash is added only for a request that
  * proves it holds a link this site made for that address (the link carries a second, signed token), or that names
@@ -15,6 +18,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once dirname( __DIR__, 2 ) . '/shared/option-cache.php';
+// Every event's stream and opt-out, and the link new email carries.
+require_once __DIR__ . '/streams.php';
 
 /**
  * Secret the opt-out handles and link tokens are keyed with.

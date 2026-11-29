@@ -5,7 +5,7 @@
  * coming back paid for, and what it bought: every photo for the whole gallery, else exactly the
  * photos picked when that checkout started, so staff edit and deliver what was paid for.
  *
- * Prices are always worked out here from the gallery, its photos and the upsell rules
+ * Prices are always worked out here from the gallery, its photos and the extra-photo rules
  * (mankai_portal_get_upsell_config(), mankai_portal_calc_upsell_charge()); the only thing taken from the
  * browser is which of the two the client chose. Loaded by gallery-view.php (the picks AJAX and the
  * payment returns) and unified-gallery.php (the offer on the page).
@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * it would only cost the client more for the same photos. There is none while no payment processor
  * is connected: it is a purchase, and only extra photos picked one by one are billed later.
  *
- * @param array<string,mixed> $config   Upsell rules (mankai_portal_get_upsell_config()).
+ * @param array<string,mixed> $config   Extra-photo rules (mankai_portal_get_upsell_config()).
  * @param int                 $included Photos the package includes.
  * @param int                 $total    Photos in the gallery.
  * @return array{price?:float,total?:int,extras?:int} Price, photos in the gallery, photos beyond the package.

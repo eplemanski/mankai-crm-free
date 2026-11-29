@@ -3,8 +3,8 @@
  * A session type's own availability in booking: each function answers one of the booking filters for a type saved
  * with weekly hours or limited dates. A type on the studio calendar is left exactly as the booking code found it.
  *
- * Free on purpose (2026-11-12): what a studio already set keeps working without the Pro plugin, and the safe
- * direction is fewer bookable times, never more. Only choosing and editing the modes is Pro (src/pro/availability/).
+ * Free on purpose (2026-11-12): what a studio already set keeps working without the add-on, and the safe
+ * direction is fewer bookable times, never more. Choosing and editing the modes is an add-on's.
  *
  * @package Mankai_CRM
  */
@@ -164,7 +164,7 @@ function mankai_portal_availability_slot_day_rejected( $reject, $day_name, $st_d
 
 /**
  * Adds the picker's availability script to the booking form's scripts (filter `mankai_bf_script_dependencies`).
- * assets/booking-availability.js defines window.cpBfAvailability before the booking form reads it.
+ * assets/booking-availability.js defines window.mankaiBfAvailability before the booking form reads it.
  *
  * @param string[] $deps Script handles.
  * @return string[]

@@ -5,7 +5,7 @@
  *
  * Staff move sessions from three screens (Edit Session and its reschedule
  * panel, the phone's quick sheet, the calendar's reschedule panel) and, with
- * Pro, clients move their own from the portal. Every one of them ends here, so
+ * an add-on, clients move their own from the portal. Every one of them ends here, so
  * each move:
  * - re-arms the "days before session" workflow reminders when the date changed
  *   (they are sent once per workflow per session, so a moved session would

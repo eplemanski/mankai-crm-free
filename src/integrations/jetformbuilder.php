@@ -21,10 +21,10 @@ add_action( 'wp_ajax_mankai_portal_profile_update', 'mankai_portal_handle_profil
  */
 function mankai_portal_handle_profile_update() {
 	if ( ! is_user_logged_in() ) {
-		wp_send_json_error( 'Not logged in.' );
+		wp_send_json_error( __( 'Not logged in.', 'mankai-crm' ) );
 	}
 	if ( ! isset( $_POST['_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_nonce'] ) ), 'mankai_portal_profile' ) ) {
-		wp_send_json_error( 'Security check failed.' );
+		wp_send_json_error( __( 'Security check failed.', 'mankai-crm' ) );
 	}
 
 	$user_id = get_current_user_id();
@@ -48,6 +48,7 @@ function mankai_portal_handle_profile_update() {
 	if ( isset( $_POST['phone'] ) ) {
 		mankai_portal_set_user_phone( $user_id, sanitize_text_field( wp_unslash( $_POST['phone'] ) ) );
 	}
+	mankai_i18n_save_own_language_from_post(); // The client's own language, for their own user only.
 
 	if ( isset( $_POST['shipping_line1'] ) || isset( $_POST['shipping_city'] ) ) {
 		$shipping = array(
@@ -72,7 +73,7 @@ function mankai_portal_handle_profile_update() {
 		$allowed_avatar = array( 'image/jpeg', 'image/png', 'image/gif', 'image/webp' );
 		$finfo          = wp_check_filetype( sanitize_file_name( $_FILES['avatar']['name'] ?? '' ) ); // The name the file will be stored under.
 		if ( empty( $finfo['type'] ) || ! in_array( $finfo['type'], $allowed_avatar, true ) ) {
-			wp_send_json_error( 'Avatar must be an image file (JPEG, PNG, GIF, or WebP).' );
+			wp_send_json_error( __( 'Avatar must be an image file (JPEG, PNG, GIF, or WebP).', 'mankai-crm' ) );
 		}
 
 		$avatar_max = (int) apply_filters( 'mankai_portal_avatar_max_bytes', 2 * 1024 * 1024 );
@@ -98,9 +99,7 @@ function mankai_portal_handle_profile_update() {
 			}
 		}
 
-		require_once ABSPATH . 'wp-admin/includes/file.php';
-		require_once ABSPATH . 'wp-admin/includes/media.php';
-		require_once ABSPATH . 'wp-admin/includes/image.php';
+		mankai_portal_require_media_upload_api(); // media_handle_upload() and the two core files it uses (src/shared/media-upload-api.php).
 
 		$attachment_id = media_handle_upload( 'avatar', 0, array( 'post_author' => $user_id ) );
 		if ( ! is_wp_error( $attachment_id ) ) {
@@ -112,7 +111,7 @@ function mankai_portal_handle_profile_update() {
 		delete_user_meta( $user_id, '_mankai_portal_avatar' );
 	}
 
-	wp_send_json_success( 'Profile updated.' );
+	wp_send_json_success( __( 'Profile updated.', 'mankai-crm' ) );
 }
 
 add_action( 'wp_ajax_mankai_portal_paypal_create_order', 'mankai_portal_paypal_create_order' );
@@ -123,10 +122,10 @@ add_action( 'wp_ajax_mankai_portal_paypal_create_order', 'mankai_portal_paypal_c
  */
 function mankai_portal_paypal_create_order() {
 	if ( ! is_user_logged_in() ) {
-		wp_send_json_error( 'Not logged in.' );
+		wp_send_json_error( __( 'Not logged in.', 'mankai-crm' ) );
 	}
 	if ( ! isset( $_POST['_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_nonce'] ) ), 'mankai_portal_billing' ) ) {
-		wp_send_json_error( 'Security check failed.' );
+		wp_send_json_error( __( 'Security check failed.', 'mankai-crm' ) );
 	}
 
 	$user_id    = get_current_user_id();
@@ -181,7 +180,7 @@ function mankai_portal_paypal_create_order() {
 
 	$order_id = sanitize_text_field( (string) ( $result['order_id'] ?? '' ) );
 	if ( '' === $order_id ) {
-		wp_send_json_error( 'PayPal order creation failed.' );
+		wp_send_json_error( __( 'PayPal order creation failed.', 'mankai-crm' ) );
 	}
 
 	// Secondary locator for any legacy readers; capture authority is PI ctx only.
@@ -205,10 +204,10 @@ add_action( 'wp_ajax_mankai_portal_paypal_capture_order', 'mankai_portal_paypal_
  */
 function mankai_portal_paypal_capture_order() {
 	if ( ! is_user_logged_in() ) {
-		wp_send_json_error( 'Not logged in.' );
+		wp_send_json_error( __( 'Not logged in.', 'mankai-crm' ) );
 	}
 	if ( ! isset( $_POST['_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_nonce'] ) ), 'mankai_portal_billing' ) ) {
-		wp_send_json_error( 'Security check failed.' );
+		wp_send_json_error( __( 'Security check failed.', 'mankai-crm' ) );
 	}
 
 	$user_id    = get_current_user_id();
@@ -216,7 +215,7 @@ function mankai_portal_paypal_capture_order() {
 	$order_id   = isset( $_POST['order_id'] ) ? sanitize_text_field( wp_unslash( $_POST['order_id'] ) ) : '';
 
 	if ( ! $project_id || ! $order_id ) {
-		wp_send_json_error( 'Missing data.' );
+		wp_send_json_error( __( 'Missing data.', 'mankai-crm' ) );
 	}
 
 	if ( ! function_exists( 'mankai_portal_billpay_paypal_finalize_verified' ) ) {

@@ -1,5 +1,5 @@
 (function() {
-  var root = document.getElementById(window.cpSessionQAttach.rootId);
+  var root = document.getElementById(window.mankaiSessionQAttach.rootId);
   if (!root) return;
   var ajaxBase = root.getAttribute("data-cp-attach-ajax") || "";
   var btn = root.querySelector(".cp-sv-q-attach-submit");
@@ -30,7 +30,7 @@
   btn.addEventListener("click", function() {
     var fid = selectedId();
     if (!fid) {
-      if (msg) msg.textContent = window.cpSessionQAttach.pick;
+      if (msg) msg.textContent = window.mankaiSessionQAttach.pick;
       return;
     }
     btn.disabled = true;
@@ -51,11 +51,12 @@
         window.location.reload();
       } else {
         if (msg)
-          msg.textContent = d.data && d.data.message ? d.data.message : window.cpSessionQAttach.attachFailed;
+          msg.textContent = d.data && d.data.message ? d.data.message : window.mankaiSessionQAttach.attachFailed;
         btn.disabled = false;
       }
     }).catch(function() {
-      if (msg) msg.textContent = window.cpSessionQAttach.network;
+      if (msg)
+        msg.textContent = window.mankaiSessionQAttach.network;
       btn.disabled = false;
     });
   });

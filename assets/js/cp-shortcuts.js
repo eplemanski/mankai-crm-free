@@ -1,10 +1,10 @@
 (function() {
   "use strict";
-  if (window.cpShortcutsReady) {
+  if (window.mankaiShortcutsReady) {
     return;
   }
-  window.cpShortcutsReady = true;
-  const cfg = window.cpShortcuts || {};
+  window.mankaiShortcutsReady = true;
+  const cfg = window.mankaiShortcuts || {};
   const SAVE = 'button[type="submit"].cp-ap-context-command-bar__save-cta, #cp-doc-editor-save, #psp-save, #cp-wfb-save-btn-shell, .cp-fb-btn-save, [data-cp-save]';
   const LAYER_SAVE = "[data-cp-shortcut-save]";
   const NOT_A_LAYER = ".cp-portal-toast-host, #wpadminbar, header, nav";
@@ -102,7 +102,7 @@
     return span.innerHTML.replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
   function modKey() {
-    return /Mac|iPhone|iPad/.test(window.navigator.platform || "") ? "\u2318" : "Ctrl";
+    return /Mac|iPhone|iPad/.test(window.navigator.platform || "") ? "\u2318" : cfg.ctrl || "Ctrl";
   }
   function keycaps(keys) {
     return keys.map(function(key) {
@@ -118,7 +118,7 @@
     }
     return '<li class="cp-portal-dialog__keys-row"><span>' + esc(row.label) + '</span><span class="cp-portal-dialog__keys-keys">' + caps + "</span></li>";
   }
-  window.cpOpenShortcutSheet = function() {
+  window.mankaiOpenShortcutSheet = function() {
     const dialog = window.mankaiPortalDialog;
     if (!dialog || typeof dialog.alert !== "function" || document.body.getAttribute("data-cp-dialog-bound") !== "1" || dialogOpen() || !Array.isArray(cfg.rows)) {
       return;

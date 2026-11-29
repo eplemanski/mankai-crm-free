@@ -1,10 +1,10 @@
 (function() {
   "use strict";
-  const config = window.cpTasksDeckConfig;
-  if (!config || window.cpTasksPrefLoaded) {
+  const config = window.mankaiTasksDeckConfig;
+  if (!config || window.mankaiTasksPrefLoaded) {
     return;
   }
-  window.cpTasksPrefLoaded = true;
+  window.mankaiTasksPrefLoaded = true;
   document.addEventListener("change", function(event) {
     const input = event.target;
     const box = input && input.closest ? input.closest("[data-deck-pref]") : null;

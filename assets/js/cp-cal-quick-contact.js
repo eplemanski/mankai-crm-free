@@ -1,5 +1,5 @@
 (function() {
-  const CC = window.CpCalQuickContact = window.CpCalQuickContact || {};
+  const CC = window.MankaiCalQuickContact = window.MankaiCalQuickContact || {};
   if (CC.cpCalQuickContactLoaded) {
     return;
   }
@@ -14,7 +14,7 @@
     return document.getElementById(id);
   }
   function picker() {
-    return window.CpClientPicker || null;
+    return window.MankaiClientPicker || null;
   }
   function pickerRoot() {
     const pane = el("cp-cal-quick-contact-search");

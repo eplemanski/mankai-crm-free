@@ -141,7 +141,7 @@ function mankai_app_shape_website_editor_portfolio( WP_Post $post ) {
 }
 
 /**
- * What a paid module adds to the editor's command bar, as data: the filter's answers, each { id, label, href, icon }
+ * What an add-on adds to the editor's command bar, as data: the filter's answers, each { id, label, href, icon }
  * with the address made absolute. Free code names no module; a module answers
  * `mankai_app_website_portfolio_bar_actions` with the same buttons its `mankai_website_portfolio_edit_command_bar_actions`
  * action prints on the PHP page.

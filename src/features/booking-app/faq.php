@@ -14,8 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * Takes a session type row as stored in portal foundation settings - the shape
  * mankai_portal_get_session_types_list() returns and the same one booking-form.php
- * carries as $session_type_data (mankai_bf_session_type_for_booking() only blanks
- * license-gated values, it never renames a key).
+ * carries as $session_type_data (mankai_bf_session_type_for_booking() never renames a key).
  *
  * A section whose source fields are all empty is omitted rather than rendered
  * blank, so a sparsely configured session type produces a short drawer instead
@@ -110,7 +109,7 @@ function mankai_fb_booking_app_faq_sections( array $session_type ): array {
 		);
 	}
 
-	$addons  = mankai_fb_booking_app_faq_addon_list( $session_type['addon_items'] ?? array() );
+	$addons  = mankai_fb_booking_app_faq_addon_list( mankai_portal_booking_offered_addon_items( $session_type ) );
 	$addons .= mankai_fb_booking_app_faq_text_block( (string) ( $session_type['add_ons'] ?? '' ) );
 	if ( '' !== $addons ) {
 		$sections[] = array(

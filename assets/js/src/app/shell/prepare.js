@@ -8,13 +8,17 @@
  *   cache without a request, and is asked only when the boot file came without its body (hadBuild()), so a browser
  *   new to the build never logs the cache's miss. Found, nothing is shown and nothing is fetched.
  * - It starts after the first screen is usable, when the browser is idle, and fetches two files at a time at low
- *   priority. It never touches the screen: the only thing it draws is one thin line at the top of the window
- *   (pointer-events none), removed when it is done.
+ *   priority. It never touches the screen: the only thing it draws is a small card in the bottom right corner
+ *   (pointer-events none) with a bar and how far it has got, which shows a tick when it is done and then slides away.
  * - A file that fails is left for the click that needs it. When most fail (offline) the ready file is not fetched, so
  *   the next page load tries again.
  */
 
 const AT_ONCE = 2;
+
+// How long the card shows its tick once everything is in, and how long it takes to slide away (app-prepare.css).
+const DONE_MS = 1100;
+const LEAVE_MS = 200;
 
 /**
  * The browser's own record of the last load of an address (Resource Timing), or null.
@@ -103,32 +107,110 @@ export async function isCached( fetch, url ) {
 }
 
 /**
- * Draws the line.
+ * How a share (0 to 1) is written in the page's language: "42%", "42 %". Rounded down, so it reads 100% only when done.
  *
- * @param {Document} doc  The document.
- * @param {string}   text The words.
- * @param {number}   max  How many files there are.
- * @return {{update: Function, remove: Function}} The line.
+ * @param {Document} doc The document.
+ * @return {Function} ( share ) => string.
  */
-function drawLine( doc, text, max ) {
-	const line = doc.createElement( 'div' );
-	line.className = 'mankai-app-prepare';
+function percentText( doc ) {
+	const lang =
+		( doc.documentElement && doc.documentElement.lang ) || undefined;
+	let format = null;
+	try {
+		format = new Intl.NumberFormat( lang, {
+			style: 'percent',
+			maximumFractionDigits: 0,
+		} );
+	} catch {
+		format = null;
+	}
+	return ( share ) => {
+		const whole = Math.floor( share * 100 );
+		return format ? format.format( whole / 100 ) : whole + '%';
+	};
+}
+
+/**
+ * The words as their first sentence and the rest ("Mankai is getting ready." and "You can carry on."), for a bold line
+ * and a quieter one under it. Words with no sentence break stay whole.
+ *
+ * @param {string} text The words.
+ * @return {string[]} [ first, rest ]; rest is '' when there is none.
+ */
+export function sentences( text ) {
+	const match = /^(.+?[.!?。！？])\s*(\S.*)$/su.exec( String( text ) );
+	return match ? [ match[ 1 ], match[ 2 ] ] : [ String( text ), '' ];
+}
+
+/**
+ * Draws the card: the words, how far it has got (a bar and a number), and a tick when it is done.
+ *
+ * @param {Document} doc   The document.
+ * @param {string}   text  The words.
+ * @param {number}   max   How many files there are.
+ * @param {Function} later ( fn, ms ) => void: runs fn after ms.
+ * @return {{update: Function, finish: Function}} The card.
+ */
+function drawLine( doc, text, max, later ) {
+	const part = ( tag, name ) => {
+		const el = doc.createElement( tag );
+		el.className = 'mankai-app-prepare' + ( name ? '__' + name : '' );
+		return el;
+	};
+	const line = part( 'div' );
 	line.setAttribute( 'role', 'status' );
-	const label = doc.createElement( 'span' );
-	label.className = 'mankai-app-prepare__text';
-	label.textContent = text;
-	const bar = doc.createElement( 'progress' );
-	bar.className = 'mankai-app-prepare__bar';
-	bar.max = max;
-	bar.value = 0;
-	line.append( label, bar );
+	line.setAttribute( 'data-state', 'busy' );
+	const label = part( 'span', 'text' );
+	const [ first, rest ] = sentences( text );
+	const title = part( 'span', 'title' );
+	title.textContent = first;
+	label.append( title );
+	if ( rest ) {
+		const note = part( 'span', 'note' );
+		note.textContent = rest;
+		label.append( note );
+	}
+	const count = part( 'span', 'count' );
+	count.setAttribute( 'aria-hidden', 'true' );
+	const head = part( 'div', 'head' );
+	head.append( label, count );
+	const track = part( 'div', 'track' );
+	track.setAttribute( 'role', 'progressbar' );
+	track.setAttribute( 'aria-label', text );
+	track.setAttribute( 'aria-valuemin', '0' );
+	track.setAttribute( 'aria-valuemax', String( max ) );
+	const fill = part( 'span', 'fill' );
+	track.append( fill );
+	line.append( head, track );
+	const percent = percentText( doc );
+	const update = ( done ) => {
+		const share = max > 0 ? Math.min( 1, done / max ) : 1;
+		track.setAttribute( 'aria-valuenow', String( done ) );
+		fill.style.setProperty( '--done', String( share ) );
+		count.textContent = percent( share );
+	};
+	update( 0 );
 	doc.body.appendChild( line );
 	return {
-		update( done ) {
-			bar.value = done;
-		},
-		remove() {
-			line.remove();
+		update,
+		/**
+		 * Ends the card: with a tick first when the files came in, then it slides away and is removed.
+		 *
+		 * @param {boolean} ok Whether most files came in.
+		 */
+		finish( ok ) {
+			if ( ok ) {
+				update( max );
+				count.textContent = '';
+				line.setAttribute( 'data-state', 'done' );
+			}
+			later(
+				() => {
+					line.setAttribute( 'data-state', 'leaving' );
+					later( () => line.remove(), LEAVE_MS );
+				},
+				ok ? DONE_MS : 0
+			);
 		},
 	};
 }
@@ -142,6 +224,7 @@ function drawLine( doc, text, max ) {
  * @param {Function} deps.t       Words (getting_ready).
  * @param {Document} deps.doc     The document.
  * @param {Function} deps.idle    ( fn ) => void: runs fn when the browser is idle.
+ * @param {Function} [deps.later] ( fn, ms ) => void: runs fn after ms (the card's tick and its going).
  * @return {Promise<Object>} { shown, fetched, failed } for the proofs.
  */
 export async function getReady( deps ) {
@@ -176,7 +259,14 @@ export async function getReady( deps ) {
 		);
 		return none;
 	}
-	const line = drawLine( doc, deps.t( 'getting_ready' ), files.length );
+	const later =
+		deps.later || ( ( fn, ms ) => globalThis.setTimeout( fn, ms ) );
+	const line = drawLine(
+		doc,
+		deps.t( 'getting_ready' ),
+		files.length,
+		later
+	);
 	const result = { shown: true, fetched: 0, failed: 0 };
 	const next = async () => {
 		while ( files.length ) {
@@ -200,12 +290,13 @@ export async function getReady( deps ) {
 		}
 	};
 	await Promise.all( Array.from( { length: AT_ONCE }, next ) );
-	if ( result.failed * 2 < result.fetched + result.failed ) {
+	const ok = result.failed * 2 < result.fetched + result.failed;
+	if ( ok ) {
 		await fetch( prepare.ready, { credentials: 'same-origin' } ).then(
 			( answer ) => answer.arrayBuffer(),
 			() => null
 		);
 	}
-	line.remove();
+	line.finish( ok );
 	return result;
 }

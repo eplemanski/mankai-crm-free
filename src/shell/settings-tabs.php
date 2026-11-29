@@ -44,7 +44,7 @@ function mankai_admin_portal_settings_tabs_ordered() {
 }
 
 /**
- * Settings pages a module adds, such as the Pro tips page: the one hook a module needs.
+ * Settings pages a module adds, such as the add-on tips page: the one hook a module needs.
  *
  * Each entry of the `mankai_admin_portal_settings_module_pages` filter is slug => array:
  * - label (string): the page title, its rail row and its command palette entry.
@@ -108,7 +108,7 @@ function mankai_admin_portal_settings_tab_labels() {
 		'gallery-upsell'          => __( 'Upselling', 'mankai-crm' ),
 		'gallery-shipping'        => __( 'Print shipping', 'mankai-crm' ),
 		'gallery-uploads'         => __( 'Uploads', 'mankai-crm' ),
-		'comm'                    => __( 'Email', 'mankai-crm' ),
+		'comm'                    => __( 'Communications', 'mankai-crm' ),
 		'comm-smtp'               => __( 'Email delivery', 'mankai-crm' ),
 		'comm-style'              => __( 'Email delivery', 'mankai-crm' ),
 		'comm-log'                => __( 'Delivery log', 'mankai-crm' ),
@@ -120,12 +120,6 @@ function mankai_admin_portal_settings_tab_labels() {
 		'data-management'         => __( 'Data management', 'mankai-crm' ),
 	);
 
-	// Rev 2.1 panel naming when the workspace switcher UI is enabled.
-	if ( function_exists( 'mankai_admin_portal_is_workspace_switcher_ui_enabled' )
-		&& mankai_admin_portal_is_workspace_switcher_ui_enabled() ) {
-		$labels['comm'] = __( 'Communications', 'mankai-crm' );
-	}
-
 	foreach ( mankai_admin_portal_settings_module_pages() as $slug => $page ) {
 		$labels += array( $slug => (string) $page['label'] );
 	}
@@ -134,7 +128,7 @@ function mankai_admin_portal_settings_tab_labels() {
 }
 
 /**
- * The data assets/js/settings.js reads (window.cpSettings): where its requests go, their nonces, and its words.
+ * The data assets/js/settings.js reads (window.mankaiSettings): where its requests go, their nonces, and its words.
  *
  * @return array<string,mixed>
  */
@@ -173,10 +167,10 @@ function mankai_admin_portal_settings_enqueue_scripts() {
 	wp_enqueue_media();
 	// The page scripts start on markup drawn later through shell/legacy.js (pageScripts).
 	$data = array(
-		'mankai-settings'                       => array( 'cpSettings' => mankai_admin_portal_settings_script_data() ),
-		'mankai-settings-watermark'             => array( 'cpSettingsWatermark' => array( 'live' => true ) ),
+		'mankai-settings'                       => array( 'mankaiSettings' => mankai_admin_portal_settings_script_data() ),
+		'mankai-settings-watermark'             => array( 'mankaiSettingsWatermark' => array( 'live' => true ) ),
 		'mankai-testimonial-incentive-settings' => array(),
-		'mankai-gallery-expiry'                 => function_exists( 'mankai_portal_gallery_expiry_script_data' ) ? array( 'cpGalleryExpiry' => mankai_portal_gallery_expiry_script_data() ) : array(),
+		'mankai-gallery-expiry'                 => function_exists( 'mankai_portal_gallery_expiry_script_data' ) ? array( 'mankaiGalleryExpiry' => mankai_portal_gallery_expiry_script_data() ) : array(),
 	);
 	foreach ( mankai_admin_portal_settings_script_files() as $handle => $rel ) {
 		$path = trailingslashit( MANKAI_PORTAL_DIR ) . $rel;

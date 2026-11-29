@@ -69,7 +69,7 @@ if ( ! function_exists( 'mankai_portal_admin_print_edit_accordion_script' ) ) {
 }
 
 /**
- * Print shared JS i18n for session admin scripts (window.cpSeI18n): a data-only handle, once per request.
+ * Print shared JS i18n for session admin scripts (window.mankaiSeI18n): a data-only handle, once per request.
  */
 function mankai_portal_sessions_admin_print_inline_i18n_script() {
 	if ( wp_script_is( 'mankai-session-i18n', 'done' ) ) {
@@ -115,7 +115,7 @@ function mankai_portal_sessions_admin_print_inline_i18n_script() {
 		'checkSent'              => __( '✓ Sent', 'mankai-crm' ),
 		'failed'                 => __( 'Failed', 'mankai-crm' ),
 	);
-	mankai_portal_print_script_data( 'mankai-session-i18n', array( 'cpSeI18n' => $i18n ) );
+	mankai_portal_print_script_data( 'mankai-session-i18n', array( 'mankaiSeI18n' => $i18n ) );
 }
 
 /**
@@ -149,17 +149,17 @@ function mankai_portal_admin_maybe_delete_session() {
  */
 function mankai_portal_ajax_session_quick_status() {
 	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_send_json_error( array( 'message' => 'Permission denied.' ) );
+		wp_send_json_error( array( 'message' => __( 'Permission denied.', 'mankai-crm' ) ) );
 	}
 	$session_id = absint( wp_unslash( $_POST['session_id'] ?? 0 ) );
 	$nonce      = sanitize_text_field( wp_unslash( $_POST['nonce'] ?? '' ) );
 
 	if ( ! wp_verify_nonce( $nonce, 'mankai_session_quick_' . $session_id ) ) {
-		wp_send_json_error( array( 'message' => 'Security check failed.' ) );
+		wp_send_json_error( array( 'message' => __( 'Security check failed.', 'mankai-crm' ) ) );
 	}
 
 	if ( ! defined( 'MANKAI_PORTAL_SESSION_CPT' ) || get_post_type( $session_id ) !== MANKAI_PORTAL_SESSION_CPT ) {
-		wp_send_json_error( array( 'message' => 'Invalid post type.' ) );
+		wp_send_json_error( array( 'message' => __( 'Invalid post type.', 'mankai-crm' ) ) );
 	}
 
 	// A status the client hears about comes back as the confirm's words until it is sent again confirmed; then the
@@ -223,7 +223,7 @@ function mankai_portal_intercept_session_edit_screen() {
 			? mankai_admin_portal_url( 'sessions', array( 'cp_edit_session' => $post_id ) )
 			: add_query_arg(
 				array(
-					'page'            => 'cp-ledger-portal',
+					'page'            => 'mankai-crm-menu',
 					'cp_edit_session' => $post_id,
 				),
 				admin_url( 'admin.php' )
@@ -428,7 +428,7 @@ function mankai_portal_admin_render_session_archive_screen( $session_id, $archiv
 		'payments' => __( 'Payment history', 'mankai-crm' ),
 		'updates'  => __( 'Session updates archive', 'mankai-crm' ),
 	);
-	$page_title    = $titles[ $archive_key ] ?? __( 'Archive', 'mankai-crm' );
+	$page_title    = $titles[ $archive_key ] ?? _x( 'Archive', 'name of the archive area, tab or badge', 'mankai-crm' );
 	$arch_list_url = ( 'updates' === $archive_key ) ? $arch_updates_url : $arch_payments_url;
 
 	$archive_shell_on        = defined( 'MANKAI_ADMIN_PORTAL_ACTIVE' ) && MANKAI_ADMIN_PORTAL_ACTIVE
@@ -471,7 +471,7 @@ function mankai_portal_admin_render_session_archive_screen( $session_id, $archiv
 		echo '<p class="crm-page-head__subtitle">' . esc_html( $session_title_for_shell ) . '</p>';
 		echo '<div class="cp-session-archive-screen__title-row">';
 		echo '<h1 class="crm-page-head__title">' . esc_html( $page_title ) . '</h1>';
-		echo '<span class="cp-admin-status cp-admin-status--archived cp-session-archive-screen__badge">' . esc_html__( 'Archive', 'mankai-crm' ) . '</span>';
+		echo '<span class="cp-admin-status cp-admin-status--archived cp-session-archive-screen__badge">' . esc_html_x( 'Archive', 'name of the archive area, tab or badge', 'mankai-crm' ) . '</span>';
 		echo '</div></div></div>';
 	}
 
@@ -661,11 +661,7 @@ function mankai_sessions_mobile_session_addons_sheet( $session_id, $type_key, $c
 	}
 
 	// Without the add-ons module there is no sheet, and the phone shows nothing in its place.
-	if ( function_exists( 'mankai_session_addons_offered' ) && ! mankai_session_addons_offered() ) {
-		return null;
-	}
-
-	// The sheet itself is the Pro module's (src/pro/session-addons/panel.php).
+	// The sheet itself is the add-on's.
 	$sheet = apply_filters( 'mankai_sessions_mobile_session_addons_sheet', null, $session_id, $type_key, $currency );
 	return is_array( $sheet ) ? $sheet : null;
 }
@@ -847,7 +843,7 @@ function mankai_portal_admin_render_session_update_subpage( $session_id, $embed 
  */
 function mankai_sessions_get_list_data( $get_args = null ) {
 	if ( null === $get_args ) {
-		$get_args = $_GET; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only: the list filter and search come from the address; this function only returns rows and saves nothing.
+		$get_args = mankai_request_get_source(); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only: the list filter and search come from the address; this function only returns rows and saves nothing.
 	}
 
 	$view          = mankai_workspace_resolve_requested_view( mankai_workspace_sessions_provider(), $get_args );
@@ -975,7 +971,7 @@ function mankai_portal_ajax_send_questionnaire_reminder() {
 	$ts       = function_exists( 'mankai_portal_obligation_last_sent' )
 		? (int) mankai_portal_obligation_last_sent( 'questionnaire', $session_id, (string) ( $result['fingerprint'] ?? '' ) )
 		: 0;
-	$date_str = $ts ? date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $ts ) : '';
+	$date_str = $ts ? mankai_portal_client_date( 'long', $ts ) . ' ' . mankai_portal_client_date( 'time', $ts ) : '';
 
 	wp_send_json_success(
 		array(

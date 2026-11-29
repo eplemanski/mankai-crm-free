@@ -9,12 +9,12 @@ import { unsavedGuard } from '../../shell/legacy.js';
  * Starts the builder on the page this screen drew.
  *
  * @param {Element} app    `#cp-fb-app`.
- * @param {Object}  config The builder's data (what the PHP page prints as window.CP_FB_CONFIG).
+ * @param {Object}  config The builder's data (what the PHP page prints as window.MANKAI_FB_CONFIG).
  * @param {Object}  hooks  { save( form, config ) }: the save through the data door.
  * @return {{stop: Function}|null} Null when the builder's script is not on the page.
  */
 export function startBuilder( app, config, hooks ) {
-	const start = window.cpFormBuilderStart;
+	const start = window.mankaiFormBuilderStart;
 	if ( 'function' !== typeof start ) {
 		return null;
 	}
@@ -22,8 +22,8 @@ export function startBuilder( app, config, hooks ) {
 	// builder's guard script notes the form as it stands.
 	unsavedGuard.start( app );
 	const builder = start( config, hooks );
-	if ( 'function' === typeof window.cpFbGuardStart ) {
-		window.cpFbGuardStart( app, config );
+	if ( 'function' === typeof window.mankaiFbGuardStart ) {
+		window.mankaiFbGuardStart( app, config );
 	}
 	return {
 		stop() {

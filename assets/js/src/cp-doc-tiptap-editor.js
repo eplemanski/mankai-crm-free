@@ -994,7 +994,7 @@ function initDocTiptap( root ) {
 	wireFormSync( editor, textarea, root );
 
 	editor.on( 'focus', () => {
-		window.__cpDocInsertTarget = 'body';
+		window.__mankaiDocInsertTarget = 'body';
 	} );
 
 	root.setAttribute( 'data-cp-tiptap-ready', '1' );
@@ -1034,7 +1034,7 @@ function insertMacro( text ) {
 		return false;
 	}
 	editor.chain().focus().insertContent( value ).run();
-	window.__cpDocInsertTarget = 'body';
+	window.__mankaiDocInsertTarget = 'body';
 	return true;
 }
 
@@ -1055,7 +1055,7 @@ function insertHtml( html, root ) {
 		return false;
 	}
 	editor.chain().focus().insertContent( value ).run();
-	window.__cpDocInsertTarget = 'body';
+	window.__mankaiDocInsertTarget = 'body';
 	return true;
 }
 
@@ -1092,7 +1092,7 @@ function insertImages( items, root ) {
 		return false;
 	}
 	editor.chain().focus().insertContent( nodes ).run();
-	window.__cpDocInsertTarget = 'body';
+	window.__mankaiDocInsertTarget = 'body';
 	return true;
 }
 
@@ -1136,7 +1136,7 @@ function insertGallery( items, opts ) {
 			{ type: 'paragraph' },
 		] )
 		.run();
-	window.__cpDocInsertTarget = 'body';
+	window.__mankaiDocInsertTarget = 'body';
 	return true;
 }
 
@@ -1357,7 +1357,7 @@ if ( document.readyState === 'loading' ) {
 	boot();
 }
 
-window.CpDocTiptap = {
+window.MankaiDocTiptap = {
 	init: initDocTiptap,
 	boot,
 	insertMacro,

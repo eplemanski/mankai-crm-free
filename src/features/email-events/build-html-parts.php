@@ -120,7 +120,7 @@ function mankai_portal_email_html_mute_link( $tk, array $merge_data ) {
 	if ( '' !== $conversation_mute_url ) {
 		$conversation_mute_label = function_exists( 'mankai_portal_email_conversation_opt_out_label' )
 			? mankai_portal_email_conversation_opt_out_label()
-			: 'Stop emails about this conversation. This pause lasts 30 days.';
+			: __( 'Stop emails about this conversation. This pause lasts 30 days.', 'mankai-crm' );
 		$conversation_mute_html  = "\n              <div style=\"font-size:" . mankai_portal_email_css_value( $tk( 'size.small' ) ) . 'px;color:' . mankai_portal_email_css_value( $tk( 'ink.muted' ) ) . ';margin:' . mankai_portal_email_css_value( $tk( 'space.fine_mt' ) ) . ' 0 0;text-align:center;"><a href="' . esc_url( $conversation_mute_url ) . '" style="color:' . mankai_portal_email_css_value( $tk( 'ink.muted' ) ) . ';">' . esc_html( $conversation_mute_label ) . '</a></div>';
 	}
 
@@ -179,7 +179,7 @@ function mankai_portal_email_html_open( $subject, $mankai_ee_responsive_css, $tk
 	};
 
 	return '<!doctype html>
-<html lang="en">
+<html lang="' . esc_attr( mankai_i18n_language_tag( mankai_i18n_wanted_locale() ) ) . '">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -318,7 +318,7 @@ function mankai_portal_email_html_footer_rows( $tk, $footer_cell_style, $footer_
           <td class="ee-footer-cell" align="center" style="' . esc_attr( $footer_cell_style ) . '">
             <center>
             <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" style="text-align:center;">
-            ' . $text_line . '            ' . $support_line . '            ' . $unsubscribe_line . '            <div style="font-size:' . $css( 'size.fine' ) . 'px;color:' . $css( 'ink.copyright' ) . ';margin:' . $css( 'space.fine_mt' ) . ' 0 0;text-align:center;">&copy; ' . esc_html( gmdate( 'Y' ) ) . ' ' . esc_html( $business_name ) . '. All rights reserved.</div>' . $conversation_mute_html . '
+            ' . $text_line . '            ' . $support_line . '            ' . $unsubscribe_line . '            <div style="font-size:' . $css( 'size.fine' ) . 'px;color:' . $css( 'ink.copyright' ) . ';margin:' . $css( 'space.fine_mt' ) . ' 0 0;text-align:center;">' . sprintf( /* translators: 1: the year, 2: the studio's name */ esc_html__( '&copy; %1$s %2$s. All rights reserved.', 'mankai-crm' ), esc_html( gmdate( 'Y' ) ), esc_html( $business_name ) ) . '</div>' . $conversation_mute_html . '
             </td></tr></table>
             </center>
           </td>

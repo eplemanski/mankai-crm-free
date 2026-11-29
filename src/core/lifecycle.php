@@ -111,6 +111,15 @@ function mankai_portal_lifecycle_tables() {
 			'installer'      => 'mankai_portal_storage_index_install',
 			'version_option' => 'mankai_portal_storage_db_version',
 		),
+		// Consent to marketing email and the suppression list (src/features/consent/schema.php).
+		'mankai_consent'                   => array(
+			'installer'      => 'mankai_consent_schema_install',
+			'version_option' => 'mankai_consent_db_version',
+		),
+		'mankai_suppression'               => array(
+			'installer'      => 'mankai_consent_schema_install',
+			'version_option' => 'mankai_consent_db_version',
+		),
 	);
 }
 
@@ -139,7 +148,7 @@ function mankai_portal_lifecycle_upload_dirs() {
 	 *
 	 * The confidential-media vault is NOT here: its path is saved as an option
 	 * (new sites: uploads/mankai-crm/mankai-vault-<token>/mankai-private; sites
-	 * from before 2026-11 may still use a folder beside WordPress or in
+	 * from before 2026-11 may still read older files from a folder beside WordPress or in
 	 * wp-content until they move it), so it is resolved and checked by
 	 * mankai_portal_lifecycle_private_media_root_for_wipe() below.
 	 */
@@ -161,8 +170,10 @@ function mankai_portal_lifecycle_upload_dirs() {
  */
 function mankai_portal_lifecycle_cache_upload_dirs() {
 	return array(
-		'mankai-crm-static', // Copies of the plugin's CSS and JS under paths that change with each file (src/core/static-mirror.php).
-		'mankai-crm-beacon', // The one small file that tells a staff screen a live chat request changed (features/guided-chat/request-beacon.php); made again when it is missing.
+		'mankai-crm/static', // Copies of the plugin's CSS and JS that 1.2.1 could keep, when a site turned them on (removed since; src/core/static-urls.php).
+		'mankai-crm/beacon', // The one small file that tells a staff screen a live chat request changed (features/guided-chat/request-beacon.php); made again when it is missing.
+		'mankai-crm-static', // Where versions before 1.2.1 kept those copies.
+		'mankai-crm-beacon', // Where versions before 1.2.1 kept the beacon.
 		'quote-pdfs', // Quote PDFs older versions kept here, readable by anyone on nginx; made again on each send (features/quotes/pdf-migrate.php).
 		'mankai-crm/pdf-fonts', // Dompdf's font cache (private-media/pdf-security.php, mankai_pdf_work_dirs()); made again on the next PDF.
 		'mankai-crm/pdf-tmp', // Dompdf's temp folder, same place.
@@ -174,7 +185,7 @@ function mankai_portal_lifecycle_cache_upload_dirs() {
  *
  * Audit A6-04. The vault is not a fixed uploads-relative folder: mankai_private_media_storage_root()
  * reads the saved choice (new sites: uploads/mankai-crm/mankai-vault-<token>/mankai-private;
- * older sites may keep a folder beside WordPress or in wp-content until System Health moves it,
+ * older sites may still read older files from a folder beside WordPress or in wp-content until System Health moves them,
  * features/private-media/storage-root.php) and is filterable, so an operator can put it anywhere. That makes it the one store an
  * operator is least likely to clean up by hand - and the one where a wrong path
  * would be most destructive, since the caller deletes recursively.
@@ -214,10 +225,11 @@ function mankai_portal_lifecycle_private_media_root_for_wipe() {
  * after the plugin, this declines and the files are left on disk - the
  * recoverable failure.
  *
- * @param string $root Absolute directory path.
+ * @param string $root            Absolute directory path.
+ * @param bool   $saved_by_plugin Whether the path is one the plugin saved itself (the old folder outside uploads).
  * @return bool
  */
-function mankai_portal_lifecycle_private_media_root_is_safe( $root ) {
+function mankai_portal_lifecycle_private_media_root_is_safe( $root, $saved_by_plugin = false ) {
 	$root = rtrim( str_replace( chr( 92 ), '/', (string) $root ), '/' );
 	if ( '' === $root || ! is_dir( $root ) ) {
 		return false;
@@ -239,42 +251,22 @@ function mankai_portal_lifecycle_private_media_root_is_safe( $root ) {
 	}
 
 	// The folder must still be the one this plugin names: mankai-private, inside a mankai-vault-<token> folder the
-	// plugin made (uploads/mankai-crm/ on new sites, wp-content/ on older ones). The one folder without that wrapper
-	// is the exact place versions before 2026-10-07 used, beside the WordPress folder; a mankai-private anywhere else
-	// (a host filter, a shared folder) is not the plugin's to delete.
+	// plugin made (uploads/mankai-crm/ on new sites, wp-content/ on older ones). Without that wrapper only the folder
+	// an earlier version chose itself and saved (beside the WordPress folder, before 2026-10-07) is the plugin's; a
+	// mankai-private anywhere else (a host filter, a shared folder) is not the plugin's to delete.
 	$slug   = defined( 'MANKAI_PRIVATE_MEDIA_STORAGE_SLUG' ) ? (string) MANKAI_PRIVATE_MEDIA_STORAGE_SLUG : '';
 	$prefix = defined( 'MANKAI_PRIVATE_MEDIA_VAULT_PREFIX' ) ? (string) MANKAI_PRIVATE_MEDIA_VAULT_PREFIX : '';
 	if ( '' === $slug || '' === $prefix || basename( $root ) !== $slug ) {
 		return false;
 	}
-	if ( 0 === strpos( basename( dirname( $root ) ), $prefix ) ) {
-		return true;
-	}
-	return mankai_portal_lifecycle_private_media_is_legacy_beside_wordpress( $root );
+	return 0 === strpos( basename( dirname( $root ) ), $prefix ) || $saved_by_plugin;
 }
 
 /**
- * Whether a folder is exactly the one versions before 2026-10-07 used beside the WordPress folder
- * (dirname( ABSPATH )/mankai-private, private-media/storage-root.php mankai_private_media_unsaved_legacy_root()).
- *
- * @param string $root Absolute folder, forward slashes, no trailing slash.
- * @return bool
- */
-function mankai_portal_lifecycle_private_media_is_legacy_beside_wordpress( $root ) {
-	if ( ! defined( 'ABSPATH' ) || ! defined( 'MANKAI_PRIVATE_MEDIA_STORAGE_SLUG' ) ) {
-		return false;
-	}
-	$abs = rtrim( str_replace( chr( 92 ), '/', (string) ABSPATH ), '/' );
-	if ( '' === $abs ) {
-		return false;
-	}
-	return strtolower( dirname( $abs ) . '/' . MANKAI_PRIVATE_MEDIA_STORAGE_SLUG ) === strtolower( $root );
-}
-
-/**
- * Every private media folder a full wipe removes: the one in use and, after a move from System Health, the one the
- * site moved away from (the option mankai_private_media_previous_root; the move leaves it for the studio to delete
- * by hand, and a wipe is the studio asking for all of it to go). Each must pass
+ * Every private media folder a full wipe removes: the one in use, the old folder outside uploads an earlier version
+ * saved and the site still reads from (mankai_private_media_legacy_root), and, after a move from System Health, the
+ * one the site moved away from (mankai_private_media_previous_root; the move leaves it for the studio to delete by
+ * hand, and a wipe is the studio asking for all of it to go). Each must pass
  * mankai_portal_lifecycle_private_media_root_is_safe(); a previous folder that does not (a host's own folder) is
  * left on disk. Read before the option wipe deletes the options that name them.
  *
@@ -286,10 +278,15 @@ function mankai_portal_lifecycle_private_media_folders_for_wipe() {
 	if ( '' !== $current ) {
 		$folders[] = $current;
 	}
-	$previous = function_exists( 'get_option' ) ? (string) get_option( 'mankai_private_media_previous_root', '' ) : '';
-	$previous = rtrim( str_replace( chr( 92 ), '/', $previous ), '/' );
-	if ( '' !== $previous && mankai_portal_lifecycle_private_media_root_is_safe( $previous ) && ! in_array( $previous, $folders, true ) ) {
-		$folders[] = $previous;
+	$job   = function_exists( 'get_option' ) ? get_option( 'mankai_private_media_move', array() ) : array();
+	$moved = is_array( $job ) && ! empty( $job['merge'] ) ? rtrim( str_replace( chr( 92 ), '/', (string) ( $job['source'] ?? '' ) ), '/' ) : '';
+	foreach ( array( 'mankai_private_media_legacy_root', 'mankai_private_media_previous_root' ) as $option ) {
+		$dir = function_exists( 'get_option' ) ? rtrim( str_replace( chr( 92 ), '/', (string) get_option( $option, '' ) ), '/' ) : '';
+		// The old folder the plugin saved itself: the one it still reads from, or the one a move copied out of.
+		$own = 'mankai_private_media_legacy_root' === $option || ( '' !== $moved && $moved === $dir );
+		if ( '' !== $dir && mankai_portal_lifecycle_private_media_root_is_safe( $dir, $own ) && ! in_array( $dir, $folders, true ) ) {
+			$folders[] = $dir;
+		}
 	}
 	return $folders;
 }
@@ -728,7 +725,7 @@ function mankai_portal_uninstall_wipe_upload_dirs( $dirs = null ) {
  * Wipe step 8: the confidential-media vault (audit A6-04).
  *
  * Deliberately separate from the uploads folders: this root is a saved absolute path (in uploads under a random
- * folder name on new sites, beside ABSPATH or in wp-content on sites that have not moved it yet), so the
+ * folder name; the old folder outside uploads an older site still reads from is another saved path), so the
  * uploads-relative loop can't name it. It is also the store an operator is
  * least likely to find by hand, which is exactly why leaving it behind on an explicit wipe was the worst of the
  * gaps. The resolver (mankai_portal_lifecycle_private_media_root_for_wipe()) refuses to return anything unsafe;

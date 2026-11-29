@@ -1,6 +1,6 @@
 <?php
 /**
- * The legacy Email Events screen (admin.php?page=cp-ledger-portal-email-events): its notices, header, global
+ * The legacy Email Events screen (admin.php?page=mankai-crm-menu-email-events): its notices, header, global
  * settings and the two panels of accordions.
  *
  * The screen function, mankai_portal_admin_email_events_page() (mankai-crm-email-events.php), calls these in
@@ -30,7 +30,7 @@ function mankai_portal_email_events_render_screen_notices( $defs, $wp_defs ) {
 		$test_scope   = mankai_portal_email_events_get_admin_scope( mankai_request_get_key( 'cp_email_test_scope', 'ledger' ) );
 		$test_event   = mankai_request_get_key( 'cp_email_event' );
 		$event_defs   = ( 'wordpress' === $test_scope ) ? $wp_defs : $defs;
-		$event_label  = isset( $event_defs[ $test_event ]['label'] ) ? (string) $event_defs[ $test_event ]['label'] : 'Selected event';
+		$event_label  = isset( $event_defs[ $test_event ]['label'] ) ? (string) $event_defs[ $test_event ]['label'] : __( 'Selected event', 'mankai-crm' );
 		$message      = mankai_request_get_text( 'cp_email_msg' );
 		$notice_class = $test_ok ? 'notice notice-success is-dismissible cp-ee-notice cp-ee-notice--success' : 'notice notice-error is-dismissible cp-ee-notice cp-ee-notice--error';
 		if ( '' === $message ) {
@@ -50,7 +50,7 @@ function mankai_portal_email_events_render_screen_head( $scope ) {
 	echo '<div class="wrap cp-admin-wrap cp-email-events-wrap admin-page-layout cp-ee-legacy-page">';
 	echo '<div class="crm-page-head cp-ee-page-head">';
 	echo '<h1 class="crm-page-head__title">' . esc_html__( 'Mankai CRM - Email events', 'mankai-crm' ) . '</h1>';
-	// The content fields are the Pro email customizer's; without it the screen has the switch and the preview.
+	// The content fields are the add-on email customizer's; without it the screen has the switch and the preview.
 	$subtitle = has_action( 'mankai_portal_email_events_accordion_fields' )
 		? __( 'Customize automated emails. Expand an event to edit content and see a live preview.', 'mankai-crm' )
 		: __( 'Turn automated emails on or off. Expand an event to see a live preview.', 'mankai-crm' );
@@ -88,20 +88,20 @@ function mankai_portal_email_events_render_global_section( $global ) {
 
 	echo '<p class="cp-ee-inline-section-title cp-ee-inline-section-title--flush">' . esc_html__( 'Sender', 'mankai-crm' ) . '</p>';
 	echo '<table class="form-table cp-admin-form-table" role="presentation">';
-	echo '<tr><th scope="row"><label for="cp-email-admin-test">Admin Test Email</label></th><td><input id="cp-email-admin-test" type="email" class="regular-text" name="cp_email_events[global][admin_test_email]" value="' . esc_attr( (string) ( $global['admin_test_email'] ?? '' ) ) . '" /><p class="description">All test sends go to this email only.</p></td></tr>';
-	echo '<tr><th scope="row"><label for="cp-email-from-name">Default From Name</label></th><td><input id="cp-email-from-name" type="text" class="regular-text" name="cp_email_events[global][default_from_name]" value="' . esc_attr( (string) ( $global['default_from_name'] ?? '' ) ) . '" /></td></tr>';
-	echo '<tr><th scope="row"><label for="cp-email-from-email">Default From Email</label></th><td><input id="cp-email-from-email" type="email" class="regular-text" name="cp_email_events[global][default_from_email]" value="' . esc_attr( (string) ( $global['default_from_email'] ?? '' ) ) . '" /><p class="description">Fallback sender for all email events.</p></td></tr>';
-	echo '<tr><th scope="row"><label for="cp-email-reply-to">Default Reply-To</label></th><td><input id="cp-email-reply-to" type="email" class="regular-text" name="cp_email_events[global][default_reply_to]" value="' . esc_attr( (string) ( $global['default_reply_to'] ?? '' ) ) . '" /></td></tr>';
-	echo '<tr><th scope="row">Content Type</th><td><strong>HTML</strong><input type="hidden" name="cp_email_events[global][default_content_type]" value="text/html" /></td></tr>';
+	echo '<tr><th scope="row"><label for="cp-email-admin-test">' . esc_html__( 'Admin Test Email', 'mankai-crm' ) . '</label></th><td><input id="cp-email-admin-test" type="email" class="regular-text" name="cp_email_events[global][admin_test_email]" value="' . esc_attr( (string) ( $global['admin_test_email'] ?? '' ) ) . '" /><p class="description">' . esc_html__( 'All test sends go to this email only.', 'mankai-crm' ) . '</p></td></tr>';
+	echo '<tr><th scope="row"><label for="cp-email-from-name">' . esc_html__( 'Default From Name', 'mankai-crm' ) . '</label></th><td><input id="cp-email-from-name" type="text" class="regular-text" name="cp_email_events[global][default_from_name]" value="' . esc_attr( (string) ( $global['default_from_name'] ?? '' ) ) . '" /></td></tr>';
+	echo '<tr><th scope="row"><label for="cp-email-from-email">' . esc_html__( 'Default From Email', 'mankai-crm' ) . '</label></th><td><input id="cp-email-from-email" type="email" class="regular-text" name="cp_email_events[global][default_from_email]" value="' . esc_attr( (string) ( $global['default_from_email'] ?? '' ) ) . '" /><p class="description">' . esc_html__( 'Fallback sender for all email events.', 'mankai-crm' ) . '</p></td></tr>';
+	echo '<tr><th scope="row"><label for="cp-email-reply-to">' . esc_html__( 'Default Reply-To', 'mankai-crm' ) . '</label></th><td><input id="cp-email-reply-to" type="email" class="regular-text" name="cp_email_events[global][default_reply_to]" value="' . esc_attr( (string) ( $global['default_reply_to'] ?? '' ) ) . '" /></td></tr>';
+	echo '<tr><th scope="row">' . esc_html__( 'Content Type', 'mankai-crm' ) . '</th><td><strong>HTML</strong><input type="hidden" name="cp_email_events[global][default_content_type]" value="text/html" /></td></tr>';
 	echo '</table>';
 
 	echo '<p class="cp-ee-inline-section-title">' . esc_html__( 'Branding', 'mankai-crm' ) . '</p>';
 	echo '<table class="form-table cp-admin-form-table" role="presentation">';
-	echo '<tr><th scope="row"><label for="cp-email-logo-url">Logo URL</label></th><td><input id="cp-email-logo-url" type="url" class="regular-text" name="cp_email_events[global][email_logo_url]" value="' . esc_attr( (string) ( $global['email_logo_url'] ?? '' ) ) . '" placeholder="https://example.com/logo.png" /><p class="description">Displayed at the top of every email. Leave blank to show the business name as text.</p></td></tr>';
-	echo '<tr><th scope="row"><label for="cp-email-accent-color">Accent Color</label></th><td><input id="cp-email-accent-color" type="color" name="cp_email_events[global][email_accent_color]" value="' . esc_attr( (string) ( $global['email_accent_color'] ?? '#262626' ) ) . '" /> <input type="text" class="small-text" id="cp-email-accent-hex" value="' . esc_attr( (string) ( $global['email_accent_color'] ?? '#262626' ) ) . '" style="width:90px;" /><p class="description">Used for the top stripe, CTA button, and accent highlights.</p></td></tr>';
-	echo '<tr><th scope="row"><label for="cp-email-business-name">Business Name</label></th><td><input id="cp-email-business-name" type="text" class="regular-text" name="cp_email_events[global][email_business_name]" value="' . esc_attr( (string) ( $global['email_business_name'] ?? get_bloginfo( 'name' ) ) ) . '" /><p class="description">Shown in the header when no logo is set and in the footer.</p></td></tr>';
-	echo '<tr><th scope="row"><label for="cp-email-footer-text">Footer Text</label></th><td><input id="cp-email-footer-text" type="text" class="regular-text" name="cp_email_events[global][email_footer_text]" value="' . esc_attr( (string) ( $global['email_footer_text'] ?? '' ) ) . '" placeholder="Questions? Reply to this email." /></td></tr>';
-	echo '<tr><th scope="row"><label for="cp-email-support-email">Support Email</label></th><td><input id="cp-email-support-email" type="email" class="regular-text" name="cp_email_events[global][support_email]" value="' . esc_attr( (string) ( $global['support_email'] ?? '' ) ) . '" /><p class="description">Shown in the footer and available as the {{support_email}} merge tag.</p></td></tr>';
+	echo '<tr><th scope="row"><label for="cp-email-logo-url">' . esc_html__( 'Logo URL', 'mankai-crm' ) . '</label></th><td><input id="cp-email-logo-url" type="url" class="regular-text" name="cp_email_events[global][email_logo_url]" value="' . esc_attr( (string) ( $global['email_logo_url'] ?? '' ) ) . '" placeholder="https://example.com/logo.png" /><p class="description">' . esc_html__( 'Displayed at the top of every email. Leave blank to show the business name as text.', 'mankai-crm' ) . '</p></td></tr>';
+	echo '<tr><th scope="row"><label for="cp-email-accent-color">' . esc_html__( 'Accent Color', 'mankai-crm' ) . '</label></th><td><input id="cp-email-accent-color" type="color" name="cp_email_events[global][email_accent_color]" value="' . esc_attr( (string) ( $global['email_accent_color'] ?? '#262626' ) ) . '" /> <input type="text" class="small-text" id="cp-email-accent-hex" value="' . esc_attr( (string) ( $global['email_accent_color'] ?? '#262626' ) ) . '" style="width:90px;" /><p class="description">' . esc_html__( 'Used for the top stripe, CTA button, and accent highlights.', 'mankai-crm' ) . '</p></td></tr>';
+	echo '<tr><th scope="row"><label for="cp-email-business-name">' . esc_html__( 'Business Name', 'mankai-crm' ) . '</label></th><td><input id="cp-email-business-name" type="text" class="regular-text" name="cp_email_events[global][email_business_name]" value="' . esc_attr( (string) ( $global['email_business_name'] ?? get_bloginfo( 'name' ) ) ) . '" /><p class="description">' . esc_html__( 'Shown in the header when no logo is set and in the footer.', 'mankai-crm' ) . '</p></td></tr>';
+	echo '<tr><th scope="row"><label for="cp-email-footer-text">' . esc_html__( 'Footer Text', 'mankai-crm' ) . '</label></th><td><input id="cp-email-footer-text" type="text" class="regular-text" name="cp_email_events[global][email_footer_text]" value="' . esc_attr( (string) ( $global['email_footer_text'] ?? '' ) ) . '" placeholder="' . esc_attr__( 'Questions? Reply to this email.', 'mankai-crm' ) . '" /></td></tr>';
+	echo '<tr><th scope="row"><label for="cp-email-support-email">' . esc_html__( 'Support Email', 'mankai-crm' ) . '</label></th><td><input id="cp-email-support-email" type="email" class="regular-text" name="cp_email_events[global][support_email]" value="' . esc_attr( (string) ( $global['support_email'] ?? '' ) ) . '" /><p class="description">' . esc_html__( 'Shown in the footer and available as the {{support_email}} merge tag.', 'mankai-crm' ) . '</p></td></tr>';
 	echo '</table>';
 	echo '</div></section>';
 }

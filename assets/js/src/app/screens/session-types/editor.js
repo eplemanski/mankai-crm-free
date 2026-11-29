@@ -314,8 +314,8 @@ function editorOps( params, haveWords ) {
 function takeAway( host, page ) {
 	if ( host ) {
 		host.stop();
-		delete window.cpSteSyncPreview;
-		delete window.cpStEditorExt; // A module's script sets it again at the next visit.
+		delete window.mankaiSteSyncPreview;
+		delete window.mankaiStEditorExt; // A module's script sets it again at the next visit.
 	}
 	if ( page ) {
 		unsavedGuard.stop( page );

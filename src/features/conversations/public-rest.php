@@ -292,7 +292,7 @@ function mankai_conv_public_message_view( array $row, $conversation_id, $partici
 		if ( $uid && function_exists( 'get_userdata' ) ) {
 			$user = get_userdata( $uid );
 			if ( $user ) {
-				$name = trim( (string) $user->first_name . ' ' . (string) $user->last_name );
+				$name = mankai_i18n_full_name( (string) $user->first_name, (string) $user->last_name );
 				if ( '' === $name ) {
 					$name = (string) $user->display_name;
 				}

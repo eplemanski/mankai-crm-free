@@ -397,7 +397,11 @@ function mankai_website_builder_preview_ajax_save_state() {
 		return;
 	}
 
-	mankai_website_builder_preview_store_state( $post_id, $user_id, wp_unslash( $_POST ) );
+	$kinds = array(
+		'html' => array( 'post_content', '_mankai_session_story', '_mankai_gallery_description' ),
+		'url'  => array( '_mankai_nudge_cta_url', '_mankai_gallery_cta_url' ),
+	);
+	mankai_website_builder_preview_store_state( $post_id, $user_id, mankai_request_post_all( $kinds ) );
 
 	wp_send_json_success( array( 'saved' => true ) );
 }
@@ -541,7 +545,7 @@ function mankai_website_builder_preview_filter_title( $title, $post_id = 0 ) {
 	if ( '' === trim( $value ) ) {
 		$value = $title;
 	}
-	return $value;
+	return wp_kses_post( $value );
 }
 
 /**
@@ -564,7 +568,8 @@ function mankai_website_builder_preview_filter_excerpt( $excerpt, $post = null )
 	if ( ! array_key_exists( 'excerpt', $state ) ) {
 		return $excerpt;
 	}
-	return (string) $state['excerpt'];
+	// Escaped on the way out like the body (the_content filter below): the excerpt is printed as the filter returns it.
+	return wp_kses_post( (string) $state['excerpt'] );
 }
 
 /**
@@ -671,7 +676,7 @@ function mankai_website_builder_preview_print_chrome_css() {
 		. 'html.wp-toolbar,body.admin-bar{padding-top:0!important;margin-top:0!important;}'
 		. 'body.mk-builder-preview .mk-single-gallery{columns:3!important;column-count:3!important;}'
 		. 'body.mk-builder-preview .mk-single-gallery--grid{display:grid!important;columns:auto!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;}';
-	echo mankai_portal_inline_style_markup( 'mk-builder-preview-chrome', $css ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the style element WordPress builds from the fixed CSS above.
+	echo mankai_portal_inline_style_markup( 'mankai-builder-preview-chrome', $css ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the style element WordPress builds from the fixed CSS above.
 }
 if ( function_exists( 'add_action' ) ) {
 	add_action( 'template_redirect', 'mankai_website_builder_preview_maybe_activate', 0 );

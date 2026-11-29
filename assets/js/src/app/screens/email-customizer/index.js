@@ -1,10 +1,10 @@
 /**
  * Emails (route `email-customizer`): the emails the studio's site sends, one type at a time under the type tabs,
- * filtered by the Enabled column and the search, each with its on/off switch and, where the Pro module that edits
+ * filtered by the Enabled column and the search, each with its on/off switch and, where the add-on that edits
  * emails is there, its buttons. Drawn from the resource `email-customizer` (src/app/resources/email-customizer.php);
  * the PHP page it replaces is src/features/email-customizer/renderer.php with assets/js/email-list-toggles.js.
  *
- * The editor (Edit, Email design, New email template) is the Pro module's PHP page: those buttons are links. Delete
+ * The editor (Edit, Email design, New email template) is the add-on's PHP page: those buttons are links. Delete
  * asks in the CRM's dialog and then follows its link, as the PHP page's link does.
  *
  * A screen exports start( ctx ) and answers { stop, update, refresh } (CONTRACT section 4).

@@ -2,7 +2,7 @@
   "use strict";
   const Z_FALLBACK = 100200;
   function t(key, fallback) {
-    const L = window.mankaiPortalDialogLabels || window.cpPortalDialogLabels || {};
+    const L = window.mankaiPortalDialogLabels || {};
     return L[key] || fallback;
   }
   function getDialogZ() {

@@ -47,7 +47,7 @@ function mankai_portal_storage_home_page() {
 		'mankai-files-home',
 		'assets/js/files-home.js',
 		array(
-			'cpFilesHome' => array(
+			'mankaiFilesHome' => array(
 				'ajaxUrl'  => admin_url( 'admin-ajax.php' ),
 				'nonce'    => wp_create_nonce( 'mankai_portal_storage' ),
 				'action'   => 'mankai_portal_storage_scan_step',
@@ -118,8 +118,8 @@ function mankai_portal_storage_counted_words( array $progress ) {
 	if ( time() - $counted < MINUTE_IN_SECONDS ) {
 		return __( 'Counted just now', 'mankai-crm' );
 	}
-	/* translators: %s: how long ago the files were counted, e.g. "12 mins" */
-	return sprintf( __( 'Counted %s ago', 'mankai-crm' ), human_time_diff( $counted, time() ) );
+	/* translators: %s: how long ago the files were counted, e.g. "12 mins ago" */
+	return sprintf( __( 'Counted %s', 'mankai-crm' ), mankai_portal_time_ago( $counted, time() ) );
 }
 
 /**

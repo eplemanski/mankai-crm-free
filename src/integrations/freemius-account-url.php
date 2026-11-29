@@ -1,11 +1,11 @@
 <?php
 /**
- * Freemius Account / license-activation destinations.
+ * Freemius Account and opt-in destinations.
  *
- * The leftover parent (`cp-ledger-portal`) and staff door (`mankai`) both
- * resolve to the dashboard, so they must never be used as a license CTA.
- * Unregistered sites use `mankai-license` (License submenu) where the CRM
- * renders Freemius opt-in. Registered sites use `cp-ledger-portal-account`.
+ * The leftover parent (`mankai-crm-menu`) and staff door (`mankai`) both
+ * resolve to the dashboard, so they must never be used as the Account link.
+ * Unregistered sites use `mankai-account` (the connect submenu) where the CRM
+ * renders Freemius opt-in. Registered sites use `mankai-crm-menu-account`.
  *
  * @package Mankai_CRM
  */
@@ -38,7 +38,7 @@ function mankai_portal_freemius_url_page_slug( $url ) {
 }
 
 /**
- * Whether a Freemius URL is a real Account / License screen.
+ * Whether a Freemius URL is a real Account or opt-in screen.
  *
  * @param string $url Candidate admin URL.
  * @return bool
@@ -46,7 +46,7 @@ function mankai_portal_freemius_url_page_slug( $url ) {
 function mankai_portal_freemius_url_is_account_destination( $url ) {
 	$page = mankai_portal_freemius_url_page_slug( $url );
 
-	return in_array( $page, array( 'cp-ledger-portal-account', 'mankai-license' ), true );
+	return in_array( $page, array( 'mankai-crm-menu-account', 'mankai-account' ), true );
 }
 
 /**
@@ -67,35 +67,35 @@ function mankai_portal_freemius_needs_parent_optin() {
 }
 
 /**
- * Keep leftover invert / HTML rewrite off Freemius license screens.
+ * Keep leftover invert / HTML rewrite off the Freemius screens.
  *
  * @param string $page Admin `page` slug.
  * @return bool
  */
 function mankai_portal_freemius_keep_admin_page( $page ) {
 	$page = is_string( $page ) ? $page : '';
-	if ( in_array( $page, array( 'cp-ledger-portal-account', 'mankai-license' ), true ) ) {
+	if ( in_array( $page, array( 'mankai-crm-menu-account', 'mankai-account' ), true ) ) {
 		return true;
 	}
 
-	return ( 'cp-ledger-portal' === $page && mankai_portal_freemius_needs_parent_optin() );
+	return ( 'mankai-crm-menu' === $page && mankai_portal_freemius_needs_parent_optin() );
 }
 
 /**
- * Freemius Account / license-activation admin URL.
+ * Freemius Account / opt-in admin URL.
  *
- * Registered → Account submenu. Unregistered → License submenu (opt-in).
+ * Registered → Account submenu. Unregistered → connect submenu (opt-in).
  * Never the leftover parent or staff door.
  *
  * @return string
  */
 function mankai_portal_freemius_account_url() {
 	$account = function_exists( 'admin_url' )
-		? admin_url( 'admin.php?page=cp-ledger-portal-account' )
-		: 'admin.php?page=cp-ledger-portal-account';
-	$license = function_exists( 'admin_url' )
-		? admin_url( 'admin.php?page=mankai-license' )
-		: 'admin.php?page=mankai-license';
+		? admin_url( 'admin.php?page=mankai-crm-menu-account' )
+		: 'admin.php?page=mankai-crm-menu-account';
+	$connect = function_exists( 'admin_url' )
+		? admin_url( 'admin.php?page=mankai-account' )
+		: 'admin.php?page=mankai-account';
 
 	$fs = function_exists( 'mankai_fs' ) ? mankai_fs() : null;
 	if ( $fs && is_object( $fs ) && method_exists( $fs, 'is_registered' ) && $fs->is_registered() ) {
@@ -109,19 +109,19 @@ function mankai_portal_freemius_account_url() {
 		return $account;
 	}
 
-	return $license;
+	return $connect;
 }
 
 /**
- * Point Freemius connect / opt-in at the License submenu.
+ * Point Freemius connect / opt-in at the connect submenu.
  *
  * @param string $url SDK connect URL.
  * @return string
  */
 function mankai_portal_freemius_filter_connect_url( $url ) {
 	if ( function_exists( 'admin_url' ) ) {
-		return admin_url( 'admin.php?page=mankai-license' );
+		return admin_url( 'admin.php?page=mankai-account' );
 	}
 
-	return is_string( $url ) ? $url : 'admin.php?page=mankai-license';
+	return is_string( $url ) ? $url : 'admin.php?page=mankai-account';
 }

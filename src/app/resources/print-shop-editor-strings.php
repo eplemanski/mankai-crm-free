@@ -25,7 +25,7 @@ function mankai_app_print_shop_editor_op_strings( array $args ) {
 			'actions'        => __( 'Actions', 'mankai-crm' ),
 			'delete_item'    => __( 'Delete print shop', 'mankai-crm' ),
 			'name'           => __( 'Name', 'mankai-crm' ),
-			'name_ph'        => __( 'Print', 'mankai-crm' ),
+			'name_ph'        => _x( 'Print', 'a print product', 'mankai-crm' ),
 			'eta'            => __( 'ETA', 'mankai-crm' ),
 			'eta_ph'         => __( '7-10 business days', 'mankai-crm' ),
 			'base'           => __( 'Base', 'mankai-crm' ),

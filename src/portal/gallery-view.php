@@ -452,7 +452,7 @@ function mankai_portal_maybe_capture_selection_extras_return() {
  * `currency` field said otherwise. {@see mankai_portal_stripe_amount_to_minor_units()}
  * is the currency-aware conversion.
  *
- * @param float  $extras_cost Upsell charge in major units.
+ * @param float  $extras_cost Extra-photo charge in major units.
  * @param string $currency    ISO code the charge is denominated in.
  * @return int Minor units for Stripe `unit_amount` / `amount_total`.
  */
@@ -590,7 +590,7 @@ function mankai_portal_maybe_capture_selection_extras_stripe_return() {
 		return;
 	}
 
-	// Verify the charge against the expected upsell BEFORE anything records
+	// Verify the charge against the expected extra-photo price BEFORE anything records
 	// success (invariant I1). This flow had no amount check at all: it read
 	// `extras_cost` back out of its own pending row and booked a completed
 	// payment for that figure without ever looking at what Stripe charged.
@@ -644,7 +644,7 @@ function mankai_portal_render_gallery_password_prompt( $gallery_id, $gallery, $p
 	$title    = $gallery['post_title'] ? $gallery['post_title'] : __( 'Gallery', 'mankai-crm' );
 	$back_url = function_exists( 'mankai_portal_get_gallery_back_url' )
 		? mankai_portal_get_gallery_back_url( $gallery )
-		: ( function_exists( 'mankai_portal_get_galleries_list_url' ) ? mankai_portal_get_galleries_list_url() : home_url( '/account/sessions/' ) );
+		: ( function_exists( 'mankai_portal_get_overview_url' ) ? mankai_portal_get_overview_url() : home_url( '/account/sessions/' ) );
 	// features/galleries/image-proxy.php is always loaded (bootstrap), so the old fallbacks never ran.
 	$cover_url = mankai_portal_gallery_cover_image_url( $gallery_id, $gallery, 'view', (bool) $public_token, (string) $public_token );
 	$protect   = mankai_portal_gallery_protection_for_viewer( $gallery ); // The cover is a gallery photo too.

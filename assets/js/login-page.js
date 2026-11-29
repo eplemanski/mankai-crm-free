@@ -1,7 +1,7 @@
 (function() {
-  const slides = window.cpLoginPage.slides;
-  const layout = window.cpLoginPage.layout;
-  const i18n = window.cpLoginPage.i18n;
+  const slides = window.mankaiLoginPage.slides;
+  const layout = window.mankaiLoginPage.layout;
+  const i18n = window.mankaiLoginPage.i18n;
   function setPlaceholder(sel, text) {
     const el = document.querySelector(sel);
     if (!el) {

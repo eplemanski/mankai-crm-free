@@ -1,9 +1,9 @@
 (function() {
-  if (window.cpListSelectReady) {
+  if (window.mankaiListSelectReady) {
     return;
   }
-  window.cpListSelectReady = true;
-  const words = window.cpListSelect || {};
+  window.mankaiListSelectReady = true;
+  const words = window.mankaiListSelect || {};
   const TOAST_KEY = "cpListSelectToast";
   const state = {
     bar: null,
@@ -287,8 +287,8 @@
     } catch {
       return;
     }
-    if (note && note.undo && window.cpUndo) {
-      window.cpUndo.offer(note.undo);
+    if (note && note.undo && window.mankaiUndo) {
+      window.mankaiUndo.offer(note.undo);
     } else if (note && note.message) {
       toast(note.variant, note.title, note.message);
     }

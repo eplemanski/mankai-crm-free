@@ -48,31 +48,31 @@ function mankai_portal_portal_foundation_default_document_items() {
 	return array(
 		array(
 			'key'         => 'intake_summary_url',
-			'label'       => 'Initial Intake Summary',
+			'label'       => mankai_portal_default_shell_word( 'doc_intake_summary_url' ),
 			'description' => '',
 			'order'       => 10,
 		),
 		array(
 			'key'         => 'project_pricing_guide',
-			'label'       => 'Pricing Contract',
+			'label'       => mankai_portal_default_shell_word( 'doc_project_pricing_guide' ),
 			'description' => '',
 			'order'       => 20,
 		),
 		array(
 			'key'         => 'contract_url',
-			'label'       => 'Work Contract',
+			'label'       => mankai_portal_default_shell_word( 'doc_contract_url' ),
 			'description' => '',
 			'order'       => 30,
 		),
 		array(
 			'key'         => 'project_url',
-			'label'       => 'Website URL',
+			'label'       => mankai_portal_default_shell_word( 'doc_project_url' ),
 			'description' => '',
 			'order'       => 40,
 		),
 		array(
 			'key'         => 'handover_credentials_url',
-			'label'       => 'Handover & Credentials',
+			'label'       => mankai_portal_default_shell_word( 'doc_handover_credentials_url' ),
 			'description' => '',
 			'order'       => 50,
 		),
@@ -89,21 +89,21 @@ function mankai_portal_portal_foundation_default_shell_menu_items() {
 	return array(
 		array(
 			'key'     => 'dashboard',
-			'label'   => 'Dashboard',
+			'label'   => mankai_portal_default_shell_word( 'menu_dashboard' ),
 			'icon'    => 'dashicons-layout',
 			'order'   => 10,
 			'enabled' => 1,
 		),
 		array(
 			'key'     => 'sessions',
-			'label'   => 'Sessions',
+			'label'   => mankai_portal_default_shell_word( 'menu_sessions' ),
 			'icon'    => 'dashicons-camera',
 			'order'   => 20,
 			'enabled' => 1,
 		),
 		array(
 			'key'     => 'billing',
-			'label'   => 'Invoices',
+			'label'   => mankai_portal_default_shell_word( 'menu_billing' ),
 			'icon'    => 'dashicons-money-alt',
 			'order'   => 30,
 			'enabled' => 1,
@@ -148,28 +148,28 @@ function mankai_portal_get_mode_menu_defaults( $mode = 'photographer' ) {
 	return array(
 		array(
 			'key'     => 'dashboard',
-			'label'   => 'Dashboard',
+			'label'   => mankai_portal_default_shell_word( 'menu_dashboard' ),
 			'icon'    => 'dashicons-calendar-alt',
 			'order'   => 10,
 			'enabled' => 1,
 		),
 		array(
 			'key'     => 'sessions',
-			'label'   => 'Sessions',
+			'label'   => mankai_portal_default_shell_word( 'menu_sessions' ),
 			'icon'    => 'dashicons-camera',
 			'order'   => 20,
 			'enabled' => 1,
 		),
 		array(
 			'key'     => 'print_shop',
-			'label'   => 'Print Orders',
+			'label'   => mankai_portal_default_shell_word( 'menu_print_shop' ),
 			'icon'    => 'dashicons-printer',
 			'order'   => 40,
 			'enabled' => 1,
 		),
 		array(
 			'key'     => 'billing',
-			'label'   => 'Invoices',
+			'label'   => mankai_portal_default_shell_word( 'menu_billing' ),
 			'icon'    => 'dashicons-money-alt',
 			'order'   => 50,
 			'enabled' => 1,
@@ -187,7 +187,7 @@ function mankai_portal_get_default_payment_plan_presets() {
 	return array(
 		array(
 			'key'                    => 'pay_in_full',
-			'label'                  => 'Pay in full',
+			'label'                  => mankai_portal_default_plan_label( 'pay_in_full' ),
 			'payment_mode'           => 'pay_in_full',
 			'deposit_percent'        => '0',
 			'plan_months'            => 0,
@@ -195,7 +195,7 @@ function mankai_portal_get_default_payment_plan_presets() {
 		),
 		array(
 			'key'                    => 'deposit_25_12',
-			'label'                  => '25% deposit + 12 monthly installments',
+			'label'                  => mankai_portal_default_plan_label( 'deposit_25_12' ),
 			'payment_mode'           => 'deposit_and_plan',
 			'deposit_percent'        => '25',
 			'plan_months'            => 12,
@@ -203,7 +203,7 @@ function mankai_portal_get_default_payment_plan_presets() {
 		),
 		array(
 			'key'                    => 'deposit_50_6',
-			'label'                  => '50% deposit + 6 monthly installments',
+			'label'                  => mankai_portal_default_plan_label( 'deposit_50_6' ),
 			'payment_mode'           => 'deposit_and_plan',
 			'deposit_percent'        => '50',
 			'plan_months'            => 6,
@@ -211,7 +211,7 @@ function mankai_portal_get_default_payment_plan_presets() {
 		),
 		array(
 			'key'                    => 'deposit_30_10_finance_5',
-			'label'                  => '30% deposit + 10 months + 5% payment plan fee',
+			'label'                  => mankai_portal_default_plan_label( 'deposit_30_10_finance_5' ),
 			'payment_mode'           => 'deposit_and_plan',
 			'deposit_percent'        => '30',
 			'plan_months'            => 10,
@@ -243,14 +243,14 @@ function mankai_portal_get_portal_foundation_defaults() {
 			mankai_portal_get_mode_feature_defaults( 'photographer' )
 		),
 		'documents'               => array(
-			'items' => mankai_portal_portal_foundation_default_document_items(),
+			'items' => mankai_i18n_with( 'client', 'mankai_portal_portal_foundation_default_document_items' ),
 		),
 		'booking'                 => array(
 			'base_slug'                                   => 'book',
 			'default_redirect'                            => '',
 			'gc_slug'                                     => 'gift-cards',
 			// Heading and intro of the public `/book/` services page.
-			'services_title'                              => 'Book a session',
+			'services_title'                              => mankai_i18n_with( 'client', static fn() => __( 'Book a session', 'mankai-crm' ) ),
 			'services_intro'                              => '',
 			/**
 			 * For pay-in-full and deposit/retainer sessions (not milestone invoices): if a
@@ -267,21 +267,21 @@ function mankai_portal_get_portal_foundation_defaults() {
 			'avatar_behavior'     => 'initials',
 			'show_logout'         => 1,
 			'sidebar_cta_enabled' => 1,
-			'sidebar_cta_text'    => 'Book a New Session',
+			'sidebar_cta_text'    => mankai_i18n_with( 'client', static fn() => mankai_portal_default_shell_word( 'sidebar_cta_text' ) ),
 			'sidebar_cta_url'     => '',
-			'sidebar_cta_subtext' => 'Ready for your next session?',
-			'support_cta_kicker'  => 'Client Support',
-			'support_cta_heading' => 'Need help or have a question?',
-			'support_cta_subtext' => 'Submit a support request so it can be tracked and handled quickly.',
-			'support_cta_btn'     => 'Open Support',
+			'sidebar_cta_subtext' => mankai_i18n_with( 'client', static fn() => mankai_portal_default_shell_word( 'sidebar_cta_subtext' ) ),
+			'support_cta_kicker'  => mankai_i18n_with( 'client', static fn() => mankai_portal_default_shell_word( 'support_cta_kicker' ) ),
+			'support_cta_heading' => mankai_i18n_with( 'client', static fn() => mankai_portal_default_shell_word( 'support_cta_heading' ) ),
+			'support_cta_subtext' => mankai_i18n_with( 'client', static fn() => mankai_portal_default_shell_word( 'support_cta_subtext' ) ),
+			'support_cta_btn'     => mankai_i18n_with( 'client', static fn() => mankai_portal_default_shell_word( 'support_cta_btn' ) ),
 			'support_cta_image'   => ( defined( 'MANKAI_PORTAL_URL' ) ? trailingslashit( MANKAI_PORTAL_URL ) : '' ) . 'assets/img/support-banner-default.jpg',
 			// New installs: Sessions menu key. Existing photographer sites remap
 			// stored projects+Sessions rows in mankai_portal_shell_menu_items_from_modules.
-			'menu_items'          => mankai_portal_get_mode_menu_defaults( 'photographer' ),
+			'menu_items'          => mankai_i18n_with( 'client', 'mankai_portal_get_mode_menu_defaults' ),
 		),
 		'session_types'           => mankai_portal_get_default_session_types(),
-		'session_type_categories' => mankai_portal_get_default_session_type_categories(),
-		'payment_plan_presets'    => mankai_portal_get_default_payment_plan_presets(),
+		'session_type_categories' => mankai_i18n_with( 'client', 'mankai_portal_get_default_session_type_categories' ),
+		'payment_plan_presets'    => mankai_i18n_with( 'client', 'mankai_portal_get_default_payment_plan_presets' ),
 		'invoicing'               => mankai_portal_get_default_invoicing_settings(),
 		'form_styles'             => array(
 			'accent_color'  => '',
@@ -314,7 +314,7 @@ function mankai_portal_get_default_invoicing_settings() {
 		'appointment_fee_line_mode'      => 'both',
 		/** Percent 0–100; line amounts are pre-tax. */
 		'sales_tax_rate_percent'         => '0',
-		'sales_tax_label'                => 'Sales tax',
+		'sales_tax_label'                => mankai_i18n_with( 'client', static fn() => __( 'Sales tax', 'mankai-crm' ) ),
 		/** Default days after milestone-invoice generation (site timezone) for `next_due_date_override`; 0 = leave unset. */
 		'milestone_invoice_net_due_days' => 30,
 		/** Standalone invoices without their own due date are due this many days after issue (0-365). */
@@ -378,19 +378,19 @@ function mankai_portal_get_default_session_type_categories() {
 	return array(
 		array(
 			'key'    => 'portraits',
-			'name'   => 'Portraits',
+			'name'   => mankai_portal_default_category_name( 'portraits' ),
 			'order'  => 10,
 			'active' => 1,
 		),
 		array(
 			'key'    => 'weddings',
-			'name'   => 'Weddings',
+			'name'   => mankai_portal_default_category_name( 'weddings' ),
 			'order'  => 20,
 			'active' => 1,
 		),
 		array(
 			'key'    => 'headshots',
-			'name'   => 'Headshots',
+			'name'   => mankai_portal_default_category_name( 'headshots' ),
 			'order'  => 30,
 			'active' => 1,
 		),
@@ -398,14 +398,21 @@ function mankai_portal_get_default_session_type_categories() {
 }
 
 /**
- * Returns the shipped session types for a new install.
+ * Returns the shipped session types for a new install, written in the language for clients (the site's own language
+ * when none is chosen yet): they are saved as the studio's own and shown on its public booking page. A site that
+ * already has its session types keeps what it saved.
  *
  * @return array<int, array<string, mixed>> Shipped session type rows.
  */
 function mankai_portal_get_default_session_types() {
-	return array(
-		mankai_portal_get_default_session_type_portrait(),
-		mankai_portal_get_default_session_type_wedding(),
-		mankai_portal_get_default_session_type_headshot(),
+	return mankai_i18n_with(
+		'client',
+		static function () {
+			return array(
+				mankai_portal_get_default_session_type_portrait(),
+				mankai_portal_get_default_session_type_wedding(),
+				mankai_portal_get_default_session_type_headshot(),
+			);
+		}
 	);
 }

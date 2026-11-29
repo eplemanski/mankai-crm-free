@@ -56,7 +56,7 @@ function mankai_filebase_refs_install() {
 		return;
 	}
 	global $wpdb;
-	if ( ! function_exists( 'dbDelta' ) && file_exists( ABSPATH . 'wp-admin/includes/upgrade.php' ) ) {
+	if ( ! function_exists( 'dbDelta' ) ) {
 		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 	}
 

@@ -51,18 +51,6 @@ function mankai_package_esc_url( $url ) {
 }
 
 /**
- * Translate a card string.
- *
- * @param string $text Text.
- * @return string
- */
-function mankai_package_xlate( $text ) {
-	$text = (string) $text;
-	// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- every caller passes a string literal; this only guards a missing translation API.
-	return function_exists( '__' ) ? (string) __( $text, 'mankai-crm' ) : $text;
-}
-
-/**
  * Sentence-case a package list line.
  *
  * @param string $line Line.
@@ -184,15 +172,14 @@ function mankai_session_type_inclusion_lines( $st ) {
 }
 
 /**
- * Optional add-on lines for a package card: the Pro module (src/pro/session-addons/) lists the structured catalog,
- * then the add_ons textarea. Without it there are none; the card and the offering page ask only while add-ons are
- * offered.
+ * Optional add-on lines for a package card: the studio's own add_ons text, one line each. The add-on
+ * lists the structured catalog first (filter `mankai_portal_session_type_addon_lines`).
  *
  * @param array<string,mixed>|null $st Session type.
  * @return array<int,string>
  */
 function mankai_session_type_addon_lines( $st ) {
-	$lines = apply_filters( 'mankai_portal_session_type_addon_lines', array(), $st );
+	$lines = apply_filters( 'mankai_portal_session_type_addon_lines', is_array( $st ) ? mankai_package_text_lines( $st['add_ons'] ?? '' ) : array(), $st );
 	return is_array( $lines ) ? $lines : array();
 }
 
@@ -306,17 +293,17 @@ function mankai_session_type_human_label( $key ) {
 	}
 
 	$map = array(
-		'portrait'         => 'Portrait',
-		'portrait_session' => 'Portrait Session',
-		'portrait-session' => 'Portrait Session',
-		'wedding'          => 'Wedding',
-		'headshot'         => 'Headshot',
-		'family'           => 'Family',
-		'newborn'          => 'Newborn',
-		'maternity'        => 'Maternity',
-		'milestone'        => 'Milestone',
-		'senior'           => 'Senior',
-		'branding'         => 'Branding',
+		'portrait'         => __( 'Portrait', 'mankai-crm' ),
+		'portrait_session' => __( 'Portrait Session', 'mankai-crm' ),
+		'portrait-session' => __( 'Portrait Session', 'mankai-crm' ),
+		'wedding'          => __( 'Wedding', 'mankai-crm' ),
+		'headshot'         => __( 'Headshot', 'mankai-crm' ),
+		'family'           => __( 'Family', 'mankai-crm' ),
+		'newborn'          => __( 'Newborn', 'mankai-crm' ),
+		'maternity'        => __( 'Maternity', 'mankai-crm' ),
+		'milestone'        => __( 'Milestone', 'mankai-crm' ),
+		'senior'           => __( 'Senior', 'mankai-crm' ),
+		'branding'         => __( 'Branding', 'mankai-crm' ),
 	);
 	if ( isset( $map[ $key ] ) ) {
 		return $map[ $key ];
@@ -401,10 +388,7 @@ function mankai_session_type_package_card_data( array $st, array $overrides = ar
 		$desc = trim( (string) ( $st['blurb'] ?? '' ) );
 	}
 
-	$addons = array();
-	if ( ! function_exists( 'mankai_session_addons_offered' ) || mankai_session_addons_offered() ) {
-		$addons = mankai_session_type_addon_lines( $st );
-	}
+	$addons = mankai_session_type_addon_lines( $st );
 
 	$image_id = function_exists( 'absint' ) ? absint( $st['featured_image'] ?? 0 ) : abs( (int) ( $st['featured_image'] ?? 0 ) );
 
@@ -433,7 +417,7 @@ function mankai_session_type_package_card_data( array $st, array $overrides = ar
 	// Normalise after the merge so an authored override goes through exactly the
 	// same humanising and line splitting as a derived value.
 	$name = trim( (string) $card['name'] );
-	if ( '' === $name || $name === $key || $name === strtolower( $key ) ) {
+	if ( '' === $name || $name === $key || strtolower( $key ) === $name ) {
 		$name = mankai_session_type_human_label( $key );
 	}
 	$card['name'] = $name;
@@ -540,6 +524,10 @@ function mankai_package_card_action_html( $card, $label, $class = 'mk-session-pl
  * Uses the widget kit's image helper when it happens to be loaded so
  * offering pages keep byte-identical markup; falls back to core otherwise.
  *
+ * A card is never wider than 420px, so its choices stop at the 1024px copy:
+ * enough for a phone that draws three pixels per point, where the 1536px copy
+ * it picked before weighed twice as much for nothing it could show.
+ *
  * @param int    $image_id Attachment ID.
  * @param string $alt      Alt text.
  * @return string
@@ -552,6 +540,12 @@ function mankai_package_card_media_html( $image_id, $alt ) {
 	$sizes = '(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 420px';
 	$class = 'mk-session-plan__media-img mk-package-card__media-img';
 	$html  = '';
+	$cap   = static function () {
+		return 1024;
+	};
+	if ( function_exists( 'add_filter' ) ) {
+		add_filter( 'max_srcset_image_width', $cap, 99 );
+	}
 	if ( function_exists( 'mankai_website_view_sized_image' ) ) {
 		$html = (string) mankai_website_view_sized_image(
 			$image_id,
@@ -573,6 +567,9 @@ function mankai_package_card_media_html( $image_id, $alt ) {
 				'sizes' => $sizes,
 			)
 		);
+	}
+	if ( function_exists( 'remove_filter' ) ) {
+		remove_filter( 'max_srcset_image_width', $cap, 99 );
 	}
 	if ( '' === trim( $html ) ) {
 		return '';
@@ -614,7 +611,7 @@ function mankai_package_card_tile_html( $name ) {
 function mankai_render_package_card( array $card, array $args = array() ) {
 	$label          = isset( $args['label'] ) && '' !== trim( (string) $args['label'] )
 		? (string) $args['label']
-		: mankai_package_xlate( 'Book now' );
+		: __( 'Book now', 'mankai-crm' );
 	$show_portfolio = ! array_key_exists( 'show_portfolio', $args ) || ! empty( $args['show_portfolio'] );
 	$heading        = isset( $args['heading_level'] ) ? strtolower( (string) $args['heading_level'] ) : 'h3';
 	if ( ! in_array( $heading, array( 'h2', 'h3', 'h4', 'h5', 'p' ), true ) ) {
@@ -645,7 +642,7 @@ function mankai_render_package_card( array $card, array $args = array() ) {
 	$out  = '<article class="' . mankai_package_esc_attr( $class ) . '">';
 	$out .= $media;
 	if ( $highlight ) {
-		$out .= '<span class="mk-session-plan__badge mk-package-card__highlight">' . mankai_package_esc_html( mankai_package_xlate( 'Most popular' ) ) . '</span>';
+		$out .= '<span class="mk-session-plan__badge mk-package-card__highlight">' . mankai_package_esc_html( __( 'Most popular', 'mankai-crm' ) ) . '</span>';
 	}
 	$out .= '<div class="mk-package-card__body">';
 	$out .= '<div class="mk-session-plan__top mk-package-card__top">';
@@ -661,7 +658,7 @@ function mankai_render_package_card( array $card, array $args = array() ) {
 	}
 	if ( $included ) {
 		$out .= '<div class="mk-session-plan__features mk-package-card__features">';
-		$out .= '<p class="mk-session-plan__features-label mk-package-card__features-label mk-package-card__list-label">' . mankai_package_esc_html( mankai_package_xlate( 'Included' ) ) . '</p>';
+		$out .= '<p class="mk-session-plan__features-label mk-package-card__features-label mk-package-card__list-label">' . mankai_package_esc_html( __( 'Included', 'mankai-crm' ) ) . '</p>';
 		$out .= '<ul class="mk-session-plan__list mk-package-card__list mk-package-card__inclusions">';
 		foreach ( $included as $item ) {
 			$out .= '<li class="mk-package-card__inclusion">' . mankai_package_list_icon( 'check' ) . '<span>' . mankai_package_esc_html( (string) $item ) . '</span></li>';
@@ -670,7 +667,7 @@ function mankai_render_package_card( array $card, array $args = array() ) {
 	}
 	if ( $addons ) {
 		$out .= '<div class="mk-session-plan__features mk-session-plan__features--optional mk-package-card__features mk-package-card__features--optional">';
-		$out .= '<p class="mk-session-plan__features-label mk-package-card__features-label mk-package-card__list-label">' . mankai_package_esc_html( mankai_package_xlate( 'Optional add-ons' ) ) . '</p>';
+		$out .= '<p class="mk-session-plan__features-label mk-package-card__features-label mk-package-card__list-label">' . mankai_package_esc_html( __( 'Optional add-ons', 'mankai-crm' ) ) . '</p>';
 		$out .= '<ul class="mk-session-plan__list mk-package-card__list mk-package-card__inclusions">';
 		foreach ( $addons as $item ) {
 			$out .= '<li class="mk-package-card__inclusion">' . mankai_package_list_icon( 'plus' ) . '<span>' . mankai_package_esc_html( (string) $item ) . '</span></li>';
@@ -686,7 +683,7 @@ function mankai_render_package_card( array $card, array $args = array() ) {
 	$action         = mankai_package_card_action_html( $card, $label );
 	$portfolio      = isset( $card['portfolio_url'] ) ? trim( (string) $card['portfolio_url'] ) : '';
 	$portfolio_html = ( $show_portfolio && '' !== $portfolio )
-		? '<a class="mk-package-card__portfolio" href="' . mankai_package_esc_url( $portfolio ) . '">' . mankai_package_esc_html( mankai_package_xlate( 'See portfolio' ) ) . '</a>'
+		? '<a class="mk-package-card__portfolio" href="' . mankai_package_esc_url( $portfolio ) . '">' . mankai_package_esc_html( __( 'See portfolio', 'mankai-crm' ) ) . '</a>'
 		: '';
 
 	if ( '' !== $action || '' !== $portfolio_html ) {

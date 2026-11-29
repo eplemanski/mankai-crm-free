@@ -1,6 +1,6 @@
 (function() {
   "use strict";
-  const PARTS = window.cpGuidedChatParts = window.cpGuidedChatParts || {};
+  const PARTS = window.mankaiGuidedChatParts = window.mankaiGuidedChatParts || {};
   const SVG_NS = "http://www.w3.org/2000/svg";
   const ICON_CLOSE = "M18 6 6 18M6 6l12 12";
   const ICON_NEXT = "m9 6 6 6-6 6";
@@ -157,7 +157,7 @@
         return body;
       }
       const err = new Error(
-        body && body.message || "Request failed"
+        body && body.message || S("requestFailed", "Request failed")
       );
       err.status = res.status;
       err.code = body && body.code || (res.status === 429 ? "rate" : "");

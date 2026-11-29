@@ -491,7 +491,7 @@ function mankai_conv_staff_workspace_echo_row( array $row, $selected, $bucket, $
 	echo '<span class="conversation-list-row__preview">' . esc_html( (string) ( $row['preview'] ?? '' ) ) . '</span>';
 	echo '</span>';
 	if ( ! empty( $row['delivery_failed'] ) ) {
-		echo '<span class="conversation-list-row__fail delivery-warning">' . esc_html__( 'Delivery failed', 'mankai-crm' ) . '</span>';
+		echo '<span class="conversation-list-row__fail delivery-warning">' . esc_html_x( 'Delivery failed', 'a message could not be delivered', 'mankai-crm' ) . '</span>';
 	}
 	echo '</span>';
 	$pin_label = $pinned ? __( 'Unpin conversation', 'mankai-crm' ) : __( 'Pin conversation', 'mankai-crm' );

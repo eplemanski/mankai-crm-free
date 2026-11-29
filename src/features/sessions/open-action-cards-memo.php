@@ -31,7 +31,7 @@ function mankai_portal_session_open_cards_memo( $session_id = 0, $cards = null )
 		return null;
 	}
 
-	$method = isset( $_SERVER['REQUEST_METHOD'] ) ? (string) $_SERVER['REQUEST_METHOD'] : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+	$method = mankai_request_method();
 	if ( 'GET' !== $method || ( function_exists( 'wp_doing_ajax' ) && wp_doing_ajax() ) ) {
 		return $cards;
 	}

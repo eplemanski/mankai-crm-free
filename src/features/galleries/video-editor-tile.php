@@ -2,7 +2,7 @@
 /**
  * A video's tile in the staff gallery editor: its poster, play badge and length, Watch (the editor lightbox) and
  * Remove (like any item). Free on purpose (2026-11-12): videos a studio already put in a gallery stay listed with or
- * without the Pro plugin. The Pro video module draws its own tile instead (action mankai_gallery_editor_video_tile),
+ * without the add-on. The video add-on draws its own tile instead (action mankai_gallery_editor_video_tile),
  * with the poster tools.
  *
  * @package Mankai_CRM
@@ -34,7 +34,7 @@ function mankai_gallery_video_staff_stream_url( $gallery_id, $blob_id ) {
 }
 
 /**
- * A video's tile in the editor grid, without the Pro module's poster tools.
+ * A video's tile in the editor grid, without the add-on's poster tools.
  *
  * @param int                 $gallery_id Gallery post ID.
  * @param array<string,mixed> $img        Gallery row.
@@ -69,7 +69,7 @@ function mankai_gallery_video_editor_tile_html( $gallery_id, array $img, array $
 }
 
 /**
- * Echo a video's tile in the editor grid: the Pro module's when it is running (action
+ * Echo a video's tile in the editor grid: the add-on's when it is running (action
  * mankai_gallery_editor_video_tile), otherwise this one.
  *
  * @param int                 $gallery_id Gallery post ID.

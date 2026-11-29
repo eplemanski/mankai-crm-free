@@ -3,7 +3,7 @@
  * The client questionnaire page's show / hide rules and Hidden Field questions.
  *
  * A question with show / hide rules (built in the form builder; the rules keep working without the
- * licence) is shown only while they match the answers given. The page marks each such question with its
+ * add-on that built them) is shown only while they match the answers given. The page marks each such question with its
  * rules for assets/js/portal-questionnaire-fill.js, which hides it and turns its inputs off, so it is
  * neither required nor sent while hidden. On submit the server does not trust that: it fills each Hidden
  * Field question with the value the studio set and drops answers to questions whose rules do not match,

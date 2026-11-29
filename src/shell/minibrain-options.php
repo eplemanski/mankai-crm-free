@@ -3,7 +3,7 @@
  * Today's Tasks: the "Do it now" list of a card. Each kind of work offers a few ways to finish it, and each way has
  * a flow: `confirm` (the server says what the client will be told and the studio agrees), `compose` (a message is
  * written on the card), `times` (a new time is picked), `finish` (an internal change, undone from the toast),
- * `external` (a page opens), `gallery` (the delivery dialog) or `button` (the Pro checklist's own tick).
+ * `external` (a page opens), `gallery` (the delivery dialog) or `button` (the add-on checklist's own tick).
  *
  * The list only describes the ways; the words of a confirm and the work itself are made when one is chosen
  * (minibrain-previews.php, minibrain-actions.php), from the record as it is then.

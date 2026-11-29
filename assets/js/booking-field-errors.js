@@ -1,8 +1,8 @@
 (function() {
-  if (typeof window.cpBfFieldErrors === "function") {
+  if (typeof window.mankaiBfFieldErrors === "function") {
     return;
   }
-  window.cpBfFieldErrors = function(errors, stepOrder) {
+  window.mankaiBfFieldErrors = function(errors, stepOrder) {
     let first = null;
     for (const fid in errors) {
       if (!Object.prototype.hasOwnProperty.call(errors, fid)) {

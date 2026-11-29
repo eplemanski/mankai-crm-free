@@ -368,10 +368,10 @@ function mankai_minibrain_item_quote_waiting( array $row ) {
 			$rec = $quote;
 		}
 	}
-	$facts = array( array( __( 'Quote', 'mankai-crm' ), (string) ( $row['sub'] ?? '' ) ) );
+	$facts = array( array( _x( 'Quote', 'price quote document', 'mankai-crm' ), (string) ( $row['sub'] ?? '' ) ) );
 	if ( $rec ) {
-		$facts[] = array( __( 'Sent', 'mankai-crm' ), wp_date( 'M j', (int) $rec['sent'] ) );
-		$facts[] = array( __( 'Automatic follow-up', 'mankai-crm' ), (int) $rec['auto'] > 0 ? wp_date( 'M j', (int) $rec['auto'] ) : __( 'Off', 'mankai-crm' ) );
+		$facts[] = array( __( 'Sent', 'mankai-crm' ), mankai_portal_client_date( 'short', (int) $rec['sent'] ) );
+		$facts[] = array( __( 'Automatic follow-up', 'mankai-crm' ), (int) $rec['auto'] > 0 ? mankai_portal_client_date( 'short', (int) $rec['auto'] ) : __( 'Off', 'mankai-crm' ) );
 	}
 	return array(
 		'verb'       => __( 'Send again', 'mankai-crm' ),

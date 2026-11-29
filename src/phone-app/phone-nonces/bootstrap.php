@@ -9,17 +9,17 @@
  *
  * Four parts, all for signed-in staff on the phone app:
  *  1. The book. A phone page ends with the nonce actions it created, their values, and a signature
- *     per action bound to this user (mankai_portal_pro_phone_nonces_print_book()). A view loaded in place
- *     brings its own (mankai_portal_pro_phone_nonces_fragment_book()).
+ *     per action bound to this user (mankai_phone_nonces_print_book()). A view loaded in place
+ *     brings its own (mankai_phone_nonces_fragment_book()).
  *  2. The endpoint. The page's own script posts those signed actions back and gets today's values
- *     (mankai_portal_pro_phone_nonces_ajax()). It hands out nothing the page was not already given, only
+ *     (mankai_phone_nonces_ajax()). It hands out nothing the page was not already given, only
  *     to a same-origin request from that user. WordPress core does the same for the REST nonce
  *     (admin-ajax.php?action=rest-nonce).
  *  3. The marker. A request from a phone page that fails a nonce check says which one in a response
  *     header, so the script (phone-nonces.js) refreshes and sends the request once more.
  *  4. The form fallback. A posted form or tapped link that WordPress refuses because its nonce has
  *     died goes back to the page it came from with a plain notice instead of the "link expired"
- *     page, and a signed-out person's form goes to sign in (mankai_portal_pro_phone_nonces_die_handler()).
+ *     page, and a signed-out person's form goes to sign in (mankai_phone_nonces_die_handler()).
  *     Every other refusal or error shows as itself.
  *
  * Off switch: define( 'MANKAI_PORTAL_PHONE_NONCE_RECOVERY', false ); in wp-config.php turns all four parts
@@ -41,7 +41,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @return bool
  */
-function mankai_portal_pro_phone_nonces_enabled() {
+function mankai_phone_nonces_enabled() {
 	return ! defined( 'MANKAI_PORTAL_PHONE_NONCE_RECOVERY' ) || (bool) MANKAI_PORTAL_PHONE_NONCE_RECOVERY;
 }
 
@@ -53,7 +53,7 @@ function mankai_portal_pro_phone_nonces_enabled() {
  *
  * @return bool
  */
-function mankai_portal_pro_phone_nonces_is_page_request() {
+function mankai_phone_nonces_is_page_request() {
 	if ( ! is_admin() || wp_doing_ajax() ) {
 		return false;
 	}
@@ -65,7 +65,7 @@ function mankai_portal_pro_phone_nonces_is_page_request() {
  *
  * @return bool
  */
-function mankai_portal_pro_phone_nonces_is_fragment_request() {
+function mankai_phone_nonces_is_fragment_request() {
 	// Which request this is; mankai_mobile_ajax_fragment() checks its nonce.
 	$posted = filter_input( INPUT_POST, 'action', FILTER_UNSAFE_RAW );
 	$action = is_string( $posted ) ? sanitize_key( $posted ) : '';
@@ -83,9 +83,9 @@ function mankai_portal_pro_phone_nonces_is_fragment_request() {
  * @param string|int $action Nonce action, or -1.
  * @return int
  */
-function mankai_portal_pro_phone_nonces_note( $life, $action = -1 ) {
-	if ( mankai_portal_pro_phone_nonces_is_ours( $action ) && ! isset( $GLOBALS['mankai_portal_pro_phone_nonce_actions'][ $action ] ) && mankai_portal_pro_phone_nonces_is_creating() ) {
-		$GLOBALS['mankai_portal_pro_phone_nonce_actions'][ $action ] = true;
+function mankai_phone_nonces_note( $life, $action = -1 ) {
+	if ( mankai_phone_nonces_is_ours( $action ) && ! isset( $GLOBALS['mankai_phone_nonce_actions'][ $action ] ) && mankai_phone_nonces_is_creating() ) {
+		$GLOBALS['mankai_phone_nonce_actions'][ $action ] = true;
 	}
 	return $life;
 }
@@ -99,7 +99,7 @@ function mankai_portal_pro_phone_nonces_note( $life, $action = -1 ) {
  * @param mixed $action Nonce action.
  * @return bool
  */
-function mankai_portal_pro_phone_nonces_is_ours( $action ) {
+function mankai_phone_nonces_is_ours( $action ) {
 	return is_string( $action ) && ( 'wp_rest' === $action || 'log-out' === $action || 1 === preg_match( '/^(?:cp[_-]|mankai)/', $action ) );
 }
 
@@ -108,7 +108,7 @@ function mankai_portal_pro_phone_nonces_is_ours( $action ) {
  *
  * @return bool
  */
-function mankai_portal_pro_phone_nonces_is_creating() {
+function mankai_phone_nonces_is_creating() {
 	// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_debug_backtrace -- reads the caller's name only: wp_create_nonce() has no hook of its own.
 	$frames = debug_backtrace( DEBUG_BACKTRACE_IGNORE_ARGS, 8 );
 	foreach ( $frames as $frame ) {
@@ -130,7 +130,7 @@ function mankai_portal_pro_phone_nonces_is_creating() {
  * @param string $action  Nonce action.
  * @return string 32 hex characters.
  */
-function mankai_portal_pro_phone_nonces_signature( $user_id, $action ) {
+function mankai_phone_nonces_signature( $user_id, $action ) {
 	return substr( hash_hmac( 'sha256', 'cp-phone-nonce|' . absint( $user_id ) . '|' . (string) $action, wp_salt( 'nonce' ) ), 0, 32 );
 }
 
@@ -139,8 +139,8 @@ function mankai_portal_pro_phone_nonces_signature( $user_id, $action ) {
  *
  * @return bool
  */
-function mankai_portal_pro_phone_nonces_is_staff() {
-	return is_user_logged_in() && current_user_can( 'manage_options' ) && mankai_portal_pro_phone_nonces_enabled();
+function mankai_phone_nonces_is_staff() {
+	return is_user_logged_in() && current_user_can( 'manage_options' ) && mankai_phone_nonces_enabled();
 }
 
 /**
@@ -150,15 +150,15 @@ function mankai_portal_pro_phone_nonces_is_staff() {
  *
  * @return array{at:int,n:array<int,array{0:string,1:string,2:string}>}
  */
-function mankai_portal_pro_phone_nonces_book() {
+function mankai_phone_nonces_book() {
 	$user_id = get_current_user_id();
-	$actions = isset( $GLOBALS['mankai_portal_pro_phone_nonce_actions'] ) && is_array( $GLOBALS['mankai_portal_pro_phone_nonce_actions'] )
-		? array_slice( array_keys( $GLOBALS['mankai_portal_pro_phone_nonce_actions'] ), 0, 300 )
+	$actions = isset( $GLOBALS['mankai_phone_nonce_actions'] ) && is_array( $GLOBALS['mankai_phone_nonce_actions'] )
+		? array_slice( array_keys( $GLOBALS['mankai_phone_nonce_actions'] ), 0, 300 )
 		: array();
 	$rows    = array();
 	foreach ( $actions as $action ) {
 		$action = (string) $action;
-		$rows[] = array( $action, wp_create_nonce( $action ), mankai_portal_pro_phone_nonces_signature( $user_id, $action ) );
+		$rows[] = array( $action, wp_create_nonce( $action ), mankai_phone_nonces_signature( $user_id, $action ) );
 	}
 	return array(
 		'at' => time(),
@@ -171,16 +171,16 @@ function mankai_portal_pro_phone_nonces_book() {
  *
  * @return void
  */
-function mankai_portal_pro_phone_nonces_print_book() {
+function mankai_phone_nonces_print_book() {
 	static $printed = false;
-	if ( $printed || ! mankai_portal_pro_phone_nonces_is_staff() ) {
+	if ( $printed || ! mankai_phone_nonces_is_staff() ) {
 		return;
 	}
 	if ( ! function_exists( 'mankai_admin_portal_is_mobile_surface' ) || ! mankai_admin_portal_is_mobile_surface() || ! wp_script_is( 'mankai-phone-nonces', 'enqueued' ) ) {
 		return;
 	}
 	$printed = true;
-	$book    = mankai_portal_pro_phone_nonces_book();
+	$book    = mankai_phone_nonces_book();
 	if ( is_string( wp_json_encode( $book, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) ) ) {
 		echo '<script type="application/json" id="cp-phone-nonce-book">' . wp_json_encode( $book, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . '</script>' . "\n";
 	}
@@ -192,9 +192,9 @@ function mankai_portal_pro_phone_nonces_print_book() {
  * @param mixed $payload What mankai_mobile_ajax_fragment() answers with.
  * @return mixed
  */
-function mankai_portal_pro_phone_nonces_fragment_book( $payload ) {
-	if ( is_array( $payload ) && ! headers_sent() && mankai_portal_pro_phone_nonces_is_staff() ) {
-		$payload['nonceBook'] = mankai_portal_pro_phone_nonces_book();
+function mankai_phone_nonces_fragment_book( $payload ) {
+	if ( is_array( $payload ) && ! headers_sent() && mankai_phone_nonces_is_staff() ) {
+		$payload['nonceBook'] = mankai_phone_nonces_book();
 		header( 'X-CP-Nonce-Book: 1' );
 	}
 	return $payload;
@@ -205,7 +205,7 @@ function mankai_portal_pro_phone_nonces_fragment_book( $payload ) {
  *
  * @return array<string,mixed>
  */
-function mankai_portal_pro_phone_nonces_script_data() {
+function mankai_phone_nonces_script_data() {
 	return array(
 		'ajaxUrl'  => admin_url( 'admin-ajax.php' ),
 		'loginUrl' => wp_login_url(),
@@ -223,14 +223,14 @@ function mankai_portal_pro_phone_nonces_script_data() {
  *
  * @return void
  */
-function mankai_portal_pro_phone_nonces_enqueue() {
-	if ( ! wp_style_is( 'mankai-mobile-render', 'enqueued' ) || ! defined( 'MANKAI_PORTAL_URL' ) || ! mankai_portal_pro_phone_nonces_is_staff() ) {
+function mankai_phone_nonces_enqueue() {
+	if ( ! wp_style_is( 'mankai-mobile-render', 'enqueued' ) || ! defined( 'MANKAI_PORTAL_URL' ) || ! mankai_phone_nonces_is_staff() ) {
 		return;
 	}
 	$path = __DIR__ . '/phone-nonces.js';
 	$ver  = is_readable( $path ) ? (string) filemtime( $path ) : '1';
 	wp_enqueue_script( 'mankai-phone-nonces', trailingslashit( (string) MANKAI_PORTAL_URL ) . 'src/phone-app/phone-nonces/phone-nonces.js', array(), $ver, false );
-	$json = wp_json_encode( mankai_portal_pro_phone_nonces_script_data(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
+	$json = wp_json_encode( mankai_phone_nonces_script_data(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
 	if ( is_string( $json ) ) {
 		wp_add_inline_script( 'mankai-phone-nonces', 'window.mankaiPhoneNonces = ' . $json . ';', 'before' );
 	}
@@ -242,7 +242,7 @@ function mankai_portal_pro_phone_nonces_enqueue() {
  * @param string $key Key in $_SERVER, such as HTTP_ORIGIN.
  * @return string
  */
-function mankai_portal_pro_phone_nonces_header( $key ) {
+function mankai_phone_nonces_header( $key ) {
 	return isset( $_SERVER[ $key ] ) && is_string( $_SERVER[ $key ] ) ? trim( sanitize_text_field( wp_unslash( $_SERVER[ $key ] ) ) ) : '';
 }
 
@@ -251,7 +251,7 @@ function mankai_portal_pro_phone_nonces_header( $key ) {
  *
  * @return string '' when admin_url() cannot be read.
  */
-function mankai_portal_pro_phone_nonces_site_origin() {
+function mankai_phone_nonces_site_origin() {
 	$parts = wp_parse_url( admin_url() );
 	if ( ! is_array( $parts ) || empty( $parts['scheme'] ) || empty( $parts['host'] ) ) {
 		return '';
@@ -275,16 +275,16 @@ function mankai_portal_pro_phone_nonces_site_origin() {
  *
  * @return bool
  */
-function mankai_portal_pro_phone_nonces_request_is_own_page() {
-	if ( 'POST' !== strtoupper( mankai_portal_pro_phone_nonces_header( 'REQUEST_METHOD' ) ) || '1' !== mankai_portal_pro_phone_nonces_header( 'HTTP_X_CP_PHONE_NONCES' ) ) {
+function mankai_phone_nonces_request_is_own_page() {
+	if ( 'POST' !== strtoupper( mankai_phone_nonces_header( 'REQUEST_METHOD' ) ) || '1' !== mankai_phone_nonces_header( 'HTTP_X_CP_PHONE_NONCES' ) ) {
 		return false;
 	}
-	$fetch_site = strtolower( mankai_portal_pro_phone_nonces_header( 'HTTP_SEC_FETCH_SITE' ) );
+	$fetch_site = strtolower( mankai_phone_nonces_header( 'HTTP_SEC_FETCH_SITE' ) );
 	if ( '' !== $fetch_site ) {
 		return 'same-origin' === $fetch_site;
 	}
-	$origin = strtolower( untrailingslashit( mankai_portal_pro_phone_nonces_header( 'HTTP_ORIGIN' ) ) );
-	return '' === $origin || mankai_portal_pro_phone_nonces_site_origin() === $origin;
+	$origin = strtolower( untrailingslashit( mankai_phone_nonces_header( 'HTTP_ORIGIN' ) ) );
+	return '' === $origin || mankai_phone_nonces_site_origin() === $origin;
 }
 
 /**
@@ -297,14 +297,14 @@ function mankai_portal_pro_phone_nonces_request_is_own_page() {
  * @param int              $user_id    Signed-in user.
  * @return array<string,string> Action to nonce.
  */
-function mankai_portal_pro_phone_nonces_fresh( array $actions, array $signatures, $user_id ) {
+function mankai_phone_nonces_fresh( array $actions, array $signatures, $user_id ) {
 	$fresh = array();
 	foreach ( array_slice( array_values( $actions ), 0, 300 ) as $i => $action ) {
 		$sig = isset( $signatures[ $i ] ) && is_string( $signatures[ $i ] ) ? $signatures[ $i ] : '';
-		if ( '' === $sig || ! mankai_portal_pro_phone_nonces_is_ours( $action ) ) {
+		if ( '' === $sig || ! mankai_phone_nonces_is_ours( $action ) ) {
 			continue;
 		}
-		if ( hash_equals( mankai_portal_pro_phone_nonces_signature( $user_id, $action ), $sig ) ) {
+		if ( hash_equals( mankai_phone_nonces_signature( $user_id, $action ), $sig ) ) {
 			$fresh[ $action ] = wp_create_nonce( $action );
 		}
 	}
@@ -317,8 +317,8 @@ function mankai_portal_pro_phone_nonces_fresh( array $actions, array $signatures
  * @param string $key Field name.
  * @return string[]
  */
-function mankai_portal_pro_phone_nonces_posted_list( $key ) {
-	// This endpoint replaces dead nonces, so it cannot ask for one: mankai_portal_pro_phone_nonces_request_is_own_page() and the row signatures guard it.
+function mankai_phone_nonces_posted_list( $key ) {
+	// This endpoint replaces dead nonces, so it cannot ask for one: mankai_phone_nonces_request_is_own_page() and the row signatures guard it.
 	$raw = filter_input( INPUT_POST, $key, FILTER_UNSAFE_RAW, FILTER_REQUIRE_ARRAY );
 	$out = array();
 	foreach ( is_array( $raw ) ? $raw : array() as $value ) {
@@ -332,17 +332,17 @@ function mankai_portal_pro_phone_nonces_posted_list( $key ) {
  *
  * @return void
  */
-function mankai_portal_pro_phone_nonces_ajax() {
+function mankai_phone_nonces_ajax() {
 	nocache_headers();
 	header( 'X-Content-Type-Options: nosniff' );
-	if ( ! mankai_portal_pro_phone_nonces_request_is_own_page() ) {
+	if ( ! mankai_phone_nonces_request_is_own_page() ) {
 		wp_send_json_error( array( 'refused' => true ), 403 );
 	}
-	if ( ! mankai_portal_pro_phone_nonces_is_staff() ) {
+	if ( ! mankai_phone_nonces_is_staff() ) {
 		wp_send_json_error( array( 'refused' => true ), 403 );
 	}
-	$actions = mankai_portal_pro_phone_nonces_posted_list( 'a' );
-	$fresh   = mankai_portal_pro_phone_nonces_fresh( $actions, mankai_portal_pro_phone_nonces_posted_list( 's' ), get_current_user_id() );
+	$actions = mankai_phone_nonces_posted_list( 'a' );
+	$fresh   = mankai_phone_nonces_fresh( $actions, mankai_phone_nonces_posted_list( 's' ), get_current_user_id() );
 	if ( $actions && ! $fresh ) {
 		// Every row was signed for somebody else: the page on screen belongs to another login.
 		wp_send_json_error( array( 'reload' => true ), 409 );
@@ -360,7 +360,7 @@ function mankai_portal_pro_phone_nonces_ajax() {
  *
  * @return void
  */
-function mankai_portal_pro_phone_nonces_ajax_signed_out() {
+function mankai_phone_nonces_ajax_signed_out() {
 	nocache_headers();
 	wp_send_json_error( array( 'signedOut' => true ), 401 );
 }
@@ -375,8 +375,8 @@ function mankai_portal_pro_phone_nonces_ajax_signed_out() {
  * @param string|int $action Its action.
  * @return void
  */
-function mankai_portal_pro_phone_nonces_mark_stale( $nonce, $action ) {
-	if ( '1' !== mankai_portal_pro_phone_nonces_header( 'HTTP_X_CP_PHONE' ) || headers_sent() || ! is_string( $action ) || '' === $action ) {
+function mankai_phone_nonces_mark_stale( $nonce, $action ) {
+	if ( '1' !== mankai_phone_nonces_header( 'HTTP_X_CP_PHONE' ) || headers_sent() || ! is_string( $action ) || '' === $action ) {
 		return;
 	}
 	$nonce = is_string( $nonce ) && 1 === preg_match( '/^[0-9a-f]{6,32}$/', $nonce ) ? $nonce : '';
@@ -390,9 +390,9 @@ function mankai_portal_pro_phone_nonces_mark_stale( $nonce, $action ) {
  * @param string|int $action Its action.
  * @return void
  */
-function mankai_portal_pro_phone_nonces_note_failed( $nonce, $action = -1 ) {
+function mankai_phone_nonces_note_failed( $nonce, $action = -1 ) {
 	if ( is_string( $action ) && '' !== $action ) {
-		$GLOBALS['mankai_portal_pro_phone_nonce_failed'][ $action ] = true;
+		$GLOBALS['mankai_phone_nonce_failed'][ $action ] = true;
 	}
 }
 
@@ -410,9 +410,9 @@ function mankai_portal_pro_phone_nonces_note_failed( $nonce, $action = -1 ) {
  * @param int|false  $result Result of the check.
  * @return void
  */
-function mankai_portal_pro_phone_nonces_arm( $action, $result ) {
-	$GLOBALS['mankai_portal_pro_phone_nonce_dying'] = false === $result && is_string( $action ) && 'log-out' !== $action
-		&& ! empty( $GLOBALS['mankai_portal_pro_phone_nonce_failed'][ $action ] );
+function mankai_phone_nonces_arm( $action, $result ) {
+	$GLOBALS['mankai_phone_nonce_dying'] = false === $result && is_string( $action ) && 'log-out' !== $action
+		&& ! empty( $GLOBALS['mankai_phone_nonce_failed'][ $action ] );
 }
 
 /**
@@ -420,7 +420,7 @@ function mankai_portal_pro_phone_nonces_arm( $action, $result ) {
  *
  * @return string The page's address when it did, otherwise ''.
  */
-function mankai_portal_pro_phone_nonces_phone_referer() {
+function mankai_phone_nonces_phone_referer() {
 	$referer = wp_get_raw_referer();
 	if ( ! is_string( $referer ) || '' === $referer || ! wp_is_mobile() ) {
 		return '';
@@ -440,13 +440,13 @@ function mankai_portal_pro_phone_nonces_phone_referer() {
  * Which way out a request that is about to die may have: 'stale', 'sign-in', or '' for none.
  *
  *  - 'stale': WordPress is refusing signed-in staff because the nonce they sent has died
- *    (mankai_portal_pro_phone_nonces_arm()).
+ *    (mankai_phone_nonces_arm()).
  *  - 'sign-in': nobody is signed in and a form was posted to admin-post.php.
  * A request that already carries cp_stale is left alone, so the way back can never loop.
  *
  * @return string
  */
-function mankai_portal_pro_phone_nonces_fallback_kind() {
+function mankai_phone_nonces_fallback_kind() {
 	// Before init nobody is signed in yet and the redirect functions are not loaded: WordPress's own answer stands.
 	if ( ! did_action( 'init' ) || wp_doing_ajax() || headers_sent() || mankai_request_has_get( 'cp_stale' ) ) {
 		return '';
@@ -455,7 +455,7 @@ function mankai_portal_pro_phone_nonces_fallback_kind() {
 		$pagenow = isset( $GLOBALS['pagenow'] ) ? (string) $GLOBALS['pagenow'] : '';
 		return 'admin-post.php' === $pagenow ? 'sign-in' : '';
 	}
-	return ! empty( $GLOBALS['mankai_portal_pro_phone_nonce_dying'] ) && mankai_portal_pro_phone_nonces_is_staff() ? 'stale' : '';
+	return ! empty( $GLOBALS['mankai_phone_nonce_dying'] ) && mankai_phone_nonces_is_staff() ? 'stale' : '';
 }
 
 /**
@@ -469,10 +469,10 @@ function mankai_portal_pro_phone_nonces_fallback_kind() {
  * @param string $message  What it was going to say.
  * @return string
  */
-function mankai_portal_pro_phone_nonces_fallback_url( $response, $message ) {
-	$kind = mankai_portal_pro_phone_nonces_fallback_kind();
+function mankai_phone_nonces_fallback_url( $response, $message ) {
+	$kind = mankai_phone_nonces_fallback_kind();
 	$fits = ( 'stale' === $kind && 403 === (int) $response ) || ( 'sign-in' === $kind && 400 === (int) $response && '' === $message );
-	$back = $fits ? mankai_portal_pro_phone_nonces_phone_referer() : '';
+	$back = $fits ? mankai_phone_nonces_phone_referer() : '';
 	if ( '' === $back ) {
 		return '';
 	}
@@ -488,12 +488,12 @@ function mankai_portal_pro_phone_nonces_fallback_url( $response, $message ) {
  * @param callable $handler The handler that would print the page.
  * @return callable
  */
-function mankai_portal_pro_phone_nonces_die_handler( $handler ) {
-	if ( '' === mankai_portal_pro_phone_nonces_fallback_kind() ) {
+function mankai_phone_nonces_die_handler( $handler ) {
+	if ( '' === mankai_phone_nonces_fallback_kind() ) {
 		return $handler;
 	}
-	$GLOBALS['mankai_portal_pro_phone_nonce_next_handler'] = $handler;
-	return 'mankai_portal_pro_phone_nonces_die_redirect';
+	$GLOBALS['mankai_phone_nonce_next_handler'] = $handler;
+	return 'mankai_phone_nonces_die_redirect';
 }
 
 /**
@@ -504,32 +504,32 @@ function mankai_portal_pro_phone_nonces_die_handler( $handler ) {
  * @param string|array|int $args    Its arguments.
  * @return void
  */
-function mankai_portal_pro_phone_nonces_die_redirect( $message = '', $title = '', $args = array() ) {
+function mankai_phone_nonces_die_redirect( $message = '', $title = '', $args = array() ) {
 	$response = is_array( $args ) && isset( $args['response'] ) ? (int) $args['response'] : ( is_int( $args ) ? $args : 0 );
-	$url      = mankai_portal_pro_phone_nonces_fallback_url( $response, is_string( $message ) ? trim( $message ) : '?' );
+	$url      = mankai_phone_nonces_fallback_url( $response, is_string( $message ) ? trim( $message ) : '?' );
 	if ( '' !== $url && wp_safe_redirect( $url ) ) {
 		exit;
 	}
-	$next = isset( $GLOBALS['mankai_portal_pro_phone_nonce_next_handler'] ) ? $GLOBALS['mankai_portal_pro_phone_nonce_next_handler'] : '';
+	$next = isset( $GLOBALS['mankai_phone_nonce_next_handler'] ) ? $GLOBALS['mankai_phone_nonce_next_handler'] : '';
 	call_user_func( is_callable( $next ) ? $next : '_default_wp_die_handler', $message, $title, $args );
 }
 
-if ( mankai_portal_pro_phone_nonces_enabled() ) {
-	if ( mankai_portal_pro_phone_nonces_is_page_request() || mankai_portal_pro_phone_nonces_is_fragment_request() ) {
+if ( mankai_phone_nonces_enabled() ) {
+	if ( mankai_phone_nonces_is_page_request() || mankai_phone_nonces_is_fragment_request() ) {
 		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress's own hook.
-		add_filter( 'nonce_life', 'mankai_portal_pro_phone_nonces_note', 10, 2 );
+		add_filter( 'nonce_life', 'mankai_phone_nonces_note', 10, 2 );
 	}
-	add_action( 'admin_enqueue_scripts', 'mankai_portal_pro_phone_nonces_enqueue', 30 );
-	add_action( 'admin_print_footer_scripts', 'mankai_portal_pro_phone_nonces_print_book', 99999 );
-	add_filter( 'mankai_mobile_fragment_payload', 'mankai_portal_pro_phone_nonces_fragment_book' );
-	add_action( 'wp_ajax_mankai_phone_nonces', 'mankai_portal_pro_phone_nonces_ajax' );
-	add_action( 'wp_ajax_nopriv_mankai_phone_nonces', 'mankai_portal_pro_phone_nonces_ajax_signed_out' );
+	add_action( 'admin_enqueue_scripts', 'mankai_phone_nonces_enqueue', 30 );
+	add_action( 'admin_print_footer_scripts', 'mankai_phone_nonces_print_book', 99999 );
+	add_filter( 'mankai_mobile_fragment_payload', 'mankai_phone_nonces_fragment_book' );
+	add_action( 'wp_ajax_mankai_phone_nonces', 'mankai_phone_nonces_ajax' );
+	add_action( 'wp_ajax_nopriv_mankai_phone_nonces', 'mankai_phone_nonces_ajax_signed_out' );
 	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress's own hook.
-	add_action( 'wp_verify_nonce_failed', 'mankai_portal_pro_phone_nonces_mark_stale', 10, 2 );
+	add_action( 'wp_verify_nonce_failed', 'mankai_phone_nonces_mark_stale', 10, 2 );
 	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress's own hook.
-	add_action( 'wp_verify_nonce_failed', 'mankai_portal_pro_phone_nonces_note_failed', 11, 2 );
+	add_action( 'wp_verify_nonce_failed', 'mankai_phone_nonces_note_failed', 11, 2 );
 	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress's own hook.
-	add_action( 'check_admin_referer', 'mankai_portal_pro_phone_nonces_arm', 10, 2 );
+	add_action( 'check_admin_referer', 'mankai_phone_nonces_arm', 10, 2 );
 	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress's own hook.
-	add_filter( 'wp_die_handler', 'mankai_portal_pro_phone_nonces_die_handler', 20 );
+	add_filter( 'wp_die_handler', 'mankai_phone_nonces_die_handler', 20 );
 }

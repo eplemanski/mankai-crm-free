@@ -19,7 +19,7 @@ require_once __DIR__ . '/fluent-card.php';
 
 /**
  * The Email delivery page, as nodes: the delivery card with Send test email, the FluentSMTP card, the CRM's old
- * sending account read-only, and the link to the Delivery log.
+ * sending account read-only, who unsubscribed or bounced, and the link to the Delivery log.
  *
  * @return array<int,array<string,mixed>>
  */
@@ -33,6 +33,11 @@ function mankai_comm_settings_smtp_nodes() {
 	$old = mankai_comm_old_account_node( $status );
 	if ( null !== $old ) {
 		$nodes[] = $old;
+	}
+	// Who unsubscribed or bounced (src/features/consent/staff-list.php): only once the list has a row.
+	$suppressed = function_exists( 'mankai_suppression_staff_card_node' ) ? mankai_suppression_staff_card_node() : null;
+	if ( null !== $suppressed ) {
+		$nodes[] = $suppressed;
 	}
 	$log_url = mankai_comm_settings_tab_url( 'comm-log' );
 	if ( '' !== $log_url ) {
@@ -184,7 +189,7 @@ function mankai_comm_delivery_status_row_node( $status ) {
  */
 function mankai_comm_connection_script_data() {
 	return array(
-		'cpCommSettings' => array(
+		'mankaiCommSettings' => array(
 			'i18n' => array(
 				'sendingTest' => __( 'Sending…', 'mankai-crm' ),
 				'sendTest'    => __( 'Send test email', 'mankai-crm' ),
@@ -205,7 +210,7 @@ function mankai_comm_print_connection_form_script() {
 
 /**
  * Email delivery's script for a browser-drawn page: queued on every app page load, with its words, and started
- * with the page (it registers its start in window.cpPageScripts).
+ * with the page (it registers its start in window.mankaiPageScripts).
  *
  * @return void
  */

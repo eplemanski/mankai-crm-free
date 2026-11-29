@@ -1,7 +1,7 @@
 /**
  * The Workflows page (workflows-page.php, mankai_portal_admin_render_workflow_list()): its notices, the page head, the
  * records surface (the table, then its pages or the empty state, then the builder line) and the Run history dialog after
- * it. The hub bar holds the search, the title and the controls a paid module added.
+ * it. The hub bar holds the search, the title and the controls an add-on added.
  *
  * The table sits straight in the surface (this page has no table wrapper) and is always there, with an empty body when
  * there is nothing to list, so this page lays itself out and borrows the kit's list view parts one by one.
@@ -45,7 +45,7 @@ function carried( f ) {
 }
 
 /**
- * The hub bar: the search, the title and the paid module's controls.
+ * The hub bar: the search, the title and the add-on's controls.
  *
  * @param {Object} ctx  The screen's context.
  * @param {Object} meta The list's meta.
@@ -83,7 +83,7 @@ function workflowsBar( ctx, meta ) {
 
 /**
  * The parts under the table: the error state, or the pages or the empty state, then the line that says writing
- * workflows is part of Pro (where no builder is installed).
+ * workflows comes from an add-on (where no builder is installed).
  *
  * @param {Object}   ctx     The screen's context.
  * @param {Object}   list    The list answer.
@@ -124,9 +124,6 @@ function foot( ctx, list, onRetry ) {
 				art: e.art,
 			} )
 		);
-	}
-	if ( meta.note ) {
-		parts.push( h( 'p', { class: 'cp-wf-builder-note' }, meta.note ) );
 	}
 	return parts;
 }

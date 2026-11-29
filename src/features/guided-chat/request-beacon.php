@@ -7,13 +7,19 @@
  * wait most of its minute unseen. The beacon is one small static file in uploads that the web server hands out
  * without PHP:
  *
- *     wp-content/uploads/mankai-crm-beacon/beacon-<site token>.txt   {"n":1731600000123,"t":1731600000}
+ *     <uploads>/mankai-crm/beacon/beacon-<site token>.txt   {"n":1731600000123,"t":1731600000}
  *
  * `n` is a number that only grows and changes whenever a request is made, answered (accepted, "Not now") or
  * cancelled; `t` is the time of that change in seconds. Nothing else: no name, no message, nothing about a visitor, so
  * a stranger who finds the file learns only that the chat was used at some moment. The file name carries a random
  * per-site token so it is not a known address. The staff script (assets/js/guided-chat-staff.js) reads it every few
  * seconds and runs the real poll at once when `n` changed.
+ *
+ * Conversation changes a staff screen shows move the number too: a new message (from a client, a visitor, an email or
+ * a teammate), a card answered or withdrawn, a thread closed, opened or merged. The Messages page and an open thread
+ * then ask the server when the file says something changed, and otherwise only every 20 to 30 seconds to say the
+ * person is there, instead of every 3 to 6 seconds (each ask starts WordPress). Those changes move the number once per
+ * request, when the request ends, so a cron run that files twenty emails writes the file once, after the last.
  *
  * The beacon only brings the poll forward; the poll stays the source of truth, and every failure leaves today's
  * pace in place:
@@ -35,6 +41,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 add_action( 'mankai_gchat_live_requested', 'mankai_gchat_beacon_bump' );
 add_action( 'mankai_gchat_live_changed', 'mankai_gchat_beacon_bump' );
+add_action( 'mankai_conversation_message_received', 'mankai_gchat_beacon_bump_later', 50, 0 );
+add_action( 'mankai_conv_card_completed', 'mankai_gchat_beacon_bump_later', 50, 0 );
+add_action( 'mankai_conv_card_cancelled', 'mankai_gchat_beacon_bump_later', 50, 0 );
+add_action( 'mankai_conversation_status_changed', 'mankai_gchat_beacon_bump_later', 50, 0 );
+add_action( 'mankai_conversation_merged', 'mankai_gchat_beacon_bump_later', 50, 0 );
 
 /**
  * The beacon's stored state: its file token and the last number written.
@@ -81,19 +92,19 @@ function mankai_gchat_beacon_enabled() {
  * @return array{path?:string,url?:string}
  */
 function mankai_gchat_beacon_place( $token ) {
-	$uploads = wp_get_upload_dir();
-	if ( '' === $token || ! empty( $uploads['error'] ) || empty( $uploads['basedir'] ) || empty( $uploads['baseurl'] ) ) {
+	$folder = function_exists( 'mankai_portal_uploads_folder' ) ? mankai_portal_uploads_folder( 'beacon' ) : array();
+	if ( '' === $token || empty( $folder['dir'] ) ) {
 		return array();
 	}
 	$scheme = is_ssl() ? 'https' : 'http';
-	$url    = untrailingslashit( set_url_scheme( (string) $uploads['baseurl'], $scheme ) ) . '/mankai-crm-beacon/beacon-' . $token . '.txt';
+	$url    = set_url_scheme( $folder['url'], $scheme ) . '/beacon-' . $token . '.txt';
 	$mine   = wp_parse_url( admin_url(), PHP_URL_HOST );
 	$theirs = wp_parse_url( $url, PHP_URL_HOST );
 	if ( ! is_string( $mine ) || ! is_string( $theirs ) || strtolower( $mine ) !== strtolower( $theirs ) ) {
 		return array();
 	}
 	return array(
-		'path' => untrailingslashit( wp_normalize_path( (string) $uploads['basedir'] ) ) . '/mankai-crm-beacon/beacon-' . $token . '.txt',
+		'path' => $folder['dir'] . '/beacon-' . $token . '.txt',
 		'url'  => $url,
 	);
 }
@@ -107,10 +118,11 @@ function mankai_gchat_beacon_place( $token ) {
  */
 function mankai_gchat_beacon_write( $token, $n ) {
 	$place = mankai_gchat_beacon_place( $token );
-	if ( ! $place || ! function_exists( 'mankai_static_mirror_put' ) ) {
+	if ( ! $place || ! function_exists( 'mankai_portal_uploads_put' ) ) {
 		return false;
 	}
-	return mankai_static_mirror_put(
+	mankai_gchat_beacon_forget_old_folder();
+	return mankai_portal_uploads_put(
 		$place['path'],
 		wp_json_encode(
 			array(
@@ -119,6 +131,24 @@ function mankai_gchat_beacon_write( $token, $n ) {
 			)
 		)
 	);
+}
+
+/**
+ * Removes the folder versions before 1.2.1 kept the beacon in (uploads/mankai-crm-beacon/), when it is still there.
+ *
+ * @return void
+ */
+function mankai_gchat_beacon_forget_old_folder() {
+	$uploads = wp_get_upload_dir();
+	$old     = empty( $uploads['basedir'] ) || ! empty( $uploads['error'] ) ? '' : untrailingslashit( wp_normalize_path( (string) $uploads['basedir'] ) ) . '/mankai-crm-beacon';
+	if ( '' === $old || ! is_dir( $old ) ) {
+		return;
+	}
+	foreach ( (array) glob( $old . '/beacon-*.txt' ) as $file ) {
+		wp_delete_file( (string) $file );
+	}
+	// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir, WordPress.PHP.NoSilencedErrors.Discouraged -- the plugin's own old folder; left when something else is in it.
+	@rmdir( $old );
 }
 
 /**
@@ -138,6 +168,26 @@ function mankai_gchat_beacon_bump() {
 	$state['n'] = max( (int) floor( microtime( true ) * 1000 ), $state['n'] + 1 );
 	update_option( 'mankai_gchat_beacon', $state, true );
 	mankai_gchat_beacon_write( $state['token'], $state['n'] );
+}
+
+/**
+ * A conversation changed: the number moves once, when this request ends (after every change it makes). Only while
+ * the staff screens read the beacon, which is while live chat requests are on (staff-requests.php); with them off the
+ * screens keep their own pace and nothing is written.
+ *
+ * @return void
+ */
+function mankai_gchat_beacon_bump_later() {
+	static $queued = false;
+	if ( $queued || ! mankai_gchat_beacon_enabled() || ! function_exists( 'mankai_gchat_get_settings' ) ) {
+		return;
+	}
+	$settings = mankai_gchat_get_settings();
+	if ( empty( $settings['enabled'] ) || empty( $settings['live_handoff'] ) ) {
+		return;
+	}
+	$queued = true;
+	add_action( 'shutdown', 'mankai_gchat_beacon_bump', 0 );
 }
 
 /**

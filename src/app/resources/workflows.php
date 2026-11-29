@@ -12,7 +12,7 @@
  *
  * Each custom workflow's row has the free controls the PHP list prints (list-manage.php): Open where no workflow builder
  * is installed, Turn on / Turn off (a link to the free admin-post handler, a page load as on the PHP list) and Delete.
- * The one write is `row_action`: Delete runs here, through the free delete (delete-undo.php); a control a paid module
+ * The one write is `row_action`: Delete runs here, through the free delete (delete-undo.php); a control an add-on
  * adds (the filter `mankai_app_workflows_actions`, Edit in place of Open) runs through `mankai_app_workflows_run_action`.
  *
  * Read only when an operation of this resource is asked for (src/app/dispatch.php).
@@ -60,7 +60,7 @@ function mankai_app_workflows_version( array $args = array() ) {
  * @param array<string,mixed> $wf            The workflow.
  * @param bool                $is_system_tab Whether the System tab is showing.
  * @param array<string,array> $run_stats     Run counts, last run and errors by workflow id.
- * @param array<string,mixed> $actions       The paid module's controls for it (mankai_app_workflows_row_actions()).
+ * @param array<string,mixed> $actions       The add-on's controls for it (mankai_app_workflows_row_actions()).
  * @return array<string,mixed>
  */
 function mankai_app_shape_workflows_row( array $wf, $is_system_tab, array $run_stats, array $actions ) {
@@ -119,17 +119,6 @@ function mankai_app_workflows_empty( $filtered, $is_system ) {
 			'size'      => (int) $art['width'],
 		) : null,
 	);
-}
-
-/**
- * The line the PHP list prints in the Custom list's region where no workflow builder is installed, from the same
- * mankai_portal_separate_pro_notice() and its filter, or '' for none.
- *
- * @param bool $is_system Whether the System tab is showing.
- * @return string
- */
-function mankai_app_workflows_builder_note( $is_system ) {
-	return ! $is_system && ! mankai_portal_wf_builder_present() ? mankai_portal_separate_pro_notice( 'workflows' ) : '';
 }
 
 /**
@@ -326,7 +315,6 @@ function mankai_app_workflows_list_answer( array $args ) {
 		'columns'  => mankai_app_workflows_columns( $fa ),
 		'pager'    => mankai_app_shape_list_pager( $page, mankai_portal_admin_workflows_list_url( $fa ), __( 'Workflow list pagination', 'mankai-crm' ), __( 'workflows', 'mankai-crm' ) ),
 		'empty'    => mankai_app_workflows_empty( (bool) $state['filters_active'], (bool) $state['is_system_tab'] ),
-		'note'     => mankai_app_workflows_builder_note( (bool) $state['is_system_tab'] ),
 		'bar'      => $paid['bar'] ?? array(),
 		'done'     => mankai_app_workflows_manage_notice( $args ),
 		'paused'   => mankai_app_workflows_paused_notice(),
@@ -424,7 +412,7 @@ function mankai_app_workflows_delete( array $wf ) {
  * module added runs through its answer to `mankai_app_workflows_run_action`. With no answer the action is unknown.
  *
  * @param array<string,mixed> $args id, action, version.
- * @return array<string,mixed> meta.undo: the Undo offer for cpUndo.offer(), or null; meta.deleted: the page's "Workflow deleted." notice applies.
+ * @return array<string,mixed> meta.undo: the Undo offer for mankaiUndo.offer(), or null; meta.deleted: the page's "Workflow deleted." notice applies.
  */
 function mankai_app_workflows_op_row_action( array $args ) {
 	$wf = function_exists( 'mankai_portal_wf_get' ) ? mankai_portal_wf_get( (string) ( $args['id'] ?? '' ) ) : null;

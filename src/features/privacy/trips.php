@@ -3,7 +3,7 @@
  * Drives the studio logged for a person's sessions.
  *
  * The mileage log (src/features/mileage/) is free code, so it keeps working, and keeps its trips,
- * when a Pro licence lapses. A trip is a private post: the day, where it started, where it went, why,
+ * whatever add-ons are active. A trip is a private post: the day, where it started, where it went, why,
  * how far and the rate, plus the session it was for and that session's client. The destination is
  * usually the client's address or their session's place, and the purpose or the notes may name them.
  * A trip is the studio's tax record too: the deduction is worked out from the date, the distance, the

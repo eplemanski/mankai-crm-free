@@ -28,7 +28,7 @@ function mankai_portal_admin_session_type_edit_drawers( $item, $n, array $view )
 	mankai_portal_admin_session_type_edit_package_drawer( $n, $view );
 	mankai_portal_admin_session_type_edit_addons_drawer( $n, $view );
 	mankai_portal_admin_session_type_edit_client_drawer( $n, $view );
-	do_action( 'mankai_portal_session_type_edit_after_client_drawer', $item, $n, $view ); // Client changes drawer (Pro self-service).
+	do_action( 'mankai_portal_session_type_edit_after_client_drawer', $item, $n, $view ); // Client changes drawer (an add-on's self-service rules).
 	mankai_portal_admin_session_type_edit_automation_drawer( $n, $view );
 	mankai_portal_admin_session_type_edit_appearance_drawer( $n, $view );
 	/**
@@ -68,7 +68,7 @@ function mankai_portal_admin_session_type_edit_pricing_drawer( $item, $n, array 
 	$price_row_hidden = ( 'phases' === $st_pay_ui );
 	echo '<div class="cp-ste-grid ' . ( $ret_block_hidden ? 'cp-ste-grid--1' : 'cp-ste-grid--2' ) . '" id="cp-st-price-deposit-row"' . ( $price_row_hidden ? ' style="display:none;"' : '' ) . '>';
 	echo '<div class="cp-ste-field" id="cp-st-price-field">';
-	echo '<label for="cp-st-price">' . esc_html__( 'Price ($)', 'mankai-crm' ) . '</label>';
+	echo '<label for="cp-st-price">' . esc_html( sprintf( /* translators: %s: currency symbol */ __( 'Price (%s)', 'mankai-crm' ), trim( (string) $view['st_ed_sym'] ) ) ) . '</label>';
 	echo '<input id="cp-st-price" type="number" min="0" step="0.01" name="' . esc_attr( $n ) . '[base_price]" value="' . esc_attr( $price ) . '" placeholder="0.00" />';
 	echo '</div>';
 	echo '<div id="cp-st-retainer-deposit-block" class="cp-ste-field cp-ste-deposit-amt"' . ( $ret_block_hidden ? ' style="display:none;"' : '' ) . '>';
@@ -76,7 +76,7 @@ function mankai_portal_admin_session_type_edit_pricing_drawer( $item, $n, array 
 	echo '<div class="cp-ste-retainer-legacy-cb" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;" aria-hidden="true">';
 	echo '<input type="checkbox" id="cp-st-retainer-required-legacy" tabindex="-1" ' . checked( 1, $ret_req_hidden, false ) . ' />';
 	echo '</div>';
-	echo '<label for="cp-st-ret-amt">' . esc_html__( 'Deposit ($)', 'mankai-crm' ) . '</label>';
+	echo '<label for="cp-st-ret-amt">' . esc_html( sprintf( /* translators: %s: currency symbol */ __( 'Deposit (%s)', 'mankai-crm' ), trim( (string) $view['st_ed_sym'] ) ) ) . '</label>';
 	echo '<input id="cp-st-ret-amt" type="number" min="0" step="0.01" value="' . esc_attr( '' !== $deposit_fixed ? $deposit_fixed : '0' ) . '" placeholder="0.00" />';
 	echo '</div>';
 	echo '</div>';
@@ -157,11 +157,11 @@ function mankai_portal_admin_session_type_edit_extras_drawer( $n, array $view ) 
 	echo '<div id="cp-st-upsell-custom"' . ( $up_override ? '' : ' style="display:none;"' ) . '>';
 	echo '<div class="cp-ste-grid cp-ste-grid--2">';
 	echo '<div class="cp-ste-field">';
-	echo '<label for="cp-st-upsell-pp">' . esc_html__( 'Per photo ($)', 'mankai-crm' ) . '</label>';
+	echo '<label for="cp-st-upsell-pp">' . esc_html( sprintf( /* translators: %s: currency symbol */ __( 'Per photo (%s)', 'mankai-crm' ), trim( (string) $view['st_ed_sym'] ) ) ) . '</label>';
 	echo '<input id="cp-st-upsell-pp" type="number" min="0" step="0.01" name="' . esc_attr( $n ) . '[upsell][per_photo_rate]" value="' . esc_attr( $up_pp ) . '" placeholder="0.00" />';
 	echo '</div>';
 	echo '<div class="cp-ste-field" id="cp-st-upsell-wg-amt">';
-	echo '<label for="cp-st-upsell-wg-price">' . esc_html__( 'Whole gallery ($)', 'mankai-crm' ) . '</label>';
+	echo '<label for="cp-st-upsell-wg-price">' . esc_html( sprintf( /* translators: %s: currency symbol */ __( 'Whole gallery (%s)', 'mankai-crm' ), trim( (string) $view['st_ed_sym'] ) ) ) . '</label>';
 	echo '<input type="hidden" name="' . esc_attr( $n ) . '[upsell][whole_gallery_enabled]" value="0" />';
 	echo '<input type="checkbox" class="screen-reader-text" id="cp-st-upsell-wg-toggle" name="' . esc_attr( $n ) . '[upsell][whole_gallery_enabled]" value="1"' . checked( 1, $up_wg_on, false ) . ' tabindex="-1" aria-hidden="true" />';
 	echo '<input id="cp-st-upsell-wg-price" type="number" min="0" step="0.01" name="' . esc_attr( $n ) . '[upsell][whole_gallery_price]" value="' . esc_attr( $up_wg_price ) . '" placeholder="' . esc_attr__( 'Leave blank = off', 'mankai-crm' ) . '" />';
@@ -182,8 +182,9 @@ function mankai_portal_admin_session_type_edit_extras_drawer( $n, array $view ) 
 /**
  * The Scheduling drawer: the availability mode and the slot rules. The availability module adds its modes (filter
  * `mankai_portal_session_type_edit_availability_modes`) and prints their weekdays, hours and dates (action
- * `mankai_portal_session_type_edit_availability_fields`); without it the studio calendar is the one mode, and nothing
- * else is shown.
+ * `mankai_portal_session_type_edit_availability_fields`); without it the studio calendar is the one mode to choose.
+ * A type saved with weekly hours or limited dates keeps that mode (booking honours it) until the studio chooses the
+ * studio calendar here.
  *
  * @param string               $n    Form field name prefix.
  * @param array<string, mixed> $view Editor values.
@@ -209,10 +210,15 @@ function mankai_portal_admin_session_type_edit_scheduling_drawer( $n, array $vie
 	 */
 	$avail_help = apply_filters( 'mankai_portal_session_type_edit_availability_help', __( 'Follows your studio hours. Blocked time and other sessions still take those slots.', 'mankai-crm' ), $avail_source );
 	if ( ! isset( $modes[ $avail_source ] ) ) {
-		// A mode saved with the Pro editor, which is not here: booking still honours it; say what it is, plainly.
+		// A mode saved with the add-on editor, which is not here: booking still honours it. Say what it is, and let the
+		// studio keep it or go back to the studio calendar.
 		echo '<div class="cp-ste-field">';
-		echo '<label>' . esc_html__( 'Availability', 'mankai-crm' ) . '</label>';
-		echo '<p class="cp-ste-help" id="cp-st-avail-help">' . esc_html( (string) ( $view['avail_summary'] ?? '' ) ) . '</p>';
+		echo '<label for="cp-st-avail-source">' . esc_html__( 'Availability', 'mankai-crm' ) . '</label>';
+		echo '<select id="cp-st-avail-source" name="' . esc_attr( $n ) . '[availability_source]">';
+		echo '<option value="keep" selected="selected">' . esc_html( rtrim( (string) ( $view['avail_summary'] ?? '' ), '.' ) ) . '</option>';
+		echo '<option value="global">' . esc_html__( 'Studio calendar', 'mankai-crm' ) . '</option>';
+		echo '</select>';
+		echo '<span class="cp-ste-help" id="cp-st-avail-help">' . esc_html__( 'Booking keeps following these times until you choose the studio calendar.', 'mankai-crm' ) . '</span>';
 		echo '</div>';
 	} else {
 		echo '<div class="cp-ste-field">';
@@ -327,7 +333,7 @@ function mankai_portal_admin_session_type_edit_addons_drawer( $n, array $view ) 
 
 	// ── Add-ons ──
 	mankai_portal_admin_session_type_drawer_open( 'addons', __( 'Add-ons', 'mankai-crm' ) );
-	// The repeater, its clone template and its add button: the Pro module's (src/pro/session-addons/editor.php).
+	// The repeater, its clone template and its add button: the add-on's.
 	do_action( 'mankai_portal_session_type_addons_editor', $n, $view );
 	mankai_portal_admin_session_type_drawer_close();
 }
@@ -370,7 +376,7 @@ function mankai_portal_admin_session_type_edit_client_drawer( $n, array $view ) 
 	echo '<select id="cp-st-preset-contract" name="' . esc_attr( $n ) . '[preset_contract_template_id]">';
 	echo '<option value="">' . esc_html__( 'None', 'mankai-crm' ) . '</option>';
 	foreach ( $all_doc_templates as $dt ) {
-		echo '<option value="' . esc_attr( $dt['id'] ?? '' ) . '"' . selected( $preset_contract, $dt['id'] ?? '', false ) . '>' . esc_html( $dt['title'] ?? 'Untitled' ) . '</option>';
+		echo '<option value="' . esc_attr( $dt['id'] ?? '' ) . '"' . selected( $preset_contract, $dt['id'] ?? '', false ) . '>' . esc_html( $dt['title'] ?? __( 'Untitled', 'mankai-crm' ) ) . '</option>';
 	}
 	echo '</select>';
 	echo '<span class="cp-ste-option__hint">' . esc_html__( 'Clients sign this during booking checkout, before payment. It is not sent again after they book.', 'mankai-crm' ) . '</span>';
@@ -439,7 +445,7 @@ function mankai_portal_admin_session_type_edit_automation_drawer( $n, array $vie
 	echo '<select id="cp-st-preset-wf" name="' . esc_attr( $n ) . '[preset_workflow_id]">';
 	echo '<option value="">' . esc_html__( 'None', 'mankai-crm' ) . '</option>';
 	foreach ( $all_workflows as $wf ) {
-		echo '<option value="' . esc_attr( $wf['id'] ?? '' ) . '"' . selected( $preset_wf, $wf['id'] ?? '', false ) . '>' . esc_html( $wf['title'] ?? 'Untitled' ) . '</option>';
+		echo '<option value="' . esc_attr( $wf['id'] ?? '' ) . '"' . selected( $preset_wf, $wf['id'] ?? '', false ) . '>' . esc_html( $wf['title'] ?? __( 'Untitled', 'mankai-crm' ) ) . '</option>';
 	}
 	echo '</select></div>';
 	echo '</div>';

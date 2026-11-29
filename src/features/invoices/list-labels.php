@@ -264,7 +264,7 @@ function mankai_workspace_invoices_list_tile_parts( $ts, $now ) {
 	$year = (string) wp_date( 'Y', $ts );
 	return array(
 		'none'  => false,
-		'month' => (string) wp_date( 'M', $ts ),
+		'month' => mankai_portal_client_date( 'month_abbr', $ts ),
 		'day'   => (string) wp_date( 'j', $ts ),
 		'year'  => wp_date( 'Y', (int) $now ) !== $year ? $year : '',
 	);
@@ -353,7 +353,7 @@ function mankai_workspace_invoices_list_group( array $rec, $view, $now ) {
 	if ( 'paid' === $view || 'drafts' === $view ) {
 		$ts = mankai_workspace_invoices_list_tile_ts( $rec );
 		return array(
-			'label' => (string) wp_date( 'F Y', $ts ),
+			'label' => (string) mankai_portal_client_date( 'month_year', $ts ),
 			'key'   => array( 0, 0, 0 - $ts, $tie ),
 		);
 	}
@@ -364,7 +364,7 @@ function mankai_workspace_invoices_list_group( array $rec, $view, $now ) {
 			$labels = array( __( 'Overdue', 'mankai-crm' ), __( 'Due soon', 'mankai-crm' ), __( 'Later', 'mankai-crm' ), __( 'No due date', 'mankai-crm' ) );
 			$group  = $urgency[0];
 		} else {
-			$labels = array( __( 'Overdue', 'mankai-crm' ), __( 'Upcoming', 'mankai-crm' ) );
+			$labels = array( __( 'Overdue', 'mankai-crm' ), _x( 'Upcoming', 'invoices not yet due', 'mankai-crm' ) );
 			$group  = 0 === $urgency[0] ? 0 : 1;
 		}
 		return array(

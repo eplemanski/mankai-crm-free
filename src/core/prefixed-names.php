@@ -194,15 +194,33 @@ function mankai_portal_prefixed_names_both( array $names ) {
 }
 
 /**
- * Whether this site may hold the plugin's old names: anything but a site the move found new. There, the old
- * shortcode tags, cookies, REST routes, links and webhook addresses keep working; a new install never had them. (A
- * site the move has not looked at yet counts as old, which only keeps the old names answering.)
+ * Whether this site had the plugin before its names were prefixed, so the old cookies, REST routes, links and webhook
+ * addresses its emails and phones already hold keep working. Only stored evidence says yes: the move found this site
+ * older and renamed rows the earlier version wrote under the old names (its counts are in its stored state). A new
+ * install says no, and so does a site the move has not decided yet or that held no row under an old name.
  *
  * @return bool
  */
 function mankai_portal_prefixed_names_legacy_site() {
 	$state = get_option( MANKAI_PORTAL_PREFIXED_NAMES_OPTION, array() );
-	return ! is_array( $state ) || 'fresh' !== ( $state['site'] ?? '' );
+	if ( ! is_array( $state ) || 'existing' !== (string) ( $state['site'] ?? '' ) ) {
+		return false;
+	}
+	return mankai_portal_prefixed_names_moved_rows( $state ) > 0;
+}
+
+/**
+ * How many rows the move renamed from an old name, as its stored state counts them.
+ *
+ * @param array<string,mixed> $state The move's state.
+ * @return int
+ */
+function mankai_portal_prefixed_names_moved_rows( array $state ) {
+	$rows = 0;
+	foreach ( array( 'tables', 'options', 'user_meta', 'term_meta', 'cron', 'terms', 'posts', 'post_meta', 'dropped' ) as $key ) {
+		$rows += max( 0, (int) ( $state[ $key ] ?? 0 ) );
+	}
+	return $rows;
 }
 
 /**

@@ -1,9 +1,9 @@
 (function() {
   "use strict";
-  if (window.__mkBuilderPreviewListening) {
+  if (window.__mankaiBuilderPreviewListening) {
     return;
   }
-  window.__mkBuilderPreviewListening = true;
+  window.__mankaiBuilderPreviewListening = true;
   function firstHeading() {
     return document.querySelector(
       "main h1, article h1, .entry-title, h1"

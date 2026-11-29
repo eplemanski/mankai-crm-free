@@ -29,7 +29,7 @@ function mankai_portal_home_collect_gallery_slides( $user_id, $slide_sids, $inde
 	if ( ! function_exists( 'mankai_portal_client_gallery_records' ) || ( function_exists( 'mankai_portal_module_enabled' ) && ! mankai_portal_module_enabled( 'galleries' ) ) ) {
 		return $out;
 	}
-	foreach ( mankai_portal_client_gallery_records( $user_id, array( 'published', 'delivered' ), 20 ) as $gallery ) {
+	foreach ( mankai_portal_client_gallery_records( $user_id, array( 'published', 'delivered' ), 100 ) as $gallery ) {
 		if ( isset( $held[ absint( $gallery['session_id'] ?? 0 ) ] ) ) {
 			continue;
 		}

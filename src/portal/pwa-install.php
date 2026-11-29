@@ -457,6 +457,7 @@ function mankai_portal_pwa_sw_config( $sw ) {
 		'version'    => mankai_portal_pwa_sw_cache_key( $sw ),
 		'offlineUrl' => (string) plugins_url( 'assets/pwa/offline.html', $plugin_file ),
 		'pluginPath' => $plugin_path,
+		'restPath'   => mankai_portal_url_path( home_url( rest_get_url_prefix() ) ),
 	);
 }
 

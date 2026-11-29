@@ -89,7 +89,12 @@ function mankai_private_media_move_copy_batch( array &$job, $deadline ) {
 			return;
 		}
 		list( $rel, $size ) = $entry;
-		$res                = mankai_private_media_move_copy_file( $job['source'] . '/' . $rel, $job['target'] . '/' . $rel, (int) $job['offset'], $deadline, (string) $job['id'] );
+		$merged             = ! empty( $job['merge'] ) && 0 === (int) $job['offset'] && is_file( $job['target'] . '/' . $rel );
+		// In a merge a file the site already has in the folder in use (written or copied across since) is kept.
+		$res = $merged ? array(
+			'result' => 'already',
+			'offset' => 0,
+		) : mankai_private_media_move_copy_file( $job['source'] . '/' . $rel, $job['target'] . '/' . $rel, (int) $job['offset'], $deadline, (string) $job['id'] );
 		if ( 'partial' === $res['result'] ) {
 			$job['offset'] = $res['offset'];
 			return;

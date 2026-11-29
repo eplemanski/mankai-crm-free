@@ -1,9 +1,9 @@
 (function() {
-  if (window.cpPortalInvoicePayBound) {
+  if (window.mankaiPortalInvoicePayBound) {
     return;
   }
-  window.cpPortalInvoicePayBound = true;
-  const data = window.cpPortalInvoicePay || {};
+  window.mankaiPortalInvoicePayBound = true;
+  const data = window.mankaiPortalInvoicePay || {};
   const i18n = data.i18n || {};
   function setHidden(el, hidden) {
     if (el) {

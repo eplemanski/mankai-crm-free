@@ -29,7 +29,7 @@ function mankai_portal_email_events_send_recipient( $event_key, $context, $confi
 		if ( ! is_email( $recipient ) ) {
 			return array(
 				'ok'      => false,
-				'message' => 'Admin Test Email is missing or invalid.',
+				'message' => __( 'Admin Test Email is missing or invalid.', 'mankai-crm' ),
 			);
 		}
 		return $recipient;
@@ -42,7 +42,7 @@ function mankai_portal_email_events_send_recipient( $event_key, $context, $confi
 	if ( ! is_email( $recipient ) ) {
 		return array(
 			'ok'      => false,
-			'message' => 'No valid live recipient email found for this event.',
+			'message' => __( 'No valid live recipient email found for this event.', 'mankai-crm' ),
 		);
 	}
 	/**
@@ -56,7 +56,7 @@ function mankai_portal_email_events_send_recipient( $event_key, $context, $confi
 		return array(
 			'ok'      => false,
 			'held'    => true,
-			'message' => 'Held: the address is not a real mailbox yet.',
+			'message' => __( 'Held: the address is not a real mailbox yet.', 'mankai-crm' ),
 		);
 	}
 	return $recipient;
@@ -77,9 +77,10 @@ function mankai_portal_email_events_send_subject_template( $event_cfg, $def ) {
 /**
  * The opt-out side of a send (A4-11).
  *
- * Only notification-class events carry an opt-out. A recipient who opted out is skipped for those and
- * still receives every transactional event. Test sends always go through so staff can preview the
- * footer.
+ * Only notification-class events carry an opt-out. A recipient who opted out (through these emails' own link, or
+ * onto the suppression list of src/features/consent/suppression.php: an unsubscribe from marketing email, a spam
+ * complaint, a bounce, the studio's own stop) is skipped for those and still receives every transactional event.
+ * Test sends always go through so staff can preview the footer.
  *
  * @param string $event_key Event key.
  * @param string $recipient The address the email goes to.
@@ -98,7 +99,9 @@ function mankai_portal_email_events_send_unsubscribe( $event_key, $recipient, $i
 	if ( ! mankai_portal_email_events_is_unsubscribable( $event_key ) ) {
 		return $out;
 	}
-	if ( ! $is_test && ! mankai_portal_email_events_is_reminder_optout_exempt( $event_key ) && mankai_portal_email_events_is_opted_out( $recipient ) ) {
+	if ( ! $is_test && ! mankai_portal_email_events_is_reminder_optout_exempt( $event_key )
+		&& ( mankai_portal_email_events_is_opted_out( $recipient )
+			|| ( function_exists( 'mankai_suppression_blocks' ) && array() !== mankai_suppression_blocks( (string) $recipient, 'marketing' ) ) ) ) {
 		$out['skip'] = array(
 			'ok'      => false,
 			'skipped' => true,
@@ -106,7 +109,7 @@ function mankai_portal_email_events_send_unsubscribe( $event_key, $recipient, $i
 		);
 		return $out;
 	}
-	$out['url'] = mankai_portal_email_events_unsubscribe_url( $recipient );
+	$out['url'] = mankai_portal_email_events_optout_url( $recipient, $event_key );
 	if ( '' !== $out['url'] ) {
 		$out['context']                    = is_array( $context ) ? $context : array();
 		$out['context']['unsubscribe_url'] = $out['url'];
@@ -152,7 +155,8 @@ function mankai_portal_email_events_send_attachments( $context ) {
 }
 
 /**
- * The mankai_mail() arguments of a send: the delivery log row it will write, the headers and the attachments.
+ * The mankai_mail() arguments of a send: the delivery log row it will write, the headers, the attachments and the
+ * event's stream (streams.php).
  *
  * Retry is left off: the workflow engine already owns retry for these events via its own `email_retry`
  * queue, and a second queue would double-send.
@@ -171,6 +175,7 @@ function mankai_portal_email_events_send_mail_args( $event_key, $headers, $attac
 		'headers'      => $headers,
 		'attachments'  => $attachments,
 		'retry'        => false,
+		'stream'       => mankai_portal_email_events_stream_of( $event_key )['stream'],
 	);
 }
 
@@ -204,7 +209,7 @@ function mankai_portal_email_events_send_finish( $event_key, $recipient, $sent, 
 		'ok'        => (bool) $sent,
 		'event_key' => $event_key,
 		'recipient' => $recipient,
-		'message'   => $sent ? 'Email sent successfully.' : 'wp_mail returned false.',
+		'message'   => $sent ? __( 'Email sent successfully.', 'mankai-crm' ) : __( 'wp_mail returned false.', 'mankai-crm' ),
 	);
 
 	if ( ! $sent && ! $is_test ) {

@@ -5,7 +5,7 @@
  * `page` answers what the PHP page prints for the calendar, from the same functions: the command bar as the shell
  * puts it in the content area (mankai_admin_portal_ensure_unified_chrome_html()), without the script the PHP page
  * prints inside it (the screen binds the bar with that script itself); the markup of `#cp-cal-app`; and the data the
- * PHP page gives its script as window.cpCalPage (mankai_cal_page_script_data()). The two pieces of markup are
+ * PHP page gives its script as window.mankaiCalPage (mankai_cal_page_script_data()). The two pieces of markup are
  * refused like any server-made pane that would hold code (mankai_app_pane_html()). `view` remembers the view a person
  * picks, in the cookie list-memory.js writes on a page loaded on the Calendar.
  *

@@ -183,7 +183,7 @@ function mankai_admin_portal_date_range_form_html( array $args ) {
 	$today = (string) wp_date( 'Y-m-d' );
 
 	$attrs  = mankai_admin_portal_live_form_attrs( $key );
-	$attrs .= ' data-cp-date-range data-cp-date-today="' . esc_attr( $today ) . '" data-cp-date-week="' . esc_attr( (string) (int) get_option( 'start_of_week', 0 ) ) . '"';
+	$attrs .= ' data-cp-date-range data-cp-date-today="' . esc_attr( $today ) . '" data-cp-date-week="' . esc_attr( (string) mankai_portal_week_start() ) . '"';
 	$attrs .= ' data-cp-date-strings="' . esc_attr( (string) wp_json_encode( mankai_admin_portal_date_range_strings() ) ) . '"';
 
 	ob_start();
@@ -237,7 +237,7 @@ function mankai_admin_portal_date_range_inputs_html( $key, $from, $to ) {
 	};
 	$fields = array(
 		'from' => array( __( 'From', 'mankai-crm' ), __( 'Start date', 'mankai-crm' ), $from ),
-		'to'   => array( __( 'To', 'mankai-crm' ), __( 'End date', 'mankai-crm' ), $to ),
+		'to'   => array( _x( 'To', 'end of a date range', 'mankai-crm' ), __( 'End date', 'mankai-crm' ), $to ),
 	);
 	$html   = '<div class="cp-date-range__fields">';
 	foreach ( $fields as $which => $field ) {

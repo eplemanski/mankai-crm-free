@@ -94,11 +94,9 @@ function mankai_gallery_images_install() {
 	) {$charset_collate};";
 
 	if ( ! function_exists( 'dbDelta' ) ) {
-		require_once ABSPATH . 'wp-admin/includes/upgrade.php'; // dbDelta(), called next.
+		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 	}
-	if ( function_exists( 'dbDelta' ) ) {
-		dbDelta( $sql );
-	}
+	dbDelta( $sql );
 
 	// dbDelta will not drop NOT NULL on attachment_id reliably (STORAGE_CONTRACT §2).
 	mankai_gallery_images_alter_blob_columns();
@@ -138,8 +136,8 @@ function mankai_gallery_blobs_table_exists() {
 }
 
 /**
- * Create/upgrade `{prefix}mankai_gallery_blobs` (G4). 1.1.0 adds kind (photo, or video from the Pro
- * video module), duration_ms, codec (h264, hevc, ...) and crc32 (worked out at ingest for the
+ * Create/upgrade `{prefix}mankai_gallery_blobs` (G4). 1.1.0 adds kind (photo, or video from a
+ * video add-on), duration_ms, codec (h264, hevc, ...) and crc32 (worked out at ingest for the
  * streaming ZIP; NULL until known for files stored before).
  *
  * @return void
@@ -177,11 +175,9 @@ function mankai_gallery_blobs_install() {
 	) {$charset_collate};";
 
 	if ( ! function_exists( 'dbDelta' ) ) {
-		require_once ABSPATH . 'wp-admin/includes/upgrade.php'; // dbDelta(), called next.
+		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 	}
-	if ( function_exists( 'dbDelta' ) ) {
-		dbDelta( $sql );
-	}
+	dbDelta( $sql );
 
 	update_option( MANKAI_GALLERY_BLOBS_DB_VERSION_OPT, MANKAI_GALLERY_BLOBS_DB_VERSION, false );
 }

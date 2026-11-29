@@ -18,18 +18,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * The query string exactly as PHP parsed it (slashed). The only place that reads $_GET; callers get values from
- * the readers below, each of which cleans what it returns.
+ * The query string as PHP parsed it (still slashed, as WordPress holds it), every value cleaned as plain text. The
+ * only place that reads $_GET for its values; callers get values from the readers below, each of which cleans
+ * what it returns.
  *
  * @return array<string,mixed>
  */
 function mankai_request_query_raw() {
-	$query = $_GET; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only display state from the address; see the note at the top of this file.
-	return is_array( $query ) ? $query : array();
+	// Unslashed, cleaned, then slashed again: the contract of this function is a slashed query, as WordPress holds it.
+	return is_array( $_GET ) ? mankai_request_text_deep( wp_unslash( $_GET ), true ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only display state from the address; see the note at the top of this file.
 }
 
 /**
- * The query string as WordPress holds it (slashed), with invalid UTF-8 replaced and nothing else changed.
+ * The query string as WordPress holds it (slashed), every value cleaned as plain text (tags and stray octets gone).
  *
  * For functions that take an optional $source and run their own wp_unslash() and their own cleaner over each
  * value they use, so a caller can hand them a fixed array in a test and the live query in a request. Use the
@@ -38,20 +39,30 @@ function mankai_request_query_raw() {
  * @return array<string,mixed>
  */
 function mankai_request_get_source() {
-	return mankai_request_text_deep( mankai_request_query_raw() );
+	return mankai_request_query_raw();
 }
 
 /**
- * A request value with invalid UTF-8 replaced in every string in it, arrays kept as arrays.
+ * A request value with every string in it cleaned as plain text (sanitize_text_field()), arrays kept as arrays.
  *
  * @param mixed $value String, number or (nested) array.
+ * @param bool  $slash Whether to add the slashes WordPress puts on request values back after cleaning.
  * @return mixed
  */
-function mankai_request_text_deep( $value ) {
+function mankai_request_text_deep( $value, $slash = false ) {
 	if ( is_array( $value ) ) {
-		return array_map( 'mankai_request_text_deep', $value );
+		return array_map(
+			static function ( $item ) use ( $slash ) {
+				return mankai_request_text_deep( $item, $slash );
+			},
+			$value
+		);
 	}
-	return is_scalar( $value ) ? wp_check_invalid_utf8( (string) $value ) : '';
+	if ( ! is_scalar( $value ) ) {
+		return '';
+	}
+	$text = sanitize_text_field( (string) $value );
+	return $slash ? addslashes( $text ) : $text;
 }
 
 /**
@@ -160,7 +171,7 @@ function mankai_request_get_names() {
 }
 
 /**
- * A server variable, unslashed, when it is set and a single value.
+ * A server variable, unslashed and cleaned as plain text, when it is set and a single value.
  *
  * @param string $name Server variable name.
  * @return string|null
@@ -169,7 +180,7 @@ function mankai_request_server_scalar( $name ) {
 	if ( ! isset( $_SERVER[ $name ] ) || ! is_scalar( $_SERVER[ $name ] ) ) {
 		return null;
 	}
-	return (string) wp_unslash( $_SERVER[ $name ] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Unslashed here; every caller below cleans it on its return line.
+	return sanitize_text_field( wp_unslash( $_SERVER[ $name ] ) );
 }
 
 /**
@@ -180,28 +191,33 @@ function mankai_request_server_scalar( $name ) {
  */
 function mankai_request_server_text( $name ) {
 	$value = mankai_request_server_scalar( $name );
-	return null === $value ? '' : sanitize_text_field( $value );
+	return null === $value ? '' : $value;
 }
 
 /**
  * A server variable that holds an address or a path (REQUEST_URI, HTTP_REFERER), cleaned for parsing.
  * Percent-encoding is kept.
  *
- * @param string $name Server variable name.
+ * @param string $name     Server variable name.
+ * @param string $fallback What to return when it is missing or empty after cleaning.
  * @return string
  */
-function mankai_request_server_url( $name ) {
-	$value = mankai_request_server_scalar( $name );
-	return null === $value ? '' : esc_url_raw( $value );
+function mankai_request_server_url( $name, $fallback = '' ) {
+	if ( ! isset( $_SERVER[ $name ] ) || ! is_scalar( $_SERVER[ $name ] ) ) {
+		return $fallback;
+	}
+	$url = esc_url_raw( wp_unslash( $_SERVER[ $name ] ) );
+	return '' === $url ? $fallback : $url;
 }
 
 /**
  * The request address (path and query) cleaned for parsing. Percent-encoding is kept.
  *
+ * @param string $fallback What to return when there is none.
  * @return string
  */
-function mankai_request_server_uri() {
-	return mankai_request_server_url( 'REQUEST_URI' );
+function mankai_request_server_uri( $fallback = '' ) {
+	return mankai_request_server_url( 'REQUEST_URI', $fallback );
 }
 
 /**
@@ -221,7 +237,7 @@ function mankai_request_method() {
  * @return array<string,mixed> The query as it was; pass it to mankai_request_get_restore().
  */
 function mankai_request_get_swap( array $values ) {
-	$previous = mankai_request_query_raw();
+	$previous = mankai_request_query_raw(); // The query as the readers see it: cleaned, slashed.
 	$_GET     = array_merge( $previous, $values );
 	return $previous;
 }
@@ -245,7 +261,144 @@ function mankai_request_get_restore( array $previous ) {
  * @return array<string,mixed> The query as it was.
  */
 function mankai_request_get_replace( array $values ) {
-	$previous = mankai_request_query_raw();
+	$previous = mankai_request_query_raw(); // The query as the readers see it: cleaned, slashed.
 	$_GET     = $values;
 	return $previous;
+}
+
+/**
+ * Puts the rich-text fields of a form back into a copy of it that was cleaned as plain text.
+ *
+ * A form that mixes plain fields and studio-written HTML is read twice where it comes in: once through
+ * sanitize_textarea_field() and once through wp_kses_post(). This takes every field whose key is in $rich_keys from
+ * the second copy and every other field from the first, at any depth, so a plain field never gains `&amp;` and an
+ * HTML field keeps its markup.
+ *
+ * @param array<string,mixed> $plain     The form with every string cleaned as plain text.
+ * @param array<string,mixed> $rich      The same form with every string run through wp_kses_post().
+ * @param string[]            $rich_keys Keys whose value is HTML.
+ * @return array<string,mixed>
+ */
+function mankai_request_merge_rich( array $plain, array $rich, array $rich_keys ) {
+	foreach ( $plain as $key => $value ) {
+		if ( ! array_key_exists( $key, $rich ) ) {
+			continue;
+		}
+		if ( in_array( (string) $key, $rich_keys, true ) ) {
+			$plain[ $key ] = $rich[ $key ];
+		} elseif ( is_array( $value ) && is_array( $rich[ $key ] ) ) {
+			$plain[ $key ] = mankai_request_merge_rich( $value, $rich[ $key ], $rich_keys );
+		}
+	}
+	return $plain;
+}
+
+/**
+ * One uploaded file as PHP received it, each part cleaned for what it is: the name as plain text, the type as a
+ * mime type, the temporary path with markup taken out and nothing else changed (is_uploaded_file() still has to confirm
+ * it), the size and error code as whole numbers. A missing or multiple-file upload gives an
+ * empty array.
+ *
+ * @param string $key The upload's field name.
+ * @return array{name:string,type:string,tmp_name:string,error:int,size:int}|array{}
+ */
+function mankai_request_file( $key ) {
+	// phpcs:disable WordPress.Security.NonceVerification.Missing -- the callers verify their nonce (or their upload token) before they read a file.
+	if ( ! isset( $_FILES[ $key ] ) || ! is_array( $_FILES[ $key ] ) ) {
+		return array();
+	}
+	if ( ! isset( $_FILES[ $key ]['name'], $_FILES[ $key ]['tmp_name'] ) || ! is_string( $_FILES[ $key ]['name'] ) || ! is_string( $_FILES[ $key ]['tmp_name'] ) ) {
+		return array();
+	}
+	return array(
+		'name'     => sanitize_text_field( $_FILES[ $key ]['name'] ),
+		'type'     => isset( $_FILES[ $key ]['type'] ) && is_string( $_FILES[ $key ]['type'] ) ? sanitize_mime_type( $_FILES[ $key ]['type'] ) : '',
+		'tmp_name' => wp_strip_all_tags( $_FILES[ $key ]['tmp_name'] ),
+		'error'    => isset( $_FILES[ $key ]['error'] ) && ! is_array( $_FILES[ $key ]['error'] ) ? absint( $_FILES[ $key ]['error'] ) : 0,
+		'size'     => isset( $_FILES[ $key ]['size'] ) && ! is_array( $_FILES[ $key ]['size'] ) ? absint( $_FILES[ $key ]['size'] ) : 0,
+	);
+	// phpcs:enable WordPress.Security.NonceVerification.Missing
+}
+
+/**
+ * A posted form field that holds an array of fields (a settings group, a list of rows), unslashed and cleaned at
+ * every depth: plain text with line breaks kept, except the fields named in $kinds, which are read the way their
+ * content needs. `html` fields hold studio-written HTML and go through wp_kses_post(); `url` fields hold addresses
+ * and go through esc_url_raw(), which keeps their percent-encoding. The caller has verified its nonce.
+ *
+ * @param string                 $key   The `$_POST` key.
+ * @param array<string,string[]> $kinds Field names, at any depth, by kind: `html` and `url`.
+ * @return array<string,mixed> Empty when the field is missing or not an array.
+ */
+function mankai_request_post_form( $key, array $kinds = array() ) {
+	if ( ! isset( $_POST[ $key ] ) || ! is_array( $_POST[ $key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- every caller has verified its nonce.
+		return array();
+	}
+	$form = (array) map_deep( wp_unslash( $_POST[ $key ] ), 'sanitize_textarea_field' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- as above.
+	if ( ! empty( $kinds['html'] ) ) {
+		$rich = (array) map_deep( wp_unslash( $_POST[ $key ] ), 'wp_kses_post' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- as above.
+		$form = mankai_request_merge_rich( $form, $rich, $kinds['html'] );
+	}
+	if ( ! empty( $kinds['url'] ) ) {
+		$urls = (array) map_deep( wp_unslash( $_POST[ $key ] ), 'esc_url_raw' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- as above.
+		$form = mankai_request_merge_rich( $form, $urls, $kinds['url'] );
+	}
+	return $form;
+}
+
+/**
+ * Every field of the posted form, unslashed and cleaned as mankai_request_post_form() cleans a group of fields. For
+ * handlers that hand the whole form to a function that reads the fields it needs and cleans each by its type.
+ *
+ * @param array<string,string[]> $kinds Field names by kind: `html` and `url` (see mankai_request_post_form()), and `raw`:
+ *                                      fields (a password) that are unslashed and nothing more, because a cleaner
+ *                                      would change what the person typed.
+ * @return array<string,mixed>
+ */
+function mankai_request_post_all( array $kinds = array() ) {
+	$form = (array) map_deep( wp_unslash( $_POST ), 'sanitize_textarea_field' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- every caller has verified its nonce.
+	if ( ! empty( $kinds['html'] ) ) {
+		$rich = (array) map_deep( wp_unslash( $_POST ), 'wp_kses_post' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- as above.
+		$form = mankai_request_merge_rich( $form, $rich, $kinds['html'] );
+	}
+	if ( ! empty( $kinds['url'] ) ) {
+		$urls = (array) map_deep( wp_unslash( $_POST ), 'esc_url_raw' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- as above.
+		$form = mankai_request_merge_rich( $form, $urls, $kinds['url'] );
+	}
+	if ( ! empty( $kinds['raw'] ) ) {
+		$form = mankai_request_merge_rich( $form, (array) wp_unslash( $_POST ), $kinds['raw'] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- as above.
+	}
+	return $form;
+}
+
+/**
+ * A decoded JSON value with every string cleaned as plain text, at any depth. Numbers, booleans and null are kept as
+ * they are (sanitize_text_field() would turn `false` into an empty string), and so are the shape and the order.
+ *
+ * @param mixed $value     What json_decode( $text, true ) gave.
+ * @param bool  $multiline True keeps line breaks in the strings (sanitize_textarea_field()).
+ * @return mixed
+ */
+function mankai_request_sanitize_decoded( $value, $multiline = false ) {
+	if ( is_array( $value ) ) {
+		$out = array();
+		foreach ( $value as $key => $item ) {
+			$out[ is_string( $key ) ? sanitize_text_field( $key ) : $key ] = mankai_request_sanitize_decoded( $item, $multiline );
+		}
+		return $out;
+	}
+	if ( is_string( $value ) ) {
+		return $multiline ? sanitize_textarea_field( $value ) : sanitize_text_field( $value );
+	}
+	return $value;
+}
+
+/**
+ * The names of the cookies the request carries, as plain strings. For code that looks for a cookie by the shape of
+ * its name; the values are read one at a time by whatever needs them.
+ *
+ * @return string[]
+ */
+function mankai_request_cookie_names() {
+	return array_map( 'sanitize_text_field', array_map( 'strval', array_keys( is_array( $_COOKIE ) ? $_COOKIE : array() ) ) );
 }

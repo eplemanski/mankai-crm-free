@@ -148,14 +148,19 @@ $mankai_portal_photo_label = ! empty( $mankai_has_avatar ) ? __( 'Change photo',
 			<input type="hidden" name="cp_mkportal_return_url" value="<?php echo esc_attr( $mankai_return_url ); ?>" />
 
 			<div class="cp-account-panel__field-row">
-				<div class="cp-account-panel__field">
-					<label for="cpm-acct-fn"><?php esc_html_e( 'First name', 'mankai-crm' ); ?></label>
-					<input type="text" id="cpm-acct-fn" name="cp_mobile_first_name" value="<?php echo esc_attr( $mankai_first_name ); ?>" autocomplete="given-name" placeholder="<?php esc_attr_e( 'Jane', 'mankai-crm' ); ?>" />
-				</div>
-				<div class="cp-account-panel__field">
-					<label for="cpm-acct-ln"><?php esc_html_e( 'Last name', 'mankai-crm' ); ?></label>
-					<input type="text" id="cpm-acct-ln" name="cp_mobile_last_name" value="<?php echo esc_attr( $mankai_last_name ); ?>" autocomplete="family-name" placeholder="<?php esc_attr_e( 'Smith', 'mankai-crm' ); ?>" />
-				</div>
+				<?php foreach ( mankai_i18n_name_field_order() as $mankai_name_part ) : ?>
+					<?php if ( 'first' === $mankai_name_part ) : ?>
+						<div class="cp-account-panel__field">
+							<label for="cpm-acct-fn"><?php esc_html_e( 'First name', 'mankai-crm' ); ?></label>
+							<input type="text" id="cpm-acct-fn" name="cp_mobile_first_name" value="<?php echo esc_attr( $mankai_first_name ); ?>" autocomplete="given-name" placeholder="<?php esc_attr_e( 'Jane', 'mankai-crm' ); ?>" />
+						</div>
+					<?php else : ?>
+						<div class="cp-account-panel__field">
+							<label for="cpm-acct-ln"><?php esc_html_e( 'Last name', 'mankai-crm' ); ?></label>
+							<input type="text" id="cpm-acct-ln" name="cp_mobile_last_name" value="<?php echo esc_attr( $mankai_last_name ); ?>" autocomplete="family-name" placeholder="<?php esc_attr_e( 'Smith', 'mankai-crm' ); ?>" />
+						</div>
+					<?php endif; ?>
+				<?php endforeach; ?>
 			</div>
 			<div class="cp-account-panel__field">
 				<label for="cpm-acct-ph"><?php esc_html_e( 'Phone', 'mankai-crm' ); ?></label>

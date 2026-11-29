@@ -36,7 +36,7 @@ function mankai_admin_portal_client_list_pill_class( array $row ) {
  */
 function mankai_admin_portal_client_list_last_activity_text( array $metrics ) {
 	$ts = (int) ( $metrics['last_activity_ts'] ?? 0 );
-	return $ts < 1 ? '' : (string) date_i18n( 'M j, Y', $ts );
+	return $ts < 1 ? '' : (string) mankai_portal_client_date_wall( 'short_year', $ts );
 }
 
 /**

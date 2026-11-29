@@ -26,15 +26,15 @@
   }
   function fileMetaLabel(kind) {
     if (kind === "pdf") {
-      return window.cpExpenseReceipts.i18n.pdfReceipt;
+      return window.mankaiExpenseReceipts.i18n.pdfReceipt;
     }
     if (kind === "image") {
-      return window.cpExpenseReceipts.i18n.imageReceipt;
+      return window.mankaiExpenseReceipts.i18n.imageReceipt;
     }
-    return window.cpExpenseReceipts.i18n.receipt;
+    return window.mankaiExpenseReceipts.i18n.receipt;
   }
   function buildChip(id, url, fname, onRemove) {
-    const displayName = fname || window.cpExpenseReceipts.i18n.attachment.replace(
+    const displayName = fname || window.mankaiExpenseReceipts.i18n.attachment.replace(
       "%d",
       String(id)
     );
@@ -57,7 +57,7 @@
     name.textContent = displayName;
     const meta = document.createElement("span");
     meta.className = "cp-ex-file-chip__meta";
-    meta.textContent = fileMetaLabel(kind) + " \xB7 " + window.cpExpenseReceipts.i18n.tapToOpen;
+    meta.textContent = fileMetaLabel(kind) + " \xB7 " + window.mankaiExpenseReceipts.i18n.tapToOpen;
     body.appendChild(name);
     body.appendChild(meta);
     link.appendChild(icon);
@@ -67,7 +67,10 @@
     rm.className = "cp-ex-file-chip__remove";
     rm.setAttribute(
       "aria-label",
-      window.cpExpenseReceipts.i18n.remove.replace("%s", displayName)
+      window.mankaiExpenseReceipts.i18n.remove.replace(
+        "%s",
+        displayName
+      )
     );
     rm.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
     rm.addEventListener("click", function(e) {
@@ -92,7 +95,7 @@
     }
   }
   function uploadOne(file) {
-    const uploadCfg = window.cpExpenseReceipts.uploadCfg;
+    const uploadCfg = window.mankaiExpenseReceipts.uploadCfg;
     const fd = new FormData();
     fd.append("action", "mankai_portal_expense_upload_receipt");
     fd.append("nonce", uploadCfg.nonce);
@@ -104,13 +107,13 @@
     }).then(function(r) {
       if (!r.ok) {
         throw new Error(
-          window.cpExpenseReceipts.i18n.uploadFailed
+          window.mankaiExpenseReceipts.i18n.uploadFailed
         );
       }
       return r.json();
     }).then(function(json) {
       if (!json || !json.success) {
-        const m = json && json.data && json.data.message ? json.data.message : window.cpExpenseReceipts.i18n.uploadFailed;
+        const m = json && json.data && json.data.message ? json.data.message : window.mankaiExpenseReceipts.i18n.uploadFailed;
         throw new Error(m);
       }
       return json.data;

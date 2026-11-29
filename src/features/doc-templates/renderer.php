@@ -35,7 +35,7 @@ function mankai_portal_admin_document_templates_page() {
 	}
 
 	$surface = function_exists( 'mankai_portal_doc_templates_resolve_surface' )
-		? mankai_portal_doc_templates_resolve_surface( $_GET, $editing )
+		? mankai_portal_doc_templates_resolve_surface( mankai_request_get_source(), $editing )
 		: ( $editing ? 'edit' : 'hub' );
 
 	if ( 'hub' === $surface ) {
@@ -237,7 +237,7 @@ function mankai_portal_admin_render_template_editor( $tpl, $categories, $macros,
 	echo '<aside class="cp-doc-editor-rail" aria-label="' . esc_attr__( 'Template tools', 'mankai-crm' ) . '">';
 	echo '<div class="cp-doc-editor-rail__tabs" role="tablist" aria-label="' . esc_attr__( 'Template tool panels', 'mankai-crm' ) . '">';
 	echo '<button type="button" class="cp-doc-editor-rail__tab is-active" role="tab" id="cp-doc-rail-tab-details" aria-selected="true" aria-controls="cp-doc-rail-panel-details" data-rail="details">' . esc_html__( 'Details', 'mankai-crm' ) . '</button>';
-	echo '<button type="button" class="cp-doc-editor-rail__tab" role="tab" id="cp-doc-rail-tab-tags" aria-selected="false" aria-controls="cp-doc-rail-panel-tags" data-rail="tags">' . esc_html__( 'Tags', 'mankai-crm' ) . '</button>';
+	echo '<button type="button" class="cp-doc-editor-rail__tab" role="tab" id="cp-doc-rail-tab-tags" aria-selected="false" aria-controls="cp-doc-rail-panel-tags" data-rail="tags">' . esc_html_x( 'Tags', 'merge tags: placeholders filled in later', 'mankai-crm' ) . '</button>';
 	echo '<button type="button" class="cp-doc-editor-rail__tab" role="tab" id="cp-doc-rail-tab-info" aria-selected="false" aria-controls="cp-doc-rail-panel-info" data-rail="info">' . esc_html__( 'Info', 'mankai-crm' ) . '</button>';
 	echo '</div>';
 
@@ -362,7 +362,7 @@ function mankai_portal_admin_render_template_editor( $tpl, $categories, $macros,
 		'mankai-doc-templates-editor',
 		'assets/js/doc-templates-editor.js',
 		array(
-			'cpDocTemplateEditor' => array(
+			'mankaiDocTemplateEditor' => array(
 				'i18n'        => array( 'copiedChip' => __( 'Copied!', 'mankai-crm' ) ),
 				'eyebrowTpl'  => $eyebrow_tpl,
 				'editingTpl'  => $editing_tpl,
@@ -385,16 +385,14 @@ function mankai_portal_handle_save_doc_template() {
 	}
 	check_admin_referer( 'mankai_portal_save_doc_template', 'cp_portal_doc_nonce' );
 
-	// phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- mankai_portal_doc_store_template() sanitises every field.
 	$data = mankai_portal_doc_store_template(
 		array(
 			'id'       => sanitize_key( (string) wp_unslash( $_POST['template_id'] ?? '' ) ),
-			'title'    => (string) wp_unslash( $_POST['title'] ?? '' ),
-			'body'     => (string) wp_unslash( $_POST['body'] ?? '' ),
-			'category' => (string) wp_unslash( $_POST['category'] ?? 'general' ),
+			'title'    => sanitize_text_field( wp_unslash( $_POST['title'] ?? '' ) ),
+			'body'     => wp_kses_post( wp_unslash( $_POST['body'] ?? '' ) ),
+			'category' => sanitize_text_field( wp_unslash( $_POST['category'] ?? 'general' ) ),
 		)
 	);
-	// phpcs:enable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 
 	$ctx_entity = isset( $_POST['cp_doc_entity_ctx'] ) ? absint( wp_unslash( $_POST['cp_doc_entity_ctx'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing
 	$redirect_q = mankai_portal_doc_saved_address_args( $data, mankai_portal_doc_saved_entity( $ctx_entity ) );
@@ -458,7 +456,7 @@ function mankai_portal_doc_templates_is_editor_request() {
 		}
 	}
 	if ( function_exists( 'mankai_portal_doc_templates_resolve_surface' ) ) {
-		$surface = mankai_portal_doc_templates_resolve_surface( $_GET, $has_valid_edit );
+		$surface = mankai_portal_doc_templates_resolve_surface( mankai_request_get_source(), $has_valid_edit );
 		return ( 'edit' === $surface || 'new' === $surface );
 	}
 	return ( ! empty( $_GET['new'] ) || ! empty( $_GET['edit'] ) );
@@ -471,7 +469,7 @@ function mankai_portal_doc_templates_is_editor_request() {
 function mankai_portal_doc_templates_is_doc_templates_context() {
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
-	if ( 'cp-ledger-portal-doc-templates' === $page ) {
+	if ( 'mankai-crm-menu-doc-templates' === $page ) {
 		return true;
 	}
 	$route = '';

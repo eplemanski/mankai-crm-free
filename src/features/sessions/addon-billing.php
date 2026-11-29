@@ -181,7 +181,7 @@ function mankai_portal_session_bill_addon_change( $session_id, $old_lines, $new_
 }
 
 /**
- * After a session's add-ons were written (mankai_portal_session_write_booking_addons(), src/pro/session-addons/save.php):
+ * After a session's add-ons were written (mankai_portal_session_write_booking_addons()):
  * the tax-rate lock as before, what a locked total owes for the change, and the
  * list counts.
  *
@@ -318,7 +318,7 @@ function mankai_portal_handle_bill_session_addons() {
 	mankai_portal_session_bill_unbilled_addons( $session_id );
 	$back = function_exists( 'mankai_admin_portal_url' )
 		? mankai_admin_portal_url( 'sessions', array( 'cp_session_id' => $session_id ) )
-		: admin_url( 'admin.php?page=cp-ledger-portal-sessions&cp_session_id=' . $session_id );
+		: admin_url( 'admin.php?page=mankai-crm-menu-sessions&cp_session_id=' . $session_id );
 	wp_safe_redirect( $back );
 	exit;
 }

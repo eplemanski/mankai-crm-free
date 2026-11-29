@@ -1,9 +1,9 @@
 (function() {
-  if (window.cpFilesHomeReady) {
+  if (window.mankaiFilesHomeReady) {
     return;
   }
-  window.cpFilesHomeReady = true;
-  const cfg = window.cpFilesHome || {};
+  window.mankaiFilesHomeReady = true;
+  const cfg = window.mankaiFilesHome || {};
   const i18n = cfg.i18n || {};
   const again = document.getElementById("cp-files-recount");
   const stamp = document.getElementById("cp-files-counted");

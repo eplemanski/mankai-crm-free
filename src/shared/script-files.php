@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @param string $handle  Script handle.
  * @param string $rel     Path from the plugin root, e.g. 'assets/js/settings.js'.
- * @param array  $globals Window property => JSON-encodable data, e.g. array( 'cpSettings' => $data ).
+ * @param array  $globals Window property => JSON-encodable data, e.g. array( 'mankaiSettings' => $data ).
  * @param array  $deps    Script handles that print first.
  * @return void
  */
@@ -67,7 +67,7 @@ function mankai_portal_print_script_data( $handle, array $globals ) {
  *
  * @param string $handle  Script name, printed as the tag's data-cp-script attribute.
  * @param string $rel     Path from the plugin root, e.g. 'assets/js/session-panel-save.js'.
- * @param array  $globals Window property => JSON-encodable data, e.g. array( 'cpSessionPanelSave' => $data ).
+ * @param array  $globals Window property => JSON-encodable data, e.g. array( 'mankaiSessionPanelSave' => $data ).
  * @return void
  */
 function mankai_portal_print_script_file_inline( $handle, $rel, array $globals = array() ) {

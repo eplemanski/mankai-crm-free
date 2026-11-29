@@ -1,6 +1,6 @@
 (function() {
   const HANDLE = "mankai-gallery-expiry";
-  const parts = window.CpGalleryEditorParts = window.CpGalleryEditorParts || {};
+  const parts = window.MankaiGalleryEditorParts = window.MankaiGalleryEditorParts || {};
   if (parts[HANDLE]) {
     return;
   }
@@ -162,7 +162,7 @@
       return;
     }
     running = true;
-    cfg = window.cpGalleryExpiry || {};
+    cfg = window.mankaiGalleryExpiry || {};
     i18n = cfg.i18n || {};
     on(document, "change", onChange);
     on(document, "click", onClick);

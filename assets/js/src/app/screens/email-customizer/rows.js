@@ -69,6 +69,23 @@ function subject( parts ) {
 }
 
 /**
+ * What the row says when an add-on sends this email in Mankai's place ("Sent by <add-on> now", the words from PHP).
+ * The switch still says whether Mankai sends it once the add-on lets go.
+ *
+ * @param {Object} row An email (email-customizer.list).
+ * @return {HTMLElement|null} `span.cp-ec-switch__note`, or null.
+ */
+function takenNote( row ) {
+	return row.taken
+		? h(
+				'span',
+				{ class: 'cp-ec-switch__note', id: 'cp-ec-taken-' + row.key },
+				row.taken
+			)
+		: null;
+}
+
+/**
  * A template's on/off switch. One that always sends is drawn on and cannot be changed, and says why.
  *
  * @param {Object}   row   An email (email-customizer.list).
@@ -78,13 +95,17 @@ function subject( parts ) {
  */
 function toggle( row, t, watch ) {
 	const locked = '' !== row.locked;
+	let described = row.taken ? 'cp-ec-taken-' + row.key : null;
+	if ( locked ) {
+		described = 'cp-ec-always-' + row.key;
+	}
 	const input = h( 'input', {
 		class: 'crm-switch__input',
 		type: 'checkbox',
 		role: 'switch',
 		checked: locked || row.enabled,
 		disabled: locked,
-		'aria-describedby': locked ? 'cp-ec-always-' + row.key : null,
+		'aria-describedby': described,
 		'aria-label': row.switch_label,
 	} );
 	return h(
@@ -116,12 +137,12 @@ function toggle( row, t, watch ) {
 						row.locked
 					),
 				]
-			: null
+			: takenNote( row )
 	);
 }
 
 /**
- * A row button the Pro module that edits emails put on the row: a link to its editor, or (Delete) the same link after
+ * A row button the add-on that edits emails put on the row: a link to its editor, or (Delete) the same link after
  * the CRM's own question.
  *
  * @param {Object}   link { label, url, variant, confirm }.

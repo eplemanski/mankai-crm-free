@@ -314,7 +314,13 @@ function mankai_portal_paypal_webhook_handle_capture_completed( array $event ) {
 
 		if ( '' === $order_id ) {
 			mankai_log( 'Mankai CRM: PayPal webhook capture completed but no order id. capture=' . $capture_id );
-			mankai_portal_paypal_webhook_flag_unrecorded_capture( $capture_id, $amount, $currency, 'PayPal did not say which order capture ' . $capture_id . ' belongs to. Nothing was recorded.' );
+			mankai_portal_paypal_webhook_flag_unrecorded_capture(
+				$capture_id,
+				$amount,
+				$currency,
+				/* translators: %s: the PayPal capture id. */
+				sprintf( __( 'PayPal did not say which order capture %s belongs to. Nothing was recorded.', 'mankai-crm' ), $capture_id )
+			);
 			return new WP_Error( 'skipped', __( 'Could not resolve order.', 'mankai-crm' ) );
 		}
 
@@ -399,7 +405,13 @@ function mankai_portal_paypal_webhook_flag_unrecorded_capture( $capture_id, $amo
 function mankai_portal_paypal_webhook_unbound_refusal( $entity_id, $order_id, $capture_id, $amount, $currency ) {
 	if ( ! $entity_id ) {
 		mankai_log( 'Mankai CRM: PayPal webhook could not map order to entity. order=' . $order_id );
-		mankai_portal_paypal_webhook_flag_unrecorded_capture( $capture_id, $amount, $currency, 'PayPal order ' . $order_id . ' names no record on this site. Nothing was recorded.' );
+		mankai_portal_paypal_webhook_flag_unrecorded_capture(
+			$capture_id,
+			$amount,
+			$currency,
+			/* translators: %s: the PayPal order id. */
+			sprintf( __( 'PayPal order %s names no record on this site. Nothing was recorded.', 'mankai-crm' ), $order_id )
+		);
 		return new WP_Error( 'skipped', __( 'Could not resolve billing entity.', 'mankai-crm' ) );
 	}
 	if ( ! function_exists( 'mankai_portal_calc_payment_type' ) || ! defined( 'MANKAI_PORTAL_PAYMENT_CPT' ) ) {
@@ -423,7 +435,8 @@ function mankai_portal_paypal_webhook_unbound_refusal( $entity_id, $order_id, $c
 				'txn_id'   => (string) $capture_id,
 				'amount'   => (float) $amount,
 				'currency' => (string) $currency,
-				'note'     => 'PayPal order ' . $order_id . ' names record #' . (int) $entity_id . ', which cannot take a payment directly. Nothing was recorded.',
+				/* translators: 1: the PayPal order id, 2: the record's number. */
+				'note'     => sprintf( __( 'PayPal order %1$s names record #%2$d, which cannot take a payment directly. Nothing was recorded.', 'mankai-crm' ), $order_id, (int) $entity_id ),
 			),
 			__( 'A PayPal payment arrived for a record that cannot be paid directly. Record it by hand.', 'mankai-crm' )
 		);

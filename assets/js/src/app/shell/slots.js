@@ -1,5 +1,5 @@
 /**
- * Slots: places in a free screen where a paid module draws (CONTRACT section 5a, "The paid seam"). PHP
+ * Slots: places in a free screen where an add-on draws (CONTRACT section 5a, "The add-on seam"). PHP
  * lists, per screen, each slot's chunk (mankaiApp.screens[route].slots: name => chunk address, from the
  * mankai_app_slots filter; a list of addresses is read too);
  * a chunk's module exports draw( element, kit ), or a default function with the same arguments, and

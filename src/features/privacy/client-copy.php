@@ -261,7 +261,7 @@ function mankai_privacy_client_script_strings() {
 		/* translators: %s: an email address. */
 		'erasedNoMail' => __( 'WordPress could not email %s to say the request was fulfilled. Here is what happened to each kind of data.', 'mankai-crm' ),
 		'removed'      => __( 'Removed', 'mankai-crm' ),
-		'kept'         => __( 'Kept', 'mankai-crm' ),
+		'kept'         => _x( 'Kept', 'privacy: this data is kept', 'mankai-crm' ),
 		'close'        => __( 'Close', 'mankai-crm' ),
 	);
 }
@@ -289,7 +289,7 @@ function mankai_privacy_client_enqueue( $deps = array( 'mankai-clients-hub' ) ) 
 	wp_enqueue_script( 'mankai-client-privacy', trailingslashit( MANKAI_PORTAL_URL ) . $rel, (array) $deps, ( defined( 'MANKAI_PORTAL_VERSION' ) ? MANKAI_PORTAL_VERSION : '1' ) . '.' . filemtime( $path ), true );
 	wp_localize_script(
 		'mankai-client-privacy',
-		'cpClientPrivacy',
+		'mankaiClientPrivacy',
 		array(
 			'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 			'nonce'   => wp_create_nonce( 'mankai_privacy_client' ),

@@ -22,12 +22,12 @@ if ( ! function_exists( 'mankai_admin_portal_build_url' ) ) {
  */
 function mankai_admin_portal_s22_skip_page_slugs() {
 	return array(
-		'cp-ledger-portal-account',
-		'cp-ledger-portal-setup',
-		'cp-ledger-portal-email-events',
-		'cp-ledger-portal-login',
-		'cp-ledger-portal-help',
-		'cp-ledger-portal-portal-foundation',
+		'mankai-crm-menu-account',
+		'mankai-crm-menu-setup',
+		'mankai-crm-menu-email-events',
+		'mankai-crm-menu-login',
+		'mankai-crm-menu-help',
+		'mankai-crm-menu-portal-foundation',
 	);
 }
 
@@ -38,37 +38,37 @@ function mankai_admin_portal_s22_skip_page_slugs() {
  */
 function mankai_admin_portal_default_slug_route_map() {
 	return array(
-		'cp-ledger-portal'                   => '',
-		'cp-ledger-portal-sessions'          => 'sessions',
-		'cp-ledger-portal-session-types'     => 'session-types',
-		'cp-ledger-portal-galleries'         => 'galleries',
-		'cp-ledger-portal-print-orders'      => 'print-orders',
-		'cp-ledger-portal-print-products'    => 'print-products',
-		'cp-ledger-portal-calendar'          => 'calendar',
-		'cp-ledger-portal-appointment-types' => 'appointment-types',
-		'cp-ledger-portal-invoices'          => 'invoices',
-		'cp-ledger-portal-expenses'          => 'expenses',
-		'cp-ledger-portal-payment-records'   => 'payment-records',
-		'cp-ledger-portal-billing-status'    => 'billing-status',
-		'cp-ledger-portal-forms'             => 'forms',
-		'cp-ledger-portal-doc-templates'     => 'doc-templates',
-		'cp-ledger-portal-workflows'         => 'workflows',
-		'cp-ledger-portal-leads'             => 'users',
-		'cp-ledger-portal-assets'            => 'filebase',
-		'cp-ledger-portal-filebase'          => 'filebase',
-		'cp-ledger-portal-coupons'           => 'coupons',
-		'cp-ledger-portal-gift-cards'        => 'gift-cards',
-		'cp-ledger-portal-communications'    => 'communications',
-		'cp-ledger-portal-conversations'     => 'conversations',
-		'cp-ledger-portal-quick-emails'      => 'quick-emails',
-		'cp-ledger-portal-comm-settings'     => 'settings/comm',
-		'cp-ledger-portal-users'             => 'users',
-		'cp-ledger-portal-settings'          => 'settings',
-		'cp-ledger-portal-action-items'      => 'sessions',
-		'cp-ledger-portal-quotes'            => 'quotes',
-		'cp-ledger-portal-add-session'       => 'sessions',
-		'cp-ledger-portal-add-gallery'       => 'galleries',
-		'cp-ledger-portal-open-crm'          => '',
+		'mankai-crm-menu'                   => '',
+		'mankai-crm-menu-sessions'          => 'sessions',
+		'mankai-crm-menu-session-types'     => 'session-types',
+		'mankai-crm-menu-galleries'         => 'galleries',
+		'mankai-crm-menu-print-orders'      => 'print-orders',
+		'mankai-crm-menu-print-products'    => 'print-products',
+		'mankai-crm-menu-calendar'          => 'calendar',
+		'mankai-crm-menu-appointment-types' => 'appointment-types',
+		'mankai-crm-menu-invoices'          => 'invoices',
+		'mankai-crm-menu-expenses'          => 'expenses',
+		'mankai-crm-menu-payment-records'   => 'payment-records',
+		'mankai-crm-menu-billing-status'    => 'billing-status',
+		'mankai-crm-menu-forms'             => 'forms',
+		'mankai-crm-menu-doc-templates'     => 'doc-templates',
+		'mankai-crm-menu-workflows'         => 'workflows',
+		'mankai-crm-menu-leads'             => 'users',
+		'mankai-crm-menu-assets'            => 'filebase',
+		'mankai-crm-menu-filebase'          => 'filebase',
+		'mankai-crm-menu-coupons'           => 'coupons',
+		'mankai-crm-menu-gift-cards'        => 'gift-cards',
+		'mankai-crm-menu-communications'    => 'communications',
+		'mankai-crm-menu-conversations'     => 'conversations',
+		'mankai-crm-menu-quick-emails'      => 'quick-emails',
+		'mankai-crm-menu-comm-settings'     => 'settings/comm',
+		'mankai-crm-menu-users'             => 'users',
+		'mankai-crm-menu-settings'          => 'settings',
+		'mankai-crm-menu-action-items'      => 'sessions',
+		'mankai-crm-menu-quotes'            => 'quotes',
+		'mankai-crm-menu-add-session'       => 'sessions',
+		'mankai-crm-menu-add-gallery'       => 'galleries',
+		'mankai-crm-menu-open-crm'          => '',
 	);
 }
 
@@ -90,7 +90,7 @@ function mankai_portal_legacy_action_request_redirect( $req = null ) {
 		$route = strtolower( trim( (string) ( $req['route'] ?? '' ), '/' ) );
 		$page  = (string) ( $req['page'] ?? '' );
 	} else {
-		$get = ( isset( $_GET ) && is_array( $_GET ) ) ? $_GET : array(); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$get = mankai_request_get_source(); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		if ( function_exists( 'wp_unslash' ) ) {
 			$get = wp_unslash( $get );
 		}
@@ -103,7 +103,7 @@ function mankai_portal_legacy_action_request_redirect( $req = null ) {
 	$page = strtolower( (string) preg_replace( '/[^a-z0-9_\-]/', '', $page ) );
 
 	$is_legacy = in_array( $route, array( 'action-requests', 'action-requests-add', 'action-items' ), true )
-		|| 'cp-ledger-portal-action-items' === $page
+		|| 'mankai-crm-menu-action-items' === $page
 		|| ! empty( $get['cp_action_items'] )
 		|| ( isset( $get['cp_open_panel'] ) && 'actions' === (string) $get['cp_open_panel'] )
 		|| ( isset( $get['cp_session_archive'] ) && 'action_items' === (string) $get['cp_session_archive'] );

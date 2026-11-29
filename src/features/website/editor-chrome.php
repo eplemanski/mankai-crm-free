@@ -245,7 +245,7 @@ function mankai_website_print_attachment_field_script( array $cfg ) {
 	wp_enqueue_media();
 	mankai_portal_print_script_file( 'mankai-website-attachment-field', 'assets/js/website-attachment-field.js' );
 	wp_print_inline_script_tag(
-		'( window.cpWebsiteAttachmentFields = window.cpWebsiteAttachmentFields || [] ).push( ' . wp_json_encode( $cfg, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ' );'
+		'( window.mankaiWebsiteAttachmentFields = window.mankaiWebsiteAttachmentFields || [] ).push( ' . wp_json_encode( $cfg, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ' );'
 	);
 }
 
@@ -448,11 +448,11 @@ function mankai_website_blog_scheduled_at_label( $post ) {
 	if ( ! ( $post instanceof WP_Post ) || 'future' !== $post->post_status ) {
 		return '';
 	}
-	$format    = trim( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ) );
-	$formatted = get_the_date( $format ? $format : '', $post );
-	if ( '' === trim( (string) $formatted ) ) {
+	$stamp = (int) get_post_timestamp( $post );
+	if ( $stamp <= 0 ) {
 		return '';
 	}
+	$formatted = mankai_portal_client_date( 'long', $stamp ) . ' ' . mankai_portal_client_date( 'time', $stamp );
 	return sprintf(
 		/* translators: %s: localized date/time */
 		__( 'Goes live %s', 'mankai-crm' ),

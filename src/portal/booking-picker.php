@@ -200,7 +200,12 @@ function mankai_fb_booking_services_title(): string {
 	if ( function_exists( 'sanitize_text_field' ) ) {
 		$title = trim( (string) sanitize_text_field( $title ) );
 	}
-	return '' !== $title ? $title : __( 'Book a session', 'mankai-crm' );
+	return '' !== $title ? mankai_portal_follow_shipped_word(
+		$title,
+		static function () {
+			return __( 'Book a session', 'mankai-crm' );
+		}
+	) : __( 'Book a session', 'mankai-crm' );
 }
 
 /**
@@ -322,7 +327,7 @@ function mankai_fb_booking_services_rows(): array {
 		$category = is_array( $row['category'] ?? null ) ? $row['category'] : array();
 		$rows[]   = array(
 			'key'   => (string) ( $category['key'] ?? '' ),
-			'name'  => (string) ( $category['name'] ?? '' ),
+			'name'  => mankai_portal_category_name_for_client( (string) ( $category['key'] ?? '' ), (string) ( $category['name'] ?? '' ) ),
 			'cards' => $cards,
 		);
 	}
@@ -373,7 +378,7 @@ function mankai_fb_render_booking_services_filters( array $rows, string $selecte
 	}
 
 	$out  = '<div class="mk-services__filters" data-mk-services-filters role="group" aria-label="' . esc_attr__( 'Filter sessions by category', 'mankai-crm' ) . '">';
-	$out .= mankai_fb_render_booking_services_pill( '', __( 'All', 'mankai-crm' ), '' === $selected );
+	$out .= mankai_fb_render_booking_services_pill( '', _x( 'All', 'filter on the booking page: every category', 'mankai-crm' ), '' === $selected );
 
 	foreach ( $rows as $row ) {
 		$key = is_array( $row ) ? (string) ( $row['key'] ?? '' ) : '';

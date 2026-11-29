@@ -216,7 +216,7 @@ function drawEditor( ctx, drawn, model, meta, profile ) {
 }
 
 /**
- * The links and buttons the bar carries before Save: the Design link, then what a paid module added (the portfolio
+ * The links and buttons the bar carries before Save: the Design link, then what an add-on added (the portfolio
  * editor's model carries those as data).
  *
  * @param {Object} model The model.

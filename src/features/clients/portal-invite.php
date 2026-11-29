@@ -75,7 +75,16 @@ function mankai_admin_portal_clients_hub_grant( $lead_id, $confirmed ) {
 	}
 	$parts = preg_split( '/\s+/', $name, 2 );
 	// The confirm above said the person is emailed, so this is the one account creation that sends the new-user email.
-	$uid     = mankai_portal_create_new_client_user( $email, (string) ( $parts[0] ?? '' ), (string) ( $parts[1] ?? '' ), array( 'send_notification' => true ) );
+	$uid     = mankai_portal_create_new_client_user(
+		$email,
+		(string) ( $parts[0] ?? '' ),
+		(string) ( $parts[1] ?? '' ),
+		array(
+			'send_notification' => true,
+			'source'            => 'lead',
+			'lead_id'           => $lead_id,
+		)
+	);
 	$emailed = ! is_wp_error( $uid );
 	if ( is_wp_error( $uid ) ) {
 		$data = $uid->get_error_data();

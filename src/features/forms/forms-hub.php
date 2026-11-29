@@ -70,7 +70,7 @@ function mankai_fb_hub_session_card_facts( array $st ) {
 		'has_form'    => $has_form,
 		'fields'      => $has_form ? count( mankai_fb_flatten_form_fields( $form ) ) : 0,
 		'steps'       => $has_form ? count( $form['steps'] ?? array() ) : 0,
-		'edit_url'    => ( defined( 'MANKAI_ADMIN_PORTAL_ACTIVE' ) && MANKAI_ADMIN_PORTAL_ACTIVE ) ? mankai_admin_portal_url( 'forms', array( 'cp_edit_form' => $key ) ) : admin_url( 'admin.php?page=cp-ledger-portal-forms&cp_edit_form=' . $key ),
+		'edit_url'    => ( defined( 'MANKAI_ADMIN_PORTAL_ACTIVE' ) && MANKAI_ADMIN_PORTAL_ACTIVE ) ? mankai_admin_portal_url( 'forms', array( 'cp_edit_form' => $key ) ) : admin_url( 'admin.php?page=mankai-crm-menu-forms&cp_edit_form=' . $key ),
 		'photo'       => $featured_url,
 		'booking_url' => $has_form && function_exists( 'mankai_fb_get_booking_url' ) ? (string) mankai_fb_get_booking_url( $key, 0 ) : '',
 	);
@@ -90,7 +90,7 @@ function mankai_fb_hub_form_card_facts( array $f ) {
 		'is_contact' => $is_contact,
 		'fields'     => count( mankai_fb_flatten_form_fields( $f ) ),
 		'steps'      => count( $f['steps'] ?? array() ),
-		'edit_url'   => ( defined( 'MANKAI_ADMIN_PORTAL_ACTIVE' ) && MANKAI_ADMIN_PORTAL_ACTIVE ) ? mankai_admin_portal_url( 'forms', array( 'cp_edit_form' => $fid ) ) : admin_url( 'admin.php?page=cp-ledger-portal-forms&cp_edit_form=' . $fid ),
+		'edit_url'   => ( defined( 'MANKAI_ADMIN_PORTAL_ACTIVE' ) && MANKAI_ADMIN_PORTAL_ACTIVE ) ? mankai_admin_portal_url( 'forms', array( 'cp_edit_form' => $fid ) ) : admin_url( 'admin.php?page=mankai-crm-menu-forms&cp_edit_form=' . $fid ),
 		'search'     => strtolower( $is_contact ? 'contact form' : ( $f['title'] ?? 'untitled' ) ),
 	);
 }

@@ -19,6 +19,14 @@ $mankai_portal_files = array(
 	'core/prefixed-names-capabilities.php',
 	// The one diagnostic log (mankai_log), used by payment, webhook, document and workflow code below.
 	'core/log.php',
+	// Which language the plugin's words are in for staff and for clients, and the loading of its text domain: before any string is read.
+	'features/language/choice.php',
+	'features/language/scope.php',
+	'features/language/name-order.php',
+	'features/language/client-language.php',
+	'features/language/english.php',
+	'features/language/stored-titles.php',
+	'features/language/settings.php',
 	// Markup printed once per page (the account panel, the quick-create dialogs), but whole in every shell read.
 	'shared/print-once.php',
 	'core/secrets.php',
@@ -26,10 +34,11 @@ $mankai_portal_files = array(
 	// core/secrets.php, before any module that reads a gateway secret.
 	'shared/gateway-secrets.php',
 	'core/lifecycle.php',
-	// CSS and JS served from copies whose paths change with each file, for host caches that ignore ?ver=. After
-	// lifecycle.php, whose folder removal it reuses.
-	'core/static-mirror.php',
-	'core/static-mirror-build.php',
+	// The plugin's own folder in uploads (uploads/mankai-crm/), where everything it writes goes.
+	'core/uploads-folders.php',
+	// Addresses of the plugin's own CSS and JS for scripts that load them, and the one removal of the copies of them
+	// that versions before 1.2.1 could keep in uploads. After lifecycle.php, whose folder removal it reuses.
+	'core/static-urls.php',
 	// Which settings start differently on a new site than on one that already had the plugin.
 	'core/install-defaults.php',
 	// A new studio that just pressed Activate lands in Setup Wizard, once.
@@ -41,6 +50,8 @@ $mankai_portal_files = array(
 	// No mail goes to the placeholder address an erased client's account is given. Core, not staff-only: mail is sent on public requests and in cron too.
 	'features/privacy/placeholder-mail.php',
 	'features/privacy/claim-mail.php',
+	// Consent to marketing email and the suppression list mankai_mail() asks before every send, and the unsubscribe link.
+	'features/consent/load.php',
 	'core/rollups.php',
 	// 2026-09 multi-currency audit: pins `currency` = USD on legacy money rows
 	// that never had the meta. Cron-driven + `wp mankai currency-backfill`.
@@ -51,8 +62,12 @@ $mankai_portal_files = array(
 	'features/clients/staff-session-lead-repair.php',
 	'core/cli.php',
 	'integrations/email-events-loader.php',
-	// A save of the email settings keeps the rows of events not registered right now (a lapsed Pro email).
+	// A save of the email settings keeps the rows of events not registered right now (an email an add-on registered, while that add-on is not active).
 	'features/email-events/saved-config.php',
+	// The emails an add-on sends in Mankai's place (the mankai_api_email_takeover slot): the sender below skips them.
+	'features/email-events/takeover.php',
+	// The one entry every email event is sent through: it writes the email in the language of who it is for.
+	'features/email-events/send-scope.php',
 	// Studio notices when a client books, pays, signs, accepts a quote or orders prints.
 	'features/email-events/studio-activity.php',
 	// Eager: mankai_portal_email_build_html() reads tokens on the send path.
@@ -69,16 +84,13 @@ $mankai_portal_files = array(
 	'features/email-layout/default-layout.php',
 	'features/email-layout/renderer.php',
 	'features/email-layout/required.php',
+	'core/defaults-stock-text.php',
 	'core/defaults.php',
 	'core/settings.php',
 	'core/post-update-cache-notice.php',
 	'core/deploy-detect.php',
 	'core/settings-invoicing.php',
 	'core/logos.php',
-	// Retires the legacy `page-booking` WP Page on existing installs (D13).
-	// Core, never staff-only: it runs at init:3 on public requests too, because
-	// the dead page answers a public URL.
-	'core/booking-route-migrate.php',
 	'core/lazy-boot.php',
 	'core/modules.php',
 	// Whether Mankai changes WordPress's own screens (Posts, the way in, its logo).
@@ -87,6 +99,10 @@ $mankai_portal_files = array(
 	'core/meta.php',
 	'core/compatibility.php',
 	'shared/shortcode-detect.php',
+	'shared/intl-format.php',
+	'shared/money-locale.php',
+	'shared/date-locale.php',
+	'shared/time-span.php',
 	'shared/formatting.php',
 	// Times in exports: the site's clock, its time zone named.
 	'shared/export-time.php',
@@ -116,6 +132,8 @@ $mankai_portal_files = array(
 	'shared/assets.php',
 	// Which bundled font families are installed (the pickers and font stylesheets ask it).
 	'shared/installed-fonts.php',
+	// Whether another plugin is installed, from WordPress's list of plugins.
+	'shared/installed-plugins.php',
 	'shared/toast-words.php',
 	'shared/script-files.php',
 	'shared/inline-assets.php',
@@ -123,6 +141,10 @@ $mankai_portal_files = array(
 	'shared/person-avatar.php',
 	'shared/illustrations.php',
 	'shared/general.php',
+	// The JSON answer of an AJAX handler whose work runs inside its own output buffer (the calendar's and the booking form's).
+	'shared/ajax-reply.php',
+	// WordPress's media upload functions, loaded from core the standard way (forms, avatars, the JetFormBuilder profile).
+	'shared/media-upload-api.php',
 	// The small display cookies the page's own script reads: SameSite=Lax, Secure on https.
 	'shared/display-cookie.php',
 	'shared/query-pagination.php',
@@ -154,12 +176,15 @@ $mankai_portal_files = array(
 	// Uploads sent into a private folder are checked to have landed there.
 	'features/private-media/upload-placement.php',
 	'features/private-media/migration.php',
+	// The media library's smaller photo copies lose their camera data (Exif, XMP); originals are never touched.
+	'features/light-images/light-images.php',
 	'cpts/all.php',
 	'cpts/delete-cleanup.php',
 	// D15: the one builder-exposure gate. Before post-types.php — the marketing
 	// visibility args call it at init priority 11.
 	'features/website/builder-exposure.php',
 	'features/website/post-types.php',
+	'features/website/term-stock-text.php',
 	// The two marketing post types are edited in MkPortal, never in a page builder.
 	'features/website/editor-lock.php',
 	'features/website/post-status.php',
@@ -209,7 +234,7 @@ $mankai_portal_files = array(
 	'features/calendar/domain.php',
 	// The weekly hours and the home location that Settings saves (the handlers and the browser-drawn pages call them).
 	'features/calendar/settings-save.php',
-	// The credit link sunrise-sunset.org asks for beside its sun times (calendar, session page, public booking).
+	// The credit link sunrise-sunset.org asks for beside its sun times (the calendar's golden hour card and the session page's golden hour row).
 	'features/calendar/sun-times-credit.php',
 	// Calendar quick-create's last step: the session type's questionnaire, then the created hook.
 	'features/calendar/quick-session-create.php',
@@ -219,7 +244,7 @@ $mankai_portal_files = array(
 	'features/calendar/paperwork-rows.php',
 	'features/calendar/pdf.php',
 	'features/calendar/booking-occupancy.php',
-	// A session type's own weekly hours or limited dates, honoured by booking with or without the Pro plugin.
+	// A session type's own weekly hours or limited dates, honoured by booking with or without an add-on.
 	'features/calendar/session-type-availability.php',
 	'features/calendar/session-type-availability-booking.php',
 	// What a session at a date, time and length would collide with: every staff save and time picker reads it.
@@ -244,6 +269,7 @@ $mankai_portal_files = array(
 	'features/invoices/sheet-input.php',
 	'features/invoices/sheet-html.php',
 	'features/doc-templates/domain.php',
+	'features/doc-templates/messages.php',
 	'features/doc-templates/post-sign-banner.php',
 	'features/doc-templates/pdf.php',
 	'shared/activity-log.php',
@@ -254,6 +280,9 @@ $mankai_portal_files = array(
 	'shared/activity-types.php',
 	'shared/activity-lines.php',
 	'shared/activity-line-sentences.php',
+	'shared/activity-line-sentences-more.php',
+	'shared/stored-text.php',
+	'shared/activity-stored-formats.php',
 	'shared/activity-log-hooks-more.php',
 	'shared/activity-log-upgrade.php',
 	'shared/activity-feed.php',
@@ -279,6 +308,7 @@ $mankai_portal_files = array(
 	// A client's first look at their gallery, for the studio's activity log. Core: the gallery is a client page.
 	'features/galleries/views.php',
 	'features/galleries/image-proxy.php',
+	'features/galleries/preview-warm.php', // A gallery's photo sizes made ahead of time, after uploads and publishing.
 	// Audit A6-03: rate limiting, slot holds (double-booking) and capture
 	// locks (double-charge). Loaded only as a side effect of 9 unrelated
 	// files; loader.php stays idempotent via MANKAI_PI_LOADED, so those guarded
@@ -290,24 +320,38 @@ $mankai_portal_files = array(
 	'features/payment-integrity/paypal.php',
 	'features/payment-integrity/reconciliation.php',
 	'features/payment-integrity/stripe-pending.php',
+	// An online booking that reached Pay and was never paid: its hook, and the slim copy kept while the API listens.
+	'features/payment-integrity/abandoned-checkouts.php',
 	'features/print-orders/domain.php',
 	'features/print-catalog/renderer.php',
+	'features/print-catalog/stock-text.php',
 	'features/print-catalog/shops.php',
 	'features/print-catalog/editor.php',
 	'features/forms/domain.php',
+	'features/forms/stock-text.php',
+	'features/forms/lead-status-labels.php',
 	'features/forms/sanitize-keep-percent.php',
 	'features/forms/redirect-url.php',
 	// Delete an intake form and its Undo (the Undo request needs the kind on every admin request).
 	'features/forms/delete-undo.php',
 	'features/forms/file-uploads.php',
+	// A lead's status hook, a lead's language, and the marketing box on the contact and booking forms with its Settings card.
+	'features/forms/lead-status-changed.php',
+	'features/forms/lead-locale.php',
+	'features/forms/consent-box.php',
+	'features/forms/consent-box-settings.php',
 	'features/coupons/domain.php',
 	'features/gift-cards/domain.php',
 	'features/gift-cards/apply-guards.php',
+	'features/gift-cards/messages.php',
 	'features/gift-cards/held-balance-email.php',
 	'features/gift-cards/column-filter-source.php',
 	'features/gift-cards/purchase-refunds.php',
+	'features/gift-cards/history-text.php',
 	'features/calendar/booking-settings.php',
 	'features/sessions/type-addons.php',
+	// Whether the booking page offers a type's add-ons (only when the add-ons module is present).
+	'features/sessions/booking-addons-offered.php',
 	// A session staff create takes its type's price and deposit, as a booking does (hooked to session creation).
 	'features/sessions/type-price.php',
 	'features/session-types/colors.php',
@@ -324,7 +368,7 @@ $mankai_portal_files = array(
 	// Session-type archive (the `archived` / `archived_at` flags). Core for the
 	// same reason: every public picker filters archived rows out through it.
 	'features/session-types/archive.php',
-	// A type's own availability (the paid module's settings) carried over untouched by the save paths.
+	// A type's own availability (the add-on's settings) carried over untouched by the save paths.
 	'features/session-types/availability-storage.php',
 	// Saving one session type: the editor's form handler and the browser app's save both call it.
 	'features/session-types/save.php',
@@ -397,6 +441,8 @@ $mankai_portal_files = array(
 	// The guided chat inside the chat bubble: topics from the studio's own setup, no conversation until a visitor writes or a person joins.
 	'features/guided-chat/load.php',
 	'features/conversations/context.php',
+	'features/conversations/context-asserted.php',
+	'features/conversations/script-words.php',
 	// Leads that automated mail made: marked when created and by a one-time sweep, left out of New inquiries. Core: leads are made on public requests and in cron.
 	'features/clients/automated-leads.php',
 	// One write API for staff Remind: card + one typed email. After cards + action items.
@@ -417,6 +463,7 @@ $mankai_portal_files = array(
 	'portal/theme-nav.php',
 	'portal/pwa-surface.php',
 	'portal/pwa-sheets.php',
+	'portal/toast-labels.php',
 	'portal/pwa-install.php',
 	'portal/shell.php',
 	'portal/settings-page.php',
@@ -448,6 +495,8 @@ $mankai_portal_files = array(
 	// The day a session type is open, cut into start times: the booking page's times and the server's check of a submitted time read it.
 	'features/calendar/quick-slot-grid.php',
 	'features/calendar/quick-slots.php',
+	// The staff calendar's week start and clock in a staff language that is not the site's.
+	'features/calendar/week-clock.php',
 	// Which days of a month have a free time: the staff pickers gray the rest.
 	'features/calendar/quick-month.php',
 	// A time staff choose themselves, outside the studio's hours: checked against sessions and time blocks only.
@@ -472,6 +521,9 @@ $mankai_portal_files = array(
 	// stylesheets). Must load before the Elementor widget layer, which reuses its
 	// asset registration helpers.
 	'website/bootstrap.php',
+	// The Brand (the website design kit, read and saved for the emails too) and the email Looks, after the kit.
+	'features/brand/brand.php',
+	'features/email-studio/looks.php',
 	// Optional Elementor widget compatibility. Inert unless Elementor loads.
 	'integrations/elementor/bootstrap.php',
 	'features/dashboard/renderer.php',
@@ -504,6 +556,8 @@ $mankai_portal_files = array(
 	// The staff phone app's services (login length, fresh nonces, push, offline pages, install prompt). Core: the
 	// login hooks run on wp-login.php and push listens to what clients do on public pages.
 	'phone-app/bootstrap.php',
+	// The Mankai API (src/api/): only hooks on every request; its catalog is read the first time something asks.
+	'api/boot.php',
 );
 
 /*
@@ -540,6 +594,7 @@ $mankai_portal_staff_files = array(
 	'features/payment-records/renderer.php',
 	'features/billing-status/renderer.php',
 	'features/workspace/workspace-shell.php',
+	'features/workspace/script-words.php',
 	'features/workspace/record-parts.php',
 	'features/workspace/workspace-view-query.php',
 	'features/workspace/workspace-ajax.php',
@@ -643,7 +698,7 @@ $mankai_portal_staff_files = array(
 	'features/website-analytics/analytics-slides.php',
 	'features/website-analytics/report.php',
 	'features/website-analytics/settings-card.php',
-	// Mileage log (free, so a lapsed studio keeps it): trips, dated rates, the deduction the Money review shows.
+	// Mileage log (free, so a studio keeps it whatever add-ons are active): trips, dated rates, the deduction the Money review shows.
 	'features/mileage/storage.php',
 	// Money review (Money › Bookkeeping): income, expenses, what sells, what's owed, and the reports to keep.
 	'features/money-review/registration.php',
@@ -664,7 +719,6 @@ $mankai_portal_staff_files = array(
 	'features/privacy/register.php',
 	'shell/menu.php',
 	// The staff CSS bundles built on the site when the zip ships no assets/css/dist/ (before the enqueue that uses them).
-	'shell/staff-css-runtime-bundles.php',
 	'shell/desktop-assets-enqueue.php',
 	'features/payment-records/ajax.php',
 );
@@ -699,6 +753,7 @@ $mankai_portal_lazy_files = array(
 	'features/workflows/workflows-page.php',
 	'features/calendar/calendar-page.php',
 	'features/comm-settings/renderer.php',
+	'features/quick-emails/stock-text.php',
 	'features/quick-emails/renderer.php',
 	'features/coupons/renderer.php',
 	'features/gift-cards/renderer.php',
@@ -719,33 +774,6 @@ $mankai_portal_lazy_files = array(
 	// The personal-data tools in the Clients pane (export and erase through WordPress's privacy requests).
 	'features/privacy/client-actions.php',
 );
-
-if ( ! function_exists( 'mankai_portal_bootstrap_is_expected_premium_absence' ) ) {
-	/**
-	 * Whether a missing src/-relative path is an expected Free-artifact strip.
-	 *
-	 * Scope M: Freemius removes `src/pro/` and `*__premium_only*` files from the
-	 * Free ZIP. Those must never trigger the ARCH-001 corrupt-install notice.
-	 * Truly required Free modules remain loud-fail when missing.
-	 *
-	 * @param string $rel Path relative to src/ (as in the bootstrap manifest).
-	 * @return bool
-	 */
-	function mankai_portal_bootstrap_is_expected_premium_absence( $rel ) {
-		$rel = str_replace( '\\', '/', (string) $rel );
-		$rel = ltrim( $rel, '/' );
-
-		if ( 0 === strpos( $rel, 'pro/' ) || 'pro' === $rel ) {
-			return true;
-		}
-
-		if ( false !== strpos( $rel, '__premium_only' ) ) {
-			return true;
-		}
-
-		return false;
-	}
-}
 
 // Test/CI hook: return the FULL manifest (core + staff) without loading any
 // module so the required-module list can be validated in isolation (ARCH-001).
@@ -895,9 +923,6 @@ foreach ( $mankai_portal_files as $mankai_portal_rel ) {
 	$mankai_portal_abs = $mankai_portal_src_root . str_replace( array( '/', '\\' ), DIRECTORY_SEPARATOR, $mankai_portal_rel );
 	if ( file_exists( $mankai_portal_abs ) ) {
 		require_once $mankai_portal_abs;
-	} elseif ( mankai_portal_bootstrap_is_expected_premium_absence( $mankai_portal_rel ) ) {
-		// Free ZIP / strip simulation: premium path absent by design — not corrupt.
-		continue;
 	} else {
 		// ARCH-001: never skip a required Free module silently.
 		mankai_portal_bootstrap_flag_missing_module( $mankai_portal_rel );

@@ -1,7 +1,7 @@
 (function() {
   "use strict";
   const HANDLE = "mankai-gallery-editor-lightbox";
-  const parts = window.CpGalleryEditorParts = window.CpGalleryEditorParts || {};
+  const parts = window.MankaiGalleryEditorParts = window.MankaiGalleryEditorParts || {};
   if (parts[HANDLE]) {
     return;
   }
@@ -206,10 +206,10 @@
       return;
     }
     running = true;
-    data = window.cpGalleryLightbox || {};
+    data = window.mankaiGalleryLightbox || {};
     T = data.i18n || {};
     document.addEventListener("click", onClick);
-    window.cpGalleryLightbox = Object.assign(data, { open, close });
+    window.mankaiGalleryLightbox = Object.assign(data, { open, close });
   }
   function stop() {
     if (!running) {
@@ -225,7 +225,7 @@
     }
     items = [];
     at = -1;
-    if (window.cpGalleryLightbox === data) {
+    if (window.mankaiGalleryLightbox === data) {
       delete data.open;
       delete data.close;
     }

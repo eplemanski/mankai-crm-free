@@ -52,7 +52,7 @@ $mankai_form_id = 'cpm-inbox-compose-full';
 		<form id="<?php echo esc_attr( $mankai_form_id ); ?>" novalidate>
 			<p id="cpm-inbox-compose-full-error" class="cpm-form-msg" role="alert" hidden></p>
 			<div class="cpm-field">
-				<label class="cpm-label" for="cpm-icf-to"><?php esc_html_e( 'To', 'mankai-crm' ); ?> <span class="cpm-label__req" aria-hidden="true">*</span></label>
+				<label class="cpm-label" for="cpm-icf-to"><?php echo esc_html_x( 'To', 'email recipient', 'mankai-crm' ); ?> <span class="cpm-label__req" aria-hidden="true">*</span></label>
 				<input class="cpm-input" type="email" id="cpm-icf-to" name="to" required inputmode="email"
 					value="<?php echo esc_attr( $mankai_prefill_to ); ?>" autocomplete="email"
 					placeholder="<?php echo esc_attr__( 'jane@example.com', 'mankai-crm' ); ?>" />

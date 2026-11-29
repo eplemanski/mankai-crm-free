@@ -6,7 +6,7 @@
  * drawers). Both the page and the browser app's editor read go through the same two printers here, so the fields the
  * app holds for a type are the fields the page's form would post for it unedited: every name, brackets and all, with
  * the value a browser would send (what a person typed or left, what a hidden input holds, the chosen option, the
- * checked boxes). A paid module's drawer fields arrive the same way, through the hooks it prints from.
+ * checked boxes). An add-on's drawer fields arrive the same way, through the hooks it prints from.
  *
  * @package Mankai_CRM
  */

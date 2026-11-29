@@ -4,7 +4,7 @@
  * client gallery page would open for them, whether or not it belongs to one of their sessions. A
  * gallery made without a session, or kept on a session that is not theirs, used to appear nowhere.
  *
- * Loaded from gallery-list.php and dashboard.php.
+ * Loaded from gallery-list.php and dashboard.php; the Overview shows them.
  *
  * @package Mankai_CRM
  */

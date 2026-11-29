@@ -9,7 +9,7 @@
  *   1. Print mankai_admin_portal_client_picker_html() where the people go. Its root is a flex column, so
  *      put it in a flex column body and the list takes the room that is left and scrolls alone.
  *   2. For the people, pass rows (id, name, email, kind, type_label, and anything else the dialog wants
- *      back when one is picked) or load them later: window.CpClientPicker.setPeople( root, rows ).
+ *      back when one is picked) or load them later: window.MankaiClientPicker.setPeople( root, rows ).
  *      A list that is asked of the server as the person types (remote) calls setRows() with each answer.
  *   3. Listen for cp-client-picker:pick on the root (detail.row is the person, null when cleared).
  *      With mode "choose" the picked person stays in the box and the hidden input holds their id;

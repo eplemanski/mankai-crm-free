@@ -132,12 +132,12 @@ function mankai_portal_ajax_expense_upload_receipt() {
 		'pdf'          => 'application/pdf',
 	);
 
-	require_once ABSPATH . 'wp-admin/includes/file.php';
-	require_once ABSPATH . 'wp-admin/includes/image.php';
-	require_once ABSPATH . 'wp-admin/includes/media.php';
+	if ( ! function_exists( 'wp_handle_upload' ) ) {
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+	}
 
 	$uploaded = wp_handle_upload(
-		$_FILES['file'],
+		mankai_request_file( 'file' ),
 		array(
 			'test_form' => false,
 			'mimes'     => $allowed_mimes,
@@ -168,6 +168,9 @@ function mankai_portal_ajax_expense_upload_receipt() {
 		wp_send_json_error( array( 'message' => __( 'Could not save attachment.', 'mankai-crm' ) ), 500 );
 	}
 
+	if ( ! function_exists( 'wp_generate_attachment_metadata' ) ) {
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+	}
 	$meta = wp_generate_attachment_metadata( $attach_id, $uploaded['file'] );
 	if ( ! empty( $meta ) ) {
 		wp_update_attachment_metadata( $attach_id, $meta );
@@ -337,7 +340,7 @@ function mankai_portal_handle_save_expense() {
 
 	$redirect_base = function_exists( 'mankai_portal_get_admin_expenses_page_url' )
 		? mankai_portal_get_admin_expenses_page_url()
-		: admin_url( 'admin.php?page=cp-ledger-portal-expenses' );
+		: admin_url( 'admin.php?page=mankai-crm-menu-expenses' );
 	$ctx_key       = isset( $_POST['cp_expense_context'] ) ? sanitize_key( wp_unslash( $_POST['cp_expense_context'] ) ) : '';
 	if ( 'bookkeeping' === $ctx_key && function_exists( 'mankai_portal_get_admin_bookkeeping_page_url' ) ) {
 		$redirect_base = mankai_portal_get_admin_bookkeeping_page_url();
@@ -372,7 +375,7 @@ function mankai_portal_handle_delete_expense() {
 
 	$redirect_base = function_exists( 'mankai_portal_get_admin_expenses_page_url' )
 		? mankai_portal_get_admin_expenses_page_url()
-		: admin_url( 'admin.php?page=cp-ledger-portal-expenses' );
+		: admin_url( 'admin.php?page=mankai-crm-menu-expenses' );
 
 	$done = mankai_portal_expense_delete_request( $pid );
 	if ( 'forbidden' === $done['code'] ) {
@@ -561,7 +564,7 @@ function mankai_portal_admin_expenses_filter_carry_pairs( array $fa, array $excl
 
 	$pairs = array();
 	if ( ! $search_use_portal ) {
-		$pairs['page'] = 'cp-ledger-portal-expenses';
+		$pairs['page'] = 'mankai-crm-menu-expenses';
 	}
 	$pairs['cp_ex_page'] = '1';
 

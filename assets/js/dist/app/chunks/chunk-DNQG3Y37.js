@@ -1,1 +1,0 @@
-import{a as t}from"./chunk-ADWDCXG4.js";import{b as s}from"./chunk-2DVFZMH7.js";function p(n,i=""){return s("span",{class:["cp-files-thumb cp-files-tone--"+n.kind,i],"data-cp-files-thumb":n.id?String(n.id):null,"aria-hidden":"true"},n.ext?s("span",{class:"cp-files-thumb__ext"},n.ext):t(n.kind))}export{p as a};

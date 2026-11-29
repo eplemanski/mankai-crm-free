@@ -1,8 +1,8 @@
 (function() {
-  if (window.cpSessionPaymentPanelReady) {
+  if (window.mankaiSessionPaymentPanelReady) {
     return;
   }
-  window.cpSessionPaymentPanelReady = true;
+  window.mankaiSessionPaymentPanelReady = true;
   document.addEventListener("change", (event) => {
     const radio = event.target;
     if (!(radio instanceof HTMLInputElement) || "payment_category" !== radio.name || !radio.closest("form[data-cp-session-pay]")) {

@@ -57,11 +57,14 @@ function mankai_portal_doc_sent_at_raw( $instance ) {
 /**
  * Display title for a document instance.
  *
- * @param mixed  $instance Document instance row.
- * @param string $fallback Fallback when no title fields exist.
+ * @param mixed       $instance Document instance row.
+ * @param string|null $fallback Fallback when no title fields exist; null reads as "the document".
  * @return string
  */
-function mankai_portal_doc_instance_label( $instance, $fallback = 'the document' ) {
+function mankai_portal_doc_instance_label( $instance, $fallback = null ) {
+	if ( null === $fallback ) {
+		$fallback = __( 'the document', 'mankai-crm' );
+	}
 	if ( ! is_array( $instance ) ) {
 		return $fallback;
 	}

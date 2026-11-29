@@ -20,7 +20,7 @@
  * an address, never to a login, so a signed-out phone cannot be found by its login and would keep lighting up.
  * No mapping is needed: the page sends this browser's own push address (or none, when notifications are off
  * here) and the handler deletes every other subscription of the signed-in person, keeping only that one
- * (mankai_portal_pro_push_delete_other_subscriptions()). The address is untrusted input: it only decides which of the
+ * (mankai_phone_push_delete_other_subscriptions()). The address is untrusted input: it only decides which of the
  * person's own rows stay, so it can never reach a row of anyone else. A device that was signed out still holds its
  * subscription in its own browser; when someone signs in on it again, its notifications panel asks the server once
  * per login whether it still sends there (mankai_push_known, src/phone-app/push/device.php) and, told no, lets the
@@ -40,7 +40,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @return string
  */
-function mankai_portal_pro_phone_login_others_action() {
+function mankai_phone_login_others_action() {
 	return 'mankai_sign_out_other_devices';
 }
 
@@ -50,7 +50,7 @@ function mankai_portal_pro_phone_login_others_action() {
  *
  * @return string phone|desktop
  */
-function mankai_portal_pro_phone_login_others_surface() {
+function mankai_phone_login_others_surface() {
 	return ( function_exists( 'mankai_admin_portal_is_mobile_surface' ) && mankai_admin_portal_is_mobile_surface() ) ? 'phone' : 'desktop';
 }
 
@@ -61,7 +61,7 @@ function mankai_portal_pro_phone_login_others_surface() {
  * @param string $token   Session token of this request.
  * @return int
  */
-function mankai_portal_pro_phone_login_others_count( $user_id, $token ) {
+function mankai_phone_login_others_count( $user_id, $token ) {
 	$manager = WP_Session_Tokens::get_instance( (int) $user_id );
 	$others  = count( $manager->get_all() );
 	if ( null !== $manager->get( (string) $token ) ) {
@@ -80,7 +80,7 @@ function mankai_portal_pro_phone_login_others_count( $user_id, $token ) {
  * @param int $stopped Push subscriptions that were removed.
  * @return string
  */
-function mankai_portal_pro_phone_login_others_message( $count, $stopped = 0 ) {
+function mankai_phone_login_others_message( $count, $stopped = 0 ) {
 	$count   = max( 0, (int) $count );
 	$stopped = max( 0, (int) $stopped );
 	if ( 0 === $count && 0 === $stopped ) {
@@ -107,12 +107,12 @@ function mankai_portal_pro_phone_login_others_message( $count, $stopped = 0 ) {
  * @param string $keep    Push address of the browser the button was pressed on, '' when it has none.
  * @return int|null Subscriptions removed, or null when they could not be (the push store is unusable).
  */
-function mankai_portal_pro_phone_login_others_stop_notifications( $user_id, $keep ) {
-	if ( ! function_exists( 'mankai_portal_pro_push_delete_other_subscriptions' ) ) {
+function mankai_phone_login_others_stop_notifications( $user_id, $keep ) {
+	if ( ! function_exists( 'mankai_phone_push_delete_other_subscriptions' ) ) {
 		return 0;
 	}
 
-	return mankai_portal_pro_push_delete_other_subscriptions( (int) $user_id, (string) $keep );
+	return mankai_phone_push_delete_other_subscriptions( (int) $user_id, (string) $keep );
 }
 
 /**
@@ -122,7 +122,7 @@ function mankai_portal_pro_phone_login_others_stop_notifications( $user_id, $kee
  * @param int    $status  HTTP status.
  * @return void
  */
-function mankai_portal_pro_phone_login_others_refuse( $message, $status ) {
+function mankai_phone_login_others_refuse( $message, $status ) {
 	wp_send_json_error( array( 'message' => $message ), (int) $status );
 }
 
@@ -138,33 +138,33 @@ function mankai_portal_pro_phone_login_others_refuse( $message, $status ) {
  *
  * @return void
  */
-function mankai_portal_pro_phone_login_others_ajax() {
-	check_ajax_referer( mankai_portal_pro_phone_login_others_action(), 'nonce' );
+function mankai_phone_login_others_ajax() {
+	check_ajax_referer( mankai_phone_login_others_action(), 'nonce' );
 	if ( ! current_user_can( 'manage_options' ) ) {
-		mankai_portal_pro_phone_login_others_refuse( __( 'You are not allowed to sign out other devices.', 'mankai-crm' ), 403 );
+		mankai_phone_login_others_refuse( __( 'You are not allowed to sign out other devices.', 'mankai-crm' ), 403 );
 	}
 	$method = isset( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) : '';
 	if ( 'POST' !== $method ) {
-		mankai_portal_pro_phone_login_others_refuse( __( 'This needs a POST request.', 'mankai-crm' ), 405 );
+		mankai_phone_login_others_refuse( __( 'This needs a POST request.', 'mankai-crm' ), 405 );
 	}
 
 	$user_id = (int) get_current_user_id();
 	$token   = (string) wp_get_session_token();
 	if ( 1 > $user_id || '' === $token ) {
-		mankai_portal_pro_phone_login_others_refuse( __( 'Could not tell which login is this one, so nothing was changed. Sign in again, then try once more.', 'mankai-crm' ), 400 );
+		mankai_phone_login_others_refuse( __( 'Could not tell which login is this one, so nothing was changed. Sign in again, then try once more.', 'mankai-crm' ), 400 );
 	}
 
-	$before = mankai_portal_pro_phone_login_others_count( $user_id, $token );
+	$before = mankai_phone_login_others_count( $user_id, $token );
 	wp_destroy_other_sessions();
-	$ended = max( 0, $before - mankai_portal_pro_phone_login_others_count( $user_id, $token ) );
+	$ended = max( 0, $before - mankai_phone_login_others_count( $user_id, $token ) );
 
 	$keep    = isset( $_POST['endpoint'] ) ? esc_url_raw( wp_unslash( (string) $_POST['endpoint'] ) ) : '';
-	$stopped = mankai_portal_pro_phone_login_others_stop_notifications( $user_id, $keep );
+	$stopped = mankai_phone_login_others_stop_notifications( $user_id, $keep );
 	if ( null === $stopped ) {
 		wp_send_json_error(
 			array(
 				'count'   => $ended,
-				'message' => mankai_portal_pro_phone_login_others_message( $ended ) . ' ' . __( 'Their notifications could not be stopped. Press the button again.', 'mankai-crm' ),
+				'message' => mankai_phone_login_others_message( $ended ) . ' ' . __( 'Their notifications could not be stopped. Press the button again.', 'mankai-crm' ),
 			),
 			500
 		);
@@ -174,7 +174,7 @@ function mankai_portal_pro_phone_login_others_ajax() {
 		array(
 			'count'   => $ended,
 			'stopped' => $stopped,
-			'message' => mankai_portal_pro_phone_login_others_message( $ended, $stopped ),
+			'message' => mankai_phone_login_others_message( $ended, $stopped ),
 		)
 	);
 }
@@ -184,7 +184,7 @@ function mankai_portal_pro_phone_login_others_ajax() {
  *
  * @return array<string,string>
  */
-function mankai_portal_pro_phone_login_others_strings() {
+function mankai_phone_login_others_strings() {
 	return array(
 		'confirmTitle'   => __( 'Sign out of other devices?', 'mankai-crm' ),
 		'confirmMessage' => __( 'This ends your login on every other phone and computer, and stops notifications on them. You stay signed in here.', 'mankai-crm' ),
@@ -202,12 +202,12 @@ function mankai_portal_pro_phone_login_others_strings() {
  *
  * @return array<string,mixed>
  */
-function mankai_portal_pro_phone_login_others_script_data() {
+function mankai_phone_login_others_script_data() {
 	return array(
 		'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-		'action'  => mankai_portal_pro_phone_login_others_action(),
-		'nonce'   => wp_create_nonce( mankai_portal_pro_phone_login_others_action() ),
-		'strings' => mankai_portal_pro_phone_login_others_strings(),
+		'action'  => mankai_phone_login_others_action(),
+		'nonce'   => wp_create_nonce( mankai_phone_login_others_action() ),
+		'strings' => mankai_phone_login_others_strings(),
 	);
 }
 
@@ -218,7 +218,7 @@ function mankai_portal_pro_phone_login_others_script_data() {
  * @param string $surface phone|desktop.
  * @return string Markup, escaped where it is built.
  */
-function mankai_portal_pro_phone_login_others_button( $surface ) {
+function mankai_phone_login_others_button( $surface ) {
 	$label = __( 'Sign out of other devices', 'mankai-crm' );
 	if ( 'phone' === $surface ) {
 		return '<button type="button" class="cpm-more__item cpm-more__item--button" data-cp-other-devices-action>'
@@ -238,7 +238,7 @@ function mankai_portal_pro_phone_login_others_button( $surface ) {
  * @param string $surface phone|desktop.
  * @return string Markup, escaped where it is built.
  */
-function mankai_portal_pro_phone_login_others_hint( $surface ) {
+function mankai_phone_login_others_hint( $surface ) {
 	$class = 'phone' === $surface ? 'cpm-help' : 'cp-account-panel__hint';
 
 	return '<p class="' . esc_attr( $class ) . '">' . esc_html__( 'Ends your login on every other phone and computer, and stops notifications on them. This one stays signed in.', 'mankai-crm' ) . '</p>';
@@ -250,7 +250,7 @@ function mankai_portal_pro_phone_login_others_hint( $surface ) {
  * @param string $surface phone|desktop.
  * @return string Markup, escaped where it is built.
  */
-function mankai_portal_pro_phone_login_others_message_line( $surface ) {
+function mankai_phone_login_others_message_line( $surface ) {
 	$class = 'phone' === $surface ? 'cpm-form-msg' : 'cp-account-panel__others-msg';
 
 	return '<p class="' . esc_attr( $class ) . '" role="status" data-cp-other-devices-msg hidden></p>';
@@ -259,27 +259,27 @@ function mankai_portal_pro_phone_login_others_message_line( $surface ) {
 /**
  * The desktop account panel's last section, the Security accordion of its edit view: the button, what it does,
  * and where its answer appears. The phone's account page prints nothing here: its button is a row of the More
- * page (mankai_portal_pro_phone_login_others_more_row()).
+ * page (mankai_phone_login_others_more_row()).
  *
  * @param mixed $user WP_User, unused: the button acts on whoever is signed in.
  * @return void
  */
-function mankai_portal_pro_phone_login_others_section( $user ) {
+function mankai_phone_login_others_section( $user ) {
 	unset( $user );
-	$surface = mankai_portal_pro_phone_login_others_surface();
+	$surface = mankai_phone_login_others_surface();
 	if ( 'phone' === $surface ) {
 		return;
 	}
 
 	echo wp_kses( mankai_portal_account_panel_accordion_open( 'security', __( 'Security', 'mankai-crm' ), __( 'Logins on other devices', 'mankai-crm' ) ), mankai_phone_app_allowed_html() );
 	echo '<div class="cp-account-panel__others" data-cp-other-devices>';
-	echo wp_kses( mankai_portal_pro_phone_login_others_button( $surface ), mankai_phone_app_allowed_html() );
-	echo wp_kses( mankai_portal_pro_phone_login_others_hint( $surface ), mankai_phone_app_allowed_html() );
-	echo wp_kses( mankai_portal_pro_phone_login_others_message_line( $surface ), mankai_phone_app_allowed_html() );
+	echo wp_kses( mankai_phone_login_others_button( $surface ), mankai_phone_app_allowed_html() );
+	echo wp_kses( mankai_phone_login_others_hint( $surface ), mankai_phone_app_allowed_html() );
+	echo wp_kses( mankai_phone_login_others_message_line( $surface ), mankai_phone_app_allowed_html() );
 	echo '</div>';
 	echo wp_kses( mankai_portal_account_panel_accordion_close(), mankai_phone_app_allowed_html() );
 
-	mankai_portal_pro_phone_login_others_print_script();
+	mankai_phone_login_others_print_script();
 }
 
 /**
@@ -288,16 +288,16 @@ function mankai_portal_pro_phone_login_others_section( $user ) {
  *
  * @return void
  */
-function mankai_portal_pro_phone_login_others_more_row() {
+function mankai_phone_login_others_more_row() {
 	if ( ! function_exists( 'mankai_mobile_icon' ) || ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
 	echo '<li class="cpm-more__row" data-cp-other-devices>';
-	echo wp_kses( mankai_portal_pro_phone_login_others_button( 'phone' ), mankai_phone_app_allowed_html() );
-	echo wp_kses( mankai_portal_pro_phone_login_others_message_line( 'phone' ), mankai_phone_app_allowed_html() );
+	echo wp_kses( mankai_phone_login_others_button( 'phone' ), mankai_phone_app_allowed_html() );
+	echo wp_kses( mankai_phone_login_others_message_line( 'phone' ), mankai_phone_app_allowed_html() );
 	echo '</li>';
 
-	mankai_portal_pro_phone_login_others_print_script();
+	mankai_phone_login_others_print_script();
 }
 
 /**
@@ -305,12 +305,12 @@ function mankai_portal_pro_phone_login_others_more_row() {
  *
  * @return void
  */
-function mankai_portal_pro_phone_login_others_print_script() {
+function mankai_phone_login_others_print_script() {
 	mankai_portal_print_script_file(
 		'mankai-phone-other-devices',
 		'src/phone-app/phone-login/other-devices.js',
 		array(
-			'mankaiOtherDevices' => mankai_portal_pro_phone_login_others_script_data(),
+			'mankaiOtherDevices' => mankai_phone_login_others_script_data(),
 		)
 	);
 }
@@ -321,7 +321,7 @@ function mankai_portal_pro_phone_login_others_print_script() {
  *
  * @return void
  */
-function mankai_portal_pro_phone_login_others_enqueue_styles() {
+function mankai_phone_login_others_enqueue_styles() {
 	if ( ! function_exists( 'mankai_admin_portal_is_staff_screen' ) || ! mankai_admin_portal_is_staff_screen() ) {
 		return;
 	}
@@ -333,7 +333,7 @@ function mankai_portal_pro_phone_login_others_enqueue_styles() {
 	wp_enqueue_style( 'mankai-phone-other-devices', trailingslashit( (string) MANKAI_PORTAL_URL ) . 'src/phone-app/phone-login/other-devices.css', array(), $ver );
 }
 
-add_action( 'mankai_mobile_account_settings_sections', 'mankai_portal_pro_phone_login_others_section', 99 );
-add_action( 'mankai_mobile_more_account_rows', 'mankai_portal_pro_phone_login_others_more_row' );
-add_action( 'admin_enqueue_scripts', 'mankai_portal_pro_phone_login_others_enqueue_styles', 30 );
-add_action( 'wp_ajax_mankai_sign_out_other_devices', 'mankai_portal_pro_phone_login_others_ajax' );
+add_action( 'mankai_mobile_account_settings_sections', 'mankai_phone_login_others_section', 99 );
+add_action( 'mankai_mobile_more_account_rows', 'mankai_phone_login_others_more_row' );
+add_action( 'admin_enqueue_scripts', 'mankai_phone_login_others_enqueue_styles', 30 );
+add_action( 'wp_ajax_mankai_sign_out_other_devices', 'mankai_phone_login_others_ajax' );

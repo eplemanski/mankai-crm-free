@@ -57,7 +57,7 @@ function mankai_fb_render_form_context_html( array $context, $is_ph ) {
 						$_bf_ctx_sym = mankai_portal_get_currency_symbol( mankai_portal_get_default_currency() );
 						if ( $price > 0 ) :
 							?>
-						<span><?php echo esc_html( sprintf( /* translators: 1: currency symbol, 2: starting price. */ __( 'Starting at %1$s%2$s', 'mankai-crm' ), $_bf_ctx_sym, number_format( $price, 0 ) ) ); ?></span>
+						<span><?php echo esc_html( sprintf( /* translators: %s: the starting price with its currency symbol, e.g. $250. */ __( 'Starting at %s', 'mankai-crm' ), mankai_portal_money_text( $price, $_bf_ctx_sym, 0 ) ) ); ?></span>
 						<?php endif; ?>
 						<?php
 						if ( $dur > 0 && function_exists( 'mankai_portal_st_duration_label' ) ) :
@@ -121,16 +121,21 @@ function mankai_fb_render_form_ident_step( $logged_in, $current_user, $is_ph ) {
 				<p class="cp-bf-step__desc"><?php echo esc_html( $is_ph ? __( 'A few basics so we can prepare for your session.', 'mankai-crm' ) : __( 'A few basics so we can prepare for your inquiry.', 'mankai-crm' ) ); ?></p>
 				<fieldset class="cp-bf-fields mk-fieldgrid">
 					<legend class="mk-eyebrow"><?php esc_html_e( 'Your info', 'mankai-crm' ); ?></legend>
-					<div class="cp-bf-field cp-bf-field--half">
-						<label class="cp-bf-label" for="cp-bf-fname"><?php esc_html_e( 'First Name', 'mankai-crm' ); ?> <span class="cp-bf-req">*</span></label>
-						<input class="cp-bf-input" type="text" id="cp-bf-fname" name="_cp_bf_fname" placeholder="<?php echo esc_attr__( 'John', 'mankai-crm' ); ?>" required />
-						<div class="cp-bf-error-msg"></div>
-					</div>
-					<div class="cp-bf-field cp-bf-field--half">
-						<label class="cp-bf-label" for="cp-bf-lname"><?php esc_html_e( 'Last Name', 'mankai-crm' ); ?> <span class="cp-bf-req">*</span></label>
-						<input class="cp-bf-input" type="text" id="cp-bf-lname" name="_cp_bf_lname" placeholder="<?php echo esc_attr__( 'Doe', 'mankai-crm' ); ?>" required />
-						<div class="cp-bf-error-msg"></div>
-					</div>
+					<?php foreach ( mankai_i18n_name_field_order() as $mankai_name_part ) : ?>
+						<?php if ( 'first' === $mankai_name_part ) : ?>
+							<div class="cp-bf-field cp-bf-field--half">
+								<label class="cp-bf-label" for="cp-bf-fname"><?php esc_html_e( 'First Name', 'mankai-crm' ); ?> <span class="cp-bf-req">*</span></label>
+								<input class="cp-bf-input" type="text" id="cp-bf-fname" name="_cp_bf_fname" placeholder="<?php echo esc_attr__( 'John', 'mankai-crm' ); ?>" required />
+								<div class="cp-bf-error-msg"></div>
+							</div>
+						<?php else : ?>
+							<div class="cp-bf-field cp-bf-field--half">
+								<label class="cp-bf-label" for="cp-bf-lname"><?php esc_html_e( 'Last Name', 'mankai-crm' ); ?> <span class="cp-bf-req">*</span></label>
+								<input class="cp-bf-input" type="text" id="cp-bf-lname" name="_cp_bf_lname" placeholder="<?php echo esc_attr__( 'Doe', 'mankai-crm' ); ?>" required />
+								<div class="cp-bf-error-msg"></div>
+							</div>
+						<?php endif; ?>
+					<?php endforeach; ?>
 					<div class="cp-bf-field">
 						<label class="cp-bf-label" for="cp-bf-email"><?php esc_html_e( 'Email', 'mankai-crm' ); ?> <span class="cp-bf-req">*</span></label>
 						<input class="cp-bf-input" type="email" id="cp-bf-email" name="_cp_bf_email" placeholder="<?php echo esc_attr__( 'you@example.com', 'mankai-crm' ); ?>" required />
@@ -150,6 +155,12 @@ function mankai_fb_render_form_ident_step( $logged_in, $current_user, $is_ph ) {
 				?>
 				<p class="cp-bf-signin-hint"><?php echo esc_html__( 'Have a portal login?', 'mankai-crm' ); ?> <a href="<?php echo esc_url( wp_login_url( $current_url ) ); ?>"><?php esc_html_e( 'Sign in', 'mankai-crm' ); ?></a> <?php esc_html_e( 'You can also keep going. Booking with this email is enough.', 'mankai-crm' ); ?></p>
 			<?php endif; ?>
+<?php // phpcs:ignore Generic.WhiteSpace.ScopeIndent.Incorrect -- flush left on purpose: an indent before this tag would be printed.
+	// The marketing box, when the studio turned it on for this form: after the last field, before the button. Off, nothing is printed.
+	if ( function_exists( 'mankai_consent_box_html' ) ) {
+		echo mankai_consent_box_html( 'booking' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in mankai_consent_box_html().
+	}
+	?>
 
 			<div class="cp-bf-nav">
 				<div></div>
@@ -166,10 +177,9 @@ function mankai_fb_render_form_ident_step( $logged_in, $current_user, $is_ph ) {
  *
  * @param bool                $is_ph              Photographer mode.
  * @param array<string,mixed> $context            Render context (session_type_data).
- * @param bool                $golden_hour_helper Whether the golden hour labels show on the time cards.
  * @return void
  */
-function mankai_fb_render_form_booking_step( $is_ph, array $context, $golden_hour_helper = false ) {
+function mankai_fb_render_form_booking_step( $is_ph, array $context ) {
 	?>
 
 		<!-- Booking calendar step (photographer mode, hard-baked) -->
@@ -190,10 +200,6 @@ function mankai_fb_render_form_booking_step( $is_ph, array $context, $golden_hou
 			<div class="cp-bf-booking-slots" id="cp-bf-book-slots" style="display:none;">
 				<h4 class="cp-bf-slots-title"><?php echo esc_html__( 'Available times for', 'mankai-crm' ); ?> <span id="cp-bf-book-date-label"></span></h4>
 				<div class="cp-bf-slot-list" id="cp-bf-book-slot-list"></div>
-				<?php if ( $golden_hour_helper ) : ?>
-				<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- mankai_cal_sun_times_credit_link() returns escaped markup. ?>
-				<p class="cp-bf-slots-credit"><?php echo mankai_cal_sun_times_credit_link( 'cp-bf-slots-credit__link' ); ?></p>
-				<?php endif; ?>
 			</div>
 			<input type="hidden" id="cp-bf-book-date" name="_cp_bf_book_date" />
 			<input type="hidden" id="cp-bf-book-time" name="_cp_bf_book_time" />
@@ -207,8 +213,8 @@ function mankai_fb_render_form_booking_step( $is_ph, array $context, $golden_hou
 }
 
 /**
- * The container the script renders the questionnaire steps into, then the optional add-ons step (the Pro
- * module's) when the session type has an add-on catalog.
+ * The container the script renders the questionnaire steps into, then the optional add-ons step (the
+ * add-on's) when the session type has an add-on catalog.
  *
  * @param bool $is_ph            Photographer mode.
  * @param bool $bf_addon_catalog Whether the session type offers add-ons.
@@ -222,7 +228,7 @@ function mankai_fb_render_form_addons_step( $is_ph, $bf_addon_catalog ) {
 
 		<?php
 		if ( $is_ph && $bf_addon_catalog ) {
-			// The optional add-ons step: the Pro module's markup (src/pro/session-addons/booking-step.php).
+			// The optional add-ons step: the add-on's markup.
 			do_action( 'mankai_bf_render_addons_step' );
 		}
 }
@@ -361,7 +367,7 @@ function mankai_fb_render_form_closing_html( array $settings, array $bf_upload_f
 function mankai_fb_render_form_body_html( array $context, array $state, $js_config ) {
 	ob_start();
 	mankai_fb_render_form_ident_step( $state['logged_in'], $state['current_user'], $state['is_ph'] );
-	mankai_fb_render_form_booking_step( $state['is_ph'], $context, ! empty( $state['settings']['golden_hour_helper_enabled'] ) );
+	mankai_fb_render_form_booking_step( $state['is_ph'], $context );
 	mankai_fb_render_form_addons_step( $state['is_ph'], $state['bf_addon_catalog'] );
 	mankai_fb_render_form_appointment_step( $state['appointment_step_active'], $state['is_ph'] );
 	mankai_fb_render_form_contract_step( $state['bf_contract_at_checkout'] );

@@ -131,6 +131,7 @@ function mankai_portal_doc_pdf_audit_html( $model ) {
  * @return array<int, array{0: string, 1: string}>
  */
 function mankai_portal_doc_pdf_audit_signer_rows( array $signer ) {
+	require_once dirname( __DIR__, 2 ) . '/shared/pdf-fonts.php';
 	$value = static function ( $key ) use ( $signer ) {
 		$raw = is_scalar( $signer[ $key ] ?? null ) ? trim( (string) $signer[ $key ] ) : '';
 		return '' !== $raw ? esc_html( $raw ) : esc_html__( 'Not recorded', 'mankai-crm' );
@@ -148,7 +149,7 @@ function mankai_portal_doc_pdf_audit_signer_rows( array $signer ) {
 		array( __( 'Method', 'mankai-crm' ), $value( 'method' ) ),
 	);
 	if ( ! empty( $signer['name'] ) && is_scalar( $signer['name'] ) ) {
-		$rows[] = array( __( 'Signature', 'mankai-crm' ), '<span style="font-family:DejaVu Serif,serif;font-style:italic;font-size:20px;color:#191919;">' . esc_html( (string) $signer['name'] ) . '</span>' );
+		$rows[] = array( __( 'Signature', 'mankai-crm' ), '<span style="font-family:' . mankai_pdf_font_stack( 'serif' ) . ';font-style:italic;font-size:20px;color:#191919;">' . esc_html( (string) $signer['name'] ) . '</span>' );
 	}
 	return $rows;
 }

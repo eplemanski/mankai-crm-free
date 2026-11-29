@@ -35,14 +35,14 @@ function mankai_portal_activity_line( $row, $args = array() ) {
 	$info         = mankai_portal_activity_type_info( $type, $meta, (string) ( $row['actor_type'] ?? '' ) );
 	$finance      = isset( $args['finance'] ) ? (bool) $args['finance'] : ( function_exists( 'mankai_portal_user_can_manage_finance' ) && mankai_portal_user_can_manage_finance() );
 	$money        = 'money' === $info['kind'];
-	$title        = $row['title'];
+	$title        = mankai_portal_activity_translate_title( $type, $row['title'], $meta ); // What the writer stored, in the reader's language.
 	if ( $money && ! $finance ) {
 		$labels = mankai_portal_activity_type_labels();
 		$title  = $labels[ $type ] ?? __( 'Payment activity', 'mankai-crm' ); // The stored headline of a money row carries its amount.
 	}
 
 	$c    = mankai_portal_activity_line_context( $row, $type, $meta, $finance );
-	$said = $c['gone'] ? null : mankai_portal_activity_sentence( $c );
+	$said = $c['gone'] ? mankai_portal_activity_sentence_gone( $c ) : mankai_portal_activity_sentence( $c );
 	$line = array(
 		'who'         => '',
 		'who_id'      => 0,
@@ -53,7 +53,7 @@ function mankai_portal_activity_line( $row, $args = array() ) {
 		'icon'        => $info['icon'],
 		'tone'        => mankai_portal_activity_line_tone( $type, $meta, $info['tone'] ),
 		'kind'        => $info['kind'],
-		'description' => ( $money && ! $finance ) ? '' : (string) ( $row['description'] ?? '' ),
+		'description' => ( $money && ! $finance ) ? '' : mankai_portal_activity_translate_description( (string) ( $row['description'] ?? '' ) ),
 	);
 	if ( ! is_array( $said ) || '' === (string) ( $said['fmt'] ?? '' ) ) {
 		return $line;
@@ -277,7 +277,10 @@ function mankai_portal_activity_session_phrase( $session_id, $definite, $with_da
 		$key  = sanitize_key( (string) get_post_meta( $session_id, 'mankai_session_type', true ) );
 		$type = ( '' !== $key && function_exists( 'mankai_get_session_type_label' ) ) ? trim( wp_strip_all_tags( (string) mankai_get_session_type_label( $key ) ) ) : '';
 		// "Family session" is the type "Family": the sentence says "session" itself.
-		$type = trim( (string) preg_replace( '/\s*\b(sessions?|' . preg_quote( __( 'session', 'mankai-crm' ), '/' ) . ')\s*$/iu', '', $type ) );
+		$word = __( 'session', 'mankai-crm' );
+		// A word with Latin letters ends at a word boundary; Chinese and Japanese have none, so their word is cut as it stands.
+		$edge = preg_match( '/\p{Latin}/u', $word ) ? '\b' : '';
+		$type = trim( (string) preg_replace( '/\s*(?:\bsessions?|' . $edge . preg_quote( $word, '/' ) . ')\s*$/iu', '', $type ) );
 		$date = $with_date ? mankai_portal_activity_short_date( (string) get_post_meta( $session_id, 'mankai_session_date', true ) ) : '';
 	}
 	if ( $definite ) {
@@ -328,12 +331,12 @@ function mankai_portal_activity_short_date( $ymd, $time = '' ) {
 		return '';
 	}
 	$stamp = $when->getTimestamp();
-	$day   = wp_date( wp_date( 'Y', $stamp ) === wp_date( 'Y' ) ? 'M j' : 'M j, Y', $stamp );
+	$day   = mankai_portal_client_date( wp_date( 'Y', $stamp ) === wp_date( 'Y' ) ? 'short' : 'short_year', $stamp );
 	if ( '' === $time ) {
 		return (string) $day;
 	}
 	/* translators: 1: date, e.g. "Oct 24", 2: time, e.g. "3:30 pm" */
-	return sprintf( __( '%1$s at %2$s', 'mankai-crm' ), $day, wp_date( (string) get_option( 'time_format', 'g:i a' ), $stamp ) );
+	return sprintf( __( '%1$s at %2$s', 'mankai-crm' ), $day, mankai_portal_client_date( 'time', $stamp ) );
 }
 
 /**
@@ -495,5 +498,6 @@ function mankai_portal_activity_type_labels() {
 		'manual_update'                 => __( 'Update posted', 'mankai-crm' ),
 		'job_retried'                   => __( 'Background job retried', 'mankai-crm' ),
 		'files_cleaned_out'             => __( 'Files cleaned out', 'mankai-crm' ),
+		'api_call'                      => __( 'Connected app', 'mankai-crm' ),
 	);
 }

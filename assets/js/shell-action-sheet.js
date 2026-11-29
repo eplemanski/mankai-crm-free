@@ -57,7 +57,7 @@
     }
     lastFocus = null;
   }
-  window.cpCloseApActionSheet = function(opts) {
+  window.mankaiCloseApActionSheet = function(opts) {
     if (sheet.hasAttribute("hidden")) {
       return;
     }

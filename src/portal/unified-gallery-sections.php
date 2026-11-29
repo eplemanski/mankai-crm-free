@@ -136,7 +136,7 @@ function mankai_portal_ug_cmdbar_main_html( array $page ) {
 	if ( $share_link ) {
 		$html .= '<button type="button" class="cp-ug-cmdbar__btn cp-ug-cmdbar__share" data-share-url="' . esc_attr( $share_link ) . '">';
 		$html .= '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>';
-		$html .= '<span class="cp-ug-cmdbar__label">' . esc_html__( 'Share', 'mankai-crm' ) . '</span></button>';
+		$html .= '<span class="cp-ug-cmdbar__label">' . esc_html_x( 'Share', 'button: share a link', 'mankai-crm' ) . '</span></button>';
 	}
 	$html .= mankai_portal_gallery_zip_button_html( $zip_links, count( mankai_gallery_photo_rows( $images ) ) < count( $images ) ); // One button, or a menu of parts (gallery-page-parts.php); "photos" when there are videos too.
 	if ( $print_track_url && ! $is_view_only ) { // The client's latest print order from this gallery (unified-gallery-data.php).
@@ -185,11 +185,16 @@ function mankai_portal_ug_selection_row_html( array $page ) {
 	$html           .= '<div class="cp-ug-cmdbar__row cp-ug-cmdbar__row--sel"><div class="' . esc_attr( $sel_bar_classes ) . '" id="cp-gv-sel-bar">';
 	$html           .= '<div class="cp-gv-sel-bar__left">';
 	$html           .= '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>';
-	$html           .= '<span class="cp-gv-sel-bar__count"><span id="cp-gv-sel-count">' . esc_html( (string) $selected_count ) . '</span>';
+	$count_html      = '<span class="cp-gv-sel-bar__num" id="cp-gv-sel-count">' . esc_html( (string) $selected_count ) . '</span>';
+	$html           .= '<span class="cp-gv-sel-bar__count"><span class="cp-gv-sel-bar__label">';
 	if ( $included_images > 0 ) {
-		$html .= ' <span class="cp-gv-sel-bar__of">' . esc_html__( 'of', 'mankai-crm' ) . ' ' . esc_html( (string) $included_images ) . '</span>';
+		/* translators: 1: how many photos are picked (a number that changes as the client picks), 2: how many photos the package includes */
+		$html .= sprintf( esc_html__( '%1$s of %2$s selected', 'mankai-crm' ), $count_html, esc_html( (string) $included_images ) );
+	} else {
+		/* translators: %s: how many photos are picked (a number that changes as the client picks) */
+		$html .= sprintf( esc_html__( '%s selected', 'mankai-crm' ), $count_html );
 	}
-	$html .= ' <span class="cp-gv-sel-bar__label">' . esc_html__( 'selected', 'mankai-crm' ) . '</span></span>';
+	$html .= '</span></span>';
 	if ( $included_images > 0 && $extra_rate > 0 ) {
 		$extras_hidden = $extras_count > 0 ? '' : ' hidden';
 		$html         .= '<span class="cp-gv-sel-bar__extras" id="cp-gv-extras-notice"' . $extras_hidden . '>';

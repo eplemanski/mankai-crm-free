@@ -4,9 +4,10 @@
  *
  * Tools > Export Personal Data and Tools > Erase Personal Data call every exporter and eraser that
  * is registered on the two filters below, once per request, with the email address on the request.
- * Mankai registers one of each per kind of data it keeps (account, inquiries, sessions, invoices,
- * quotes, payments, gift cards, galleries, messages, files, testimonials, activity, drives), so a studio
- * can answer "send me my data" and "delete my data" for a client in one click.
+ * Mankai registers one of each per kind of data it keeps (account, inquiries, sessions, bookings left
+ * unpaid, checkouts waiting for payment, invoices, quotes, payments, gift cards, galleries, messages,
+ * files, testimonials, activity, drives, marketing consent), so a studio can answer "send me my data"
+ * and "delete my data" for a client in one click.
  *
  * This file only registers. Each unit's code loads when WordPress first calls it, so a normal
  * admin request pays for nothing but the table in mankai_privacy_units(). Every screen that runs the
@@ -79,36 +80,68 @@ function mankai_privacy_request_mail_filter( $value, ...$args ) {
  * @return array<string,array{label:string,file:string,export?:string,erase:string}>
  */
 function mankai_privacy_units() {
+	return array_merge( mankai_privacy_units_people(), mankai_privacy_units_records() );
+}
+
+/**
+ * The first units: the person's account, what waits to run for them, their inquiries, sessions, bookings and
+ * checkouts left unpaid, and drives.
+ *
+ * @return array<string,array{label:string,file:string,export?:string,erase:string}>
+ */
+function mankai_privacy_units_people() {
 	return array(
-		'account'      => array(
+		'account'   => array(
 			'label'  => __( 'Mankai account and contact details', 'mankai-crm' ),
 			'file'   => 'account.php',
 			'export' => 'mankai_privacy_export_account',
 			'erase'  => 'mankai_privacy_erase_account',
 		),
-		'workflows'    => array(
+		'workflows' => array(
 			'label' => __( 'Mankai workflow steps and email retries waiting to run', 'mankai-crm' ),
 			'file'  => 'workflow-queue.php',
 			'erase' => 'mankai_privacy_erase_workflows',
 		),
-		'leads'        => array(
+		'leads'     => array(
 			'label'  => __( 'Mankai inquiries and form answers', 'mankai-crm' ),
 			'file'   => 'post-units.php',
 			'export' => 'mankai_privacy_export_leads',
 			'erase'  => 'mankai_privacy_erase_leads',
 		),
-		'sessions'     => array(
+		'sessions'  => array(
 			'label'  => __( 'Mankai sessions and bookings', 'mankai-crm' ),
 			'file'   => 'post-units.php',
 			'export' => 'mankai_privacy_export_sessions',
 			'erase'  => 'mankai_privacy_erase_sessions',
 		),
-		'trips'        => array(
+		'abandoned' => array(
+			'label'  => __( 'Mankai bookings left unpaid', 'mankai-crm' ),
+			'file'   => 'abandoned-checkouts.php',
+			'export' => 'mankai_privacy_export_abandoned_checkouts',
+			'erase'  => 'mankai_privacy_erase_abandoned_checkouts',
+		),
+		'checkouts' => array(
+			'label'  => __( 'Mankai checkouts waiting for payment', 'mankai-crm' ),
+			'file'   => 'pending-checkouts.php',
+			'export' => 'mankai_privacy_export_pending_checkouts',
+			'erase'  => 'mankai_privacy_erase_pending_checkouts',
+		),
+		'trips'     => array(
 			'label'  => __( 'Mankai drives (mileage log)', 'mankai-crm' ),
 			'file'   => 'trips.php',
 			'export' => 'mankai_privacy_export_trips',
 			'erase'  => 'mankai_privacy_erase_trips',
 		),
+	);
+}
+
+/**
+ * The other units: money records, gift cards, galleries, messages, files, testimonials, activity and consent.
+ *
+ * @return array<string,array{label:string,file:string,export?:string,erase:string}>
+ */
+function mankai_privacy_units_records() {
+	return array(
 		'invoices'     => array(
 			'label'  => __( 'Mankai invoices', 'mankai-crm' ),
 			'file'   => 'post-units.php',
@@ -163,6 +196,12 @@ function mankai_privacy_units() {
 			'export' => 'mankai_privacy_export_activity',
 			'erase'  => 'mankai_privacy_erase_activity',
 		),
+		'consent'      => array(
+			'label'  => __( 'Marketing consent', 'mankai-crm' ),
+			'file'   => 'consent.php',
+			'export' => 'mankai_privacy_export_consent',
+			'erase'  => 'mankai_privacy_erase_consent',
+		),
 	);
 }
 
@@ -177,7 +216,7 @@ function mankai_privacy_units() {
  * @return string[] Unit ids.
  */
 function mankai_privacy_erase_order() {
-	return array( 'files', 'workflows', 'sessions', 'trips', 'invoices', 'quotes', 'payments', 'gift-cards', 'galleries', 'leads', 'messages', 'testimonials', 'activity', 'account' );
+	return array( 'files', 'workflows', 'sessions', 'abandoned', 'checkouts', 'trips', 'invoices', 'quotes', 'payments', 'gift-cards', 'galleries', 'leads', 'messages', 'testimonials', 'activity', 'consent', 'account' );
 }
 
 /**

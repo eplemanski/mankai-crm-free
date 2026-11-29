@@ -181,7 +181,7 @@ function mankai_minibrain_ajax_preview() {
 		);
 	}
 	if ( ! $ask ) {
-		wp_send_json_error( array( 'message' => __( 'That does not ask anything.', 'mankai-crm' ) ), 400 );
+		wp_send_json_error( array( 'message' => __( 'There is nothing to confirm for that option.', 'mankai-crm' ) ), 400 );
 	}
 	wp_send_json_success( $ask );
 }
@@ -305,7 +305,7 @@ function mankai_minibrain_touch_lead( $lead_id ) {
  * @return array<string,mixed>|WP_Error
  */
 function mankai_minibrain_do_write( array $ref ) {
-	$body = isset( $_POST['body'] ) ? mankai_conv_clean_body_text( wp_unslash( $_POST['body'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- the caller checked the nonce; cleaned by the Messages send path's own cleaner.
+	$body = isset( $_POST['body'] ) ? mankai_conv_clean_body_text( sanitize_textarea_field( wp_unslash( $_POST['body'] ) ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- the caller checked the nonce; cleaned by the Messages send path's own cleaner.
 	if ( '' === $body ) {
 		return new WP_Error( 'empty', __( 'Write something first.', 'mankai-crm' ) );
 	}

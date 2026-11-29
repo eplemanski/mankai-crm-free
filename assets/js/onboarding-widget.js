@@ -13,8 +13,16 @@
   const panel = document.getElementById("cp-ob-panel");
   const backdrop = document.getElementById("cp-ob-backdrop");
   let synced = false;
+  const COLLAPSED_KEY = "mankai_onboarding_collapsed";
   try {
-    if (window.localStorage.getItem("cpObCollapsed") === "1") {
+    const legacy = window.localStorage.getItem("cpObCollapsed");
+    if (legacy !== null) {
+      if (window.localStorage.getItem(COLLAPSED_KEY) === null) {
+        window.localStorage.setItem(COLLAPSED_KEY, legacy);
+      }
+      window.localStorage.removeItem("cpObCollapsed");
+    }
+    if (window.localStorage.getItem(COLLAPSED_KEY) === "1") {
       root.classList.add("is-collapsed");
     }
   } catch {
@@ -40,7 +48,7 @@
   function setCollapsed(on) {
     root.classList.toggle("is-collapsed", on);
     try {
-      window.localStorage.setItem("cpObCollapsed", on ? "1" : "0");
+      window.localStorage.setItem(COLLAPSED_KEY, on ? "1" : "0");
     } catch {
     }
   }

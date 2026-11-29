@@ -423,11 +423,7 @@ function mankai_conv_portal_format_site_time( $utc ) {
 	if ( ! $ts ) {
 		return '-';
 	}
-	$format = get_option( 'date_format', 'M j, Y' ) . ' ' . get_option( 'time_format', 'g:i a' );
-	if ( function_exists( 'wp_date' ) ) {
-		return (string) wp_date( $format, $ts );
-	}
-	return gmdate( $format, $ts );
+	return mankai_portal_client_date( 'long', $ts ) . ' ' . mankai_portal_client_date( 'time', $ts );
 }
 
 /**

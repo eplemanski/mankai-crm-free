@@ -31,24 +31,23 @@ if ( ! defined( 'MANKAI_PORTAL_STORED_NAMES_OPTION' ) ) {
 /**
  * The migration's state and report.
  *
- * @return array{site:string,legacy_shortcodes:bool,state:string,phase:string,key:string,cursor:int,posts:int,meta:int,meta_dropped:int,phones:int,started:string,finished:string}
+ * @return array{site:string,state:string,phase:string,key:string,cursor:int,posts:int,meta:int,meta_dropped:int,phones:int,started:string,finished:string}
  */
 function mankai_portal_stored_names_state() {
 	$raw = get_option( MANKAI_PORTAL_STORED_NAMES_OPTION, array() );
 	return array_merge(
 		array(
-			'site'              => '',
-			'legacy_shortcodes' => false,
-			'state'             => '',
-			'phase'             => 'post_types',
-			'key'               => '',
-			'cursor'            => 0,
-			'posts'             => 0,
-			'meta'              => 0,
-			'meta_dropped'      => 0,
-			'phones'            => 0,
-			'started'           => '',
-			'finished'          => '',
+			'site'         => '',
+			'state'        => '',
+			'phase'        => 'post_types',
+			'key'          => '',
+			'cursor'       => 0,
+			'posts'        => 0,
+			'meta'         => 0,
+			'meta_dropped' => 0,
+			'phones'       => 0,
+			'started'      => '',
+			'finished'     => '',
 		),
 		is_array( $raw ) ? $raw : array()
 	);
@@ -74,9 +73,9 @@ function mankai_portal_stored_names_save( array $state ) {
 }
 
 /**
- * Decide, once, whether this site had the plugin before (and has records to move, and pages that may use the old
- * shortcode tags) or is a new install. Runs before anything on the request can make a new site look old: on
- * plugins_loaded ahead of everything else and first thing on activation.
+ * Decide, once, whether this site had the plugin before (and has records to move) or is a new install. Runs before
+ * anything on the request can make a new site look old: on plugins_loaded ahead of everything else and first thing on
+ * activation.
  *
  * @return void
  */
@@ -87,12 +86,11 @@ function mankai_portal_stored_names_decide() {
 	$existing = ( function_exists( 'mankai_portal_install_is_existing' ) && mankai_portal_install_is_existing() ) || mankai_portal_stored_names_has_legacy_posts();
 	$state    = mankai_portal_stored_names_state();
 
-	$state['site']              = $existing ? 'existing' : 'fresh';
-	$state['legacy_shortcodes'] = $existing;
-	$state['state']             = $existing ? 'running' : 'done';
-	$state['phase']             = $existing ? 'post_types' : 'done';
-	$state['started']           = current_time( 'mysql' );
-	$state['finished']          = $existing ? '' : $state['started'];
+	$state['site']     = $existing ? 'existing' : 'fresh';
+	$state['state']    = $existing ? 'running' : 'done';
+	$state['phase']    = $existing ? 'post_types' : 'done';
+	$state['started']  = current_time( 'mysql' );
+	$state['finished'] = $existing ? '' : $state['started'];
 	mankai_portal_stored_names_save( $state );
 }
 add_action( 'plugins_loaded', 'mankai_portal_stored_names_decide', 0 );

@@ -1,10 +1,10 @@
-function cpSeInitMilestonesUi() {
+function mankaiSeInitMilestonesUi() {
   const wrap = document.getElementById("cp-se-phases-wrap");
   if (!wrap || wrap.getAttribute("data-cp-se-ms-wired") === "1") {
     return;
   }
   wrap.setAttribute("data-cp-se-ms-wired", "1");
-  const cfg = window.cpSeMsCfg || {
+  const cfg = window.mankaiSeMsCfg || {
     max: 30,
     phTitle: "",
     phDesc: "",
@@ -391,11 +391,11 @@ function cpSeInitMilestonesUi() {
     setVal("cp-add-se-total", sum);
     return { retainer: first, total: sum };
   }
-  window.cpSeApplyPhaseDerivedAmounts = applyPhaseDerivedAmounts;
+  window.mankaiSeApplyPhaseDerivedAmounts = applyPhaseDerivedAmounts;
   function notifyPhasesChanged() {
     applyPhaseDerivedAmounts();
-    if (typeof window.cpSeOnPhasesChanged === "function") {
-      window.cpSeOnPhasesChanged();
+    if (typeof window.mankaiSeOnPhasesChanged === "function") {
+      window.mankaiSeOnPhasesChanged();
     }
   }
   function syncPhaseWrap() {
@@ -431,7 +431,7 @@ function cpSeInitMilestonesUi() {
       notifyPhasesChanged();
     }
   }
-  window.cpSeReplacePhasesFromTemplate = function(rows) {
+  window.mankaiSeReplacePhasesFromTemplate = function(rows) {
     const list = document.getElementById("cp-se-phases-list");
     if (!list) {
       return;
@@ -464,7 +464,7 @@ function cpSeInitMilestonesUi() {
     });
     reindex();
   };
-  window.cpSeApplyTypePhaseAttrs = function(opt) {
+  window.mankaiSeApplyTypePhaseAttrs = function(opt) {
     if (!opt) {
       return;
     }
@@ -487,7 +487,9 @@ function cpSeInitMilestonesUi() {
     } catch {
       rows = [];
     }
-    window.cpSeReplacePhasesFromTemplate(bm2 === "milestones" ? rows : []);
+    window.mankaiSeReplacePhasesFromTemplate(
+      bm2 === "milestones" ? rows : []
+    );
     if (bill) {
       bill.dispatchEvent(new Event("change"));
     }
@@ -514,7 +516,7 @@ function cpSeInitMilestonesUi() {
   syncPhaseWrap();
 }
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", cpSeInitMilestonesUi);
+  document.addEventListener("DOMContentLoaded", mankaiSeInitMilestonesUi);
 } else {
-  cpSeInitMilestonesUi();
+  mankaiSeInitMilestonesUi();
 }

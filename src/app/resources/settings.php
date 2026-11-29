@@ -92,7 +92,7 @@ function mankai_app_settings_nodes( $page, $fresh = false ) {
 	$builders      += mankai_app_settings_module_pages();
 	$builders      += mankai_app_settings_booking_builders();
 	// A read never forgets a one-time note (CONTRACT section 3): the builders read it and leave it stored while the app
-	// builds a page (it lapses on its own, ten minutes on); the PHP page forgets it as before.
+	// builds a page (it expires on its own, ten minutes on); the PHP page forgets it as before.
 	$GLOBALS['mankai_app_settings_reading'] = true;
 	try {
 		$built[ $page ] = mankai_app_settings_checked_pieces( isset( $builders[ $page ] ) ? (array) call_user_func( $builders[ $page ] ) : array() );
@@ -256,7 +256,9 @@ function mankai_app_settings_version( $page ) {
 
 /**
  * The hash of a page's nodes without its notices (review 4, finding 2): a one-time note (a late day left out, a refused
- * watermark) shows once and then goes, and a save must not be refused as stale because it went.
+ * watermark) shows once and then goes, and a save must not be refused as stale because it went. Nodes marked `live`
+ * are left out too: what changes on its own while the page is open (a key shown once, how long ago something
+ * happened) is not a change to what the page saves.
  *
  * @param string $page  Page slug.
  * @param mixed  $nodes The page's nodes.
@@ -267,7 +269,7 @@ function mankai_app_settings_version_of( $page, $nodes ) {
 }
 
 /**
- * Nodes with every notice node left out, at every depth.
+ * Nodes with every notice node, and every node marked `live`, left out, at every depth.
  *
  * @param mixed $nodes Nodes (or a part of one).
  * @return mixed
@@ -278,7 +280,7 @@ function mankai_app_settings_without_notices( $nodes ) {
 	}
 	$out = array();
 	foreach ( $nodes as $key => $node ) {
-		if ( is_array( $node ) && 'notice' === ( $node['kind'] ?? '' ) ) {
+		if ( is_array( $node ) && isset( $node['kind'] ) && ( 'notice' === $node['kind'] || true === ( $node['live'] ?? null ) ) ) {
 			continue;
 		}
 		$out[ $key ] = mankai_app_settings_without_notices( $node );
@@ -350,7 +352,8 @@ function mankai_app_settings_op_page( array $args ) {
 
 /**
  * What a save may change outside the page: the shell's own settings, the menus' modules, the WordPress-changes
- * switch, the site's time zone, and the public addresses (portal, booking and login page). When it changed, the
+ * switch, the site's time zone, the public addresses (portal, booking and login page) and the languages (every word
+ * around the page, and the answer itself, were written in the language the request started in). When it changed, the
  * answer asks for a page load, as the form's redirect does: the next request is the one that rebuilds what hangs on
  * them (the portal's pages and WordPress's address rules), as after the form's save.
  *
@@ -371,6 +374,8 @@ function mankai_app_settings_outside() {
 			is_array( $login ) ? ( $login['login_slug'] ?? null ) : null,
 			$wpch,
 			get_option( 'timezone_string' ),
+			get_option( defined( 'MANKAI_PORTAL_OPT_LANGUAGE_STAFF' ) ? MANKAI_PORTAL_OPT_LANGUAGE_STAFF : 'mankai_portal_language_staff' ),
+			get_option( defined( 'MANKAI_PORTAL_OPT_LANGUAGE_CLIENT' ) ? MANKAI_PORTAL_OPT_LANGUAGE_CLIENT : 'mankai_portal_language_client' ),
 		)
 	);
 }

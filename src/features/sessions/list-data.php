@@ -447,7 +447,7 @@ function mankai_portal_sessions_list_urls() {
 			: esc_url(
 				add_query_arg(
 					array(
-						'page'          => 'cp-ledger-portal-quotes',
+						'page'          => 'mankai-crm-menu-quotes',
 						'cp_quote_pick' => 1,
 					),
 					admin_url( 'admin.php' )
@@ -741,7 +741,7 @@ function mankai_portal_sessions_list_rows( $q, $list_ctx ) {
 		$sdate_raw   = (string) get_post_meta( $sid, 'mankai_session_date', true );
 		$stime_raw   = (string) get_post_meta( $sid, 'mankai_session_time', true );
 		$sdur_raw    = absint( get_post_meta( $sid, 'mankai_session_duration', true ) );
-		$sdate_lbl   = $sdate_raw ? date_i18n( 'M j, Y', strtotime( $sdate_raw ) ) : '-';
+		$sdate_lbl   = $sdate_raw ? mankai_portal_client_date_wall( 'short_year', strtotime( $sdate_raw ) ) : '-';
 		$stime_range = function_exists( 'mankai_portal_format_session_time_range' ) ? mankai_portal_format_session_time_range( $stime_raw, $sdur_raw ) : '';
 		if ( $stime_range && $sdate_raw ) {
 			$sdate_lbl .= ' · ' . $stime_range;

@@ -31,25 +31,27 @@ function mankai_fb_contact_submit_screen_bots() {
 }
 
 /**
- * Loads the contact form a submission names.
+ * Loads the contact form a submission names, through the filter the page drew it with.
  *
- * @param int $form_post_id Intake form post id from the request.
+ * @param int    $form_post_id Intake form post id from the request.
+ * @param string $form_mode    Contact form mode from the request.
  * @return array<string,mixed> The contact form.
  */
-function mankai_fb_contact_submit_load_form( $form_post_id ) {
+function mankai_fb_contact_submit_load_form( $form_post_id, $form_mode = '' ) {
 	if ( ! $form_post_id || ! function_exists( 'mankai_fb_is_contact_form' ) || ! mankai_fb_is_contact_form( $form_post_id ) ) {
 		wp_send_json_error( array( 'message' => __( 'This contact form is not valid.', 'mankai-crm' ) ) );
 	}
 
-	$form = mankai_fb_get_intake_form( $form_post_id );
-	if ( ! $form ) {
+	// The same filter as mankai_fb_render_contact_form_shortcode(): a field it adds is kept, one it takes away is not asked for.
+	$form = apply_filters( 'mankai_fb_contact_form_schema', mankai_fb_get_intake_form( $form_post_id ), $form_mode );
+	if ( ! $form || ! is_array( $form ) ) {
 		wp_send_json_error( array( 'message' => __( 'Form not found.', 'mankai-crm' ) ) );
 	}
 	return $form;
 }
 
 /**
- * Reads and checks the submitted fields: a name, a valid email and a message, within the per-email budget.
+ * Reads and checks the submitted fields: a name, a valid email and a message, the form's own rules, within the per-email budget.
  *
  * @param array<string,mixed> $form The contact form.
  * @return array{0:array<string,string>,1:string,2:string,3:string} The cleaned fields, the name, the email and the message.
@@ -58,8 +60,7 @@ function mankai_fb_contact_submit_fields( array $form ) {
 	if ( ! check_ajax_referer( 'mankai_contact_submit', 'nonce', false ) ) {
 		wp_send_json_error( array( 'message' => __( 'Your session expired or the security check failed. Please refresh the page and try again.', 'mankai-crm' ) ), 403 );
 	}
-	// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- unslashed here and cleaned field by field, by the field's type, on the same statement (a blanket text cleaner would delete the %20 bytes of a pasted link).
-	$fields = isset( $_POST['fields'] ) && is_array( $_POST['fields'] ) ? mankai_fb_contact_form_fields( wp_unslash( $_POST['fields'] ), $form ) : array();
+	$fields = isset( $_POST['fields'] ) && is_array( $_POST['fields'] ) ? mankai_fb_contact_form_fields( map_deep( map_deep( wp_unslash( $_POST['fields'] ), 'wp_kses_data' ), 'wp_specialchars_decode' ), $form ) : array(); // Markup is taken out as it is read (kses keeps the %20 bytes of a pasted link, and the ampersands are put back); each field is then cleaned by its type.
 
 	$name    = $fields['cf_name'] ?? '';
 	$email   = sanitize_email( $fields['cf_email'] ?? '' );
@@ -74,6 +75,16 @@ function mankai_fb_contact_submit_fields( array $form ) {
 	if ( ! $message ) {
 		wp_send_json_error( array( 'message' => __( 'Please enter a message.', 'mankai-crm' ) ) );
 	}
+	// The studio's own rules for this form (a question made required, a typed field), checked here as well as in the browser.
+	$errors = mankai_fb_contact_submit_form_errors( $form, $fields, $email );
+	if ( $errors ) {
+		wp_send_json_error(
+			array(
+				'message' => (string) reset( $errors ),
+				'errors'  => $errors,
+			)
+		);
+	}
 
 	// SEC-003: per-email budget (mailbox flood / lead spam control).
 	if ( function_exists( 'mankai_pi_rate_limit' ) ) {
@@ -83,6 +94,39 @@ function mankai_fb_contact_submit_fields( array $form ) {
 		}
 	}
 	return array( $fields, $name, $email, $message );
+}
+
+/**
+ * Checks a submission against the form's own rules (a question made required, a typed field).
+ *
+ * A required question counts only when its field was posted: a visitor on a cached copy of the page from before the
+ * studio added it never saw it, so the lead is kept without that answer. The email is checked as the handler cleaned
+ * it (sanitize_email()), so an address that cleaning repairs still goes through.
+ *
+ * @param array<string,mixed>  $form   The contact form.
+ * @param array<string,string> $fields The cleaned submitted fields, only the keys that were posted.
+ * @param string               $email  The visitor email after sanitize_email().
+ * @return array<string,string> Field id => error message, empty when the submission passes.
+ */
+function mankai_fb_contact_submit_form_errors( array $form, array $fields, $email ) {
+	if ( ! function_exists( 'mankai_fb_validate_submission' ) ) {
+		return array();
+	}
+	foreach ( (array) ( $form['steps'] ?? array() ) as $s => $step ) {
+		foreach ( (array) ( $step['fields'] ?? array() ) as $f => $field ) {
+			if ( ! is_array( $field ) ) {
+				continue;
+			}
+			// The answers are stored under sanitize_key( id ), so the check reads them under the same key.
+			$id = sanitize_key( (string) ( $field['id'] ?? '' ) );
+			$form['steps'][ $s ]['fields'][ $f ]['id'] = $id;
+			if ( ! array_key_exists( $id, $fields ) ) {
+				$form['steps'][ $s ]['fields'][ $f ]['required'] = false;
+			}
+		}
+	}
+	$fields['cf_email'] = (string) $email;
+	return mankai_fb_validate_submission( $form, $fields );
 }
 
 /**
@@ -180,6 +224,17 @@ function mankai_fb_contact_submit_save_lead( $name, $email, $message, array $fie
 		: mankai_fb_create_lead( $lead_data );
 	if ( is_wp_error( $lead_id ) ) {
 		wp_send_json_error( array( 'message' => __( 'We could not save your message. Please try again in a moment.', 'mankai-crm' ) ) );
+	}
+	// The marketing box (src/features/forms/consent-box.php). An account is named only for a visitor signed in as its owner.
+	if ( function_exists( 'mankai_consent_box_record_from_post' ) ) {
+		mankai_consent_box_record_from_post(
+			'inquiry',
+			$email,
+			array(
+				'lead_id' => (int) $lead_id,
+				'user_id' => $trust['account'] && $trust['trusted'] && ! $trust['staff'] ? (int) $trust['account']->ID : 0,
+			)
+		);
 	}
 	return array( (int) $lead_id, $existing_lid );
 }

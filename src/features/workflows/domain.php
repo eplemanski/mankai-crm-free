@@ -388,8 +388,8 @@ function mankai_portal_wf_sanitize_action_data( $data ) {
 			$out['template_id'] = sanitize_text_field( (string) ( $data['template_id'] ?? '' ) );
 			break;
 	}
-
-	return $out;
+	// A step another module adds (Pro's API steps) keeps its own fields through this filter.
+	return apply_filters( 'mankai_portal_wf_action_data', $out, $action_type, $data );
 }
 
 /**
@@ -724,7 +724,7 @@ function mankai_portal_render_workflow_run_panel_inner( $workflows, $args = arra
  * @return array<string,string>
  */
 function mankai_portal_wf_get_action_types( $mode = '' ) {
-	// Each action: its label, and the scope it needs ('' for any).
+	// Each action: its label, and the scope it needs ('' for any). Other modules add steps through the filter.
 	$all = array(
 		'send_update'        => array( __( 'Send Update', 'mankai-crm' ), 'session' ),
 		'send_email'         => array( __( 'Send Email', 'mankai-crm' ), '' ),
@@ -738,7 +738,7 @@ function mankai_portal_wf_get_action_types( $mode = '' ) {
 		'fire_webhook'       => array( __( 'Send Webhook', 'mankai-crm' ), '' ),
 		'send_document'      => array( __( 'Send Document / Contract', 'mankai-crm' ), '' ),
 	);
-
+	$all = apply_filters( 'mankai_portal_wf_action_type_defs', $all );
 	if ( ! $mode ) {
 		$flat = array();
 		foreach ( $all as $k => $v ) {
@@ -1077,7 +1077,7 @@ function mankai_portal_wf_execute( $workflow_id, $project_id ) {
 		return array(
 			'ok'      => false,
 			'results' => array(),
-			'message' => 'System workflows cannot be manually executed.',
+			'message' => __( 'System workflows cannot be manually executed.', 'mankai-crm' ),
 		);
 	}
 
@@ -1282,10 +1282,8 @@ function mankai_portal_wf_get_activity_rows( $workflow_id, $posts_per_type = 400
 function mankai_portal_wf_format_activity_row_for_ui( array $r ) {
 	$when = '-';
 	if ( ! empty( $r['executed_at'] ) ) {
-		$when = date_i18n(
-			get_option( 'date_format' ) . ' ' . get_option( 'time_format' ),
-			strtotime( (string) $r['executed_at'] )
-		);
+		$ran  = (int) strtotime( (string) $r['executed_at'] );
+		$when = mankai_portal_client_date_wall( 'long', $ran ) . ' ' . mankai_portal_client_date_wall( 'time', $ran );
 	}
 	$post_id = (int) ( $r['post_id'] ?? 0 );
 	$plink   = $post_id ? get_edit_post_link( $post_id, 'raw' ) : '';
@@ -1298,7 +1296,7 @@ function mankai_portal_wf_format_activity_row_for_ui( array $r ) {
 		'post_id'      => $post_id,
 		'post_type'    => (string) ( $r['post_type'] ?? '' ),
 		'had_error'    => $had_err,
-		'outcome'      => $had_err ? __( 'Had failures', 'mankai-crm' ) : __( 'OK', 'mankai-crm' ),
+		'outcome'      => $had_err ? __( 'Had failures', 'mankai-crm' ) : _x( 'OK', 'status: a check passed', 'mankai-crm' ),
 		'results_line' => (string) ( $r['results_line'] ?? '' ),
 		'executed_at'  => (string) ( $r['executed_at'] ?? '' ),
 	);

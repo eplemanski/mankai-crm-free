@@ -1,5 +1,5 @@
 (function() {
-  const G = window.cpGallery;
+  const G = window.mankaiGallery;
   if (!G || G.rooms) {
     return;
   }

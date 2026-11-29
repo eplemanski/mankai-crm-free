@@ -20,6 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once __DIR__ . '/unread-summary.php';
 require_once __DIR__ . '/public-rest.php';
 require_once __DIR__ . '/rest-message-labels.php';
+require_once __DIR__ . '/timeline-log.php';
 require_once __DIR__ . '/rest-routes.php';
 require_once __DIR__ . '/rest-post-message.php';
 
@@ -64,7 +65,7 @@ function mankai_conv_rest_cookie_conversation_ids() {
 	if ( empty( $_COOKIE ) || ! function_exists( 'mankai_conv_session_from_cookie' ) ) {
 		return $ids;
 	}
-	foreach ( array_keys( $_COOKIE ) as $name ) {
+	foreach ( mankai_request_cookie_names() as $name ) {
 		if ( ! preg_match( '/^mankai_conv_(\d+)$/', (string) $name, $m ) ) {
 			continue;
 		}
@@ -474,19 +475,17 @@ function mankai_conv_rest_public_message( array $row, $audience ) {
 		'author_type'     => sanitize_key( (string) ( $row['author_type'] ?? '' ) ),
 		'author_label'    => sanitize_text_field( (string) ( $row['author_label'] ?? '' ) ),
 		'author_user_id'  => absint( $row['author_user_id'] ?? 0 ),
-		'body_text'       => function_exists( 'mankai_portal_replace_em_dashes' )
-			? mankai_portal_replace_em_dashes( (string) ( $row['body_text'] ?? '' ) )
-			: (string) ( $row['body_text'] ?? '' ),
+		'body_text'       => function_exists( 'mankai_portal_replace_em_dashes' ) ? mankai_portal_replace_em_dashes( mankai_conv_stored_message_text( $row ) ) : mankai_conv_stored_message_text( $row ), // An inquiry or task line stored in English reads in the language in force.
 		'client_msg_uuid' => sanitize_text_field( (string) ( $row['client_msg_uuid'] ?? '' ) ),
 		'created_at'      => (string) ( $row['created_at'] ?? '' ),
 	);
 	mankai_conv_rest_message_labels( $out, $audience );
 	$uid = absint( $out['author_user_id'] );
-	if ( $uid && function_exists( 'mankai_ui_person_photo_url' ) ) {
-		$url = mankai_ui_person_photo_url( $uid );
-		if ( $url ) {
-			$out['avatar_url'] = $url;
-		}
+	$url = ( $uid && function_exists( 'mankai_ui_person_photo_url' ) ) ? mankai_ui_person_photo_url( $uid ) : '';
+	// The assistant is not a user: staff see the face the chat widget shows (the studio's picture, or the assistant's mark).
+	$url = ( 'staff' === $audience && 'assistant' === $out['author_type'] && function_exists( 'mankai_gchat_assistant_avatar_url' ) ) ? mankai_gchat_assistant_avatar_url() : $url;
+	if ( $url ) {
+		$out['avatar_url'] = $url;
 	}
 	$html = $row['body_html'] ?? null;
 	if ( 'staff' === $audience && null !== $html && 'client' !== $out['author_type'] ) {

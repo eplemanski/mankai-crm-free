@@ -63,57 +63,8 @@ function mankai_portal_activate_managed_routes() {
 	}
 	flush_rewrite_rules( false );
 }
-/**
- * Returns the sanitized portal base slug, using account when the setting is empty.
- *
- * @return string Portal base slug.
- */
-function mankai_portal_get_portal_base_slug() {
-	$slug = function_exists( 'mankai_portal_get_portal_base_slug_setting' ) ? mankai_portal_get_portal_base_slug_setting() : 'account';
-	$slug = sanitize_title( (string) $slug );
-	if ( '' === $slug ) {
-		$slug = 'account';
-	}
-	return $slug;
-}
 
-/**
- * Returns portal route definitions after the Sessions plan and the route filter.
- *
- * @return array<string, array<string, mixed>> Route definitions keyed by route key.
- */
-function mankai_portal_get_portal_route_definitions() {
-	$routes = array_merge( mankai_portal_get_primary_route_definitions(), mankai_portal_get_secondary_route_definitions() );
-
-	$galleries_on = function_exists( 'mankai_portal_module_enabled' ) ? (bool) mankai_portal_module_enabled( 'galleries' ) : true;
-	$print_on     = function_exists( 'mankai_portal_module_enabled' ) ? (bool) mankai_portal_module_enabled( 'print' ) : true;
-
-	if ( isset( $routes['dashboard'] ) ) {
-		$routes['dashboard']['icon'] = 'dashicons-calendar-alt';
-	}
-	if ( isset( $routes['appointments'] ) ) {
-		$routes['appointments']['title'] = __( 'Upcoming Sessions', 'mankai-crm' );
-	}
-
-	if ( $galleries_on ) {
-		$routes = mankai_portal_add_gallery_route_definitions( $routes );
-	}
-
-	if ( $print_on ) {
-		$routes = mankai_portal_add_print_route_definition( $routes );
-	}
-
-	$routes = mankai_portal_add_quote_questionnaire_route_definitions( $routes );
-
-	if ( function_exists( 'mankai_portal_work_route_plan' ) ) {
-		$routes = mankai_portal_apply_work_route_plan_to_routes(
-			$routes,
-			mankai_portal_work_route_plan( null, mankai_portal_get_portal_base_slug() )
-		);
-	}
-
-	return apply_filters( 'mankai_portal_route_definitions', $routes );
-}
+// The base slug and the route definitions are in routing-definitions.php, built once a request.
 
 /**
  * Apply the Sessions module plan onto route definitions.

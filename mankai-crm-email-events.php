@@ -149,7 +149,7 @@ function mankai_portal_email_events_get_event_definitions() {
 
 	foreach ( $defs as $event_key => $def ) {
 		if ( ! isset( $def['to_note'] ) ) {
-			$defs[ $event_key ]['to_note'] = 'Live sends go to the client email on the associated session. Test sends go to the configured Admin Test Email.';
+			$defs[ $event_key ]['to_note'] = __( 'Live sends go to the client email on the associated session. Test sends go to the configured Admin Test Email.', 'mankai-crm' );
 		}
 	}
 
@@ -163,7 +163,7 @@ function mankai_portal_wp_email_events_get_event_definitions() {
 	$defs = array_merge( mankai_portal_wp_email_events_account_definitions(), mankai_portal_wp_email_events_account_notice_definitions() );
 
 	foreach ( $defs as $event_key => $def ) {
-		$defs[ $event_key ]['to_note'] = 'WordPress controls the live recipient for this email. Test sends always go to the Admin Test Email.';
+		$defs[ $event_key ]['to_note'] = __( 'WordPress controls the live recipient for this email. Test sends always go to the Admin Test Email.', 'mankai-crm' );
 	}
 
 	return apply_filters( 'mankai_portal_wp_email_events_definitions', $defs );
@@ -204,11 +204,7 @@ function mankai_portal_wp_email_events_get_config() {
 				continue;
 			}
 
-			foreach ( array_keys( $default_event ) as $event_field ) {
-				if ( array_key_exists( $event_field, $saved['events'][ $event_key ] ) ) {
-					$config['events'][ $event_key ][ $event_field ] = $saved['events'][ $event_key ][ $event_field ];
-				}
-			}
+			$config['events'][ $event_key ] = mankai_portal_email_events_merge_saved_row( MANKAI_PORTAL_OPT_WP_EMAIL_EVENTS, $event_key, $default_event, $saved['events'][ $event_key ] );
 		}
 	}
 
@@ -340,12 +336,12 @@ function mankai_portal_wp_email_events_get_test_merge_data() {
 		'admin_email'       => sanitize_email( (string) get_option( 'admin_email', '' ) ),
 		'user_login'        => 'johndoe',
 		'user_email'        => 'john.doe@example.com',
-		'user_display_name' => 'John Doe',
-		'user_registered'   => date_i18n( 'F j, Y', current_time( 'timestamp' ) ),
+		'user_display_name' => mankai_portal_email_events_sample_person(),
+		'user_registered'   => mankai_portal_client_date_wall( 'long', current_time( 'timestamp' ) ),
 		'login_url'         => esc_url_raw( wp_login_url() ),
 		'lost_password_url' => esc_url_raw( wp_lostpassword_url() ),
-		'set_password_url'  => esc_url_raw( home_url( '/wp-login.php?action=rp&key=testkey&login=johndoe' ) ),
-		'reset_url'         => esc_url_raw( home_url( '/wp-login.php?action=rp&key=testkey&login=johndoe' ) ),
+		'set_password_url'  => esc_url_raw( network_site_url( 'wp-login.php?action=rp&key=testkey&login=johndoe', 'login' ) ),
+		'reset_url'         => esc_url_raw( network_site_url( 'wp-login.php?action=rp&key=testkey&login=johndoe', 'login' ) ),
 		'previous_email'    => 'old.client@example.com',
 		'new_email'         => 'new.client@example.com',
 		'support_email'     => mankai_portal_wp_email_events_get_support_email(),
@@ -416,7 +412,7 @@ function mankai_portal_wp_email_events_prepare_compiled_template( $event_key, $c
 	if ( ! isset( $defs[ $event_key ] ) ) {
 		return array(
 			'ok'      => false,
-			'message' => 'Unknown WordPress email event key.',
+			'message' => __( 'Unknown WordPress email event key.', 'mankai-crm' ),
 		);
 	}
 
@@ -426,7 +422,7 @@ function mankai_portal_wp_email_events_prepare_compiled_template( $event_key, $c
 		return array(
 			'ok'      => false,
 			'skipped' => true,
-			'message' => 'Event is disabled.',
+			'message' => __( 'Event is disabled.', 'mankai-crm' ),
 		);
 	}
 
@@ -434,7 +430,7 @@ function mankai_portal_wp_email_events_prepare_compiled_template( $event_key, $c
 	if ( '' === $subject_template ) {
 		return array(
 			'ok'      => false,
-			'message' => 'Event subject/body is empty.',
+			'message' => __( 'Event subject/body is empty.', 'mankai-crm' ),
 		);
 	}
 
@@ -455,7 +451,7 @@ function mankai_portal_wp_email_events_prepare_compiled_template( $event_key, $c
 	if ( '' === trim( $body ) ) {
 		return array(
 			'ok'      => false,
-			'message' => 'Event subject/body is empty.',
+			'message' => __( 'Event subject/body is empty.', 'mankai-crm' ),
 		);
 	}
 
@@ -546,7 +542,7 @@ function mankai_portal_wp_email_events_send_test( $event_key ) {
 		return array(
 			'ok'        => false,
 			'event_key' => $event_key,
-			'message'   => (string) ( $compiled['message'] ?? 'Unable to prepare test email.' ),
+			'message'   => (string) ( $compiled['message'] ?? __( 'Unable to prepare test email.', 'mankai-crm' ) ),
 		);
 	}
 
@@ -556,7 +552,7 @@ function mankai_portal_wp_email_events_send_test( $event_key ) {
 		return array(
 			'ok'        => false,
 			'event_key' => $event_key,
-			'message'   => 'Admin Test Email is missing or invalid.',
+			'message'   => __( 'Admin Test Email is missing or invalid.', 'mankai-crm' ),
 		);
 	}
 
@@ -567,7 +563,7 @@ function mankai_portal_wp_email_events_send_test( $event_key ) {
 		'ok'        => (bool) $sent,
 		'event_key' => $event_key,
 		'recipient' => $recipient,
-		'message'   => $sent ? 'Email sent successfully.' : 'wp_mail returned false.',
+		'message'   => $sent ? __( 'Email sent successfully.', 'mankai-crm' ) : __( 'wp_mail returned false.', 'mankai-crm' ),
 	);
 }
 
@@ -702,7 +698,7 @@ function mankai_portal_email_events_get_default_option() {
 			'email_logo_url'       => '',
 			'email_accent_color'   => '#262626',
 			'email_business_name'  => (string) get_bloginfo( 'name' ),
-			'email_footer_text'    => 'Questions? Reply to this email.',
+			'email_footer_text'    => mankai_portal_email_events_default_footer(),
 			'support_email'        => sanitize_email( (string) get_option( 'admin_email', '' ) ),
 		),
 		'events'  => $events,
@@ -729,7 +725,7 @@ function mankai_portal_email_events_get_config() {
 			if ( ! array_key_exists( $g_key, $saved['global'] ) ) {
 				continue;
 			}
-			$config['global'][ $g_key ] = $saved['global'][ $g_key ];
+			$config['global'][ $g_key ] = 'email_footer_text' === $g_key ? mankai_portal_email_events_follow_stock_footer( $saved['global'][ $g_key ], $defaults['global'][ $g_key ] ) : $saved['global'][ $g_key ];
 		}
 	}
 
@@ -738,12 +734,7 @@ function mankai_portal_email_events_get_config() {
 		if ( ! isset( $saved['events'][ $event_key ] ) || ! is_array( $saved['events'][ $event_key ] ) ) {
 			continue;
 		}
-		foreach ( array_keys( $defaults['events'][ $event_key ] ) as $f_key ) {
-			if ( ! array_key_exists( $f_key, $saved['events'][ $event_key ] ) ) {
-				continue;
-			}
-			$config['events'][ $event_key ][ $f_key ] = $saved['events'][ $event_key ][ $f_key ];
-		}
+		$config['events'][ $event_key ] = mankai_portal_email_events_merge_saved_row( MANKAI_PORTAL_OPT_EMAIL_EVENTS, $event_key, $defaults['events'][ $event_key ], $saved['events'][ $event_key ] );
 	}
 
 	if ( isset( $saved['custom_events'] ) && is_array( $saved['custom_events'] ) ) {
@@ -1372,7 +1363,7 @@ function mankai_portal_email_conversation_opt_out_label() {
 	}
 	return sprintf(
 		/* translators: %d: mute duration in days */
-		__( 'Stop emails about this conversation. This pause lasts %d days.', 'mankai-crm' ),
+		_n( 'Stop emails about this conversation. This pause lasts %d day.', 'Stop emails about this conversation. This pause lasts %d days.', $days, 'mankai-crm' ),
 		$days
 	);
 }
@@ -1411,13 +1402,14 @@ function mankai_portal_email_conversation_sample_fragment( $event_key, array $me
 	}
 
 	if ( function_exists( 'mankai_conv_notify_render_html' ) ) {
+		$sample = mankai_portal_email_events_sample_conversation_message();
 		return mankai_conv_notify_render_html(
 			array(
-				'sender'      => (string) ( $merge['sender_name'] ?? 'Avery Chen' ),
+				'sender'      => (string) ( $merge['sender_name'] ?? $sample['sender'] ),
 				'count'       => 1,
 				'preview'     => (string) ( $merge['message'] ?? __( 'Can we move Saturday\'s session to 10:00 AM?', 'mankai-crm' ) ),
-				'timestamp'   => (string) ( $merge['message_time'] ?? 'March 14, 2026' ),
-				'attachments' => array( 'session-guide.pdf · 240 KB' ),
+				'timestamp'   => (string) ( $merge['message_time'] ?? $sample['timestamp'] ),
+				'attachments' => array( $sample['attachment'] ),
 				'include_cta' => false,
 				'palette'     => $palette,
 			)
@@ -1464,14 +1456,14 @@ function mankai_portal_email_events_sanitize_posted_config( $posted ) {
 }
 
 /**
- * Whether a module that edits emails is here (the email customizer in src/pro/email-customizer/ answers
- * this filter). It only decides whether that module's buttons, Actions column and editor are drawn;
- * without it the Emails list shows every email with its switch, and a save keeps every saved email as it is.
+ * Whether a module that edits emails is here: one has put itself on the editor action. It only decides whether that
+ * module's buttons, Actions column and editor are drawn; without it the Emails list shows every email with its
+ * switch, and a save keeps every saved email as it is.
  *
  * @return bool
  */
-function mankai_portal_email_can_customize_templates() {
-	return (bool) apply_filters( 'mankai_portal_email_can_customize_templates', false );
+function mankai_portal_email_editor_module_present() {
+	return (bool) has_action( 'mankai_portal_email_customizer_editor' );
 }
 
 function mankai_portal_handle_admin_email_events_save() {
@@ -1483,14 +1475,14 @@ function mankai_portal_handle_admin_email_events_save() {
 
 	$scope = mankai_portal_email_events_get_admin_scope( isset( $_POST['cp_email_library'] ) ? sanitize_key( wp_unslash( $_POST['cp_email_library'] ) ) : 'ledger' );
 
-	$posted_ledger = isset( $_POST['cp_email_events'] ) ? wp_unslash( $_POST['cp_email_events'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitised field by field in mankai_portal_email_events_sanitize_posted_config().
-	if ( is_array( $posted_ledger ) && ! empty( $posted_ledger ) ) {
+	$posted_ledger = mankai_request_post_form( 'cp_email_events', array( 'html' => array( 'greeting', 'body_text', 'closing_text' ) ) ); // Cleaned as it is read, then field by field in mankai_portal_email_events_sanitize_posted_config().
+	if ( ! empty( $posted_ledger ) ) {
 		$ledger_config = mankai_portal_email_events_sanitize_posted_config( $posted_ledger );
 		update_option( MANKAI_PORTAL_OPT_EMAIL_EVENTS, $ledger_config, false );
 	}
 
-	$posted_wp = isset( $_POST['cp_wp_email_events'] ) ? wp_unslash( $_POST['cp_wp_email_events'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitised field by field in mankai_portal_wp_email_events_sanitize_posted_config().
-	if ( is_array( $posted_wp ) && isset( $posted_wp['events'] ) && is_array( $posted_wp['events'] ) ) {
+	$posted_wp = mankai_request_post_form( 'cp_wp_email_events', array( 'html' => array( 'greeting', 'body_text', 'closing_text' ) ) ); // Cleaned as it is read, then field by field in mankai_portal_wp_email_events_sanitize_posted_config().
+	if ( isset( $posted_wp['events'] ) && is_array( $posted_wp['events'] ) ) {
 		$wp_config = mankai_portal_wp_email_events_sanitize_posted_config( $posted_wp );
 		update_option( MANKAI_PORTAL_OPT_WP_EMAIL_EVENTS, $wp_config, false );
 	}
@@ -1505,7 +1497,7 @@ function mankai_portal_handle_admin_email_events_save() {
 	}
 
 	$redirect_args = array(
-		'page'             => 'cp-ledger-portal-email-events',
+		'page'             => 'mankai-crm-menu-email-events',
 		'cp_email_saved'   => '1',
 		'cp_email_library' => $scope,
 	);
@@ -1539,7 +1531,7 @@ function mankai_portal_handle_admin_email_events_save() {
 /**
  * EMAIL-004: register the Email Events screen as a hidden admin page so the
  * post-save redirect and the Help Center's contextual links
- * (admin.php?page=cp-ledger-portal-email-events) resolve again. Hidden = no
+ * (admin.php?page=mankai-crm-menu-email-events) resolve again. Hidden = no
  * menu entry (parent null); the MkPortal Email Customizer remains the primary
  * surface for day-to-day editing.
  */
@@ -1549,7 +1541,7 @@ function mankai_portal_email_events_register_hidden_admin_page() {
 		__( 'Email Events', 'mankai-crm' ),
 		__( 'Email Events', 'mankai-crm' ),
 		'manage_options',
-		'cp-ledger-portal-email-events',
+		'mankai-crm-menu-email-events',
 		'mankai_portal_admin_email_events_page'
 	);
 }
@@ -1583,7 +1575,7 @@ function mankai_portal_admin_email_events_page() {
 		'mankai-email-events',
 		'assets/js/email-events.js',
 		array(
-			'cpEmailEvents' => array(
+			'mankaiEmailEvents' => array(
 				'ajaxUrl'      => admin_url( 'admin-ajax.php' ),
 				'previewNonce' => $preview_nonce,
 			),
@@ -1675,7 +1667,7 @@ function mankai_portal_email_events_normalize_date_label( $value, $fallback = ''
 			return $raw;
 		}
 	}
-	return date_i18n( 'F j, Y', (int) strtotime( $day . ' 12:00:00 UTC' ) );
+	return mankai_portal_client_date_wall( 'long', (int) strtotime( $day . ' 12:00:00 UTC' ) );
 }
 
 /**
@@ -1688,33 +1680,18 @@ function mankai_portal_email_events_get_test_merge_data( $event_key = '' ) {
 	$quote_url = function_exists( 'mankai_quote_client_url' ) ? (string) mankai_quote_client_url( 123 ) : '';
 	$data      = array(
 		'site_name'                         => function_exists( 'mankai_portal_email_events_studio_site_name' ) ? mankai_portal_email_events_studio_site_name() : get_bloginfo( 'name' ),
-		'client_name'                       => 'John Doe',
 		'client_email'                      => 'john.doe@example.com',
-		'project_name'                      => 'Spring Family Session',
 		'project_status'                    => 'active',
-		'status_label'                      => 'In progress',
 		'amount_due'                        => '$250.00',
 		'remaining_balance'                 => '$0.00',
 		'paid_amount'                       => '$250.00',
-		'due_date'                          => 'March 20, 2026',
-		'payment_date'                      => date_i18n( 'F j, Y', current_time( 'timestamp' ) ),
+		'payment_date'                      => mankai_portal_client_date_wall( 'long', current_time( 'timestamp' ) ),
 		// EMV2-01: the money templates print the invoice number and link to the
 		// bill, so a test send must never leave either blank.
 		'invoice_number'                    => mankai_portal_email_events_invoice_number( 123 ),
 		'invoice_url'                       => mankai_portal_email_events_invoice_url( 123, mankai_portal_get_dashboard_url() ),
-		'update_title'                      => 'Update',
-		'update_summary'                    => 'Your update has been posted.',
-		'document_name'                     => 'Work Contract',
-		'document_type'                     => 'Contract',
-		'document_status'                   => 'Needs Signature',
 		'document_url'                      => mankai_portal_get_view_project_url( 123 ),
-		'user_name'                         => 'Alex Morgan',
-		'signer_name'                       => 'John Doe',
-		'signed_date'                       => date_i18n( 'F j, Y g:i A', current_time( 'timestamp' ) ),
-		'action_item_title'                 => 'Upload branding assets',
-		'action_item_description'           => '<p>Please upload your logo files and brand guidelines.</p>',
-		'action_item_due'                   => '<p><strong>Due:</strong> March 25, 2026</p>',
-		'action_item_reopen_reason'         => 'We need one more approval on the revised mockups before we can close this out.',
+		'signed_date'                       => mankai_portal_client_date_wall( 'datetime', current_time( 'timestamp' ) ),
 		'portal_url'                        => mankai_portal_get_dashboard_url(),
 		'project_url'                       => mankai_portal_get_view_project_url( 123 ),
 		'support_url'                       => mankai_portal_get_support_page_url(),
@@ -1722,50 +1699,32 @@ function mankai_portal_email_events_get_test_merge_data( $event_key = '' ) {
 		// EMV-02: session_name doubles as the record name the money and
 		// document templates print, so a test send must never leave it blank.
 		'session_url'                       => mankai_portal_get_view_project_url( 123 ),
-		'session_name'                      => 'Spring Family Session',
-		'session_type'                      => 'Senior Portraits',
-		'session_date'                      => date_i18n( 'F j, Y', strtotime( '+7 days', current_time( 'timestamp' ) ) ),
-		'session_time'                      => '2:00 PM',
-		'previous_session_date'             => date_i18n( 'F j, Y', strtotime( '+3 days', current_time( 'timestamp' ) ) ),
-		'previous_session_time'             => '10:00 AM',
+		'session_date'                      => mankai_portal_client_date_wall( 'long', strtotime( '+7 days', current_time( 'timestamp' ) ) ),
+		'previous_session_date'             => mankai_portal_client_date_wall( 'long', strtotime( '+3 days', current_time( 'timestamp' ) ) ),
 		'account_url'                       => mankai_portal_get_dashboard_url(),
 		'review_url'                        => function_exists( 'mankai_review_request_sample_url' ) ? mankai_review_request_sample_url() : home_url( '/' ),
-		'gallery_title'                     => 'Sample Gallery',
 		'galleries_url'                     => mankai_portal_get_dashboard_url(),
 		'print_shop_url'                    => mankai_portal_get_dashboard_url(),
 		'gc_code'                           => 'ABCD-EFGH-JKLM-NPQR',
 		'gc_value'                          => '$100.00',
 		'gc_balance'                        => '$75.00',
-		'buyer_name'                        => 'John Doe',
 		// Quotes: the four quote templates printed a blank title without these.
-		'quote_title'                       => 'Full-Day Wedding Coverage',
 		'quote_total'                       => '$3,200.00',
 		'quote_url'                         => '' !== $quote_url ? $quote_url : mankai_portal_get_dashboard_url(),
 		'admin_url'                         => function_exists( 'mankai_admin_portal_url' ) ? mankai_admin_portal_url() : admin_url(),
-		'decline_message'                   => 'Thank you for this. We have decided to go with a smaller package.',
 		// Lead appointment
-		'appointment_date'                  => date_i18n( 'F j, Y', strtotime( '+3 days', current_time( 'timestamp' ) ) ),
-		'appointment_time'                  => '10:00 AM',
-		'appointment_duration'              => '1 hour',
-		'appointment_notes'                 => 'Please arrive 10 minutes early.',
+		'appointment_date'                  => mankai_portal_client_date_wall( 'long', strtotime( '+3 days', current_time( 'timestamp' ) ) ),
 		// Print orders
 		'print_order_number'                => '#12345',
-		'print_order_status_label'          => 'Shipped',
-		'print_order_previous_status_label' => 'Processing',
 		'print_tracking_url'                => 'https://example.com/track/demo',
-		'print_tracking_note'               => 'Carrier reference: 1Z999',
 		// A4-06 / A4-09 / A4-05: previously absent from the tag list, so a test
 		// send rendered http://site_url and a literal {{message}}.
 		'site_url'                          => home_url( '/' ),
 		'support_email'                     => mankai_portal_email_events_get_support_email_value(),
 		'questionnaire_url'                 => mankai_portal_get_dashboard_url(),
-		'message'                           => "Hi - we are getting married next June and would love a quote for full-day coverage.\n\nThanks!",
-		'contact_name'                      => 'John Doe',
 		'contact_email'                     => 'john.doe@example.com',
 		'conversation_url'                  => mankai_portal_get_support_page_url(),
 		'conversation_code'                 => '123 456',
-		'card_title'                        => 'Approve the quote',
-		'sender_name'                       => 'Alex Morgan',
 		// Account links (client-import notice): a real page, not http://set_password_url.
 		'set_password_url'                  => wp_lostpassword_url(),
 		'reset_url'                         => wp_lostpassword_url(),
@@ -1773,10 +1732,8 @@ function mankai_portal_email_events_get_test_merge_data( $event_key = '' ) {
 		'user_login'                        => 'johndoe',
 		'user_email'                        => 'john.doe@example.com',
 	);
-	// The gift card email prints {{message}} as the buyer's note to the recipient.
-	if ( 'gift_card_purchased' === $event_key ) {
-		$data['message'] = 'Happy birthday, Sam! Enjoy a family session on us. Love, Mom and Dad';
-	}
+	// Names, titles, statuses, sentences and dates that follow the client's language (sample-text.php).
+	$data = array_merge( $data, mankai_portal_email_events_sample_text( $event_key ) );
 
 	return apply_filters( 'mankai_portal_email_events_test_data', $data );
 }
@@ -1846,9 +1803,9 @@ function mankai_portal_email_events_derive_entity_context( array $context ) {
 	}
 
 	// The gallery's own page when one is named (the client's gallery, which they may have with no session; prints
-	// are ordered there too), else their Galleries page and the print orders page.
-	if ( function_exists( 'mankai_portal_get_galleries_list_url' ) ) {
-		$d_url = $gallery_id && function_exists( 'mankai_portal_get_view_gallery_url' ) ? (string) mankai_portal_get_view_gallery_url( $gallery_id ) : (string) mankai_portal_get_galleries_list_url();
+	// are ordered there too), else their Overview and the print orders page.
+	if ( function_exists( 'mankai_portal_get_overview_url' ) ) {
+		$d_url = $gallery_id && function_exists( 'mankai_portal_get_view_gallery_url' ) ? (string) mankai_portal_get_view_gallery_url( $gallery_id ) : (string) mankai_portal_get_overview_url();
 		if ( '' !== $d_url ) {
 			$out['galleries_url'] = esc_url_raw( $d_url );
 		}
@@ -2107,14 +2064,14 @@ function mankai_portal_email_events_resolve_dedup_entity_id( array $context ) {
 	}
 	return 0;
 }
-
-function mankai_portal_email_events_send_event( $event_key, $context = array(), $args = array() ) {
+// phpcs:ignore Squiz.Commenting.FunctionComment.WrongStyle,Squiz.Commenting.FunctionComment.Missing -- the sender without the language scope; the documented entry is mankai_portal_email_events_send_event() (send-scope.php).
+function mankai_portal_email_events_send_event_unscoped( $event_key, $context = array(), $args = array() ) {
 	$event_key = sanitize_key( (string) $event_key );
 	$defs      = mankai_portal_email_events_get_event_definitions();
 	if ( ! isset( $defs[ $event_key ] ) ) {
 		return array(
 			'ok'      => false,
-			'message' => 'Unknown email event key.',
+			'message' => __( 'Unknown email event key.', 'mankai-crm' ),
 		);
 	}
 
@@ -2126,7 +2083,7 @@ function mankai_portal_email_events_send_event( $event_key, $context = array(), 
 		return array(
 			'ok'      => false,
 			'skipped' => true,
-			'message' => 'Event is disabled.',
+			'message' => __( 'Event is disabled.', 'mankai-crm' ),
 		);
 	}
 
@@ -2139,7 +2096,7 @@ function mankai_portal_email_events_send_event( $event_key, $context = array(), 
 	if ( '' === $subject_template ) {
 		return array(
 			'ok'      => false,
-			'message' => 'Email subject is empty.',
+			'message' => __( 'Email subject is empty.', 'mankai-crm' ),
 		);
 	}
 
@@ -2165,7 +2122,7 @@ function mankai_portal_email_events_send_event( $event_key, $context = array(), 
 	if ( '' === trim( $body ) ) {
 		return array(
 			'ok'      => false,
-			'message' => 'Email body is empty.',
+			'message' => __( 'Email body is empty.', 'mankai-crm' ),
 		);
 	}
 
@@ -2426,7 +2383,7 @@ add_action( 'wp_ajax_mankai_portal_email_preview', 'mankai_portal_ajax_email_pre
 function mankai_portal_ajax_email_preview() {
 	check_ajax_referer( 'mankai_portal_email_preview_nonce', 'nonce' );
 	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_send_json_error( array( 'message' => 'Unauthorized.' ) );
+		wp_send_json_error( array( 'message' => __( 'Unauthorized.', 'mankai-crm' ) ) );
 	}
 
 	/*
@@ -2439,8 +2396,8 @@ function mankai_portal_ajax_email_preview() {
 	 */
 	$event_key = isset( $_POST['event_key'] ) ? sanitize_key( (string) wp_unslash( $_POST['event_key'] ) ) : '';
 
-	$posted    = isset( $_POST['event_cfg'] ) && is_array( $_POST['event_cfg'] ) ? wp_unslash( $_POST['event_cfg'] ) : mankai_portal_email_events_preview_saved_fields( $event_key ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each field is sanitised below, one by one.
-	$event_cfg = mankai_portal_email_events_preview_clean_fields( $posted );
+	$posted    = mankai_request_post_form( 'event_cfg', array( 'html' => array( 'greeting', 'body_text', 'closing_text' ) ) ); // Cleaned as it is read, then field by field below.
+	$event_cfg = mankai_portal_email_events_preview_clean_fields( array() !== $posted ? $posted : mankai_portal_email_events_preview_saved_fields( $event_key ) );
 
 	$global_cfg = mankai_portal_email_events_get_config();
 	$global     = (array) ( $global_cfg['global'] ?? array() );
@@ -2457,6 +2414,7 @@ function mankai_portal_ajax_email_preview() {
 // the amounts and dates of every money email), send_event()'s once-per-request
 // guard, and stock text changed after a studio saved its settings.
 require_once __DIR__ . '/src/features/email-events/payment-receipt.php';
+require_once __DIR__ . '/src/features/email-events/sample-text.php';
 require_once __DIR__ . '/src/features/email-events/request-dedup.php';
 require_once __DIR__ . '/src/features/email-events/saved-stock-text-upgrade.php';
 
@@ -2628,7 +2586,7 @@ function mankai_portal_email_events_maybe_send_lead_auto_reply( $lead_id, $data 
 		array(
 			'lead_id'             => $lead_id,
 			'_override_recipient' => $email,
-			'client_name'         => '' !== $name ? $name : __( 'there', 'mankai-crm' ),
+			'client_name'         => $name,
 			'client_email'        => $email,
 		)
 	);
@@ -2692,7 +2650,7 @@ function mankai_portal_email_failure_admin_notice() {
 		return;
 	}
 	$screen = get_current_screen();
-	if ( ! $screen || false === strpos( (string) $screen->id, 'cp-ledger-portal' ) ) {
+	if ( ! $screen || false === strpos( (string) $screen->id, 'mankai-crm-menu' ) ) {
 		return;
 	}
 	$fail_count = (int) get_transient( 'mankai_portal_email_fail_count' );

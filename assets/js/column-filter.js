@@ -1,8 +1,8 @@
 (function() {
-  if (window.cpColumnFilterReady) {
+  if (window.mankaiColumnFilterReady) {
     return;
   }
-  window.cpColumnFilterReady = true;
+  window.mankaiColumnFilterReady = true;
   const GAP = 6;
   const EDGE = 12;
   const FOCUS_FIRST = [

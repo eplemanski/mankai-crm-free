@@ -265,7 +265,7 @@ function mankai_mobile_data_expenses( $route_slug, $route_config ) {
 		? mankai_portal_get_admin_expenses_page_url( array( 'cp_surface' => 'mobile' ) )
 		: add_query_arg(
 			array(
-				'page'       => 'cp-ledger-portal-expenses',
+				'page'       => 'mankai-crm-menu-expenses',
 				'cp_surface' => 'mobile',
 			),
 			admin_url( 'admin.php' )

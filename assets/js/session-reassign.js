@@ -1,13 +1,13 @@
 (function() {
-  if (window.cpSessionReassignReady) {
+  if (window.mankaiSessionReassignReady) {
     return;
   }
-  window.cpSessionReassignReady = true;
+  window.mankaiSessionReassignReady = true;
   const DIALOG = "[data-cp-session-reassign]";
   const OPENER = '[data-cp-choice-dialog-open="cp-sv-reassign"]';
-  const config = () => window.cpSessionReassign || {};
+  const config = () => window.mankaiSessionReassign || {};
   function loadPicker() {
-    if (window.CpClientPicker || document.querySelector("script[data-cp-sr-picker]")) {
+    if (window.MankaiClientPicker || document.querySelector("script[data-cp-sr-picker]")) {
       return;
     }
     const script = document.createElement("script");

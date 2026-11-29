@@ -4,14 +4,14 @@
  *
  * Usage: node assets/build/bundle-app.mjs [--check]
  *
- * Source: assets/js/src/app/ (readable, not minified), and each paid module's screens,
- * src/pro/<module>/app/screens/<route>/index.js, when its folder is there. The plugin zip carries the built files in
+ * Source: assets/js/src/app/ (readable, not minified), and each add-on's screens,
+ * <add-on>/app/screens/<route>/index.js, when that add-on's folder is there. The plugin zip carries the built files in
  * assets/js/dist/app/ but not assets/js/src/app/ (.distignore): the source is published where the readme says, with this
  * file, and the build refuses to make a zip whose built files are not this build of it (build/build-zip.ps1 runs
- * --check). The published copy has no paid folder, so its build splits the shared chunks and names the files differently
- * from the zip's (the paid screens join the same run) and leaves out about 0.4 KB of shell code only paid screens use;
+ * --check). The published copy has no add-on folder, so its build splits the shared chunks and names the files differently
+ * from the zip's (the add-on screens join the same run) and leaves out about 0.4 KB of shell code only add-on screens use;
  * the free screens it builds are the same code.
- * One esbuild run takes them all as entries, with code splitting, so a paid screen shares the kit's chunks instead
+ * One esbuild run takes them all as entries, with code splitting, so an add-on screen shares the kit's chunks instead
  * of carrying a copy. Every name carries a hash of its content:
  *
  *   assets/js/dist/app/boot-<hash>.js            the entry the page loads as <script type="module">
@@ -19,14 +19,14 @@
  *   assets/js/dist/app/chunks/<name>-<hash>.js   code two or more of them share (free source only)
  *   assets/js/dist/app/manifest.json             { boot, screens: { route: file }, gzip: { shell, screens } }: the
  *                                                free files only, all PHP reads to find them
- *   src/pro/<module>/app/dist/<route>-<hash>.js  a paid screen's chunk; it imports the shared chunks above by
+ *   <add-on>/app/dist/<route>-<hash>.js          an add-on screen's chunk; it imports the shared chunks above by
  *                                                relative address inside the plugin
- *   src/pro/<module>/app/dist/manifest.json      { screens: { route: file }, gzip: { screens } } for that module
+ *   <add-on>/app/dist/manifest.json              { screens: { route: file }, gzip: { screens } } for that module
  *
- * Nothing free imports a paid file (boot imports a screen by the address PHP gives it), so the free zip, which is
- * the paid zip without src/pro/, is complete. The build fails (exit code 1, nothing written) when the shell (boot
+ * Nothing free imports an add-on file (boot imports a screen by the address PHP gives it), so the free zip, which has no
+ * add-on folder, is complete. The build fails (exit code 1, nothing written) when the shell (boot
  * and everything it imports, the kit with it) passes 60 KB gzip, when a screen's own chunks pass 25 KB gzip, when a
- * file under assets/js/dist/app/ has an input from outside assets/js/src/app/, or when a paid chunk has an input
+ * file under assets/js/dist/app/ has an input from outside assets/js/src/app/, or when an add-on chunk has an input
  * from outside its own module's app/ folder and the free source. --check builds in memory, writes nothing, and
  * reports the sizes.
  */
@@ -44,29 +44,43 @@ export const OUT = 'assets/js/dist/app';
 export const PRO = 'src/pro';
 export const BUDGET = { shell: 60 * 1024, screen: 25 * 1024 };
 
-/** A paid chunk's output path: src/pro/<module>/app/dist/<route>-<hash>.js. */
+/** An add-on chunk's output path: <add-on>/app/dist/<route>-<hash>.js. */
 const PAID_OUT =
 	/^src\/pro\/([a-z0-9_-]+)\/app\/dist\/([a-z0-9_-]+)-[A-Z0-9]+\.js$/i;
 
 /**
- * The screen folders under a folder: name => its index.js.
+ * The folders in a folder, by name in code-unit order. The order of esbuild's entry points decides how it splits and
+ * names the shared chunks, and readdir order is the file system's (NTFS sorts names without case, ext4 hashes them),
+ * so an unsorted list built different chunks on Linux than on Windows from the same commit.
+ *
+ * @param {string} dir A folder.
+ * @return {string[]} Folder names.
+ */
+export function folderNames( dir ) {
+	return fs.existsSync( dir )
+		? fs
+				.readdirSync( dir, { withFileTypes: true } )
+				.filter( ( item ) => item.isDirectory() )
+				.map( ( item ) => item.name )
+				.sort( ( a, b ) => ( a < b ? -1 : Number( a > b ) ) )
+		: [];
+}
+
+/**
+ * The screen folders under a folder: name => its index.js, in name order.
  *
  * @param {string} dir A screens/ folder.
  * @return {Object} Folder name => file.
  */
 function screenFolders( dir ) {
 	const out = {};
-	if ( fs.existsSync( dir ) ) {
-		fs.readdirSync( dir, { withFileTypes: true } )
-			.filter(
-				( item ) =>
-					item.isDirectory() &&
-					fs.existsSync( path.join( dir, item.name, 'index.js' ) )
-			)
-			.forEach( ( item ) => {
-				out[ item.name ] = path.join( dir, item.name, 'index.js' );
-			} );
-	}
+	folderNames( dir )
+		.filter( ( name ) =>
+			fs.existsSync( path.join( dir, name, 'index.js' ) )
+		)
+		.forEach( ( name ) => {
+			out[ name ] = path.join( dir, name, 'index.js' );
+		} );
 	return out;
 }
 
@@ -86,10 +100,10 @@ export function entries( root = ROOT ) {
 }
 
 /**
- * The paid modules' screens, for the modules whose folder is there.
+ * The add-ons' screens, for the modules whose folder is there.
  *
  * @param {string} root Plugin folder.
- * @return {Object} Output name from the plugin folder (src/pro/<module>/app/dist/<route>) => source file.
+ * @return {Object} Output name from the plugin folder => source file.
  */
 export function paidEntries( root = ROOT ) {
 	const out = {};
@@ -97,24 +111,22 @@ export function paidEntries( root = ROOT ) {
 	if ( ! fs.existsSync( pro ) ) {
 		return out;
 	}
-	fs.readdirSync( pro, { withFileTypes: true } )
-		.filter( ( item ) => item.isDirectory() )
-		.forEach( ( item ) => {
-			const app = path.join( pro, item.name, 'app' );
-			const screens = screenFolders( path.join( app, 'screens' ) );
-			Object.keys( screens ).forEach( ( route ) => {
-				out[ [ PRO, item.name, 'app/dist', route ].join( '/' ) ] =
-					screens[ route ];
-			} );
+	folderNames( pro ).forEach( ( module ) => {
+		const app = path.join( pro, module, 'app' );
+		const screens = screenFolders( path.join( app, 'screens' ) );
+		Object.keys( screens ).forEach( ( route ) => {
+			out[ [ PRO, module, 'app/dist', route ].join( '/' ) ] =
+				screens[ route ];
 		} );
+	} );
 	return out;
 }
 
 /**
- * Inputs that come from outside the app's source folder (a file of a paid module, a package).
+ * Inputs that come from outside the app's source folder (a file of an add-on, a package).
  *
  * @param {string[]} inputs Input paths, relative to the plugin folder.
- * @param {string[]} also   Other folders allowed (a paid module's app/ folder for its own chunk).
+ * @param {string[]} also   Other folders allowed (an add-on's app/ folder for its own chunk).
  * @return {string[]} The ones that may not be there.
  */
 export function foreignInputs( inputs, also = [] ) {
@@ -149,7 +161,7 @@ function closure( outputs, file, seen = new Set() ) {
 
 /**
  * The folders an output may take its inputs from, besides the free source: none for a file of the free build, the
- * module's own app/ folder for a paid chunk, null for an output that belongs to neither.
+ * module's own app/ folder for an add-on chunk, null for an output that belongs to neither.
  *
  * @param {string} name An output path, with forward slashes.
  * @return {string[]|null} Folders.
@@ -306,7 +318,7 @@ export async function build( root = ROOT ) {
 		);
 	} );
 	const laid = layout( result.metafile, files );
-	// One id for the whole build, in the free manifest and in every paid module's: PHP offers a paid screen only
+	// One id for the whole build, in the free manifest and in every add-on's: PHP offers an add-on screen only
 	// when the two match (mankai_app_module_chunk()), so a module folder from another build is never mixed in.
 	const id = buildId( files );
 	laid.manifest.build = id;
@@ -347,7 +359,7 @@ export function buildId( files ) {
 }
 
 /**
- * What on disk differs from this build (the committed free and paid dist folders must be this build's, together):
+ * What on disk differs from this build (the committed free and add-on dist folders must be this build's, together):
  * a file missing or different, a manifest different, or a file an earlier build left.
  *
  * @param {string} root     Plugin folder.
@@ -426,7 +438,7 @@ function outputsOf( files, manifest, modules ) {
 }
 
 /**
- * The folders the build writes: the free dist and each paid module's app/dist.
+ * The folders the build writes: the free dist and each add-on's app/dist.
  *
  * @param {string} root Plugin folder.
  * @return {string[]} Folders.
@@ -446,7 +458,7 @@ function distDirs( root ) {
 
 /**
  * Writes the built files and the manifests, and removes the ones an earlier build left that this one did not make
- * (in assets/js/dist/app/ and in each paid module's app/dist/).
+ * (in assets/js/dist/app/ and in each add-on's app/dist/).
  *
  * @param {string} root     Plugin folder.
  * @param {Map}    files    Output path => bytes.
@@ -489,7 +501,7 @@ async function main() {
 	Object.keys( modules ).forEach( ( module ) =>
 		report( `screen ${ module }/`, modules[ module ] )
 	);
-	// --check also fails when the committed free or paid dist is not this build: both come from one build and are
+	// --check also fails when the committed free or add-on dist is not this build: both come from one build and are
 	// committed together (the integrator rebuilds and commits them at each merge).
 	const stale = check ? staleness( ROOT, files, manifest, modules ) : [];
 	if ( problems.length || stale.length ) {

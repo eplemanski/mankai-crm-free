@@ -7,8 +7,8 @@
  *
  * The route is also the workflow builder (`cp_wf_edit`, `cp_wf_new`) and takes the old run-history links (`cp_wf_activity`,
  * `wf_id`, which redirect before anything is drawn: src/app/old-links/workflows.php). The browser draws the two pages of
- * those the free plugin makes (a system workflow's summary, and the page that says the builder is paid); where a paid
- * builder is attached, its own screen (workflows-edit, a module's) takes the address, and the PHP builder is what
+ * those the free plugin makes (a system workflow's summary, and the page that says where the builder comes from); where a
+ * builder add-on is attached, its own screen (workflows-edit, a module's) takes the address, and the PHP builder is what
  * mankai_app=0 or a build that is not on disk gets. Those addresses are editors, a page of their own: they are not in the
  * screen's `params`, so a link to one is a page load. A custom workflow the studio's mode does not use goes back to the list
  * (mankai_app_workflows_scope_redirects(), src/app/old-links/workflows.php).

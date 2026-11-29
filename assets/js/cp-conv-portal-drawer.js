@@ -359,7 +359,7 @@
           const who = author ? author.textContent : "";
           let text = body ? body.textContent.replace(/\s+/g, " ").slice(0, 160) : "";
           if (!text && last.querySelector(".cp-conv-msg__attachment--image")) {
-            text = "Image";
+            text = cfg.strings && cfg.strings.image || "Image";
           }
           announce(who ? who + ": " + text : text);
         }

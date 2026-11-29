@@ -68,9 +68,6 @@ function mankai_admin_portal_register_query_vars( $vars ) {
 	// registered so it is an intentional, documented parameter rather than an
 	// unknown query string.
 	$vars[] = 'mankai_pwa';
-	// Communications hub: avoid WP core / theme use of generic `view` on the front portal.
-	$vars[] = 'cp_comm_view';
-	$vars[] = 'cp_comm_full';
 	return $vars;
 }
 
@@ -124,7 +121,7 @@ function mankai_admin_portal_parse_request_fallback( $wp ) {
 	if ( ! empty( $wp->query_vars['mankai_admin_portal'] ) ) {
 		return;
 	}
-	$uri   = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_unslash( $_SERVER['REQUEST_URI'] ) : '/'; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only parsed for the path and query; every redirect goes through wp_safe_redirect(). esc_url_raw() would hand routing to third-party clean_url filters.
+	$uri   = mankai_request_server_uri( '/' ); // Only parsed for the path and query; every redirect goes through wp_safe_redirect().
 	$route = mankai_admin_portal_detect_route_from_request_uri( $uri );
 	if ( null === $route ) {
 		return;
@@ -147,144 +144,144 @@ function mankai_admin_portal_get_route_map() {
 	$routes = array(
 		''                        => array(
 			'callback' => 'mankai_portal_enhanced_admin_dispatch',
-			'title'    => 'Overview',
+			'title'    => __( 'Overview', 'mankai-crm' ),
 		),
 		'sessions'                => array(
 			'callback' => 'mankai_portal_admin_sessions_page',
-			'title'    => 'Sessions',
+			'title'    => __( 'Sessions', 'mankai-crm' ),
 		),
 		'session-types'           => array(
 			'callback' => 'mankai_app_retired_page',
-			'title'    => 'Session types',
+			'title'    => __( 'Session types', 'mankai-crm' ),
 		),
 		// Children of the Session Types nav group - same shape as the Session
 		// groups (offerings) Categories / Archives pair.
 		'session-type-categories' => array(
 			'callback' => 'mankai_app_retired_page',
-			'title'    => 'Session type categories',
+			'title'    => __( 'Session type categories', 'mankai-crm' ),
 		),
 		'session-type-archive'    => array(
 			'callback' => 'mankai_app_retired_page',
-			'title'    => 'Session type archive',
+			'title'    => __( 'Session type archive', 'mankai-crm' ),
 		),
 		'galleries'               => array(
 			'callback' => 'mankai_app_retired_page',
-			'title'    => 'Client Galleries',
+			'title'    => __( 'Client Galleries', 'mankai-crm' ),
 		),
 		'print-orders'            => array(
 			'callback' => 'mankai_app_retired_page',
-			'title'    => 'Print Shop',
+			'title'    => __( 'Print Shop', 'mankai-crm' ),
 		),
 		'print-products'          => array(
 			'callback' => 'mankai_app_retired_page',
-			'title'    => 'Print products',
+			'title'    => __( 'Print products', 'mankai-crm' ),
 		),
 		'print-products-edit'     => array(
 			'callback' => 'mankai_admin_portal_print_products_edit_page',
-			'title'    => 'Edit print shop',
+			'title'    => __( 'Edit print shop', 'mankai-crm' ),
 		),
 		'calendar'                => array(
 			'callback' => 'mankai_app_retired_page',
-			'title'    => 'Calendar',
+			'title'    => __( 'Calendar', 'mankai-crm' ),
 		),
 		'appointment-types'       => array(
 			'callback' => 'mankai_portal_admin_appointment_types_page',
-			'title'    => 'Appointment types',
+			'title'    => __( 'Appointment types', 'mankai-crm' ),
 		),
 		'invoices'                => array(
 			'callback' => 'mankai_app_retired_page',
-			'title'    => 'Invoices',
+			'title'    => __( 'Invoices', 'mankai-crm' ),
 		),
 		// No 'bookkeeping' route: its CSV exports load from bootstrap.php. The
 		// deleted features/bookkeeping/analytics.php stays gone; no cp_portal_admin_bookkeeping_* helper from it
 		// may be called (audit A6-01: one silently zeroed report income behind function_exists()).
 		'expenses'                => array(
 			'callback' => 'mankai_app_retired_page',
-			'title'    => 'Expense records',
+			'title'    => __( 'Expense records', 'mankai-crm' ),
 		),
 		'payment-records'         => array(
 			'callback' => 'mankai_app_retired_page',
-			'title'    => 'Payment records',
+			'title'    => __( 'Payment records', 'mankai-crm' ),
 		),
 		'billing-status'          => array(
 			'callback' => 'mankai_portal_admin_billing_status_page',
-			'title'    => 'Billing status',
+			'title'    => __( 'Billing status', 'mankai-crm' ),
 		),
 		'forms'                   => array(
 			'callback' => 'mankai_portal_admin_forms_page',
-			'title'    => 'Forms',
+			'title'    => __( 'Forms', 'mankai-crm' ),
 		),
 		'doc-templates'           => array(
 			'callback' => 'mankai_portal_admin_document_templates_page',
-			'title'    => 'Documents',
+			'title'    => __( 'Documents', 'mankai-crm' ),
 		),
 		'workflows'               => array(
 			'callback' => 'mankai_portal_admin_workflows_page',
-			'title'    => 'Workflows',
+			'title'    => __( 'Workflows', 'mankai-crm' ),
 		),
 		'users'                   => array(
 			'callback' => 'mankai_admin_portal_users_page',
-			'title'    => 'Clients',
+			'title'    => __( 'Clients', 'mankai-crm' ),
 		),
 		'quotes'                  => array(
 			'callback' => 'mankai_app_retired_page',
-			'title'    => 'Quotes',
+			'title'    => __( 'Quotes', 'mankai-crm' ),
 		),
 		'leads'                   => array(
 			'callback' => 'mankai_admin_portal_leads_redirect',
-			'title'    => 'Leads',
+			'title'    => __( 'Leads', 'mankai-crm' ),
 		),
 		'coupons'                 => array(
 			'callback' => 'mankai_app_retired_page',
-			'title'    => 'Coupons',
+			'title'    => __( 'Coupons', 'mankai-crm' ),
 		),
 		'gift-cards'              => array(
 			'callback' => 'mankai_app_retired_page',
-			'title'    => 'Gift cards',
+			'title'    => __( 'Gift cards', 'mankai-crm' ),
 		),
 		'conversations'           => array(
 			'callback' => 'mankai_app_retired_page',
-			'title'    => 'Messages',
+			'title'    => __( 'Messages', 'mankai-crm' ),
 		),
 		// Hyphenated on purpose: the resolver splits on '/', so conversations/archive
 		// would resolve to the Messages page instead of this one.
 		'conversations-archive'   => array(
 			'callback' => 'mankai_conv_staff_archive_page',
-			'title'    => 'Archived chats',
+			'title'    => __( 'Archived chats', 'mankai-crm' ),
 		),
 		// Retired Inbox address, kept for old links: it redirects to Messages (see staff-redirect-routes.php).
 		'communications'          => array(
 			'callback' => 'mankai_conv_staff_communications_redirect',
-			'title'    => 'Messages',
+			'title'    => __( 'Messages', 'mankai-crm' ),
 			'redirect' => true,
 		),
 		'quick-emails'            => array(
 			'callback' => 'mankai_app_retired_page',
-			'title'    => 'Quick responses',
+			'title'    => __( 'Quick responses', 'mankai-crm' ),
 		),
 		'comm-settings'           => array(
 			'callback' => 'mankai_comm_admin_settings_page',
-			'title'    => 'Comm Settings',
+			'title'    => __( 'Comm Settings', 'mankai-crm' ),
 		),
 		'settings'                => array(
 			'callback' => 'mankai_admin_portal_settings_page',
-			'title'    => 'Settings',
+			'title'    => __( 'Settings', 'mankai-crm' ),
 		),
 		'system-health'           => array(
 			'callback' => 'mankai_portal_admin_system_health_page',
-			'title'    => 'System Health',
+			'title'    => __( 'System Health', 'mankai-crm' ),
 		),
 		'account-settings'        => array(
 			'callback' => 'mankai_portal_admin_account_settings_page',
-			'title'    => 'Account',
+			'title'    => __( 'Account', 'mankai-crm' ),
 		),
 		'email-customizer'        => array(
 			'callback' => 'mankai_admin_portal_email_customizer_page',
-			'title'    => 'Email Customizer',
+			'title'    => __( 'Email Customizer', 'mankai-crm' ),
 		),
 		'studio-storage'          => array(
 			'callback' => 'mankai_admin_portal_studio_storage_page',
-			'title'    => 'Studio Storage',
+			'title'    => __( 'Studio Storage', 'mankai-crm' ),
 		),
 	);
 
@@ -301,7 +298,7 @@ function mankai_admin_portal_get_route_map() {
  * Sidebar / mobile nav active key: use top-level route for nested paths (e.g. invoice detail).
  *
  * @param string $route_slug Full path from rewrite, e.g. invoices/account/5.
- * @return string Route string for mankai_admin_portal_wrap (may contain slashes, e.g. licensing/settings).
+ * @return string Route string for mankai_admin_portal_wrap (may contain slashes, e.g. website/settings).
  */
 function mankai_admin_portal_base_nav_route_from_slug( $route_slug ) {
 	$route_slug = trim( (string) $route_slug, '/' );
@@ -409,7 +406,7 @@ function mankai_admin_portal_maybe_301_front_host() {
 		return;
 	}
 
-	$uri      = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_unslash( $_SERVER['REQUEST_URI'] ) : '/'; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only parsed for the path and query; every redirect goes through wp_safe_redirect(). esc_url_raw() would hand routing to third-party clean_url filters.
+	$uri      = mankai_request_server_uri( '/' ); // Only parsed for the path and query; every redirect goes through wp_safe_redirect().
 	$detected = function_exists( 'mankai_admin_portal_detect_route_from_request_uri' )
 		? mankai_admin_portal_detect_route_from_request_uri( $uri )
 		: null;
@@ -430,7 +427,7 @@ function mankai_admin_portal_maybe_301_front_host() {
 		if ( function_exists( 'mankai_admin_portal_is_front_pwa_asset_route' ) && mankai_admin_portal_is_front_pwa_asset_route( $route ) ) {
 			return;
 		}
-		$args   = isset( $_GET ) && is_array( $_GET ) ? wp_unslash( $_GET ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$args   = wp_unslash( mankai_request_get_source() ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$args   = mankai_admin_portal_strip_front_redirect_args( $args );
 		$route  = mankai_admin_portal_apply_retired_front_route( $route );
 		$mapped = array(
@@ -507,7 +504,7 @@ function mankai_admin_portal_maybe_redirect_staff_route( $route_slug ) {
 			array(
 				'route' => $route_base,
 				'page'  => isset( $_GET['page'] ) ? sanitize_key( (string) wp_unslash( $_GET['page'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-				'get'   => isset( $_GET ) && is_array( $_GET ) ? $_GET : array(), // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+				'get'   => mankai_request_get_source(), // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			)
 		);
 		if ( is_string( $ai_redir ) && '' !== $ai_redir ) {
@@ -639,7 +636,7 @@ function mankai_admin_portal_template_redirect() {
 		return;
 	}
 
-	$uri      = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_unslash( $_SERVER['REQUEST_URI'] ) : '/'; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only parsed for the path and query; every redirect goes through wp_safe_redirect(). esc_url_raw() would hand routing to third-party clean_url filters.
+	$uri      = mankai_request_server_uri( '/' ); // Only parsed for the path and query; every redirect goes through wp_safe_redirect().
 	$detected = function_exists( 'mankai_admin_portal_detect_route_from_request_uri' )
 		? mankai_admin_portal_detect_route_from_request_uri( $uri )
 		: null;
@@ -1040,7 +1037,7 @@ function mankai_admin_portal_maybe_302_leftover_ledger_slug() {
 	if ( function_exists( 'mankai_portal_freemius_keep_admin_page' ) && mankai_portal_freemius_keep_admin_page( $page ) ) {
 		return;
 	}
-	$get        = isset( $_GET ) && is_array( $_GET ) ? wp_unslash( $_GET ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$get        = wp_unslash( mankai_request_get_source() ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	$home       = function_exists( 'home_url' ) ? (string) home_url( '/' ) : '/';
 	$admin_base = function_exists( 'admin_url' ) ? (string) admin_url( 'admin.php?page=mankai' ) : 'admin.php?page=mankai';
 	$map        = function_exists( 'mankai_admin_portal_get_slug_route_map' )
@@ -1069,7 +1066,7 @@ function mankai_admin_portal_redirect_is_from_staff() {
 	if ( '' !== $referer && false !== strpos( $referer, '/' . $slug . '/' ) ) {
 		return true;
 	}
-	if ( '' !== $referer && false !== strpos( $referer, 'page=mankai' ) ) {
+	if ( '' !== $referer && 1 === preg_match( '~[?&]page=mankai(?:&|#|$)~', $referer ) ) {
 		return true;
 	}
 	if ( ! empty( $_POST['_cp_admin_portal_referer'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
@@ -1117,37 +1114,37 @@ function mankai_admin_portal_get_slug_route_map() {
 	$map = function_exists( 'mankai_admin_portal_default_slug_route_map' )
 		? mankai_admin_portal_default_slug_route_map()
 		: array(
-			'cp-ledger-portal'                   => '',
-			'cp-ledger-portal-sessions'          => 'sessions',
-			'cp-ledger-portal-session-types'     => 'session-types',
-			'cp-ledger-portal-galleries'         => 'galleries',
-			'cp-ledger-portal-print-orders'      => 'print-orders',
-			'cp-ledger-portal-print-products'    => 'print-products',
-			'cp-ledger-portal-calendar'          => 'calendar',
-			'cp-ledger-portal-appointment-types' => 'appointment-types',
-			'cp-ledger-portal-invoices'          => 'invoices',
-			'cp-ledger-portal-expenses'          => 'expenses',
-			'cp-ledger-portal-payment-records'   => 'payment-records',
-			'cp-ledger-portal-billing-status'    => 'billing-status',
-			'cp-ledger-portal-forms'             => 'forms',
-			'cp-ledger-portal-doc-templates'     => 'doc-templates',
-			'cp-ledger-portal-workflows'         => 'workflows',
-			'cp-ledger-portal-leads'             => 'users',
-			'cp-ledger-portal-assets'            => 'filebase',
-			'cp-ledger-portal-filebase'          => 'filebase',
-			'cp-ledger-portal-coupons'           => 'coupons',
-			'cp-ledger-portal-gift-cards'        => 'gift-cards',
-			'cp-ledger-portal-communications'    => 'communications',
-			'cp-ledger-portal-conversations'     => 'conversations',
-			'cp-ledger-portal-quick-emails'      => 'quick-emails',
-			'cp-ledger-portal-comm-settings'     => 'settings/comm',
-			'cp-ledger-portal-users'             => 'users',
-			'cp-ledger-portal-settings'          => 'settings',
-			'cp-ledger-portal-action-items'      => 'sessions',
-			'cp-ledger-portal-quotes'            => 'quotes',
-			'cp-ledger-portal-add-session'       => 'sessions',
-			'cp-ledger-portal-add-gallery'       => 'galleries',
-			'cp-ledger-portal-open-crm'          => '',
+			'mankai-crm-menu'                   => '',
+			'mankai-crm-menu-sessions'          => 'sessions',
+			'mankai-crm-menu-session-types'     => 'session-types',
+			'mankai-crm-menu-galleries'         => 'galleries',
+			'mankai-crm-menu-print-orders'      => 'print-orders',
+			'mankai-crm-menu-print-products'    => 'print-products',
+			'mankai-crm-menu-calendar'          => 'calendar',
+			'mankai-crm-menu-appointment-types' => 'appointment-types',
+			'mankai-crm-menu-invoices'          => 'invoices',
+			'mankai-crm-menu-expenses'          => 'expenses',
+			'mankai-crm-menu-payment-records'   => 'payment-records',
+			'mankai-crm-menu-billing-status'    => 'billing-status',
+			'mankai-crm-menu-forms'             => 'forms',
+			'mankai-crm-menu-doc-templates'     => 'doc-templates',
+			'mankai-crm-menu-workflows'         => 'workflows',
+			'mankai-crm-menu-leads'             => 'users',
+			'mankai-crm-menu-assets'            => 'filebase',
+			'mankai-crm-menu-filebase'          => 'filebase',
+			'mankai-crm-menu-coupons'           => 'coupons',
+			'mankai-crm-menu-gift-cards'        => 'gift-cards',
+			'mankai-crm-menu-communications'    => 'communications',
+			'mankai-crm-menu-conversations'     => 'conversations',
+			'mankai-crm-menu-quick-emails'      => 'quick-emails',
+			'mankai-crm-menu-comm-settings'     => 'settings/comm',
+			'mankai-crm-menu-users'             => 'users',
+			'mankai-crm-menu-settings'          => 'settings',
+			'mankai-crm-menu-action-items'      => 'sessions',
+			'mankai-crm-menu-quotes'            => 'quotes',
+			'mankai-crm-menu-add-session'       => 'sessions',
+			'mankai-crm-menu-add-gallery'       => 'galleries',
+			'mankai-crm-menu-open-crm'          => '',
 		);
 
 	/**

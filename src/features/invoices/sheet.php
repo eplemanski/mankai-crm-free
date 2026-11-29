@@ -184,14 +184,12 @@ function mankai_portal_invoice_sheet_date_label( $ymd ) {
 	if ( ! mankai_portal_invoice_sheet_is_ymd( $ymd ) ) {
 		return '';
 	}
-	$format = function_exists( 'get_option' ) ? (string) get_option( 'date_format', 'F j, Y' ) : '';
-	$format = '' !== $format ? $format : 'F j, Y';
-	if ( function_exists( 'wp_date' ) && function_exists( 'wp_timezone' ) ) {
+	if ( function_exists( 'mankai_portal_client_date' ) && function_exists( 'wp_timezone' ) ) {
 		// Noon in the site's zone is that calendar day whatever the offset.
 		$dt = new DateTimeImmutable( $ymd . ' 12:00:00', wp_timezone() );
-		return (string) wp_date( $format, $dt->getTimestamp() );
+		return mankai_portal_client_date( 'long', $dt->getTimestamp() );
 	}
-	return gmdate( $format, (int) strtotime( $ymd . ' 12:00:00 UTC' ) );
+	return gmdate( 'F j, Y', (int) strtotime( $ymd . ' 12:00:00 UTC' ) );
 }
 
 /**
@@ -384,7 +382,7 @@ function mankai_portal_invoice_sheet_tips( $entity_id, $viewer_id = 0 ) {
 		}
 		$paid_at = sanitize_text_field( (string) get_post_meta( $tip_id, 'mankai_paid_at', true ) );
 		$rows[]  = array(
-			'date_display' => '' !== $paid_at ? (string) mysql2date( get_option( 'date_format' ), $paid_at ) : '',
+			'date_display' => '' !== $paid_at ? mankai_portal_client_date_wall( 'long', (int) mysql2date( 'U', $paid_at ) ) : '',
 			'amount'       => $amount,
 			'currency'     => strtoupper( sanitize_text_field( (string) get_post_meta( $tip_id, 'mankai_currency', true ) ) ),
 		);

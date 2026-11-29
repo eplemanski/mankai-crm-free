@@ -1,9 +1,9 @@
-#adminmenu li.toplevel_page_cp-ledger-portal {
+#adminmenu li.toplevel_page_mankai-crm-menu {
 	display: none;
 }
 
 #adminmenu .toplevel_page_mankai .wp-menu-image,
-#adminmenu .toplevel_page_cp-ledger-portal .wp-menu-image {
+#adminmenu .toplevel_page_mankai-crm-menu .wp-menu-image {
 	float: left;
 	width: 36px;
 	height: 34px;
@@ -18,13 +18,13 @@
 
 #adminmenu .toplevel_page_mankai .wp-menu-image::before,
 #adminmenu .toplevel_page_mankai .wp-menu-image img,
-#adminmenu .toplevel_page_cp-ledger-portal .wp-menu-image::before,
-#adminmenu .toplevel_page_cp-ledger-portal .wp-menu-image img {
+#adminmenu .toplevel_page_mankai-crm-menu .wp-menu-image::before,
+#adminmenu .toplevel_page_mankai-crm-menu .wp-menu-image img {
 	display: none;
 }
 
 .folded #adminmenu .toplevel_page_mankai .wp-menu-image,
-.folded #adminmenu .toplevel_page_cp-ledger-portal .wp-menu-image {
+.folded #adminmenu .toplevel_page_mankai-crm-menu .wp-menu-image {
 	height: 34px;
 	background-position: center center;
 }

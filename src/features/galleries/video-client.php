@@ -3,7 +3,7 @@
  * A gallery's videos on the client pages: the grid tile (poster, play badge, length, its download once
  * delivered), what the viewer needs to play one, and the player (assets/js/portal-gallery-video.js,
  * assets/css/portal-gallery-video.css). Free on purpose (2026-11-12): a video a studio already delivered stays
- * visible and playable for its client with or without the Pro plugin.
+ * visible and playable for its client with or without an add-on.
  *
  * @package Mankai_CRM
  */
@@ -145,9 +145,10 @@ function mankai_gallery_video_tile( $html, $index, $img, $ctx ) {
 
 	$out  = '<div class="cp-ug-item cp-ug-item--video" data-index="' . $idx . '" data-selected="0" data-kind="video" style="--ar:' . esc_attr( (string) $ratio ) . '">';
 	$out .= '<div class="cp-ug-img-wrap" data-open="' . $idx . '" role="button" tabindex="0" aria-label="' . esc_attr( $label ) . '">';
-	// The poster at the size the tile is drawn, as a photo's tile gets (galleries/preview-sizes.php).
-	$sized = function_exists( 'mankai_gallery_tile_img_attrs' ) ? mankai_gallery_tile_img_attrs( $urls + array( 'fit' => (string) ( $img['client_fit_url'] ?? '' ) ), (int) $facts['width'], (int) $facts['height'], 'client' ) : '';
-	$out  .= '<img src="' . esc_url( (string) ( $urls['thumb'] ?? '' ) ) . '"' . $sized . ' alt="' . esc_attr( $name ) . '" class="cp-ug-img is-loaded loaded" loading="lazy" decoding="async" />';
+	// The poster at the size the tile is drawn, asked for in its turn, as a photo's tile is (galleries/preview-sizes.php).
+	$thumb = (string) ( $urls['thumb'] ?? '' );
+	$pic   = function_exists( 'mankai_gallery_tile_img_paced' ) ? mankai_gallery_tile_img_paced( $thumb, $urls + array( 'fit' => (string) ( $img['client_fit_url'] ?? '' ) ), (int) $facts['width'], (int) $facts['height'], 'client' ) : ' src="' . esc_url( $thumb ) . '"';
+	$out  .= '<img' . $pic . ' alt="' . esc_attr( $name ) . '" class="cp-ug-img is-loaded loaded" decoding="async" />';
 	$out  .= '<span class="cp-ug-video__play" aria-hidden="true">' . mankai_gallery_video_play_icon() . '</span>';
 	if ( '' !== $time ) {
 		$out .= '<span class="cp-ug-video__time" aria-hidden="true">' . esc_html( $time ) . '</span>';
@@ -181,7 +182,7 @@ function mankai_gallery_video_enqueue_client_style() {
  * Action mankai_portal_gallery_scripts_enqueued: the gallery viewer's player (client-video.js), when
  * the gallery has a video.
  *
- * @param array<string,mixed> $config The page's window.cpPortalGallery data.
+ * @param array<string,mixed> $config The page's window.mankaiPortalGallery data.
  * @return void
  */
 function mankai_gallery_video_enqueue_client( $config ) {
@@ -205,7 +206,7 @@ function mankai_gallery_video_enqueue_client( $config ) {
 			'lockedText' => __( 'We’ll email you when your gallery is ready to download.', 'mankai-crm' ),
 		),
 	);
-	wp_add_inline_script( 'mankai-portal-gallery-video', 'window.cpGalleryVideo = ' . wp_json_encode( $data ) . ';', 'before' );
+	wp_add_inline_script( 'mankai-portal-gallery-video', 'window.mankaiGalleryVideo = ' . wp_json_encode( $data ) . ';', 'before' );
 }
 
 /**

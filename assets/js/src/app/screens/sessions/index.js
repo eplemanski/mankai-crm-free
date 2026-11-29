@@ -8,7 +8,7 @@
  * here (actions.js, workflow.js). The PHP page it replaces is src/features/sessions/sessions-page.php through
  * src/features/workspace/.
  *
- * Paid modules add to the session's view through PHP hooks (the Actions menu's rows, the side cards, the details
+ * Add-ons add to the session's view through PHP hooks (the Actions menu's rows, the side cards, the details
  * sections, the add-ons panel and the reschedule add-ons field): those parts are server-made, so the slots
  * below (SLOTS) draw nothing until a module ships a chunk for one.
  *
@@ -23,7 +23,7 @@ import { SESSION_PARTS } from './view/index.js';
 import { setUpPickers } from '../../shell/legacy.js';
 import { forgetShownNotices } from './seen.js';
 
-/** The named slots of the session page, one per PHP hook a paid module uses there. */
+/** The named slots of the session page, one per PHP hook an add-on uses there. */
 export const SLOTS = [
 	'actions-menu',
 	'side-cards',

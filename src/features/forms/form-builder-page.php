@@ -41,8 +41,8 @@ function mankai_fb_ajax_save_form() {
 		return;
 	}
 
-	$raw_json = isset( $_POST['form_data'] ) ? wp_unslash( $_POST['form_data'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- form definition JSON; decoded below, then sanitized field by field by mankai_fb_sanitize_form_data() in the save functions (forms/domain.php).
-	$form     = json_decode( $raw_json, true );
+	// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- form definition JSON: decoded and sanitized field by field by mankai_fb_sanitize_form_data() (forms/domain.php) on the same statement.
+	$form = isset( $_POST['form_data'] ) && is_string( $_POST['form_data'] ) ? mankai_fb_sanitize_form_data( json_decode( wp_unslash( $_POST['form_data'] ), true ) ) : null;
 	if ( ! is_array( $form ) || empty( $form['form_id'] ) ) {
 		wp_send_json_error( array( 'message' => __( 'Invalid form data.', 'mankai-crm' ) ) );
 		return;
@@ -63,7 +63,7 @@ function mankai_fb_ajax_save_form() {
 
 
 // ─────────────────────────────────────────────────────────────
-// OLD LINKS: ?page=cp-ledger-portal-intake-forms
+// OLD LINKS: ?page=mankai-crm-menu-intake-forms
 // ─────────────────────────────────────────────────────────────
 
 /**
@@ -78,13 +78,13 @@ function mankai_portal_admin_intake_forms_early_actions() {
 	}
 
 	$page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : '';
-	if ( 'cp-ledger-portal-intake-forms' !== $page ) {
+	if ( 'mankai-crm-menu-intake-forms' !== $page ) {
 		return;
 	}
 
 	// A link never creates a form (that would need no nonce): the builder creates it on save.
 	if ( isset( $_GET['cp_new_form'] ) ) {
-		wp_safe_redirect( ( defined( 'MANKAI_ADMIN_PORTAL_ACTIVE' ) && MANKAI_ADMIN_PORTAL_ACTIVE ) ? mankai_admin_portal_url( 'forms' ) : admin_url( 'admin.php?page=cp-ledger-portal-forms' ) );
+		wp_safe_redirect( ( defined( 'MANKAI_ADMIN_PORTAL_ACTIVE' ) && MANKAI_ADMIN_PORTAL_ACTIVE ) ? mankai_admin_portal_url( 'forms' ) : admin_url( 'admin.php?page=mankai-crm-menu-forms' ) );
 		exit;
 	}
 
@@ -94,7 +94,7 @@ function mankai_portal_admin_intake_forms_early_actions() {
 		if ( wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'mankai_fb_delete_' . $del_id ) ) {
 			$is_contact_form = function_exists( 'mankai_fb_is_contact_form' ) && mankai_fb_is_contact_form( $del_id );
 			if ( $is_contact_form ) {
-				wp_safe_redirect( ( defined( 'MANKAI_ADMIN_PORTAL_ACTIVE' ) && MANKAI_ADMIN_PORTAL_ACTIVE ) ? mankai_admin_portal_url( 'forms', array( 'cp_notice' => 'system_form' ) ) : admin_url( 'admin.php?page=cp-ledger-portal-intake-forms&cp_notice=system_form' ) );
+				wp_safe_redirect( ( defined( 'MANKAI_ADMIN_PORTAL_ACTIVE' ) && MANKAI_ADMIN_PORTAL_ACTIVE ) ? mankai_admin_portal_url( 'forms', array( 'cp_notice' => 'system_form' ) ) : admin_url( 'admin.php?page=mankai-crm-menu-intake-forms&cp_notice=system_form' ) );
 				exit;
 			}
 			$notice = mankai_fb_delete_with_undo( $del_id ) + $notice; // To the trash with an Undo offer instead of the notice, else for good (forms/delete-undo.php).
@@ -102,7 +102,7 @@ function mankai_portal_admin_intake_forms_early_actions() {
 				unset( $notice['cp_form_deleted'] );
 			}
 		}
-		wp_safe_redirect( ( defined( 'MANKAI_ADMIN_PORTAL_ACTIVE' ) && MANKAI_ADMIN_PORTAL_ACTIVE ) ? mankai_admin_portal_url( 'forms', $notice ) : admin_url( 'admin.php?page=cp-ledger-portal-intake-forms&' . http_build_query( $notice ) ) );
+		wp_safe_redirect( ( defined( 'MANKAI_ADMIN_PORTAL_ACTIVE' ) && MANKAI_ADMIN_PORTAL_ACTIVE ) ? mankai_admin_portal_url( 'forms', $notice ) : admin_url( 'admin.php?page=mankai-crm-menu-intake-forms&' . http_build_query( $notice ) ) );
 		exit;
 	}
 }
@@ -124,9 +124,9 @@ function mankai_portal_admin_forms_early_actions() {
 	}
 
 	$page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : '';
-	if ( 'cp-ledger-portal-forms' !== $page
+	if ( 'mankai-crm-menu-forms' !== $page
 		&& ! ( function_exists( 'mankai_admin_portal_is_legacy_page_or_staff_route' )
-			&& mankai_admin_portal_is_legacy_page_or_staff_route( 'cp-ledger-portal-forms', 'forms' ) )
+			&& mankai_admin_portal_is_legacy_page_or_staff_route( 'mankai-crm-menu-forms', 'forms' ) )
 	) {
 		return;
 	}
@@ -135,7 +135,7 @@ function mankai_portal_admin_forms_early_actions() {
 	if ( isset( $_GET['cp_new_form'] ) ) {
 		$forms_hub = ( defined( 'MANKAI_ADMIN_PORTAL_ACTIVE' ) && MANKAI_ADMIN_PORTAL_ACTIVE && function_exists( 'mankai_admin_portal_url' ) )
 			? mankai_admin_portal_url( 'forms' )
-			: admin_url( 'admin.php?page=cp-ledger-portal-forms' );
+			: admin_url( 'admin.php?page=mankai-crm-menu-forms' );
 		wp_safe_redirect( $forms_hub );
 		exit;
 	}
@@ -149,7 +149,7 @@ function mankai_portal_admin_forms_early_actions() {
 				$undo_args = mankai_fb_delete_with_undo( $del_id ); // To the trash with an Undo offer, else for good (forms/delete-undo.php).
 			}
 		}
-		wp_safe_redirect( ( defined( 'MANKAI_ADMIN_PORTAL_ACTIVE' ) && MANKAI_ADMIN_PORTAL_ACTIVE ) ? mankai_admin_portal_url( 'forms', $undo_args ) : add_query_arg( $undo_args, admin_url( 'admin.php?page=cp-ledger-portal-forms' ) ) );
+		wp_safe_redirect( ( defined( 'MANKAI_ADMIN_PORTAL_ACTIVE' ) && MANKAI_ADMIN_PORTAL_ACTIVE ) ? mankai_admin_portal_url( 'forms', $undo_args ) : add_query_arg( $undo_args, admin_url( 'admin.php?page=mankai-crm-menu-forms' ) ) );
 		exit;
 	}
 }
@@ -163,7 +163,7 @@ function mankai_portal_admin_forms_early_actions() {
  * @return array{form:array,context:array<string,mixed>}|array{error:string}
  */
 function mankai_fb_builder_target( $st_key ) {
-	$back_url = ( defined( 'MANKAI_ADMIN_PORTAL_ACTIVE' ) && MANKAI_ADMIN_PORTAL_ACTIVE ) ? mankai_admin_portal_url( 'forms' ) : admin_url( 'admin.php?page=cp-ledger-portal-forms' );
+	$back_url = ( defined( 'MANKAI_ADMIN_PORTAL_ACTIVE' ) && MANKAI_ADMIN_PORTAL_ACTIVE ) ? mankai_admin_portal_url( 'forms' ) : admin_url( 'admin.php?page=mankai-crm-menu-forms' );
 
 	// A numeric ID is the contact form or an intake form in photographer mode.
 	$numeric_id = absint( $st_key );
@@ -499,7 +499,7 @@ function mankai_fb_render_builder_ui( array $form, array $context ) {
 /**
  * Prints the builder's scripts (mankai_fb_builder_base_scripts(): its helpers, assets/js/forms-builder.js, then the
  * unsaved-changes guard) where the inline engine was: after the config and the mankai_fb_builder_after_config seam,
- * so window.CP_FB_CONFIG and window.CP_FB_FIELD_PLUGINS exist when it runs.
+ * so window.MANKAI_FB_CONFIG and window.MANKAI_FB_FIELD_PLUGINS exist when it runs.
  *
  * @return void
  */

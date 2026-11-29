@@ -53,7 +53,7 @@
   function html(o) {
     const first = new Date(o.y, o.m, 1);
     const daysInMonth = new Date(o.y, o.m + 1, 0).getDate();
-    const lead = first.getDay();
+    const lead = window.MankaiCalWeekClock.column(first.getDay());
     const prevDays = new Date(o.y, o.m, 0).getDate();
     let out = '<div class="cp-cal-month-scroll"><div class="cp-cal-month">';
     for (let i = 0; i < 7; i++) {
@@ -71,5 +71,5 @@
     }
     return out + "</div></div>";
   }
-  window.CpCalMonthGrid = { html };
+  window.MankaiCalMonthGrid = { html };
 })();

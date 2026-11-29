@@ -561,30 +561,10 @@ function mankai_portal_get_watermark_dir() {
 		}
 	}
 
-	// Legacy fallback (should not apply when private-media is loaded): uploads cache + deny rules.
-	$upload = wp_upload_dir();
-	$path   = trailingslashit( $upload['basedir'] ) . 'cp-gallery-watermarked';
-	$url    = trailingslashit( $upload['baseurl'] ) . 'cp-gallery-watermarked';
-
-	if ( ! is_dir( $path ) ) {
-		mankai_private_media_mkdir( $path );
-	}
-
-	if ( is_dir( $path ) ) {
-		if ( ! file_exists( $path . '/index.php' ) ) {
-			file_put_contents( $path . '/index.php', '<?php // Silence is golden.' );
-		}
-		if ( ! file_exists( $path . '/.htaccess' ) ) {
-			$htaccess = "# MEDIA-001/LB-001: protected watermark cache - no direct HTTP access.\n"
-				. "<IfModule mod_authz_core.c>\n\tRequire all denied\n</IfModule>\n"
-				. "<IfModule !mod_authz_core.c>\n\tOrder allow,deny\n\tDeny from all\n</IfModule>\n";
-			file_put_contents( $path . '/.htaccess', $htaccess );
-		}
-	}
-
+	// No private folder (uploads can't hold private files): no cache folder anywhere else, and none in public uploads.
 	return array(
-		'path' => $path,
-		'url'  => $url,
+		'path' => '',
+		'url'  => '',
 	);
 }
 
@@ -940,7 +920,7 @@ function mankai_portal_ajax_gallery_reorder() {
 	check_ajax_referer( 'mankai_portal_gallery_nonce', 'nonce' );
 
 	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_send_json_error( array( 'message' => 'Insufficient permissions.' ) );
+		wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'mankai-crm' ) ) );
 	}
 
 	$gallery_id = absint( wp_unslash( $_POST['gallery_id'] ?? 0 ) );
@@ -951,14 +931,14 @@ function mankai_portal_ajax_gallery_reorder() {
 	}
 
 	if ( ! $gallery_id || empty( $tokens ) || ! mankai_portal_get_gallery( $gallery_id ) ) { // Only a gallery's own list is ever written.
-		wp_send_json_error( array( 'message' => 'Invalid parameters.' ) );
+		wp_send_json_error( array( 'message' => __( 'Invalid parameters.', 'mankai-crm' ) ) );
 	}
 
 	if ( ! function_exists( 'mankai_portal_gallery_apply_reorder' ) || ! mankai_portal_gallery_apply_reorder( $gallery_id, $tokens ) ) {
-		wp_send_json_error( array( 'message' => 'Invalid parameters.' ) );
+		wp_send_json_error( array( 'message' => __( 'Invalid parameters.', 'mankai-crm' ) ) );
 	}
 
-	wp_send_json_success( array( 'message' => 'Order saved.' ) );
+	wp_send_json_success( array( 'message' => __( 'Order saved.', 'mankai-crm' ) ) );
 }
 
 add_action( 'wp_ajax_mankai_portal_gallery_remove_image', 'mankai_portal_ajax_gallery_remove_image' );
@@ -971,7 +951,7 @@ function mankai_portal_ajax_gallery_remove_image() {
 	check_ajax_referer( 'mankai_portal_gallery_nonce', 'nonce' );
 
 	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_send_json_error( array( 'message' => 'Insufficient permissions.' ) );
+		wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'mankai-crm' ) ) );
 	}
 
 	$gallery_id    = absint( wp_unslash( $_POST['gallery_id'] ?? 0 ) );
@@ -979,11 +959,11 @@ function mankai_portal_ajax_gallery_remove_image() {
 	$blob_id       = absint( wp_unslash( $_POST['blob_id'] ?? 0 ) );
 
 	if ( ! $gallery_id || ( ! $attachment_id && ! $blob_id ) || ! mankai_portal_get_gallery( $gallery_id ) ) { // Only a gallery's own list is ever written.
-		wp_send_json_error( array( 'message' => 'Invalid parameters.' ) );
+		wp_send_json_error( array( 'message' => __( 'Invalid parameters.', 'mankai-crm' ) ) );
 	}
 
 	if ( ! mankai_portal_gallery_remove_image( $gallery_id, $attachment_id, $blob_id ) ) {
-		wp_send_json_error( array( 'message' => 'Invalid parameters.' ) );
+		wp_send_json_error( array( 'message' => __( 'Invalid parameters.', 'mankai-crm' ) ) );
 	}
 
 	if ( function_exists( 'mankai_portal_gallery_clear_cover_if_removed' ) ) {
@@ -1003,7 +983,7 @@ function mankai_portal_ajax_gallery_set_cover() {
 	check_ajax_referer( 'mankai_portal_gallery_nonce', 'nonce' );
 
 	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_send_json_error( array( 'message' => 'Insufficient permissions.' ) );
+		wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'mankai-crm' ) ) );
 	}
 
 	$gallery_id    = absint( wp_unslash( $_POST['gallery_id'] ?? 0 ) );
@@ -1011,16 +991,16 @@ function mankai_portal_ajax_gallery_set_cover() {
 	$blob_id       = absint( wp_unslash( $_POST['blob_id'] ?? 0 ) );
 
 	if ( ! $gallery_id || ( ! $attachment_id && ! $blob_id ) ) {
-		wp_send_json_error( array( 'message' => 'Invalid parameters.' ) );
+		wp_send_json_error( array( 'message' => __( 'Invalid parameters.', 'mankai-crm' ) ) );
 	}
 
 	if ( ! function_exists( 'mankai_portal_gallery_apply_cover' ) ) {
-		wp_send_json_error( array( 'message' => 'Cover helper missing.' ) );
+		wp_send_json_error( array( 'message' => __( 'Cover helper missing.', 'mankai-crm' ) ) );
 	}
 
 	$applied = mankai_portal_gallery_apply_cover( $gallery_id, $attachment_id, $blob_id );
 	if ( ! $applied ) {
-		wp_send_json_error( array( 'message' => 'Image is not in this gallery.' ) );
+		wp_send_json_error( array( 'message' => __( 'Image is not in this gallery.', 'mankai-crm' ) ) );
 	}
 
 	$url = '';
@@ -1097,7 +1077,7 @@ function mankai_portal_create_gallery( $data ) {
 	$wants_picks = ( 'soft_proof' === $mode );
 
 	if ( ! $title ) {
-		$title = $session_id ? 'Gallery for Session #' . $session_id : 'New Gallery';
+		/* translators: %d: the session's number */ $title = $session_id ? sprintf( __( 'Gallery for Session #%d', 'mankai-crm' ), $session_id ) : __( 'New Gallery', 'mankai-crm' );
 	}
 
 	// If client_user_id wasn't passed, try to derive from session.
@@ -1115,8 +1095,8 @@ function mankai_portal_create_gallery( $data ) {
 		if ( $existing_gal_id ) {
 			return new WP_Error(
 				'duplicate_gallery',
-				sprintf(
-					'This session already has a gallery (ID %d). Upload the edited files to that gallery and deliver it - a session only ever has one.',
+				/* translators: %d: the existing gallery's ID */ sprintf(
+					__( 'This session already has a gallery (ID %d). Upload the edited files to that gallery and deliver it - a session only ever has one.', 'mankai-crm' ),
 					$existing_gal_id
 				)
 			);

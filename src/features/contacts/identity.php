@@ -322,7 +322,7 @@ function mankai_contact_get_lead_admin_url( $lead_id ) {
 	if ( defined( 'MANKAI_ADMIN_PORTAL_ACTIVE' ) && MANKAI_ADMIN_PORTAL_ACTIVE && function_exists( 'mankai_admin_portal_url' ) ) {
 		return mankai_admin_portal_url( 'users', array( 'cp_view_lead' => $lead_id ) );
 	}
-	return admin_url( 'admin.php?page=cp-ledger-portal-leads&cp_view_lead=' . $lead_id );
+	return admin_url( 'admin.php?page=mankai-crm-menu-leads&cp_view_lead=' . $lead_id );
 }
 
 /**

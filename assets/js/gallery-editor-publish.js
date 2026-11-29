@@ -1,6 +1,6 @@
 (function() {
   const HANDLE = "mankai-gallery-editor-publish";
-  const parts = window.CpGalleryEditorParts = window.CpGalleryEditorParts || {};
+  const parts = window.MankaiGalleryEditorParts = window.MankaiGalleryEditorParts || {};
   if (parts[HANDLE]) {
     return;
   }
@@ -72,11 +72,11 @@
       const holder = document.createElement("div");
       holder.innerHTML = data.html || "";
       const dialog = holder.firstElementChild;
-      if (!dialog || !window.cpChoiceDialog) {
+      if (!dialog || !window.mankaiChoiceDialog) {
         return;
       }
       document.body.appendChild(dialog);
-      window.cpChoiceDialog.open(dialog.id, from || null);
+      window.mankaiChoiceDialog.open(dialog.id, from || null);
     }).catch((err) => {
       busy = false;
       toast("error", err.message);
@@ -102,8 +102,8 @@
     }
   }
   function closeDialog() {
-    if (window.cpChoiceDialog) {
-      window.cpChoiceDialog.close(DIALOG);
+    if (window.mankaiChoiceDialog) {
+      window.mankaiChoiceDialog.close(DIALOG);
     }
   }
   function showLine(data) {
@@ -159,7 +159,7 @@
     });
   }
   function resendNow(button) {
-    const ready = window.cpGalleryProofsReady || {};
+    const ready = window.mankaiGalleryProofsReady || {};
     working(button, true);
     post(
       "mankai_gallery_proofs_ready_resend",
@@ -246,7 +246,7 @@
       return;
     }
     running = true;
-    cfg = window.cpGalleryEditorPublish || {};
+    cfg = window.mankaiGalleryEditorPublish || {};
     T = cfg.i18n || {};
     busy = false;
     listen(document, "click", onPublishToggle, true);

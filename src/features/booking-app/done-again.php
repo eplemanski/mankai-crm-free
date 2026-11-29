@@ -76,10 +76,10 @@ function mankai_fb_booking_app_booked_html( $session_id ) {
 	$title = is_array( $row ) && ! empty( $row['label'] ) ? (string) $row['label'] : get_the_title( $session_id );
 	$date  = (string) get_post_meta( $session_id, 'mankai_session_date', true );
 	$time  = (string) get_post_meta( $session_id, 'mankai_session_time', true );
-	$when  = '' !== $date ? wp_date( get_option( 'date_format' ), (int) strtotime( $date . ' 12:00:00' ) ) : '';
+	$when  = '' !== $date ? mankai_portal_client_date( 'long', (int) strtotime( $date . ' 12:00:00' ) ) : '';
 	if ( '' !== $when && '' !== $time ) {
 		/* translators: 1: session date, 2: start time. */
-		$when = sprintf( __( '%1$s at %2$s', 'mankai-crm' ), $when, wp_date( get_option( 'time_format' ), (int) strtotime( '2000-01-01 ' . $time ), new DateTimeZone( 'UTC' ) ) );
+		$when = sprintf( __( '%1$s at %2$s', 'mankai-crm' ), $when, mankai_portal_client_date( 'time', (int) strtotime( '2000-01-01 ' . $time ), new DateTimeZone( 'UTC' ) ) );
 	}
 	$line = '' !== $when
 		/* translators: 1: session type name, 2: date and time. */

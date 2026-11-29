@@ -9,7 +9,9 @@
  * page's pane asks its AJAX action for (mankai_admin_portal_clients_hub_read()). The writes call what the page's AJAX
  * actions call: `save` mankai_admin_portal_clients_hub_save(), `create` mankai_admin_portal_clients_hub_create(),
  * `grant` mankai_admin_portal_clients_hub_grant() (`invite` is its confirm's words), `reset`
- * mankai_portal_password_reset_send().
+ * mankai_portal_password_reset_send(). An account's own options have their own writes: `tag` adds or takes off one
+ * tag (src/features/clients/tags.php), `keep_from_ai` is the Keep away from AI switch (src/api/privacy.php); both
+ * need this person to be allowed to edit the account (mankai_app_clients_may_change()).
  *
  * Only a client or a lead is ever opened or changed (mankai_app_clients_may_touch()). The list never carries a phone
  * number, notes or anything of an account's beyond its name, its address and what the row shows; the drawer carries
@@ -221,6 +223,9 @@ function mankai_app_clients_op_save( array $args ) {
 		'phone' => (string) ( $args['phone'] ?? '' ),
 		'notes' => array_key_exists( 'notes', $args ) ? (string) $args['notes'] : null,
 	);
+	if ( array_key_exists( 'language', $args ) ) {
+		$fields['language'] = (string) $args['language']; // A lead's language (lead-locale.php); an account's is set on its edit screen.
+	}
 	if ( array_key_exists( 'password', $args ) ) {
 		// As the page's form delivers it: slashed (WordPress hashes and checks passwords slashed).
 		$fields['password'] = wp_slash( (string) $args['password'] );
@@ -331,4 +336,84 @@ function mankai_app_clients_op_reset( array $args ) {
 		return mankai_app_clients_fail( $sent );
 	}
 	return mankai_app_ok( array( 'message' => (string) $sent ) );
+}
+
+/**
+ * Permission for a change to an account's own options (tags, Keep away from AI): staff, the account is a client or a
+ * lead the list shows, and this person may edit that account. The nonce is the door's (src/app/doors.php).
+ *
+ * @param array<string,mixed> $args The operation's arguments (`id`, the account).
+ * @return bool
+ */
+function mankai_app_clients_may_change( array $args ) {
+	$id = absint( $args['id'] ?? 0 );
+	return $id > 0
+		&& mankai_app_clients_may_touch(
+			array(
+				'kind' => 'user',
+				'id'   => $id,
+			)
+		)
+		&& current_user_can( 'edit_user', $id );
+}
+
+/**
+ * `tag`: add one tag to an account, or take one off. Answers the drawer as it now is.
+ *
+ * @param array<string,mixed> $args id, version, add, remove.
+ * @return array<string,mixed>
+ */
+function mankai_app_clients_op_tag( array $args ) {
+	mankai_app_clients_load();
+	mankai_app_clients_load_options();
+	$id      = absint( $args['id'] ?? 0 );
+	$refused = mankai_app_clients_refusal( 'user', $id, $args );
+	if ( $refused ) {
+		return $refused;
+	}
+	$add    = mankai_client_tag_clean( (string) ( $args['add'] ?? '' ) );
+	$remove = mankai_client_tag_clean( (string) ( $args['remove'] ?? '' ) );
+	if ( '' === $add && '' === $remove ) {
+		return mankai_app_fail( 'invalid', '', array( 'add' => __( 'Type a tag.', 'mankai-crm' ) ) );
+	}
+	$now = mankai_client_tags( $id );
+	if ( '' !== $add && count( $now ) >= mankai_client_tags_max() && ! in_array( mankai_client_tag_key( $add ), array_map( 'mankai_client_tag_key', $now ), true ) ) {
+		/* translators: %d: the most tags a client can have. */
+		return mankai_app_fail( 'invalid', '', array( 'add' => sprintf( __( 'A client can have up to %d tags.', 'mankai-crm' ), mankai_client_tags_max() ) ) );
+	}
+	mankai_client_tags_change( $id, '' !== $add ? array( $add ) : array(), '' !== $remove ? array( $remove ) : array() );
+	return mankai_app_clients_answer( $id );
+}
+
+/**
+ * `keep_from_ai`: keep an account away from AI assistants, or stop. Answers the drawer as it now is.
+ *
+ * @param array<string,mixed> $args id, version, keep.
+ * @return array<string,mixed>
+ */
+function mankai_app_clients_op_keep_from_ai( array $args ) {
+	mankai_app_clients_load();
+	mankai_app_clients_load_options();
+	$id      = absint( $args['id'] ?? 0 );
+	$refused = mankai_app_clients_refusal( 'user', $id, $args );
+	if ( $refused ) {
+		return $refused;
+	}
+	mankai_api_set_client_kept_from_ai( $id, ! empty( $args['keep'] ) );
+	return mankai_app_clients_answer( $id );
+}
+
+/**
+ * The drawer of an account after a change to it.
+ *
+ * @param int $id The account.
+ * @return array<string,mixed>
+ */
+function mankai_app_clients_answer( $id ) {
+	$pane = mankai_admin_portal_clients_hub_read( 'user', (int) $id );
+	if ( is_wp_error( $pane ) ) {
+		return mankai_app_clients_fail( $pane );
+	}
+	$shape = mankai_app_shape_clients_pane( $pane );
+	return mankai_app_ok( $shape, array( 'version' => $shape['version'] ) );
 }

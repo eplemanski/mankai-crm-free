@@ -5,7 +5,7 @@
  *
  * The rules, each with a test (tests/AppDispatchTest.php):
  *  - An operation names a permission callback; one without is refused (fail closed). The callback gets the
- *    operation's arguments, so a per-record check lives there. Licensing is never the permission.
+ *    operation's arguments, so a per-record check lives there. Only the person's rights decide.
  *  - Arguments are read against the operation's declared list (args.php): one it does not declare is dropped; one
  *    of the wrong shape, too long, or required and missing makes the operation answer `invalid`. A resource that
  *    declares an unknown type is not offered at all.
@@ -60,7 +60,7 @@ function mankai_app_resources() {
 function mankai_app_resources_read() {
 	/**
 	 * The resources the dispatcher answers for (see mankai_app_resources()). Each screen's file (screens/) adds its
-	 * own; a paid module adds its own the same way.
+	 * own; an add-on adds its own the same way.
 	 *
 	 * @param array<string,array<string,mixed>> $resources Resource name => entry.
 	 */
@@ -101,7 +101,7 @@ function mankai_app_dispatch( $ops, array $context = array() ) {
 		if ( $write && ! empty( $context['reads_only'] ) ) {
 			$results[ $id ] = mankai_app_fail( 'forbidden' );
 		} elseif ( $write && 0 !== $index ) {
-			$results[ $id ] = mankai_app_fail( 'invalid', __( 'A request holds one change, before anything it reads.', 'mankai-crm' ) );
+			$results[ $id ] = mankai_app_fail( 'invalid', __( 'A request can hold only one change, and it must come first.', 'mankai-crm' ) );
 		} else {
 			$results[ $id ] = $write ? mankai_app_run_write( $op, $resources ) : mankai_app_run_op( $op, $resources );
 		}
@@ -177,7 +177,7 @@ function mankai_app_op_entry( array $op, array $resources ) {
  * @return void
  */
 function mankai_app_load_resource( array $entry ) {
-	// The resource's own file, then the files a paid module adds to it (`also`, through mankai_app_resources): a module's
+	// The resource's own file, then the files an add-on adds to it (`also`, through mankai_app_resources): a module's
 	// answers to the resource's filters load only when the door is asked for that resource (CONTRACT 5f).
 	$files = array_merge( array( (string) ( $entry['file'] ?? '' ) ), array_map( 'strval', (array) ( $entry['also'] ?? array() ) ) );
 	foreach ( $files as $file ) {

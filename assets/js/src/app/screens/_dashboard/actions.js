@@ -3,7 +3,7 @@
  * most. An action carries the one attribute a shell script opens its window for (data-cp-open-add-client,
  * data-cp-choice-dialog-open, data-cp-open-quick-expense); those scripts own the click. Under the list: the
  * payment reminders offer while it is due (a form that posts to admin-post, as on the PHP page), then the
- * `quick-actions-footer` slot, where a paid module draws what it adds through the PHP page's
+ * `quick-actions-footer` slot, where an add-on draws what it adds through the PHP page's
  * mankai_dashboard_overview_quick_actions_footer action. After the card: the New session choice.
  */
 import { h } from '../../shell/dom.js';

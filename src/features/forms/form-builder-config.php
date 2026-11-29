@@ -1,7 +1,7 @@
 <?php
 /**
- * Form builder editor (route forms, ?cp_edit_form=): the data its script reads as window.CP_FB_CONFIG,
- * printed by mankai_fb_print_builder_config() where the builder markup ends. Pro modules (field types,
+ * Form builder editor (route forms, ?cp_edit_form=): the data its script reads as window.MANKAI_FB_CONFIG,
+ * printed by mankai_fb_print_builder_config() where the builder markup ends. Add-ons (field types,
  * hidden fields and show/hide rules, saved field templates) print on mankai_fb_builder_after_config,
  * after this data and before the builder script.
  *
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Prints window.CP_FB_CONFIG through a data-only script handle, in place, so the builder's order stays:
+ * Prints window.MANKAI_FB_CONFIG through a data-only script handle, in place, so the builder's order stays:
  * this data, then the mankai_fb_builder_after_config seam, then the builder script.
  *
  * @param array $form    The form definition.
@@ -21,9 +21,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return void
  */
 function mankai_fb_print_builder_config( array $form, array $context ) {
-	$json = wp_json_encode( mankai_fb_builder_script_data( $form, $context ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG );
+	$json = wp_json_encode( mankai_fb_builder_script_data( $form, $context ), JSON_HEX_TAG | JSON_HEX_AMP );
 	wp_register_script( 'mankai-forms-builder-config', false, array(), MANKAI_PORTAL_VERSION, true );
-	wp_add_inline_script( 'mankai-forms-builder-config', 'window.CP_FB_CONFIG = ' . $json . ';' );
+	wp_add_inline_script( 'mankai-forms-builder-config', 'window.MANKAI_FB_CONFIG = ' . $json . ';' );
 	wp_print_scripts( 'mankai-forms-builder-config' );
 }
 
@@ -104,8 +104,8 @@ function mankai_fb_builder_script_data( array $form, array $context ) {
 }
 
 /**
- * The builder script's interface strings (fbStrings). Pro field types add their palette hints
- * through the mankai_fb_field_hints filter; the Pro modules print their own strings with their scripts.
+ * The builder script's interface strings (fbStrings). Field types an add-on registers add their palette hints
+ * through the mankai_fb_field_hints filter; the add-ons print their own strings with their scripts.
  *
  * @return array<string, mixed>
  */
@@ -136,7 +136,7 @@ function mankai_fb_builder_strings_canvas() {
 				'date'        => __( 'Date', 'mankai-crm' ),
 				'time'        => __( 'Time', 'mankai-crm' ),
 				'datetime'    => __( 'Date & time', 'mankai-crm' ),
-				'file_upload' => __( 'Upload', 'mankai-crm' ),
+				'file_upload' => _x( 'Upload', 'form field type: the visitor uploads a file', 'mankai-crm' ),
 				'heading'     => __( 'Title', 'mankai-crm' ),
 				'paragraph'   => __( 'Body text', 'mankai-crm' ),
 				'divider'     => __( 'Separator', 'mankai-crm' ),
@@ -231,6 +231,8 @@ function mankai_fb_builder_strings_panels() {
 		'contract'                => __( 'Contract', 'mankai-crm' ),
 		'submit'                  => __( 'Submit', 'mankai-crm' ),
 		'basePrice'               => __( 'Base price', 'mankai-crm' ),
+		'currencySymbol'          => function_exists( 'mankai_portal_get_currency_symbol' ) ? (string) mankai_portal_get_currency_symbol( function_exists( 'mankai_portal_get_default_currency' ) ? (string) mankai_portal_get_default_currency() : 'USD' ) : '$',
+		'currencyDecimals'        => function_exists( 'mankai_portal_get_currency_decimals' ) ? (int) mankai_portal_get_currency_decimals( function_exists( 'mankai_portal_get_default_currency' ) ? (string) mankai_portal_get_default_currency() : 'USD' ) : 2,
 		'retainerRequired'        => __( 'Retainer required', 'mankai-crm' ),
 		'yes'                     => __( 'Yes', 'mankai-crm' ),
 		'no'                      => __( 'No', 'mankai-crm' ),

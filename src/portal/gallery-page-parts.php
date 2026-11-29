@@ -102,7 +102,7 @@ function mankai_portal_gallery_viewer_html( array $args ) {
 		$html .= '<a class="cp-gv__act" id="cp-gv-dl" href="#" download>' . mankai_portal_gallery_icon( 'download' ) . '<span class="cp-gv__act-label">' . esc_html__( 'Download', 'mankai-crm' ) . '</span></a>';
 	}
 	if ( '' !== (string) $args['share_url'] ) {
-		$html .= '<button type="button" class="cp-gv__act cp-ug-cmdbar__share" data-share-url="' . esc_attr( (string) $args['share_url'] ) . '">' . mankai_portal_gallery_icon( 'share' ) . '<span class="cp-gv__act-label">' . esc_html__( 'Share', 'mankai-crm' ) . '</span></button>';
+		$html .= '<button type="button" class="cp-gv__act cp-ug-cmdbar__share" data-share-url="' . esc_attr( (string) $args['share_url'] ) . '">' . mankai_portal_gallery_icon( 'share' ) . '<span class="cp-gv__act-label">' . esc_html_x( 'Share', 'button: share a link', 'mankai-crm' ) . '</span></button>';
 	}
 	if ( $args['print'] ) {
 		$html .= '<button type="button" class="cp-gv__buy" id="cp-gv-buy">' . mankai_portal_gallery_icon( 'printer' ) . '<span>' . esc_html__( 'Buy prints', 'mankai-crm' ) . '</span></button>';
@@ -379,6 +379,8 @@ function mankai_portal_gallery_page_images( array $images, $download ) {
 			'kind'   => function_exists( 'mankai_gallery_image_is_video' ) && mankai_gallery_image_is_video( $img ) ? 'video' : 'photo',
 			'view'   => (string) ( $urls['view'] ?? '' ),
 			'thumb'  => (string) ( $urls['thumb'] ?? '' ),
+			// The viewer asks for the size the screen shows (assets/js/portal-gallery-view-size.js), the width added to this.
+			'fit'    => (string) ( $img['client_fit_url'] ?? '' ),
 			'dl'     => $download ? (string) ( $img['client_download_url'] ?? '' ) : '',
 			'fn'     => (string) ( $img['filename'] ?? '' ),
 			'w'      => (int) ( $img['_w'] ?? 0 ),
@@ -420,9 +422,10 @@ function mankai_portal_gallery_tile_html( $index, array $img, array $ctx ) {
 		$html .= '<div class="cp-gv-protect-overlay" draggable="false"></div>';
 	}
 	$img_wh = $has_ar ? ' width="' . esc_attr( (string) $iw ) . '" height="' . esc_attr( (string) $ih ) . '"' : '';
-	// The browser picks a picture as large as the tile is drawn on this screen (galleries/preview-sizes.php); the thumbnail alone was soft in a wide column.
-	$sized = function_exists( 'mankai_gallery_tile_img_attrs' ) ? mankai_gallery_tile_img_attrs( $urls + array( 'fit' => (string) ( $img['client_fit_url'] ?? '' ) ), $iw, $ih, 'client' ) : '';
-	$html .= '<img src="' . esc_url( (string) ( $urls['thumb'] ?? '' ) ) . '"' . $sized . ' alt="' . esc_attr( $filename ) . '" class="cp-ug-img is-loaded loaded"' . $img_wh . ( 'on' === $protect ? ' draggable="false"' : '' ) . ' loading="lazy" decoding="async" />';
+	// The browser picks a picture as large as the tile is drawn on this screen, and the page asks for a few tiles' pictures at a time (galleries/preview-sizes.php).
+	$thumb = (string) ( $urls['thumb'] ?? '' );
+	$pic   = function_exists( 'mankai_gallery_tile_img_paced' ) ? mankai_gallery_tile_img_paced( $thumb, $urls + array( 'fit' => (string) ( $img['client_fit_url'] ?? '' ) ), $iw, $ih, 'client' ) : ' src="' . esc_url( $thumb ) . '"';
+	$html .= '<img' . $pic . ' alt="' . esc_attr( $filename ) . '" class="cp-ug-img is-loaded loaded"' . $img_wh . ( 'on' === $protect ? ' draggable="false"' : '' ) . ' decoding="async" />';
 
 	// Hover actions: order prints, download.
 	$html .= '<div class="cp-ug-hover"><div class="cp-ug-hover__actions">';
@@ -446,7 +449,7 @@ function mankai_portal_gallery_tile_html( $index, array $img, array $ctx ) {
 }
 
 /**
- * Enqueue the page scripts with their data (window.cpPortalGallery): the page, the cart when
+ * Enqueue the page scripts with their data (window.mankaiPortalGallery): the page, the cart when
  * prints are on, the shop when a print shop is open.
  *
  * @param array<string,mixed> $config    From mankai_portal_gallery_page_config().
@@ -454,7 +457,10 @@ function mankai_portal_gallery_tile_html( $index, array $img, array $ctx ) {
  * @return void
  */
 function mankai_portal_gallery_enqueue_scripts( array $config, $with_shop ) {
-	$scripts = array( 'mankai-portal-gallery' => array() );
+	$scripts = array(
+		'mankai-portal-gallery-view-size' => array(),
+		'mankai-portal-gallery'           => array( 'mankai-portal-gallery-view-size' ),
+	);
 	if ( ! empty( $config['printOn'] ) ) {
 		$scripts['mankai-portal-gallery-cart'] = array( 'mankai-portal-gallery' );
 	}
@@ -470,16 +476,17 @@ function mankai_portal_gallery_enqueue_scripts( array $config, $with_shop ) {
 		$ver = function_exists( 'mankai_portal_get_asset_version' ) ? mankai_portal_get_asset_version( $rel, MANKAI_PORTAL_VERSION ) : MANKAI_PORTAL_VERSION;
 		wp_enqueue_script( $handle, trailingslashit( MANKAI_PORTAL_URL ) . $rel, $deps, $ver, true );
 	}
-	wp_add_inline_script( 'mankai-portal-gallery', 'window.cpPortalGallery = ' . wp_json_encode( $config ) . ';', 'before' );
+	wp_add_inline_script( 'mankai-portal-gallery', 'window.mankaiPortalGallery = ' . wp_json_encode( $config ) . ';', 'before' );
 	if ( function_exists( 'mankai_gallery_tile_retry_enqueue' ) ) {
 		mankai_gallery_tile_retry_enqueue(); // A picture that fails to load asks again (galleries/preview-sizes.php).
+		mankai_gallery_tile_pace_enqueue(); // The tiles get their pictures a few at a time (the same file).
 	}
-	// The video module adds its player here (it plugs into window.cpGallery.media).
+	// The video module adds its player here (it plugs into window.mankaiGallery.media).
 	do_action( 'mankai_portal_gallery_scripts_enqueued', $config );
 }
 
 /**
- * Everything the page scripts read, as window.cpPortalGallery.
+ * Everything the page scripts read, as window.mankaiPortalGallery.
  *
  * @param array<string,mixed> $p The page's state (see mankai_portal_render_unified_gallery_page()).
  * @return array<string,mixed>
@@ -511,6 +518,7 @@ function mankai_portal_gallery_page_config( array $p ) {
 		'currencySymbol' => (string) $p['currency_symbol'],
 		'taxPct'         => function_exists( 'mankai_portal_get_sales_tax_rate_percent' ) ? round( (float) mankai_portal_get_sales_tax_rate_percent(), 4 ) : 0,
 		'images'         => mankai_portal_gallery_page_images( (array) $p['images'], (bool) $p['download'] ),
+		'fitWidths'      => defined( 'MANKAI_GALLERY_FIT_WIDTHS' ) ? array_values( MANKAI_GALLERY_FIT_WIDTHS ) : array(),
 		'catalog'        => $catalog,
 		// The whole-gallery offer (gallery-upsell.php): price, photos in the gallery, photos beyond the package.
 		'whole'          => empty( $p['whole'] ) ? null : $p['whole'],
@@ -563,7 +571,7 @@ function mankai_portal_gallery_page_i18n() {
 		'capHard'      => __( 'You can select at most %1$d extra photos beyond your included amount (%2$d total).', 'mankai-crm' ),
 		'submitPay'    => __( 'Submit and pay', 'mankai-crm' ),
 		'submit'       => __( 'Submit selections', 'mankai-crm' ),
-		'print'        => __( 'Print', 'mankai-crm' ),
+		'print'        => _x( 'Print', 'button: order prints of the selected photos', 'mankai-crm' ),
 		'canvas'       => __( 'Canvas', 'mankai-crm' ),
 		'framed'       => __( 'Framed', 'mankai-crm' ),
 		/* translators: %s: a length in inches */

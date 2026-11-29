@@ -86,7 +86,7 @@ function mankai_portal_money_review_year_cover( array $brand, array $period, arr
 		),
 		array(
 			'value' => mankai_portal_money_review_money( (float) $f['kept'], $cur ),
-			'label' => __( 'Kept', 'mankai-crm' ),
+			'label' => _x( 'Kept', 'money kept after expenses', 'mankai-crm' ),
 			'down'  => (float) $f['kept'] < 0,
 		),
 		array(
@@ -169,7 +169,7 @@ function mankai_portal_money_review_year_table( $n, array $f ) {
 			: __( 'Every month in numbers', 'mankai-crm' ),
 		__( 'Money in is what you kept after refunds. Sales tax is the part of it you collected for the tax office.', 'mankai-crm' ),
 		mankai_portal_report_pdf_table(
-			array( __( 'Month', 'mankai-crm' ), __( 'Money in', 'mankai-crm' ), __( 'Money out', 'mankai-crm' ), __( 'Kept', 'mankai-crm' ), __( 'Sales tax', 'mankai-crm' ) ),
+			array( __( 'Month', 'mankai-crm' ), __( 'Money in', 'mankai-crm' ), __( 'Money out', 'mankai-crm' ), _x( 'Kept', 'money kept after expenses', 'mankai-crm' ), __( 'Sales tax', 'mankai-crm' ) ),
 			$rows,
 			array( '', 'num', 'num', 'num', 'num' ),
 			array( __( 'Total', 'mankai-crm' ), mankai_portal_money_review_exact( (float) $f['in']['total'], $cur ), mankai_portal_money_review_exact( (float) $f['out']['total'], $cur ), mankai_portal_money_review_exact( (float) $f['kept'], $cur ), mankai_portal_money_review_exact( (float) $f['tax'], $cur ) )

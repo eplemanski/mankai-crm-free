@@ -10,7 +10,7 @@
  * (mankai_portal_maybe_handle_gallery_create_redirect()), and what is left of the address is the list, which opens the New
  * gallery dialog for `cp_add_gallery` and shows a failed create's notice. The route is retired (src/app/retired.php): the
  * old PHP page is gone, so no address goes to PHP. A card's badges come from the `mankai_app_gallery_card_badges` filter
- * (the paid marketing module answers it); what a theme or another plugin echoed on the old
+ * (the marketing add-on answers it); what a theme or another plugin echoed on the old
  * `mankai_portal_gallery_list_card_badges` hook is not drawn.
  *
  * Listed in ../screens.php. See CONTRACT.md section 4, "How to add a screen".

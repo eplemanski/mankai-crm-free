@@ -285,7 +285,7 @@ function mankai_portal_admin_payment_records_filters_args( array $req ) {
 
 	$records_base = function_exists( 'mankai_portal_get_admin_payment_records_page_url' )
 		? mankai_portal_get_admin_payment_records_page_url()
-		: admin_url( 'admin.php?page=cp-ledger-portal-payment-records' );
+		: admin_url( 'admin.php?page=mankai-crm-menu-payment-records' );
 
 	$filter_query = array();
 	if ( '' !== $search ) {

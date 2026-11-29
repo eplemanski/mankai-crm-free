@@ -156,6 +156,6 @@ function mankai_app_doc_template_edit_is_on( $on, $route ) {
 	mankai_portal_lazy_require( 'features/doc-templates/renderer.php' );
 	$edit = mankai_request_get_key( 'edit' );
 	$has  = '' !== $edit && null !== mankai_portal_doc_get_template( $edit );
-	// The editor is the same page whether or not the starter library is paid for, so the answer needs no licence check.
+	// The editor is the same page whether or not a starter library is installed, so the answer needs no further check.
 	return in_array( mankai_portal_doc_templates_resolve_surface( mankai_request_get_source(), $has ), array( 'edit', 'new' ), true );
 }

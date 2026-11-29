@@ -169,7 +169,7 @@ function mankai_portal_health_check_wp_cron_mode() {
 		__( 'WP-Cron configuration', 'mankai-crm' ),
 		'integrations',
 		static function () {
-			$crontab = '* * * * * curl -s ' . home_url( '/wp-cron.php' ) . ' >/dev/null 2>&1';
+			$crontab = '* * * * * curl -s ' . site_url( 'wp-cron.php' ) . ' >/dev/null 2>&1';
 			if ( defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON ) {
 				return array(
 					MANKAI_HEALTH_OK,
@@ -222,9 +222,9 @@ function mankai_portal_health_check_wp_cron_age() {
 					MANKAI_HEALTH_WARN,
 					__( 'stale', 'mankai-crm' ),
 					sprintf(
-						/* translators: %s: human-readable duration */
-						__( 'No scheduled run in %s. Notifications will sit in the queue until the next request. A real system cron fixes this.', 'mankai-crm' ),
-						human_time_diff( time() - $age, time() )
+						/* translators: %s: how long ago, e.g. "2 hours ago" */
+						__( 'The last scheduled run was %s. Notifications will sit in the queue until the next request. A real system cron fixes this.', 'mankai-crm' ),
+						mankai_portal_time_ago( time() - $age, time() )
 					),
 				);
 			}
@@ -232,9 +232,9 @@ function mankai_portal_health_check_wp_cron_age() {
 				MANKAI_HEALTH_OK,
 				__( 'running', 'mankai-crm' ),
 				sprintf(
-				/* translators: %s: human-readable duration */
-					__( 'last run %s ago', 'mankai-crm' ),
-					human_time_diff( time() - $age, time() )
+					/* translators: %s: how long ago, e.g. "5 mins ago" */
+					__( 'last run %s', 'mankai-crm' ),
+					mankai_portal_time_ago( time() - $age, time() )
 				),
 			);
 		}
@@ -312,7 +312,7 @@ function mankai_portal_health_check_conv_duplicates() {
 					__( 'duplicates found', 'mankai-crm' ),
 					sprintf(
 						/* translators: %d: number of contacts */
-						__( '%d contacts have more than one open conversation. They should be merged.', 'mankai-crm' ),
+						_n( '%d contact has more than one open conversation. It should be merged.', '%d contacts have more than one open conversation. They should be merged.', (int) $dupes, 'mankai-crm' ),
 						$dupes
 					),
 				);
@@ -323,27 +323,8 @@ function mankai_portal_health_check_conv_duplicates() {
 }
 
 /*
- * 5b. "Companion extensions" (ARCH-002) was removed here.
- *
- * It compared the route map against two "companion route families":
- * `website` (website / website-testimonials / website-blog /
- * website-public-galleries / website-session-offerings) and `licensing`
- * (licensing / licensing/settings). Both halves of that signal are gone:
- *
- *  - The website catalogs are plugin-owned now. src/features/website/routes.php
- *    registers website-session-offerings, website-public-galleries,
- *    website-testimonials and website-blog unconditionally on every install, so
- *    the `website` family was always "present" and could never mean "a
- *    companion registered this".
- *  - Nothing registers a `licensing` route any more, so that family was always
- *    "absent".
- *
- * Always-present + always-absent meant the check could only ever return WARN,
- * on every install, telling operators a companion plugin/theme "may be
- * partially active" when none exists. Narrowing it to `licensing` alone would
- * have inverted the dead end (always OK — a check that can never fire), so the
- * row is gone rather than rewritten. The companion theme is retired (see
- * docs/PLAN-STANDALONE-STYLING.md).
+ * 5b. "Companion extensions" (ARCH-002) was removed here: the website catalogs are plugin-owned and always present, so the
+ * check could only ever warn about a companion plugin that does not exist.
  */
 
 /**
@@ -380,7 +361,7 @@ function mankai_portal_health_check_db_tables() {
 				);
 			}
 			/* translators: %d: number of required tables. */
-			return array( MANKAI_HEALTH_OK, sprintf( __( 'all %d present', 'mankai-crm' ), count( $required ) ), '' );
+			return array( MANKAI_HEALTH_OK, sprintf( _n( 'all %d present', 'all %d present', count( $required ), 'mankai-crm' ), count( $required ) ), '' );
 		}
 	);
 }

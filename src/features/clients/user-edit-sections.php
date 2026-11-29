@@ -264,7 +264,20 @@ function mankai_admin_portal_user_edit_render_account_section( $user_id, array $
 		echo '</div>';
 	}
 
+	mankai_admin_portal_user_edit_render_language_field( $user_id );
+
 	echo '</div></div></section>';
+}
+
+/**
+ * Prints the Language field: the language this person's emails, documents and portal are in, or the studio's default.
+ *
+ * @param int $user_id WordPress user ID.
+ */
+function mankai_admin_portal_user_edit_render_language_field( $user_id ) {
+	mankai_ue_field_open( 'cp-ue-language', __( 'Language', 'mankai-crm' ), false, __( 'Emails, documents and the client portal for this person.', 'mankai-crm' ) );
+	echo '<select id="cp-ue-language" name="cp_user_language" class="cp-pe-field__input">' . mankai_i18n_client_language_options_html( $user_id ) . '</select>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in mankai_i18n_client_language_options_html().
+	echo '</div>';
 }
 
 /**
@@ -416,7 +429,7 @@ function mankai_admin_portal_user_edit_print_script( $mankai_ue_is_embed ) {
 			'mankai-user-edit',
 			'assets/js/user-edit.js',
 			array(
-				'cpUserEdit' => array(
+				'mankaiUserEdit' => array(
 					'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 					'i18n'    => array(
 						'done'              => __( 'Done', 'mankai-crm' ),

@@ -389,20 +389,22 @@ function mankai_portal_login_slug_serve( $wp ) {
 	}
 	$req = isset( $wp->request ) ? trim( (string) $wp->request, '/' ) : '';
 	if ( $req === $slug ) {
-		// By the time `parse_request` fires, every plugin's (and this one's own) `init`/`wp_loaded` callbacks have
-		// already run - if any of them printed so much as a byte (a stray echo, concatenated inline styles, etc.),
-		// headers are already sent. wp-login.php assumes a clean slate: its TEST_COOKIE, its auth cookie, and every
-		// redirect it issues all fail *silently* once that happens, which looks exactly like "cookies are blocked" or
-		// a login that succeeds but never navigates anywhere. Discard any buffered-but-unflushed output first.
-		while ( ob_get_level() > 0 ) {
-			ob_end_clean();
-		}
+		// Output buffers other code opened are left as they are: output still in a buffer has not sent the headers, so
+		// wp-login.php's cookies and redirects still work.
 		// Marks this request as the hidden entrance, so the login_init bounce below never sends wp-login.php back at itself.
 		$GLOBALS['mankai_portal_login_slug_serving'] = true;
 		// wp-login.php runs at the top level: loaded from inside this function, the variables it shares with its own
 		// functions (login_header() reads $error, $interim_login, $action) and $user_login, which WordPress sets
 		// globally, would be local here, undefined, and printed as PHP warnings on the login page.
 		global $error, $interim_login, $action, $user_login;
+		// Why core's wp-login.php is required here (for plugin reviewers). This serves WordPress's own sign-in page, unchanged,
+		// at the address the studio chose; only when the studio turned the custom login address on, and only on that one
+		// request. WordPress has no API that prints the sign-in screen: wp-login.php is a script, not a set of functions,
+		// so the only ways to show it are to send the visitor to /wp-login.php (which would undo the custom address, the
+		// whole point of the setting, and is the address mankai_portal_login_slug_redirect() closes) or to run that script
+		// on this request, as other login-address plugins on WordPress.org do. It is loaded once, by its fixed core path,
+		// after WordPress has fully loaded (parse_request), and the request ends right after it: nothing of core is
+		// re-loaded or changed, wp-load.php is already loaded and wp-login.php's own require_once of it does nothing.
 		require_once ABSPATH . 'wp-login.php';
 		exit;
 	}
@@ -690,7 +692,7 @@ function mankai_portal_login_cookie_head_fallback() {
 		'mankai-login-cookie-fallback',
 		'assets/js/login-cookie-fallback.js',
 		array(
-			'cpLoginCookie' => array(
+			'mankaiLoginCookie' => array(
 				'name'  => (string) TEST_COOKIE,
 				'paths' => array_values( mankai_portal_login_cookie_paths() ),
 			),
@@ -890,7 +892,7 @@ function mankai_portal_login_enqueue() {
 	$js_rel  = 'assets/js/login-page.js';
 	$js_data = mankai_portal_login_page_script_data( $cfg, $layout );
 	wp_enqueue_script( 'mankai-login-js', trailingslashit( MANKAI_PORTAL_URL ) . $js_rel, array(), (string) filemtime( trailingslashit( MANKAI_PORTAL_DIR ) . $js_rel ), true );
-	wp_add_inline_script( 'mankai-login-js', 'window.cpLoginPage = ' . wp_json_encode( $js_data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';', 'before' );
+	wp_add_inline_script( 'mankai-login-js', 'window.mankaiLoginPage = ' . wp_json_encode( $js_data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';', 'before' );
 }
 
 // ====== LAYOUT SHELL (page-shell.php) ======
@@ -937,7 +939,7 @@ function mankai_portal_login_page_title( $title ) {
 	if ( empty( $cfg['enabled'] ) ) {
 		return $title;
 	}
-	return sanitize_text_field( mankai_portal_login_screen_text( $cfg, 'login_title' ) );
+	return esc_html( sanitize_text_field( mankai_portal_login_screen_text( $cfg, 'login_title' ) ) ); // wp-login.php prints login_title as returned.
 }
 
 add_filter( 'login_site_html_link', 'mankai_portal_login_hide_backtoblog' );

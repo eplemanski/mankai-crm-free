@@ -20,7 +20,7 @@ require_once __DIR__ . '/device-desktop.php';
  * @param mixed $user Hook argument.
  * @return int
  */
-function mankai_portal_pro_push_device_user_id( $user ) {
+function mankai_phone_push_device_user_id( $user ) {
 	if ( is_object( $user ) && isset( $user->ID ) ) {
 		return (int) $user->ID;
 	}
@@ -33,7 +33,7 @@ function mankai_portal_pro_push_device_user_id( $user ) {
  *
  * @return string phone|desktop
  */
-function mankai_portal_pro_push_device_surface() {
+function mankai_phone_push_device_surface() {
 	return ( function_exists( 'mankai_admin_portal_is_mobile_surface' ) && mankai_admin_portal_is_mobile_surface() ) ? 'phone' : 'desktop';
 }
 
@@ -46,7 +46,7 @@ function mankai_portal_pro_push_device_surface() {
  * @param string $extra   Classes to add after the surface's own.
  * @return string ` class="..."`, or an empty string when there is none.
  */
-function mankai_portal_pro_push_device_class_attr( $role, $surface, $extra = '' ) {
+function mankai_phone_push_device_class_attr( $role, $surface, $extra = '' ) {
 	$classes = array(
 		'phone'   => array(
 			'field' => 'cpm-field',
@@ -77,7 +77,7 @@ function mankai_portal_pro_push_device_class_attr( $role, $surface, $extra = '' 
  * @param int    $size Pixels.
  * @return string Static SVG.
  */
-function mankai_portal_pro_push_device_icon( $name, $size ) {
+function mankai_phone_push_device_icon( $name, $size ) {
 	return function_exists( 'mankai_mobile_icon' ) ? mankai_mobile_icon( $name, $size ) : '';
 }
 
@@ -86,7 +86,7 @@ function mankai_portal_pro_push_device_icon( $name, $size ) {
  *
  * @return string[]
  */
-function mankai_portal_pro_push_device_labels() {
+function mankai_phone_push_device_labels() {
 	return array( 'iPhone', 'iPad', 'Android', 'This computer' );
 }
 
@@ -95,7 +95,7 @@ function mankai_portal_pro_push_device_labels() {
  *
  * @return string
  */
-function mankai_portal_pro_push_device_agent_label() {
+function mankai_phone_push_device_agent_label() {
 	$agent = isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '';
 	if ( false !== stripos( $agent, 'iPad' ) ) {
 		return 'iPad';
@@ -115,12 +115,12 @@ function mankai_portal_pro_push_device_agent_label() {
  * @param mixed $label Posted label.
  * @return string
  */
-function mankai_portal_pro_push_device_label( $label ) {
+function mankai_phone_push_device_label( $label ) {
 	$label = sanitize_text_field( is_scalar( $label ) ? (string) $label : '' );
-	if ( in_array( $label, mankai_portal_pro_push_device_labels(), true ) ) {
+	if ( in_array( $label, mankai_phone_push_device_labels(), true ) ) {
 		return $label;
 	}
-	return mankai_portal_pro_push_device_agent_label();
+	return mankai_phone_push_device_agent_label();
 }
 
 /**
@@ -128,7 +128,7 @@ function mankai_portal_pro_push_device_label( $label ) {
  *
  * @return string
  */
-function mankai_portal_pro_push_device_user_marker() {
+function mankai_phone_push_device_user_marker() {
 	$user_id = get_current_user_id();
 	return $user_id ? substr( (string) wp_hash( 'cp-push-user|' . $user_id ), 0, 16 ) : '';
 }
@@ -139,7 +139,7 @@ function mankai_portal_pro_push_device_user_marker() {
  *
  * @return string
  */
-function mankai_portal_pro_push_device_login_marker() {
+function mankai_phone_push_device_login_marker() {
 	$token = function_exists( 'wp_get_session_token' ) ? (string) wp_get_session_token() : '';
 	return '' === $token ? '' : substr( (string) wp_hash( 'cp-push-login|' . $token ), 0, 16 );
 }
@@ -151,12 +151,12 @@ function mankai_portal_pro_push_device_login_marker() {
  * @param string $auth   Base64url auth secret.
  * @return bool
  */
-function mankai_portal_pro_push_device_keys_valid( $p256dh, $auth ) {
-	if ( ! function_exists( 'mankai_portal_pro_push_b64url_decode' ) ) {
+function mankai_phone_push_device_keys_valid( $p256dh, $auth ) {
+	if ( ! function_exists( 'mankai_phone_push_b64url_decode' ) ) {
 		return false;
 	}
-	$public = mankai_portal_pro_push_b64url_decode( (string) $p256dh );
-	$secret = mankai_portal_pro_push_b64url_decode( (string) $auth );
+	$public = mankai_phone_push_b64url_decode( (string) $p256dh );
+	$secret = mankai_phone_push_b64url_decode( (string) $auth );
 	return is_string( $public ) && 65 === strlen( $public ) && "\x04" === $public[0]
 		&& is_string( $secret ) && 16 === strlen( $secret );
 }
@@ -166,7 +166,7 @@ function mankai_portal_pro_push_device_keys_valid( $p256dh, $auth ) {
  *
  * @return bool
  */
-function mankai_portal_pro_push_device_sessions_on() {
+function mankai_phone_push_device_sessions_on() {
 	return function_exists( 'mankai_portal_module_enabled' ) && mankai_portal_module_enabled( 'sessions' );
 }
 
@@ -177,8 +177,8 @@ function mankai_portal_pro_push_device_sessions_on() {
  * @param string $surface phone|desktop.
  * @return array<string,string>
  */
-function mankai_portal_pro_push_device_pref_labels( $surface = 'phone' ) {
-	$sessions = mankai_portal_pro_push_device_sessions_on();
+function mankai_phone_push_device_pref_labels( $surface = 'phone' ) {
+	$sessions = mankai_phone_push_device_sessions_on();
 	return array(
 		'messages'          => __( 'Messages from clients', 'mankai-crm' ),
 		'chat_requests'     => __( 'Chat requests', 'mankai-crm' ),
@@ -194,12 +194,12 @@ function mankai_portal_pro_push_device_pref_labels( $surface = 'phone' ) {
 }
 
 /**
- * The line under each title: what sets that notification off (events: prefs.php, mankai_portal_pro_push_event_map()).
+ * The line under each title: what sets that notification off (events: prefs.php, mankai_phone_push_event_map()).
  *
  * @return array<string,string>
  */
-function mankai_portal_pro_push_device_pref_hints() {
-	$sessions = mankai_portal_pro_push_device_sessions_on();
+function mankai_phone_push_device_pref_hints() {
+	$sessions = mankai_phone_push_device_sessions_on();
 	return array(
 		'messages'          => __( 'A client writes or finishes a request.', 'mankai-crm' ),
 		'chat_requests'     => __( 'A visitor on your website asks to chat with a person.', 'mankai-crm' ),
@@ -219,7 +219,7 @@ function mankai_portal_pro_push_device_pref_hints() {
  *
  * @return array<int,array{title:string,keys:string[]}>
  */
-function mankai_portal_pro_push_device_pref_groups() {
+function mankai_phone_push_device_pref_groups() {
 	return array(
 		array(
 			'title' => __( 'Activity', 'mankai-crm' ),
@@ -242,7 +242,7 @@ function mankai_portal_pro_push_device_pref_groups() {
  * @param mixed $value Stored or posted hours.
  * @return int
  */
-function mankai_portal_pro_push_device_hours( $value ) {
+function mankai_phone_push_device_hours( $value ) {
 	$hours = (int) $value;
 	return in_array( $hours, array( 1, 2, 3, 6 ), true ) ? $hours : 2;
 }
@@ -253,12 +253,12 @@ function mankai_portal_pro_push_device_hours( $value ) {
  * @param array<string,mixed> $prefs Stored preferences.
  * @return array<string,mixed>
  */
-function mankai_portal_pro_push_device_public_prefs( array $prefs ) {
+function mankai_phone_push_device_public_prefs( array $prefs ) {
 	$out = array();
-	foreach ( array_keys( mankai_portal_pro_push_device_pref_labels() ) as $key ) {
+	foreach ( array_keys( mankai_phone_push_device_pref_labels() ) as $key ) {
 		$out[ $key ] = ! empty( $prefs[ $key ] );
 	}
-	$out['reminder_lead_hours'] = mankai_portal_pro_push_device_hours( $prefs['reminder_lead_hours'] ?? 2 );
+	$out['reminder_lead_hours'] = mankai_phone_push_device_hours( $prefs['reminder_lead_hours'] ?? 2 );
 	return $out;
 }
 
@@ -269,7 +269,7 @@ function mankai_portal_pro_push_device_public_prefs( array $prefs ) {
  * @param string $surface phone|desktop.
  * @return array<string,string>
  */
-function mankai_portal_pro_push_device_strings( $surface = 'phone' ) {
+function mankai_phone_push_device_strings( $surface = 'phone' ) {
 	$strings = array(
 		'turningOn'    => __( 'Turning on…', 'mankai-crm' ),
 		'turningOff'   => __( 'Turning off…', 'mankai-crm' ),
@@ -298,17 +298,17 @@ function mankai_portal_pro_push_device_strings( $surface = 'phone' ) {
  * @param string              $surface phone|desktop.
  * @return array<string,mixed>
  */
-function mankai_portal_pro_push_device_script_data( array $prefs, $surface = 'phone' ) {
+function mankai_phone_push_device_script_data( array $prefs, $surface = 'phone' ) {
 	return array(
 		'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 		'nonce'   => wp_create_nonce( 'mankai_push_device' ),
-		'vapid'   => function_exists( 'mankai_portal_pro_push_vapid_public_b64' ) ? mankai_portal_pro_push_vapid_public_b64() : '',
-		'label'   => mankai_portal_pro_push_device_label( '' ),
+		'vapid'   => function_exists( 'mankai_phone_push_vapid_public_b64' ) ? mankai_phone_push_vapid_public_b64() : '',
+		'label'   => mankai_phone_push_device_label( '' ),
 		'surface' => 'desktop' === $surface ? 'desktop' : 'phone',
-		'user'    => mankai_portal_pro_push_device_user_marker(),
-		'login'   => mankai_portal_pro_push_device_login_marker(),
-		'prefs'   => mankai_portal_pro_push_device_public_prefs( $prefs ),
-		'strings' => mankai_portal_pro_push_device_strings( $surface ),
+		'user'    => mankai_phone_push_device_user_marker(),
+		'login'   => mankai_phone_push_device_login_marker(),
+		'prefs'   => mankai_phone_push_device_public_prefs( $prefs ),
+		'strings' => mankai_phone_push_device_strings( $surface ),
 	);
 }
 
@@ -323,9 +323,9 @@ function mankai_portal_pro_push_device_script_data( array $prefs, $surface = 'ph
  * @param string $surface phone|desktop.
  * @return string Markup, escaped where it is built.
  */
-function mankai_portal_pro_push_device_button( $action, $label, $icon, $primary = false, $surface = 'phone' ) {
+function mankai_phone_push_device_button( $action, $label, $icon, $primary = false, $surface = 'phone' ) {
 	if ( 'desktop' === $surface ) {
-		return mankai_portal_pro_push_device_desktop_button( $action, $label, $primary );
+		return mankai_phone_push_device_desktop_button( $action, $label, $primary );
 	}
 	$class = $primary ? 'cpm-action-primary' : 'cpm-action-secondary';
 	return '<button type="button" class="' . esc_attr( $class ) . '" data-cp-push-action="' . esc_attr( $action ) . '">' . mankai_mobile_button_inner( $label, $icon ) . '</button>';
@@ -338,10 +338,10 @@ function mankai_portal_pro_push_device_button( $action, $label, $icon, $primary 
  * @param string $surface phone|desktop.
  * @return array<string,array<string,mixed>>
  */
-function mankai_portal_pro_push_device_states_ready( $surface = 'phone' ) {
+function mankai_phone_push_device_states_ready( $surface = 'phone' ) {
 	$desktop = 'desktop' === $surface;
-	$test    = mankai_portal_pro_push_device_button( 'test', __( 'Send a test notification', 'mankai-crm' ), 'send', false, $surface );
-	$off     = mankai_portal_pro_push_device_button( 'off', __( 'Turn off notifications', 'mankai-crm' ), 'bell-off', false, $surface );
+	$test    = mankai_phone_push_device_button( 'test', __( 'Send a test notification', 'mankai-crm' ), 'send', false, $surface );
+	$off     = mankai_phone_push_device_button( 'off', __( 'Turn off notifications', 'mankai-crm' ), 'bell-off', false, $surface );
 	return array(
 		'on'  => array(
 			'tone'    => 'on',
@@ -360,7 +360,7 @@ function mankai_portal_pro_push_device_states_ready( $surface = 'phone' ) {
 				? __( 'Turn them on to hear about new messages, bookings and payments on this computer.', 'mankai-crm' )
 				: __( 'Turn them on to hear about new messages, bookings and payments on this phone.', 'mankai-crm' ),
 			'buttons' => array(
-				mankai_portal_pro_push_device_button( 'on', __( 'Turn on notifications', 'mankai-crm' ), 'bell', true, $surface ),
+				mankai_phone_push_device_button( 'on', __( 'Turn on notifications', 'mankai-crm' ), 'bell', true, $surface ),
 			),
 		),
 	);
@@ -372,7 +372,7 @@ function mankai_portal_pro_push_device_states_ready( $surface = 'phone' ) {
  *
  * @return array<string,array<string,mixed>>
  */
-function mankai_portal_pro_push_device_states_stuck_phone() {
+function mankai_phone_push_device_states_stuck_phone() {
 	return array(
 		'denied'      => array(
 			'tone'  => 'blocked',
@@ -412,8 +412,8 @@ function mankai_portal_pro_push_device_states_stuck_phone() {
  * @param string $surface phone|desktop.
  * @return array<string,array<string,mixed>>
  */
-function mankai_portal_pro_push_device_states_stuck( $surface = 'phone' ) {
-	$states             = 'desktop' === $surface ? mankai_portal_pro_push_device_desktop_states_stuck() : mankai_portal_pro_push_device_states_stuck_phone();
+function mankai_phone_push_device_states_stuck( $surface = 'phone' ) {
+	$states             = 'desktop' === $surface ? mankai_phone_push_device_desktop_states_stuck() : mankai_phone_push_device_states_stuck_phone();
 	$states['insecure'] = array(
 		'tone'  => 'warn',
 		'icon'  => 'info',
@@ -430,11 +430,11 @@ function mankai_portal_pro_push_device_states_stuck( $surface = 'phone' ) {
  * @param array<string,mixed> $state Block from the two lists above.
  * @return string Markup, escaped where it is built.
  */
-function mankai_portal_pro_push_device_state_html( $key, array $state ) {
+function mankai_phone_push_device_state_html( $key, array $state ) {
 	$hints = isset( $state['hints'] ) ? (array) $state['hints'] : array( '' => (string) ( $state['hint'] ?? '' ) );
 	$html  = '<div class="cpm-push__state" data-cp-push-state="' . esc_attr( $key ) . '" hidden>';
 	$html .= '<div class="cpm-push__status">';
-	$html .= '<span class="cpm-push__tile cpm-push__tile--' . esc_attr( $state['tone'] ) . '" aria-hidden="true">' . mankai_portal_pro_push_device_icon( $state['icon'], 20 ) . '</span>';
+	$html .= '<span class="cpm-push__tile cpm-push__tile--' . esc_attr( $state['tone'] ) . '" aria-hidden="true">' . mankai_phone_push_device_icon( $state['icon'], 20 ) . '</span>';
 	$html .= '<div class="cpm-push__status-text"><p class="cpm-push__title">' . esc_html( $state['title'] ) . '</p>';
 	foreach ( $hints as $platform => $text ) {
 		$only  = '' === (string) $platform ? '' : ' data-cp-push-for="' . esc_attr( $platform ) . '" hidden';
@@ -453,10 +453,10 @@ function mankai_portal_pro_push_device_state_html( $key, array $state ) {
  * @param string $surface phone|desktop.
  * @return string Markup, escaped where it is built.
  */
-function mankai_portal_pro_push_device_states_html( $surface = 'phone' ) {
+function mankai_phone_push_device_states_html( $surface = 'phone' ) {
 	$html = '<div class="cpm-push__states" aria-live="polite">';
-	foreach ( array_merge( mankai_portal_pro_push_device_states_ready( $surface ), mankai_portal_pro_push_device_states_stuck( $surface ) ) as $key => $state ) {
-		$html .= mankai_portal_pro_push_device_state_html( $key, $state );
+	foreach ( array_merge( mankai_phone_push_device_states_ready( $surface ), mankai_phone_push_device_states_stuck( $surface ) ) as $key => $state ) {
+		$html .= mankai_phone_push_device_state_html( $key, $state );
 	}
 	return $html . '</div>';
 }
@@ -472,9 +472,9 @@ function mankai_portal_pro_push_device_states_html( $surface = 'phone' ) {
  * @param string $surface phone|desktop.
  * @return string Markup, escaped where it is built.
  */
-function mankai_portal_pro_push_device_check_html( $key, $title, $hint, $on, $surface = 'phone' ) {
+function mankai_phone_push_device_check_html( $key, $title, $hint, $on, $surface = 'phone' ) {
 	if ( 'desktop' === $surface ) {
-		return mankai_portal_pro_push_device_desktop_check_html( $key, $title, $hint, $on );
+		return mankai_phone_push_device_desktop_check_html( $key, $title, $hint, $on );
 	}
 	$id = 'cp-push-pref-' . str_replace( '_', '-', (string) $key );
 	return '<label class="cpm-check" for="' . esc_attr( $id ) . '">'
@@ -491,8 +491,8 @@ function mankai_portal_pro_push_device_check_html( $key, $title, $hint, $on, $su
  * @param string              $surface phone|desktop.
  * @return string Markup, escaped where it is built.
  */
-function mankai_portal_pro_push_device_hours_html( array $prefs, $surface = 'phone' ) {
-	$hours   = mankai_portal_pro_push_device_hours( $prefs['reminder_lead_hours'] ?? 2 );
+function mankai_phone_push_device_hours_html( array $prefs, $surface = 'phone' ) {
+	$hours   = mankai_phone_push_device_hours( $prefs['reminder_lead_hours'] ?? 2 );
 	$options = array(
 		1 => __( '1 hour', 'mankai-crm' ),
 		2 => __( '2 hours', 'mankai-crm' ),
@@ -500,9 +500,9 @@ function mankai_portal_pro_push_device_hours_html( array $prefs, $surface = 'pho
 		6 => __( '6 hours', 'mankai-crm' ),
 	);
 	$hidden  = empty( $prefs['reminders_before'] ) ? ' hidden' : '';
-	$html    = '<div' . mankai_portal_pro_push_device_class_attr( 'field', $surface, 'cpm-push__hours' ) . ' data-cp-push-hours' . $hidden . '>';
-	$html   .= '<label' . mankai_portal_pro_push_device_class_attr( 'label', $surface ) . ' for="cp-push-pref-reminder-lead-hours">' . esc_html__( 'How long before', 'mankai-crm' ) . '</label>';
-	$html   .= '<select' . mankai_portal_pro_push_device_class_attr( 'input', $surface ) . ' id="cp-push-pref-reminder-lead-hours" data-cp-push-pref="reminder_lead_hours">';
+	$html    = '<div' . mankai_phone_push_device_class_attr( 'field', $surface, 'cpm-push__hours' ) . ' data-cp-push-hours' . $hidden . '>';
+	$html   .= '<label' . mankai_phone_push_device_class_attr( 'label', $surface ) . ' for="cp-push-pref-reminder-lead-hours">' . esc_html__( 'How long before', 'mankai-crm' ) . '</label>';
+	$html   .= '<select' . mankai_phone_push_device_class_attr( 'input', $surface ) . ' id="cp-push-pref-reminder-lead-hours" data-cp-push-pref="reminder_lead_hours">';
 	foreach ( $options as $value => $label ) {
 		$html .= '<option value="' . esc_attr( (string) $value ) . '"' . selected( $hours, (int) $value, false ) . '>' . esc_html( $label ) . '</option>';
 	}
@@ -512,21 +512,21 @@ function mankai_portal_pro_push_device_hours_html( array $prefs, $surface = 'pho
 /**
  * One titled group of kinds of notification.
  *
- * @param array{title:string,keys:string[]} $group   Group from mankai_portal_pro_push_device_pref_groups().
+ * @param array{title:string,keys:string[]} $group   Group from mankai_phone_push_device_pref_groups().
  * @param array<string,mixed>               $prefs   Stored preferences.
  * @param string                            $surface phone|desktop.
  * @return string Markup, escaped where it is built.
  */
-function mankai_portal_pro_push_device_group_html( array $group, array $prefs, $surface = 'phone' ) {
-	$titles = mankai_portal_pro_push_device_pref_labels( $surface );
-	$hints  = mankai_portal_pro_push_device_pref_hints();
-	$html   = '<h3 class="cpm-push__group-title">' . esc_html( $group['title'] ) . '</h3><div' . mankai_portal_pro_push_device_class_attr( 'list', $surface ) . '>';
+function mankai_phone_push_device_group_html( array $group, array $prefs, $surface = 'phone' ) {
+	$titles = mankai_phone_push_device_pref_labels( $surface );
+	$hints  = mankai_phone_push_device_pref_hints();
+	$html   = '<h3 class="cpm-push__group-title">' . esc_html( $group['title'] ) . '</h3><div' . mankai_phone_push_device_class_attr( 'list', $surface ) . '>';
 	foreach ( $group['keys'] as $key ) {
-		$html .= mankai_portal_pro_push_device_check_html( $key, $titles[ $key ], $hints[ $key ], ! empty( $prefs[ $key ] ), $surface );
+		$html .= mankai_phone_push_device_check_html( $key, $titles[ $key ], $hints[ $key ], ! empty( $prefs[ $key ] ), $surface );
 	}
 	$html .= '</div>';
 	if ( in_array( 'reminders_before', $group['keys'], true ) ) {
-		$html .= mankai_portal_pro_push_device_hours_html( $prefs, $surface );
+		$html .= mankai_phone_push_device_hours_html( $prefs, $surface );
 	}
 	return $html;
 }
@@ -539,13 +539,13 @@ function mankai_portal_pro_push_device_group_html( array $group, array $prefs, $
  * @param string              $surface phone|desktop.
  * @return string Markup, escaped where it is built.
  */
-function mankai_portal_pro_push_device_kinds_html( array $prefs, $surface = 'phone' ) {
+function mankai_phone_push_device_kinds_html( array $prefs, $surface = 'phone' ) {
 	$html  = '<div class="cpm-push__kinds" data-cp-push-kinds hidden>';
-	$html .= '<p' . mankai_portal_pro_push_device_class_attr( 'intro', $surface ) . '>' . esc_html__( 'Choose what you hear about. Your choices apply to every device you\'ve turned notifications on for.', 'mankai-crm' ) . '</p>';
-	foreach ( mankai_portal_pro_push_device_pref_groups() as $group ) {
-		$html .= mankai_portal_pro_push_device_group_html( $group, $prefs, $surface );
+	$html .= '<p' . mankai_phone_push_device_class_attr( 'intro', $surface ) . '>' . esc_html__( 'Choose what you hear about. Your choices apply to every device you\'ve turned notifications on for.', 'mankai-crm' ) . '</p>';
+	foreach ( mankai_phone_push_device_pref_groups() as $group ) {
+		$html .= mankai_phone_push_device_group_html( $group, $prefs, $surface );
 	}
-	return $html . '<p' . mankai_portal_pro_push_device_class_attr( 'msg', $surface, 'cpm-push__saved' ) . ' role="status" data-cp-push-saved hidden></p></div>';
+	return $html . '<p' . mankai_phone_push_device_class_attr( 'msg', $surface, 'cpm-push__saved' ) . ' role="status" data-cp-push-saved hidden></p></div>';
 }
 
 /**
@@ -554,14 +554,14 @@ function mankai_portal_pro_push_device_kinds_html( array $prefs, $surface = 'pho
  * @param mixed $user WP_User or user id.
  * @return void
  */
-function mankai_portal_pro_push_device_render( $user ) {
-	$surface = mankai_portal_pro_push_device_surface();
+function mankai_phone_push_device_render( $user ) {
+	$surface = mankai_phone_push_device_surface();
 	if ( 'phone' === $surface && ( ! function_exists( 'mankai_mobile_button_inner' ) || ! function_exists( 'mankai_mobile_account_section_open' ) ) ) {
 		return;
 	}
 	$prefs = array();
-	if ( function_exists( 'mankai_portal_pro_push_get_prefs' ) ) {
-		$loaded = mankai_portal_pro_push_get_prefs( mankai_portal_pro_push_device_user_id( $user ) );
+	if ( function_exists( 'mankai_phone_push_get_prefs' ) ) {
+		$loaded = mankai_phone_push_get_prefs( mankai_phone_push_device_user_id( $user ) );
 		if ( is_array( $loaded ) ) {
 			$prefs = $loaded;
 		}
@@ -577,9 +577,9 @@ function mankai_portal_pro_push_device_render( $user ) {
 		echo wp_kses( mankai_mobile_account_section_open( 'notifications', __( 'Notifications', 'mankai-crm' ) ), mankai_phone_app_allowed_html() );
 		echo '<section class="cpm-push" data-cp-push-device="1">';
 	}
-	echo wp_kses( mankai_portal_pro_push_device_states_html( $surface ), mankai_phone_app_allowed_html() );
-	echo wp_kses( '<p' . mankai_portal_pro_push_device_class_attr( 'msg', $surface ) . ' role="status" data-cp-push-msg hidden></p>', mankai_phone_app_allowed_html() );
-	echo wp_kses( mankai_portal_pro_push_device_kinds_html( $prefs, $surface ), mankai_phone_app_allowed_html() );
+	echo wp_kses( mankai_phone_push_device_states_html( $surface ), mankai_phone_app_allowed_html() );
+	echo wp_kses( '<p' . mankai_phone_push_device_class_attr( 'msg', $surface ) . ' role="status" data-cp-push-msg hidden></p>', mankai_phone_app_allowed_html() );
+	echo wp_kses( mankai_phone_push_device_kinds_html( $prefs, $surface ), mankai_phone_app_allowed_html() );
 	echo '</section>';
 	echo wp_kses( 'desktop' === $surface ? mankai_portal_account_panel_accordion_close() : mankai_mobile_account_section_close(), mankai_phone_app_allowed_html() );
 
@@ -587,7 +587,7 @@ function mankai_portal_pro_push_device_render( $user ) {
 		'mankai-phone-push-settings',
 		'src/phone-app/push/push-settings.js',
 		array(
-			'mankaiPushDevice' => mankai_portal_pro_push_device_script_data( $prefs, $surface ),
+			'mankaiPushDevice' => mankai_phone_push_device_script_data( $prefs, $surface ),
 		)
 	);
 }
@@ -597,7 +597,7 @@ function mankai_portal_pro_push_device_render( $user ) {
  *
  * @return void
  */
-function mankai_portal_pro_push_device_enqueue_styles() {
+function mankai_phone_push_device_enqueue_styles() {
 	if ( ! function_exists( 'wp_style_is' ) || ! wp_style_is( 'mankai-mobile-render', 'enqueued' ) || ! defined( 'MANKAI_PORTAL_URL' ) ) {
 		return;
 	}
@@ -617,7 +617,7 @@ function mankai_portal_pro_push_device_enqueue_styles() {
  * @param mixed $data Registration script data.
  * @return array<string,mixed>
  */
-function mankai_portal_pro_push_device_registration( $data ) {
+function mankai_phone_push_device_registration( $data ) {
 	if ( ! is_array( $data ) ) {
 		$data = array();
 	}
@@ -628,10 +628,10 @@ function mankai_portal_pro_push_device_registration( $data ) {
 	}
 	$data['pushNonce'] = wp_create_nonce( 'mankai_push_device' );
 	$data['ajaxUrl']   = admin_url( 'admin-ajax.php' );
-	$data['pushUser']  = mankai_portal_pro_push_device_user_marker();
+	$data['pushUser']  = mankai_phone_push_device_user_marker();
 	// The app icon's number, corrected by every page the app opens: the bottom bar's Messages badge.
-	if ( function_exists( 'mankai_portal_pro_push_events_messages_badge' ) ) {
-		$data['messagesBadge'] = mankai_portal_pro_push_events_messages_badge( get_current_user_id() );
+	if ( function_exists( 'mankai_phone_push_events_messages_badge' ) ) {
+		$data['messagesBadge'] = mankai_phone_push_events_messages_badge( get_current_user_id() );
 	}
 	return $data;
 }
@@ -641,7 +641,7 @@ function mankai_portal_pro_push_device_registration( $data ) {
  *
  * @return void
  */
-function mankai_portal_pro_push_ajax_denied() {
+function mankai_phone_push_ajax_denied() {
 	wp_send_json_error(
 		array(
 			'message' => __( 'You are not allowed to change notifications.', 'mankai-crm' ),
@@ -657,7 +657,7 @@ function mankai_portal_pro_push_ajax_denied() {
  * @param string              $name p256dh or auth.
  * @return string
  */
-function mankai_portal_pro_push_device_key_part( array $keys, $name ) {
+function mankai_phone_push_device_key_part( array $keys, $name ) {
 	if ( ! isset( $keys[ $name ] ) ) {
 		return '';
 	}
@@ -669,21 +669,21 @@ function mankai_portal_pro_push_device_key_part( array $keys, $name ) {
  *
  * @return void
  */
-function mankai_portal_pro_push_ajax_subscribe() {
+function mankai_phone_push_ajax_subscribe() {
 	check_ajax_referer( 'mankai_push_device', 'nonce' );
 	if ( ! current_user_can( 'manage_options' ) ) {
-		mankai_portal_pro_push_ajax_denied();
+		mankai_phone_push_ajax_denied();
 	}
 
 	$endpoint = isset( $_POST['endpoint'] ) ? esc_url_raw( wp_unslash( (string) $_POST['endpoint'] ) ) : '';
 	$keys     = isset( $_POST['keys'] ) ? array_map( 'sanitize_text_field', wp_unslash( (array) $_POST['keys'] ) ) : array();
-	$p256dh   = mankai_portal_pro_push_device_key_part( $keys, 'p256dh' );
-	$auth     = mankai_portal_pro_push_device_key_part( $keys, 'auth' );
+	$p256dh   = mankai_phone_push_device_key_part( $keys, 'p256dh' );
+	$auth     = mankai_phone_push_device_key_part( $keys, 'auth' );
 	$label    = isset( $_POST['label'] ) ? sanitize_text_field( wp_unslash( $_POST['label'] ) ) : '';
-	if ( ! mankai_portal_pro_push_device_keys_valid( $p256dh, $auth ) ) {
+	if ( ! mankai_phone_push_device_keys_valid( $p256dh, $auth ) ) {
 		wp_send_json_error( array( 'message' => __( 'This device sent keys the server cannot use. Turn notifications off and on again.', 'mankai-crm' ) ) );
 	}
-	$saved = mankai_portal_pro_push_save_subscription( get_current_user_id(), $endpoint, $p256dh, $auth, mankai_portal_pro_push_device_label( $label ) );
+	$saved = mankai_phone_push_save_subscription( get_current_user_id(), $endpoint, $p256dh, $auth, mankai_phone_push_device_label( $label ) );
 	if ( is_wp_error( $saved ) ) {
 		wp_send_json_error( array( 'message' => $saved->get_error_message() ) );
 	}
@@ -700,14 +700,14 @@ function mankai_portal_pro_push_ajax_subscribe() {
  *
  * @return void
  */
-function mankai_portal_pro_push_ajax_known() {
+function mankai_phone_push_ajax_known() {
 	check_ajax_referer( 'mankai_push_device', 'nonce' );
 	if ( ! current_user_can( 'manage_options' ) ) {
-		mankai_portal_pro_push_ajax_denied();
+		mankai_phone_push_ajax_denied();
 	}
 
 	$endpoint = isset( $_POST['endpoint'] ) ? esc_url_raw( wp_unslash( (string) $_POST['endpoint'] ) ) : '';
-	$has      = mankai_portal_pro_push_has_subscription( get_current_user_id(), $endpoint );
+	$has      = mankai_phone_push_has_subscription( get_current_user_id(), $endpoint );
 	wp_send_json_success( array( 'known' => false !== $has ) );
 }
 
@@ -716,14 +716,14 @@ function mankai_portal_pro_push_ajax_known() {
  *
  * @return void
  */
-function mankai_portal_pro_push_ajax_unsubscribe() {
+function mankai_phone_push_ajax_unsubscribe() {
 	check_ajax_referer( 'mankai_push_device', 'nonce' );
 	if ( ! current_user_can( 'manage_options' ) ) {
-		mankai_portal_pro_push_ajax_denied();
+		mankai_phone_push_ajax_denied();
 	}
 
 	$endpoint = isset( $_POST['endpoint'] ) ? esc_url_raw( wp_unslash( (string) $_POST['endpoint'] ) ) : '';
-	mankai_portal_pro_push_delete_subscription( get_current_user_id(), $endpoint );
+	mankai_phone_push_delete_subscription( get_current_user_id(), $endpoint );
 	wp_send_json_success();
 }
 
@@ -732,16 +732,15 @@ function mankai_portal_pro_push_ajax_unsubscribe() {
  *
  * @return void
  */
-function mankai_portal_pro_push_ajax_prefs_save() {
+function mankai_phone_push_ajax_prefs_save() {
 	check_ajax_referer( 'mankai_push_device', 'nonce' );
 	if ( ! current_user_can( 'manage_options' ) ) {
-		mankai_portal_pro_push_ajax_denied();
+		mankai_phone_push_ajax_denied();
 	}
 
-	// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- mankai_portal_pro_push_sanitize_prefs() drops unknown keys and coerces the rest.
-	$clean  = mankai_portal_pro_push_sanitize_prefs( wp_unslash( $_POST ) );
-	$merged = array_merge( mankai_portal_pro_push_get_prefs( get_current_user_id() ), $clean );
-	update_user_meta( get_current_user_id(), mankai_portal_pro_push_prefs_key(), $merged );
+	$clean  = mankai_phone_push_sanitize_prefs( mankai_request_post_all() );
+	$merged = array_merge( mankai_phone_push_get_prefs( get_current_user_id() ), $clean );
+	update_user_meta( get_current_user_id(), mankai_phone_push_prefs_key(), $merged );
 	wp_send_json_success();
 }
 
@@ -750,10 +749,10 @@ function mankai_portal_pro_push_ajax_prefs_save() {
  *
  * @return void
  */
-function mankai_portal_pro_push_ajax_test() {
+function mankai_phone_push_ajax_test() {
 	check_ajax_referer( 'mankai_push_device', 'nonce' );
 	if ( ! current_user_can( 'manage_options' ) ) {
-		mankai_portal_pro_push_ajax_denied();
+		mankai_phone_push_ajax_denied();
 	}
 
 	// The page says what happened: queued is 0 when this person has no device the server can send to, and
@@ -769,14 +768,14 @@ function mankai_portal_pro_push_ajax_test() {
 	}
 	set_transient( $throttle, 1, 10 );
 	$sentence = __( 'Notifications are working on this device.', 'mankai-crm' );
-	$jobs     = mankai_portal_pro_push_notify(
+	$jobs     = mankai_phone_push_notify(
 		'test',
 		array(
 			'title'         => __( 'Test notification', 'mankai-crm' ),
 			'body'          => $sentence,
 			'body_private'  => $sentence,
 			// Opens the CRM's home on the device it is clicked on: the phone app on a phone, the desktop CRM on a computer.
-			'url'           => function_exists( 'mankai_portal_pro_push_app_url' ) ? mankai_portal_pro_push_app_url( '' ) : '',
+			'url'           => function_exists( 'mankai_phone_push_app_url' ) ? mankai_phone_push_app_url( '' ) : '',
 			'recipients'    => array( get_current_user_id() ),
 			'include_actor' => true,
 		)
@@ -789,11 +788,11 @@ function mankai_portal_pro_push_ajax_test() {
 	);
 }
 
-add_action( 'mankai_mobile_account_settings_sections', 'mankai_portal_pro_push_device_render' );
-add_action( 'admin_enqueue_scripts', 'mankai_portal_pro_push_device_enqueue_styles', 30 );
-add_action( 'wp_ajax_mankai_push_subscribe', 'mankai_portal_pro_push_ajax_subscribe' );
-add_action( 'wp_ajax_mankai_push_unsubscribe', 'mankai_portal_pro_push_ajax_unsubscribe' );
-add_action( 'wp_ajax_mankai_push_known', 'mankai_portal_pro_push_ajax_known' );
-add_action( 'wp_ajax_mankai_push_prefs_save', 'mankai_portal_pro_push_ajax_prefs_save' );
-add_action( 'wp_ajax_mankai_push_test', 'mankai_portal_pro_push_ajax_test' );
-add_filter( 'mankai_portal_pwa_registration_script_data', 'mankai_portal_pro_push_device_registration' );
+add_action( 'mankai_mobile_account_settings_sections', 'mankai_phone_push_device_render' );
+add_action( 'admin_enqueue_scripts', 'mankai_phone_push_device_enqueue_styles', 30 );
+add_action( 'wp_ajax_mankai_push_subscribe', 'mankai_phone_push_ajax_subscribe' );
+add_action( 'wp_ajax_mankai_push_unsubscribe', 'mankai_phone_push_ajax_unsubscribe' );
+add_action( 'wp_ajax_mankai_push_known', 'mankai_phone_push_ajax_known' );
+add_action( 'wp_ajax_mankai_push_prefs_save', 'mankai_phone_push_ajax_prefs_save' );
+add_action( 'wp_ajax_mankai_push_test', 'mankai_phone_push_ajax_test' );
+add_filter( 'mankai_portal_pwa_registration_script_data', 'mankai_phone_push_device_registration' );

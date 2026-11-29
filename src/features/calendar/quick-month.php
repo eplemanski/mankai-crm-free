@@ -111,52 +111,38 @@ add_action( 'wp_ajax_mankai_cal_quick_month', 'mankai_cal_ajax_quick_month' );
  * @return void
  */
 function mankai_cal_ajax_quick_month() {
-	if ( function_exists( 'ob_get_level' ) && ob_get_level() < 50 ) {
-		ob_start();
-	}
 	mankai_cal_ajax_require_nonce_json();
-	if ( ! current_user_can( 'manage_options' ) ) {
-		mankai_cal_quick_month_refuse( __( 'Permission denied.', 'mankai-crm' ), 403 );
-	}
-	if ( ! function_exists( 'mankai_portal_module_enabled' ) || ! mankai_portal_module_enabled( 'sessions' ) ) {
-		mankai_cal_quick_month_refuse( __( 'Sessions are not enabled.', 'mankai-crm' ), 400 );
-	}
-	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- the nonce is verified by mankai_cal_ajax_require_nonce_json() earlier in this function.
-	$month = sanitize_text_field( wp_unslash( $_POST['month'] ?? '' ) );
-	if ( ! preg_match( '/^20\d{2}-(0[1-9]|1[0-2])$/', $month ) ) {
-		mankai_cal_quick_month_refuse( __( 'Invalid date.', 'mankai-crm' ), 400 );
-	}
-	mankai_cal_maybe_create_tables();
-	$days = mankai_cal_staff_session_month_days(
-		$month,
-		// phpcs:disable WordPress.Security.NonceVerification.Missing -- the nonce is verified by mankai_cal_ajax_require_nonce_json() earlier in this function.
-		sanitize_key( wp_unslash( $_POST['session_type'] ?? '' ) ),
-		absint( wp_unslash( $_POST['session_duration'] ?? 0 ) ),
-		absint( wp_unslash( $_POST['exclude_session_id'] ?? 0 ) ),
-		absint( wp_unslash( $_POST['pick_lead_id'] ?? 0 ) )
+	// The work runs in its own output buffer, closed before the JSON is sent, so anything printed on the way is dropped.
+	mankai_ajax_send_buffered(
+		static function () {
+			if ( ! current_user_can( 'manage_options' ) ) {
+				return mankai_ajax_answer( false, array( 'message' => __( 'Permission denied.', 'mankai-crm' ) ), 403 );
+			}
+			if ( ! function_exists( 'mankai_portal_module_enabled' ) || ! mankai_portal_module_enabled( 'sessions' ) ) {
+				return mankai_ajax_answer( false, array( 'message' => __( 'Sessions are not enabled.', 'mankai-crm' ) ), 400 );
+			}
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- the nonce is verified by mankai_cal_ajax_require_nonce_json() earlier in this function.
+			$month = sanitize_text_field( wp_unslash( $_POST['month'] ?? '' ) );
+			if ( ! preg_match( '/^20\d{2}-(0[1-9]|1[0-2])$/', $month ) ) {
+				return mankai_ajax_answer( false, array( 'message' => __( 'Invalid date.', 'mankai-crm' ) ), 400 );
+			}
+			mankai_cal_maybe_create_tables();
+			$days = mankai_cal_staff_session_month_days(
+				$month,
+				// phpcs:disable WordPress.Security.NonceVerification.Missing -- the nonce is verified by mankai_cal_ajax_require_nonce_json() earlier in this function.
+				sanitize_key( wp_unslash( $_POST['session_type'] ?? '' ) ),
+				absint( wp_unslash( $_POST['session_duration'] ?? 0 ) ),
+				absint( wp_unslash( $_POST['exclude_session_id'] ?? 0 ) ),
+				absint( wp_unslash( $_POST['pick_lead_id'] ?? 0 ) )
+			);
+			// phpcs:enable WordPress.Security.NonceVerification.Missing
+			return mankai_ajax_answer(
+				true,
+				array(
+					'month' => $month,
+					'days'  => $days,
+				)
+			);
+		}
 	);
-		// phpcs:enable WordPress.Security.NonceVerification.Missing
-	if ( ob_get_level() ) {
-		ob_end_clean();
-	}
-	wp_send_json_success(
-		array(
-			'month' => $month,
-			'days'  => $days,
-		)
-	);
-}
-
-/**
- * Ends the month request with a message, dropping anything printed on the way.
- *
- * @param string $message Plain words.
- * @param int    $status  HTTP status.
- * @return void
- */
-function mankai_cal_quick_month_refuse( $message, $status ) {
-	if ( ob_get_level() ) {
-		ob_end_clean();
-	}
-	wp_send_json_error( array( 'message' => $message ), $status );
 }

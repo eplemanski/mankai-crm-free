@@ -5,7 +5,7 @@
  *
  * It answers what the PHP editor prints, from the functions the PHP editor prints from: the header bar's words and
  * Actions menu, the Basics fields with their words, and the summary rows of the Pricing, Package and More panels
- * (each row's title and its facts, already worded and formatted by PHP). A paid module's rows (the ones it adds
+ * (each row's title and its facts, already worded and formatted by PHP). An add-on's rows (the ones it adds
  * through the editor's two row hooks) arrive in the same shape, collected through
  * mankai_portal_admin_session_type_module_rows_sink() instead of printed; free code names no module. The drawers
  * and Save are not drawn yet (screens/session-types-edit.md).
@@ -54,7 +54,7 @@ function mankai_app_session_types_editor_modules( array $modules ) {
 }
 
 /**
- * The rows a paid module adds through one of the More settings hooks, as the editor would print them.
+ * The rows an add-on adds through one of the More settings hooks, as the editor would print them.
  *
  * @param string               $which after_client or more_rows (mankai_portal_admin_session_type_edit_more_hook()).
  * @param array<string, mixed> $item  Stored session type row.
@@ -208,7 +208,7 @@ function mankai_app_session_types_editor_bar( array $view, $is_new ) {
 
 /**
  * What the value rules (assets/js/session-type-editor-rules.js) need to word the summary rows while the person edits:
- * the strings and settings the PHP page's script gets (window.cpStEditor.strings) and the words of a length. The
+ * the strings and settings the PHP page's script gets (window.mankaiStEditor.strings) and the words of a length. The
  * browser formats money for display from the symbol and decimals in them; the save recomputes everything.
  *
  * @param array<string, mixed> $worked The editor values with what the panels worked out.

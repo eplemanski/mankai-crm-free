@@ -95,7 +95,7 @@ function mankai_admin_portal_print_speculation_rules() {
  */
 function mankai_admin_portal_request_has_pwa_lock_query( $query = null ) {
 	if ( null === $query ) {
-		$query = $_GET; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display lock flag.
+		$query = mankai_request_get_source(); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display lock flag.
 	}
 	if ( ! is_array( $query ) || ! isset( $query['mankai_pwa'] ) || is_array( $query['mankai_pwa'] ) ) {
 		return false;
@@ -208,7 +208,7 @@ function mankai_admin_portal_resolve_editor_route_segment( $route_slug = null ) 
  */
 function mankai_admin_portal_resolve_editor_query( $query = null ) {
 	if ( null === $query ) {
-		$query = $_GET; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only routing flags.
+		$query = mankai_request_get_source(); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only routing flags.
 	}
 	return is_array( $query ) ? $query : array();
 }
@@ -432,12 +432,12 @@ function mankai_admin_portal_prepare_page_body( $route_slug, $route_config ) {
 			}
 			$page_content = function_exists( 'mankai_admin_portal_render_error_card' )
 				? mankai_admin_portal_render_error_card( $route_slug, $mankai_render_e )
-				: '<div class="cp-admin-card"><p>This page is unavailable.</p></div>';
+				: '<div class="cp-admin-card"><p>' . esc_html__( 'This page is unavailable.', 'mankai-crm' ) . '</p></div>';
 		}
 	}
 
 	if ( '' === trim( (string) $page_content ) ) {
-		$page_content = '<div class="cp-admin-card"><p>This page is unavailable.</p></div>';
+		$page_content = '<div class="cp-admin-card"><p>' . esc_html__( 'This page is unavailable.', 'mankai-crm' ) . '</p></div>';
 	}
 
 	if ( function_exists( 'mankai_admin_portal_rewrite_admin_urls' ) ) {
@@ -471,19 +471,19 @@ function mankai_admin_portal_prepare_page_body( $route_slug, $route_config ) {
 }
 
 /**
- * The staff page for a path that has no page: "Page not found", or, for a page Mankai Pro adds while the
- * licence does not cover it (a bookmark to Mileage, say), the licence hint Pro gives through the
- * mankai_admin_portal_unavailable_route filter.
+ * The staff page for a path that has no page: "Page not found", or, for a page an add-on registers but cannot
+ * show right now, the title and text the add-on gives through the mankai_admin_portal_unavailable_route filter, and
+ * its button (to buy, renew or turn something on) in place of the one to the dashboard when it gives one.
  *
  * @param string $route_slug Route.
  * @return string
  */
 function mankai_admin_portal_not_found_content( $route_slug ) {
 	/**
-	 * A page Mankai Pro adds that is not available now: its title and what to do, or nothing.
+	 * A page an add-on registers that is not available now: its title and what to do, or nothing.
 	 *
-	 * @param array<string,string> $hint       Empty, or title and text.
-	 * @param string               $route_slug Route.
+	 * @param array<string,mixed> $hint       Empty, or title and text, and optionally action { label, url }.
+	 * @param string              $route_slug Route.
 	 */
 	$hint     = (array) apply_filters( 'mankai_admin_portal_unavailable_route', array(), (string) $route_slug );
 	$title    = isset( $hint['title'], $hint['text'] ) ? (string) $hint['title'] : __( 'Page not found', 'mankai-crm' );
@@ -495,7 +495,11 @@ function mankai_admin_portal_not_found_content( $route_slug ) {
 		$html .= '<span class="dashicons dashicons-no-alt cp-ap-portal-404__icon" aria-hidden="true"></span>';
 		$html .= '<p class="crm-empty__text">' . esc_html__( 'No page is registered for this path:', 'mankai-crm' ) . ' <code class="cp-ap-portal-404__route">' . esc_html( $route_slug ) . '</code></p>';
 	}
-	$html .= '<a class="crm-btn crm-btn--primary cp-ap-portal-404__cta" href="' . esc_url( mankai_admin_portal_url( '' ) ) . '">' . esc_html__( 'Go to dashboard', 'mankai-crm' ) . '</a>';
+	$action = isset( $hint['title'], $hint['text'], $hint['action']['label'], $hint['action']['url'] ) ? (array) $hint['action'] : array(
+		'label' => __( 'Go to dashboard', 'mankai-crm' ),
+		'url'   => mankai_admin_portal_url( '' ),
+	);
+	$html  .= '<a class="crm-btn crm-btn--primary cp-ap-portal-404__cta" href="' . esc_url( (string) $action['url'] ) . '">' . esc_html( (string) $action['label'] ) . '</a>';
 	return $html . '</div></div>';
 }
 
@@ -584,7 +588,7 @@ function mankai_admin_portal_admin_init() {
  * @return void
  */
 function mankai_admin_portal_render_wp_admin_page() {
-	// A leftover wp-admin address (page=cp-ledger-portal-sessions and the like) names its route in the slug map; the
+	// A leftover wp-admin address (page=mankai-crm-menu-sessions and the like) names its route in the slug map; the
 	// route's own page checks who may see it.
 	$leftover_route = isset( $GLOBALS['mankai_admin_portal_current_route'] ) || ! function_exists( 'mankai_admin_portal_leftover_page_route' )
 		? null
@@ -604,7 +608,7 @@ function mankai_admin_portal_render_wp_admin_page() {
 		: ( function_exists( 'mankai_admin_portal_resolve_route' ) ? mankai_admin_portal_resolve_route( $route_slug ) : array() );
 
 	$prepared = mankai_admin_portal_prepare_page_body( $route_slug, $route );
-	echo $prepared['shell_html']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	echo $prepared['shell_html']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the staff page body from mankai_admin_portal_prepare_page_body(), whose renderers escape every value they print.
 }
 
 /**
@@ -692,7 +696,7 @@ function mankai_admin_portal_admin_enqueue_scripts() {
 			);
 			wp_localize_script(
 				'mankai-chrome-toggle',
-				'cpMankaiChrome',
+				'mankaiChrome',
 				array(
 					'ajaxUrl'   => admin_url( 'admin-ajax.php' ),
 					'mode'      => mankai_admin_portal_staff_chrome_mode(),

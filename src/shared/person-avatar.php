@@ -142,7 +142,7 @@ function mankai_ui_person_avatar_name_seed( $user_id, $name ) {
 	if ( '' === $name && $user_id && function_exists( 'get_userdata' ) ) {
 		$user = get_userdata( $user_id );
 		if ( $user ) {
-			$name = trim( (string) $user->first_name . ' ' . (string) $user->last_name );
+			$name = mankai_i18n_full_name( (string) $user->first_name, (string) $user->last_name );
 			if ( '' === $name ) {
 				$name = (string) $user->display_name;
 			}

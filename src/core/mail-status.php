@@ -20,9 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *   no_studio: the event key of a studio notice that went unsent for want of a studio address, or ''.
  */
 function mankai_mail_delivery_status() {
-	$settings = mankai_mail_get_settings();
-	$stored   = get_option( MANKAI_MAIL_OPT_SETTINGS, array() );
-	$status   = array(
+	$status = array(
 		'mode'          => 'host',
 		'reason'        => '',
 		'detail'        => '',
@@ -47,38 +45,17 @@ function mankai_mail_delivery_status() {
 		return $status;
 	}
 
-	$host = trim( (string) $settings['smtp_host'] );
-	if ( '' === $host ) {
-		$status['reason'] = 'no_host';
-		return $status;
-	}
+	// A site that moved to FluentSMTP keeps saying so after the old account's options are gone.
 	if ( mankai_mail_account_retired() ) {
 		$status['reason'] = 'retired';
 		return $status;
 	}
-	if ( ! mankai_mail_should_manage_smtp() ) {
-		$status['reason'] = 'switched_off';
-		$status['detail'] = implode( ', ', mankai_mail_hook_owners( 'mankai_mail_manage_smtp' ) );
+	// The old account's code is loaded only where it still sends (mail-legacy-smtp.php).
+	if ( ! function_exists( 'mankai_mail_legacy_account_status' ) ) {
+		$status['reason'] = 'no_host';
 		return $status;
 	}
-
-	$status['mode']    = 'account';
-	$port              = absint( $settings['smtp_port'] );
-	$status['account'] = $host . ':' . ( 0 === $port ? 587 : $port );
-	$status['from']    = mankai_mail_account_from( $settings );
-	if ( is_array( $stored ) && '' !== (string) ( $stored['smtp_password'] ?? '' ) && '' === (string) $settings['smtp_password'] ) {
-		$status['warning'] = 'password_unreadable';
-	} elseif ( '' !== trim( (string) $settings['smtp_username'] ) && '' === (string) $settings['smtp_password'] ) {
-		$status['warning'] = 'no_password';
-	}
-	$seen = get_option( 'mankai_mail_override_seen', array() );
-	if ( is_array( $seen ) && ! empty( $seen['at'] ) && time() - (int) $seen['at'] < 30 * DAY_IN_SECONDS ) {
-		$status['override'] = $seen;
-		if ( false === ( $seen['reasserted'] ?? true ) ) {
-			$status['warning'] = 'other_sender';
-		}
-	}
-	return $status;
+	return mankai_mail_legacy_account_status( $status );
 }
 
 /**

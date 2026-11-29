@@ -40,7 +40,7 @@
     return idx < 0 ? "" : m[2] + "-" + String(idx + 1).padStart(2, "0");
   }
   function applyOwner(force) {
-    const wizard = window.CP_BF;
+    const wizard = window.MANKAI_BF;
     if (!OWNER || !wizard || typeof wizard !== "object") {
       return;
     }

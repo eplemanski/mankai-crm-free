@@ -50,7 +50,7 @@ function mankai_website_blog_tinymce_document_skin( $settings, $editor_id ) {
 		$settings['content_style'] = $doc;
 	}
 	// Match document template editor: Paragraph + H2/H3 only in format dropdown.
-	$settings['block_formats'] = 'Paragraph=p;Heading 2=h2;Heading 3=h3';
+	$settings['block_formats'] = sprintf( '%1$s=p;%2$s=h2;%3$s=h3', __( 'Paragraph', 'mankai-crm' ), __( 'Heading 2', 'mankai-crm' ), __( 'Heading 3', 'mankai-crm' ) );
 	return $settings;
 }
 
@@ -331,7 +331,11 @@ function mankai_website_blog_parse_schedule_datetime( $raw ) {
  * @return true|\WP_Error
  */
 function mankai_website_persist_blog_from_request( $post_id ) {
-	return mankai_website_save_blog_post( $post_id, wp_unslash( $_POST ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified in mankai_website_handle_save_blog_post() / mankai_website_ajax_save_blog_post() before this runs.
+	$kinds = array(
+		'html' => array( 'post_content', '_mankai_session_story', '_mankai_gallery_description' ),
+		'url'  => array( '_mankai_nudge_cta_url', '_mankai_gallery_cta_url' ),
+	);
+	return mankai_website_save_blog_post( $post_id, mankai_request_post_all( $kinds ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified in mankai_website_handle_save_blog_post().
 }
 
 /**

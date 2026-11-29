@@ -4,7 +4,7 @@
  *
  * The preview (mankai_portal_ajax_email_preview() in mankai-crm-email-events.php) builds the email from the
  * fields the screen posts. The content fields (subject, greeting, message, detail rows, next steps, button,
- * closing note) are the Pro email customizer's; without it the screen has none to post, and the preview
+ * closing note) are the add-on email customizer's; without it the screen has none to post, and the preview
  * shows the email as it is saved.
  *
  * @package Mankai_CRM

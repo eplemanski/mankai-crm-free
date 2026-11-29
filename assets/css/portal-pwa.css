@@ -69,6 +69,13 @@ body.cp-portal--pwa-surface {
 		z-index: 1040;
 	}
 
+	@media (max-width: 640px) {
+
+		.cp-admin-preview-bar__note {
+			display: none;
+		}
+	}
+
 	.cp-portal.cp-portal--pwa-surface .cp-app-header__logo-area {
 		display: flex !important;
 		border-right: 0 !important;

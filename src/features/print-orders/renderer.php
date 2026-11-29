@@ -78,7 +78,7 @@ function mankai_portal_print_order_set_status( $payment_id, $new_status ) {
 		'status',
 		sprintf(
 			/* translators: 1: previous status label, 2: new status label */
-			__( '%1$s to %2$s', 'mankai-crm' ),
+			_x( '%1$s to %2$s', 'a status changed from one status to another', 'mankai-crm' ),
 			mankai_get_print_order_status_label( $old_status ),
 			mankai_get_print_order_status_label( $new_status )
 		)
@@ -269,7 +269,7 @@ function mankai_portal_get_print_order_receipt_html( $payment_id ) {
 
 	$currency    = strtoupper( (string) mankai_portal_print_order_meta_or( $payment_id, 'currency', function_exists( 'mankai_portal_get_default_currency' ) ? mankai_portal_get_default_currency() : 'USD' ) );
 	$paid_at     = (string) get_post_meta( $payment_id, 'mankai_paid_at', true );
-	$date_str    = $paid_at ? date_i18n( 'M j, Y', strtotime( $paid_at ) ) : get_the_date( 'M j, Y', $payment_id );
+	$date_str    = $paid_at ? mankai_portal_client_date_wall( 'short_year', strtotime( $paid_at ) ) : mankai_portal_client_date( 'short_year', (int) get_post_time( 'U', false, $payment_id ) );
 	$order_items = (array) get_post_meta( $payment_id, 'mankai_print_order_items', true );
 	$gallery_id  = absint( get_post_meta( $payment_id, 'mankai_print_order_gallery_id', true ) );
 	$po_status   = sanitize_key( (string) mankai_portal_print_order_meta_or( $payment_id, 'print_order_status', 'paid' ) );
@@ -308,12 +308,12 @@ function mankai_portal_get_print_order_receipt_html( $payment_id ) {
 		$size_info   = ( $isize_w > 0 && $isize_h > 0 ) ? '<div style="font-size:11px;color:#737373;margin-top:2px;">' . esc_html( $isize_w . '" × ' . $isize_h . '"' ) . ' · ' . esc_html( sprintf( /* translators: %d: quantity */ __( 'Qty %d', 'mankai-crm' ), $iqty ) ) . '</div>' : '';
 		$items_html .= '<tr>';
 		$items_html .= '<td style="padding:10px 14px;border-bottom:1px solid #fafafa;font-size:14px;">' . $iname . $size_info . '</td>';
-		$items_html .= '<td style="padding:10px 14px;border-bottom:1px solid #fafafa;font-size:14px;text-align:right;font-weight:700;">' . esc_html( $currency_sym . number_format( $iprice, 2 ) ) . '</td>';
+		$items_html .= '<td style="padding:10px 14px;border-bottom:1px solid #fafafa;font-size:14px;text-align:right;font-weight:700;">' . esc_html( mankai_portal_money_text( $iprice, $currency_sym, 2 ) ) . '</td>';
 		$items_html .= '</tr>';
 	}
 	$items_html .= '<tr>';
 	$items_html .= '<td style="padding:12px 14px;font-size:14px;font-weight:800;border-top:2px solid #0a0a0a;">' . esc_html__( 'Order total', 'mankai-crm' ) . '</td>';
-	$items_html .= '<td style="padding:12px 14px;font-size:16px;font-weight:800;text-align:right;border-top:2px solid #0a0a0a;">' . esc_html( $currency_sym . number_format( $order_total, 2 ) ) . '</td>';
+	$items_html .= '<td style="padding:12px 14px;font-size:16px;font-weight:800;text-align:right;border-top:2px solid #0a0a0a;">' . esc_html( mankai_portal_money_text( $order_total, $currency_sym, 2 ) ) . '</td>';
 	$items_html .= '</tr>';
 
 	$ship_block = '';
@@ -341,13 +341,8 @@ function mankai_portal_get_print_order_receipt_html( $payment_id ) {
 	}
 
 	$blog_name = get_bloginfo( 'name' );
-	$lang_attr = get_bloginfo( 'language' );
-	if ( '' === $lang_attr && function_exists( 'determine_locale' ) ) {
-		$lang_attr = determine_locale();
-	}
-	if ( '' === $lang_attr ) {
-		$lang_attr = 'en-US';
-	}
+	// The language the receipt is written in (the client's), not WordPress's.
+	$lang_attr = mankai_portal_document_lang_tag();
 
 	$receipt_html = '<!DOCTYPE html>
 <html lang="' . esc_attr( $lang_attr ) . '">
@@ -376,7 +371,7 @@ function mankai_portal_get_print_order_receipt_html( $payment_id ) {
       <thead><tr><th>' . esc_html__( 'Item / print details', 'mankai-crm' ) . '</th><th>' . esc_html__( 'Price', 'mankai-crm' ) . '</th></tr></thead>
       <tbody>' . $items_html . '</tbody>
     </table>
-    <div class="ft">' . esc_html( $blog_name ) . ' · ' . esc_html__( 'Print order receipt', 'mankai-crm' ) . ' · ' . esc_html( sprintf( /* translators: %s: datetime */ __( 'Generated %s', 'mankai-crm' ), date_i18n( 'M j, Y g:i a' ) ) ) . '</div>
+    <div class="ft">' . esc_html( $blog_name ) . ' · ' . esc_html__( 'Print order receipt', 'mankai-crm' ) . ' · ' . esc_html( sprintf( /* translators: %s: datetime */ __( 'Generated %s', 'mankai-crm' ), mankai_portal_client_date( 'short_year' ) . ' ' . mankai_portal_client_date( 'time' ) ) ) . '</div>
   </div>
 </div>
 </body>
@@ -410,7 +405,7 @@ function mankai_portal_handle_print_order_receipt_view() {
 	}
 	nocache_headers();
 	header( 'Content-Type: text/html; charset=' . get_bloginfo( 'charset' ) );
-	echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- a whole receipt page from mankai_portal_get_print_order_receipt_html(), which escapes every value it puts in.
 	exit;
 }
 
@@ -478,7 +473,7 @@ function mankai_portal_handle_print_order_zip_download() {
 	// ── Gather order data ──────────────────────────────────────
 	$currency    = strtoupper( (string) mankai_portal_print_order_meta_or( $payment_id, 'currency', mankai_portal_get_default_currency() ) );
 	$paid_at     = (string) get_post_meta( $payment_id, 'mankai_paid_at', true );
-	$date_str    = $paid_at ? date_i18n( 'M j, Y', strtotime( $paid_at ) ) : get_the_date( 'M j, Y', $payment_id );
+	$date_str    = $paid_at ? mankai_portal_client_date_wall( 'short_year', strtotime( $paid_at ) ) : mankai_portal_client_date( 'short_year', (int) get_post_time( 'U', false, $payment_id ) );
 	$order_items = (array) get_post_meta( $payment_id, 'mankai_print_order_items', true );
 	$gallery_id  = absint( get_post_meta( $payment_id, 'mankai_print_order_gallery_id', true ) );
 	$po_status   = sanitize_key( (string) mankai_portal_print_order_meta_or( $payment_id, 'print_order_status', 'paid' ) );
@@ -657,7 +652,7 @@ function mankai_portal_handle_print_order_zip_download() {
 	}
 	$txt .= "\n$div\n" . __( 'ITEMS', 'mankai-crm' ) . "\n$div\n";
 	foreach ( $added_images as $ie ) {
-		$txt .= sprintf( "#%-3d %-30s %s\n", $ie['num'], substr( $ie['name'], 0, 30 ), $currency_sym . number_format( (float) $ie['price'], 2 ) );
+		$txt .= sprintf( "#%-3d %-30s %s\n", $ie['num'], substr( $ie['name'], 0, 30 ), mankai_portal_money_text( (float) $ie['price'], $currency_sym, 2 ) );
 		$txt .= sprintf(
 			/* translators: 1: print size label, 2: width inches, 3: height inches */
 			__( '     Print size: %1$s (%2$s" x %3$s")', 'mankai-crm' ),
@@ -692,7 +687,7 @@ function mankai_portal_handle_print_order_zip_download() {
 	$txt .= sprintf(
 		"%-34s %s\n",
 		__( 'ORDER TOTAL', 'mankai-crm' ),
-		$currency_sym . number_format( $order_total, 2 )
+		mankai_portal_money_text( $order_total, $currency_sym, 2 )
 	);
 	$txt .= "$sep\n\n";
 	$txt .= __( 'FOLDER STRUCTURE:', 'mankai-crm' ) . "\n";

@@ -108,7 +108,7 @@ function mankai_website_index_prepare_attachment( $attachment_id ) {
 	if ( ! mankai_website_index_attachment_needs_rebuild( $attachment_id ) ) {
 		return;
 	}
-	if ( ! function_exists( 'wp_generate_attachment_metadata' ) && defined( 'ABSPATH' ) ) {
+	if ( ! function_exists( 'wp_generate_attachment_metadata' ) ) {
 		require_once ABSPATH . 'wp-admin/includes/image.php';
 	}
 	if ( ! function_exists( 'wp_generate_attachment_metadata' ) || ! function_exists( 'get_attached_file' ) ) {
@@ -326,13 +326,31 @@ function mankai_website_index_attachment_image( $attachment_id, $size, $args, $s
 	if ( '' === $html || '' === $sizes ) {
 		return $html;
 	}
-	$safe = mankai_website_render_esc_attr( $sizes );
+	$safe = mankai_website_render_esc_attr( mankai_website_sizes_value( $html, $sizes ) );
 	if ( preg_match( '/\ssizes="/', $html ) ) {
 		$html = preg_replace( '/\ssizes="[^"]*"/', ' sizes="' . $safe . '"', $html, 1 );
 	} else {
 		$html = preg_replace( '/<img\s/', '<img sizes="' . $safe . '" ', $html, 1 );
 	}
 	return is_string( $html ) ? $html : '';
+}
+
+/**
+ * The sizes value a printed image gets: the slot widths given, led by `auto` when the image loads lazily, as
+ * WordPress itself does (since 6.7) for the images it prints. A browser that knows the width it laid a lazy image out
+ * at (Chrome, Edge) then picks the copy for that width, a 222px card on a desktop taking the 300px copy instead of
+ * the 768px one the widest layout needs; the others read the list after it.
+ *
+ * @param string $html  The <img> markup.
+ * @param string $sizes The slot widths.
+ * @return string
+ */
+function mankai_website_sizes_value( $html, $sizes ) {
+	$sizes = trim( (string) $sizes );
+	if ( '' === $sizes || 0 === stripos( $sizes, 'auto' ) || ! preg_match( '/\sloading=(["\'])lazy\1/i', (string) $html ) ) {
+		return $sizes;
+	}
+	return 'auto, ' . $sizes;
 }
 
 /**
@@ -354,7 +372,7 @@ function mankai_website_view_sized_image( $attachment_id, $size, $args, $sizes )
 	}
 	$sizes = (string) $sizes;
 	if ( '' !== $sizes ) {
-		$attr = mankai_website_render_esc_attr( $sizes );
+		$attr = mankai_website_render_esc_attr( mankai_website_sizes_value( $html, $sizes ) );
 		if ( preg_match( '/\ssizes="/i', $html ) ) {
 			$html = preg_replace( '/\ssizes="[^"]*"/i', ' sizes="' . $attr . '"', $html, 1 );
 		} else {

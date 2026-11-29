@@ -108,7 +108,7 @@ function mankai_mobile_users_list_rows( $classified, $comm_ok ) {
 			continue;
 		}
 		$uid  = (int) $user->ID;
-		$name = trim( $user->first_name . ' ' . $user->last_name );
+		$name = mankai_i18n_full_name( $user->first_name, $user->last_name );
 		if ( '' === $name ) {
 			$name = $user->display_name;
 		}
@@ -125,7 +125,7 @@ function mankai_mobile_users_list_rows( $classified, $comm_ok ) {
 			'phone'              => $phone,
 			'user_id'            => $uid,
 			'is_email_only_lead' => false,
-			'type_label'         => $entry_type,
+			'type_label'         => function_exists( 'mankai_admin_portal_translate_user_type_label' ) ? mankai_admin_portal_translate_user_type_label( $entry_type ) : $entry_type,
 			'type_raw'           => $entry_type_raw,
 			'message_url'        => $comm_ok ? mankai_mobile_clients_message_url( $user_email, $uid ) : '',
 		);
@@ -142,7 +142,7 @@ function mankai_mobile_users_list_rows( $classified, $comm_ok ) {
  * @return array<int, array{key: string, label: string, url: string}>
  */
 function mankai_mobile_users_type_chip_urls( $list, $use_portal ) {
-	$base_for_chips = $use_portal ? mankai_admin_portal_url( 'users' ) : admin_url( 'admin.php?page=cp-ledger-portal-users' );
+	$base_for_chips = $use_portal ? mankai_admin_portal_url( 'users' ) : admin_url( 'admin.php?page=mankai-crm-menu-users' );
 	$type_chips     = array(
 		array(
 			'key'   => '',

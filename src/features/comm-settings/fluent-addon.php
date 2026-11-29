@@ -32,7 +32,7 @@ function mankai_comm_fluent_state( array $status ) {
 	if ( in_array( 'fluent-smtp', mankai_mail_active_mail_plugins(), true ) ) {
 		return 'idle';
 	}
-	return file_exists( WP_PLUGIN_DIR . '/fluent-smtp/fluent-smtp.php' ) ? 'inactive' : 'missing';
+	return mankai_portal_plugin_installed( 'fluent-smtp/fluent-smtp.php' ) ? 'inactive' : 'missing';
 }
 
 /**

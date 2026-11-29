@@ -39,7 +39,8 @@ function mankai_website_testimonial_incentive_staff_rows( $post_id ) {
 		$user   = get_userdata( $user_id );
 		$who    = $user ? ( $user->display_name . ( $user->user_email ? ' (' . $user->user_email . ')' : '' ) ) : ( '#' . $user_id );
 		$rows[] = array(
-			'text' => __( 'Client', 'mankai-crm' ) . ': ' . $who,
+			/* translators: %s: the client's name and email address */
+			'text' => sprintf( __( 'Client: %s', 'mankai-crm' ), $who ),
 			'warn' => false,
 		);
 	}

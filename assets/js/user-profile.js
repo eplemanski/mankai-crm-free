@@ -1,5 +1,5 @@
-if (!window.cpUserProfileBooted) {
-  window.cpUserProfileBooted = true;
+if (!window.mankaiUserProfileBooted) {
+  window.mankaiUserProfileBooted = true;
   (function() {
     const wrap = document.querySelector(".cp-up-profile.cp-sv-wrap");
     if (!wrap) {
@@ -10,9 +10,9 @@ if (!window.cpUserProfileBooted) {
     const pTitle = document.getElementById("cp-sv-side-panel-title");
     const pBody = document.getElementById("cp-sv-side-panel-body");
     const pClose = panel ? panel.querySelector(".cp-sv-side-panel__close") : null;
-    const iframeTitle = window.cpUserProfile.i18n.composeEmail;
-    const emailTitle = window.cpUserProfile.i18n.emailPerson;
-    const notesTitle = window.cpUserProfile.i18n.internalNotes;
+    const iframeTitle = window.mankaiUserProfile.i18n.composeEmail;
+    const emailTitle = window.mankaiUserProfile.i18n.emailPerson;
+    const notesTitle = window.mankaiUserProfile.i18n.internalNotes;
     function cpSvPanelLockBodyScroll() {
       if (window.matchMedia && window.matchMedia("(min-width: 1025px)").matches) {
         return;
@@ -32,7 +32,7 @@ if (!window.cpUserProfileBooted) {
       }
       pBody.innerHTML = "";
       document.body.style.overflow = "";
-      window.cpPortalUnsavedGuard.reset(panel);
+      window.mankaiPortalUnsavedGuard.reset(panel);
     }
     function openEmailPanel(el) {
       if (!panel || !pBody || !el) {
@@ -111,17 +111,17 @@ if (!window.cpUserProfileBooted) {
         openNotesPanel();
       }
     });
-    const ratingsTitle = window.cpUserProfile.i18n.chatRatings;
-    const ratingsAjaxUrl = window.cpUserProfile.ajaxUrl;
+    const ratingsTitle = window.mankaiUserProfile.i18n.chatRatings;
+    const ratingsAjaxUrl = window.mankaiUserProfile.ajaxUrl;
     document.addEventListener("click", function(e) {
       const tr = e.target.closest('[data-cp-panel="ratings"]');
-      if (!tr || window.cpSvGetEntityCtx || !wrap.contains(tr) || !panel || !pBody) {
+      if (!tr || window.mankaiSvGetEntityCtx || !wrap.contains(tr) || !panel || !pBody) {
         return;
       }
       e.preventDefault();
       pTitle.textContent = ratingsTitle;
       pBody.classList.remove("cp-sv-side-panel__body--email");
-      pBody.innerHTML = '<div class="cp-sv-side-panel__loading">' + window.cpUserProfile.i18n.loading + "</div>";
+      pBody.innerHTML = '<div class="cp-sv-side-panel__loading">' + window.mankaiUserProfile.i18n.loading + "</div>";
       panel.classList.add("is-open");
       panel.setAttribute("aria-hidden", "false");
       if (backdrop) {
@@ -151,15 +151,15 @@ if (!window.cpUserProfileBooted) {
         if (!panel.classList.contains("is-open")) {
           return;
         }
-        pBody.innerHTML = d && d.success && d.data && d.data.html ? d.data.html : '<p class="description">' + window.cpUserProfile.i18n.ratingsFailed + "</p>";
+        pBody.innerHTML = d && d.success && d.data && d.data.html ? d.data.html : '<p class="description">' + window.mankaiUserProfile.i18n.ratingsFailed + "</p>";
       }).catch(function() {
-        pBody.innerHTML = '<p class="description">' + window.cpUserProfile.i18n.ratingsFailed + "</p>";
+        pBody.innerHTML = '<p class="description">' + window.mankaiUserProfile.i18n.ratingsFailed + "</p>";
       });
     });
-    const cpPwResetAjaxUrl = window.cpUserProfile.ajaxUrl;
+    const cpPwResetAjaxUrl = window.mankaiUserProfile.ajaxUrl;
     let cpPwResetBusy = false;
     function sendPasswordReset(btn, uid, nonce) {
-      const i18n = window.cpUserProfile.i18n;
+      const i18n = window.mankaiUserProfile.i18n;
       window.mankaiPortalDialog.confirm({
         title: i18n.resetConfirmTitle,
         message: i18n.resetConfirm,
@@ -187,19 +187,19 @@ if (!window.cpUserProfileBooted) {
         cpPwResetBusy = false;
         btn.removeAttribute("disabled");
         const ok = d && d.success;
-        let msg = ok ? window.cpUserProfile.i18n.resetSent : window.cpUserProfile.i18n.resetFailed;
+        let msg = ok ? window.mankaiUserProfile.i18n.resetSent : window.mankaiUserProfile.i18n.resetFailed;
         if (d && d.data && d.data.message) {
           msg = d.data.message;
         }
         if (window.mankaiPortalToast) {
           window.mankaiPortalToast.show({
             variant: ok ? "success" : "error",
-            title: ok ? window.cpUserProfile.i18n.done : window.cpUserProfile.i18n.error,
+            title: ok ? window.mankaiUserProfile.i18n.done : window.mankaiUserProfile.i18n.error,
             message: msg
           });
         } else {
           window.mankaiPortalDialog.alert({
-            title: ok ? window.cpUserProfile.i18n.done : window.cpUserProfile.i18n.error,
+            title: ok ? window.mankaiUserProfile.i18n.done : window.mankaiUserProfile.i18n.error,
             message: msg,
             variant: ok ? "info" : "error"
           });
@@ -210,8 +210,8 @@ if (!window.cpUserProfileBooted) {
         if (window.mankaiPortalToast) {
           window.mankaiPortalToast.show({
             variant: "error",
-            title: window.cpUserProfile.i18n.error,
-            message: window.cpUserProfile.i18n.requestFailed
+            title: window.mankaiUserProfile.i18n.error,
+            message: window.mankaiUserProfile.i18n.requestFailed
           });
         }
       });

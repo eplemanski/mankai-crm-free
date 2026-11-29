@@ -758,7 +758,7 @@ function mankai_conv_inbound_ensure_staff_participants( $conversation_id ) {
 		array(
 			'party_type'    => 'staff',
 			'contact_email' => $admin,
-			'display_name'  => 'Staff',
+			'display_name'  => __( 'Staff', 'mankai-crm' ),
 		)
 	);
 }

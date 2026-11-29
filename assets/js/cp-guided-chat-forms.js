@@ -1,6 +1,6 @@
 (function() {
   "use strict";
-  const PARTS = window.cpGuidedChatParts = window.cpGuidedChatParts || {};
+  const PARTS = window.mankaiGuidedChatParts = window.mankaiGuidedChatParts || {};
   const POLL_MS = 2e3;
   const GRACE_MS = 5e3;
   const STALL_MS = 8e3;

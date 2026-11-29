@@ -59,7 +59,7 @@ function mankai_portal_wf_redirect_unopenable() {
 	if ( ( ! $is_new && '' === $edit_id ) || mankai_portal_wf_builder_present() || ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
-	if ( ! function_exists( 'mankai_admin_portal_is_legacy_page_or_staff_route' ) || ! mankai_admin_portal_is_legacy_page_or_staff_route( 'cp-ledger-portal-workflows', 'workflows' ) ) {
+	if ( ! function_exists( 'mankai_admin_portal_is_legacy_page_or_staff_route' ) || ! mankai_admin_portal_is_legacy_page_or_staff_route( 'mankai-crm-menu-workflows', 'workflows' ) ) {
 		return;
 	}
 	if ( $is_new || ! mankai_portal_wf_get( $edit_id ) ) {

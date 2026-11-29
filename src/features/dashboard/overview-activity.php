@@ -58,7 +58,7 @@ function mankai_dashboard_overview_activity_ago( $stamp, $now = 0 ) {
 		/* translators: %d: days ago */
 		return sprintf( _n( '%d day ago', '%d days ago', $days, 'mankai-crm' ), $days );
 	}
-	return (string) wp_date( wp_date( 'Y', $stamp ) === wp_date( 'Y', $now ) ? 'M j' : 'M j, Y', $stamp );
+	return mankai_portal_client_date( wp_date( 'Y', $stamp ) === wp_date( 'Y', $now ) ? 'short' : 'short_year', $stamp );
 }
 
 /**

@@ -62,9 +62,49 @@ function mankai_mail_header_name( $name ) {
  * The same sender name the lifecycle emails use (Email settings), then the
  * studio name the portal shows, then the site title.
  *
+ * Worked out once a request for each set of what it reads: a client portal page asked five times (its tab
+ * title is built three times), and each time read the whole email setup, every event's stock text included.
+ *
  * @return string Plain text, '' only when the site has no name at all.
  */
 function mankai_mail_studio_name() {
+	static $names = array();
+	$key = mankai_mail_studio_name_key();
+	if ( '' === $key ) {
+		return mankai_mail_studio_name_read();
+	}
+	if ( ! isset( $names[ $key ] ) ) {
+		$names[ $key ] = mankai_mail_studio_name_read();
+	}
+	return $names[ $key ];
+}
+
+/**
+ * What the studio's sender name is worked out from: the saved sender settings, the site title, the admin email and
+ * the studio name the portal shows. '' when they cannot be read, and then the name is worked out every time.
+ *
+ * @return string
+ */
+function mankai_mail_studio_name_key() {
+	if ( ! function_exists( 'wp_json_encode' ) || ! function_exists( 'get_option' ) || ! function_exists( 'get_bloginfo' ) || ! defined( 'MANKAI_PORTAL_OPT_EMAIL_EVENTS' ) ) {
+		return '';
+	}
+	$saved = get_option( MANKAI_PORTAL_OPT_EMAIL_EVENTS, array() );
+	$parts = array(
+		is_array( $saved ) ? ( $saved['global'] ?? null ) : $saved,
+		get_bloginfo( 'name' ),
+		get_option( 'admin_email', '' ),
+		function_exists( 'mankai_portal_get_studio_name' ) ? mankai_portal_get_studio_name() : '',
+	);
+	return md5( (string) wp_json_encode( $parts ) );
+}
+
+/**
+ * The studio's sender name, worked out (mankai_mail_studio_name()).
+ *
+ * @return string
+ */
+function mankai_mail_studio_name_read() {
 	$name = '';
 	if ( function_exists( 'mankai_portal_email_events_get_config' ) && function_exists( 'mankai_portal_email_events_resolve_sender' ) ) {
 		$config = mankai_portal_email_events_get_config();

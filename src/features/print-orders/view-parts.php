@@ -116,7 +116,7 @@ function mankai_workspace_porders_activity_card_data( array $events ) {
 		if ( ! empty( $ev['t'] ) && function_exists( 'mankai_portal_format_relative_time' ) ) {
 			$rel = (string) mankai_portal_format_relative_time( (int) $ev['t'] );
 		} elseif ( ! empty( $ev['t'] ) ) {
-			$rel = date_i18n( 'M j, Y', (int) $ev['t'] );
+			$rel = mankai_portal_client_date_wall( 'short_year', (int) $ev['t'] );
 		}
 		$bits = array();
 		if ( '' !== $rel ) {
@@ -642,7 +642,7 @@ function mankai_workspace_porders_payment_card_data( array $view ) {
 	if ( $view['paid_ts'] > 0 ) {
 		$rows[] = array(
 			'kind'  => 'paid_on',
-			'value' => date_i18n( 'M j, Y', $view['paid_ts'] ),
+			'value' => mankai_portal_client_date_wall( 'short_year', $view['paid_ts'] ),
 		);
 	}
 	if ( '' !== $view['method_label'] ) {

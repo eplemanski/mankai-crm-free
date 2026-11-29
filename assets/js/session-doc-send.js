@@ -1,6 +1,6 @@
 (function() {
-  const I = window.cpSeI18n || {};
-  const f = document.getElementById("cp-doc-send-form"), ajaxUrl = window.cpSessionDocSend.ajaxUrl;
+  const I = window.mankaiSeI18n || {};
+  const f = document.getElementById("cp-doc-send-form"), ajaxUrl = window.mankaiSessionDocSend.ajaxUrl;
   if (!f || f.hasAttribute("data-cp-doc-send-bound")) {
     return;
   }
@@ -35,11 +35,11 @@
     if (!picked || !(picked.value || "")) {
       if (msg) {
         msg.style.color = "";
-        msg.textContent = I.pickTemplate || window.cpSessionDocSend.pickTemplate;
+        msg.textContent = I.pickTemplate || window.mankaiSessionDocSend.pickTemplate;
       }
       return;
     }
-    const D = window.cpSessionDocSend;
+    const D = window.mankaiSessionDocSend;
     const option = picked.options ? picked.options[picked.selectedIndex] : null;
     const card = picked.closest ? picked.closest("label") : null;
     const titleEl = card ? card.querySelector(".cp-sv-q-attach-opt__title") : null;

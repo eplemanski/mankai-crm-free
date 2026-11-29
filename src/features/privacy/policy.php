@@ -110,6 +110,8 @@ function mankai_privacy_policy_sharing() {
 				__( 'sunrise-sunset.org, only if the studio has switched on sun times: a latitude, a longitude and a date are sent to work out sunrise, sunset and golden hour. No name or client detail is sent.', 'mankai-crm' ),
 				__( 'Freemius, only if the website owner chose to allow it when the plugin was activated: it receives information about this website and its administrator account, not information about our clients.', 'mankai-crm' ),
 				__( 'The address the studio has entered for a webhook step in an automatic workflow: when the workflow runs, it receives the record\'s ID, type and title, the client\'s ID and email address, the time and this website\'s address.', 'mankai-crm' ),
+				__( 'Apps and AI assistants the studio connects to this website (Settings > Connected apps), only if it connects any: each one sees and changes only what the studio allowed it, acting as a staff member, and every change it makes is logged. Messages to you that an app writes wait for the studio to approve them, unless the studio chose otherwise. You can ask the studio to keep your records away from AI assistants altogether.', 'mankai-crm' ),
+				__( 'The web address the studio or a connected app has set for an app\'s webhooks: when something happens, such as a session booked or a payment received, it receives the kind of event, the time and the IDs of the records involved. It never receives your messages or your contact details.', 'mankai-crm' ),
 				__( 'Push notifications, only for the studio\'s own staff who allow them on a device: the notification is delivered through the push service of the staff member\'s browser maker. Client details are not sent to it.', 'mankai-crm' ),
 			)
 		);
@@ -122,7 +124,7 @@ function mankai_privacy_policy_sharing() {
  */
 function mankai_privacy_policy_rights() {
 	return mankai_privacy_policy_h( __( 'How long we keep your data', 'mankai-crm' ) )
-		. mankai_privacy_policy_p( __( 'We keep your client records for as long as we work together. We keep invoices, payments, quotes and signed agreements for the time the law requires us to keep business and tax records. Emails in the delivery log are deleted after 90 days.', 'mankai-crm' ) )
+		. mankai_privacy_policy_p( __( 'We keep your client records for as long as we work together. We keep invoices, payments, quotes and signed agreements for the time the law requires us to keep business and tax records. Emails in the delivery log are deleted after 90 days. The activity history is kept until we delete it. A message to you that a connected app drafts waits for our approval for up to 14 days, and stays listed for 30 days after we decide on it.', 'mankai-crm' ) )
 		. mankai_privacy_policy_h( __( 'Your rights', 'mankai-crm' ) )
 		. mankai_privacy_policy_p( __( 'You can ask us for a copy of the personal data we hold about you, and you can ask us to delete it. We answer these requests through WordPress\'s privacy tools, which collect your data from every part of Mankai CRM.', 'mankai-crm' ) )
 		. mankai_privacy_policy_p( __( 'When we delete your data, we remove your account details, messages, form answers, files you sent, photo picks and inquiries. We keep what the law requires us to keep: invoices, payments, quotes and sessions stay in our accounts with your name, email address, notes and shipping address removed, drives we logged for mileage stay without where they went, and signed agreements are kept as they were signed. Gift cards keep their balance.', 'mankai-crm' ) );

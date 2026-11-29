@@ -137,11 +137,11 @@ function mankai_dashboard_overview_week() {
 		$ymds[] = $ymd;
 		$days[] = array(
 			'ymd'      => $ymd,
-			'dow'      => wp_date( 'D', $ts ),
-			'day'      => wp_date( 'j', $ts ),
-			'label'    => 0 === $i ? __( 'today', 'mankai-crm' ) : wp_date( 'l', $ts ),
-			'name'     => 0 === $i ? __( 'Today', 'mankai-crm' ) : ( 1 === $i ? __( 'Tomorrow', 'mankai-crm' ) : wp_date( 'l', $ts ) ),
-			'date'     => wp_date( $i < 2 ? 'l, F j' : 'F j', $ts ),
+			'dow'      => mankai_portal_client_date_wall( 'weekday_abbr', $ts ),
+			'day'      => mankai_portal_client_date_wall( 'day_number', $ts ),
+			'label'    => 0 === $i ? __( 'today', 'mankai-crm' ) : mankai_portal_client_date_wall( 'weekday_name', $ts ),
+			'name'     => 0 === $i ? __( 'Today', 'mankai-crm' ) : ( 1 === $i ? __( 'Tomorrow', 'mankai-crm' ) : mankai_portal_client_date_wall( 'weekday_name', $ts ) ),
+			'date'     => mankai_portal_client_date_wall( $i < 2 ? 'weekday_month_day' : 'month_day', $ts ),
 			'is_today' => 0 === $i,
 		);
 	}
@@ -195,7 +195,7 @@ function mankai_dashboard_overview_hero() {
 	$art      = function_exists( 'mankai_illust_url' ) && '' !== $art_key ? (string) mankai_illust_url( $art_key ) : '';
 	return array(
 		/* translators: 1: time-of-day greeting such as "Good morning", 2: first name */
-		'title'   => sprintf( __( '%1$s, %2$s.', 'mankai-crm' ), $greeting, $name ),
+		'title'   => sprintf( _x( '%1$s, %2$s.', 'staff overview greeting with the staff first name', 'mankai-crm' ), $greeting, $name ),
 		'sub'     => __( "Here's how your studio is doing today.", 'mankai-crm' ),
 		'art_key' => '' !== $art ? $art_key : '',
 		'art_url' => $art,

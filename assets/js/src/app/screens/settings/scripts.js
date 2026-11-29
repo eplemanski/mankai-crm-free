@@ -1,6 +1,6 @@
 /**
  * The scripts a Settings page's answer names (`scripts`: { handle, src, globals } built by PHP, CONTRACT.md 5e): the
- * Login page's live preview and what a paid module adds to it. Each entry may run only when the pane host's rules
+ * Login page's live preview and what an add-on adds to it. Each entry may run only when the pane host's rules
  * allow it (a file inside the plugin's folders, data only for the window properties PHP listed). The data is set
  * on every visit, so it is the page's as it now is; a file loads once and starts with the page through
  * shell/legacy.js pageScripts (a file registers a start and stop pair there).

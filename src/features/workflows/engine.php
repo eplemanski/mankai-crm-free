@@ -74,14 +74,14 @@ function mankai_portal_automation_get_trigger_label( $trigger_type, $when_empty 
  */
 function mankai_portal_automation_get_condition_operators() {
 	return array(
-		'equals'       => 'Equals',
-		'not_equals'   => 'Does Not Equal',
-		'contains'     => 'Contains',
-		'not_contains' => 'Does Not Contain',
-		'greater_than' => 'Greater Than',
-		'less_than'    => 'Less Than',
-		'is_empty'     => 'Is Empty',
-		'is_not_empty' => 'Is Not Empty',
+		'equals'       => __( 'Equals', 'mankai-crm' ),
+		'not_equals'   => __( 'Does Not Equal', 'mankai-crm' ),
+		'contains'     => __( 'Contains', 'mankai-crm' ),
+		'not_contains' => __( 'Does Not Contain', 'mankai-crm' ),
+		'greater_than' => __( 'Greater Than', 'mankai-crm' ),
+		'less_than'    => __( 'Less Than', 'mankai-crm' ),
+		'is_empty'     => __( 'Is Empty', 'mankai-crm' ),
+		'is_not_empty' => __( 'Is Not Empty', 'mankai-crm' ),
 	);
 }
 
@@ -212,7 +212,7 @@ function mankai_portal_automation_record_workflow_failure( $workflow, $entity_id
 
 	if ( function_exists( 'mankai_portal_automation_email_digest_buffer_append' ) ) {
 		mankai_portal_automation_email_digest_buffer_append(
-			sprintf( 'Workflow "%s" failed with %s: %s', '' !== (string) $wf_title ? $wf_title : $wf_id, get_class( $e ), $e->getMessage() )
+			sprintf( /* translators: 1: workflow name, 2: error class, 3: error message. */ __( 'Workflow "%1$s" failed with %2$s: %3$s', 'mankai-crm' ), '' !== (string) $wf_title ? $wf_title : $wf_id, get_class( $e ), $e->getMessage() )
 		);
 	}
 }
@@ -598,7 +598,6 @@ function mankai_portal_automation_run_single_action( $action, $entity_id, $entit
 	if ( null !== $skip ) {
 		return $skip;
 	}
-
 	switch ( $type ) {
 		case 'send_update':
 			return mankai_portal_auto_action_send_update( $action, $entity_id );
@@ -625,7 +624,7 @@ function mankai_portal_automation_run_single_action( $action, $entity_id, $entit
 			return array(
 				'type'    => 'wait_delay',
 				'success' => true,
-				'label'   => 'Delay queued',
+				'label'   => __( 'Delay queued', 'mankai-crm' ),
 			);
 
 		case 'fire_webhook':
@@ -637,12 +636,13 @@ function mankai_portal_automation_run_single_action( $action, $entity_id, $entit
 		case 'send_message':
 		case 'send_comm_reply': // The old inbox's reply, saved before Messages: the same action now.
 			return mankai_portal_wf_messages_action_send( $action, $entity_id, $entity_type, $context );
-		default:
-			return array(
+		default: // A step another module adds (Pro's API steps) answers through the filter; anything else is unknown.
+			$unknown = array(
 				'type'    => $type,
 				'success' => false,
-				'label'   => 'Unknown action type',
+				'label'   => __( 'Unknown action type', 'mankai-crm' ),
 			);
+			return apply_filters( 'mankai_portal_automation_run_custom_action', $unknown, $action, $entity_id, $entity_type, $context );
 	}
 }
 
@@ -1169,7 +1169,7 @@ function mankai_portal_auto_action_change_status( $action, $entity_id, $entity_t
 		return array(
 			'type'    => 'change_status',
 			'success' => false,
-			'label'   => 'skipped: not a session',
+			'label'   => __( 'skipped: not a session', 'mankai-crm' ),
 		);
 	}
 
@@ -1187,7 +1187,7 @@ function mankai_portal_auto_action_change_status( $action, $entity_id, $entity_t
 		return array(
 			'type'    => 'change_status',
 			'success' => false,
-			'label'   => 'invalid status: ' . $status,
+			'label'   => /* translators: %s: the status that was asked for */ sprintf( __( 'invalid status: %s', 'mankai-crm' ), $status ),
 		);
 	}
 	if ( 'session' === $entity_type && function_exists( 'mankai_portal_validate_session_status_transition' ) ) {
@@ -1196,7 +1196,7 @@ function mankai_portal_auto_action_change_status( $action, $entity_id, $entity_t
 			return array(
 				'type'    => 'change_status',
 				'success' => false,
-				'label'   => 'invalid transition: ' . $from_status . ' → ' . $status,
+				'label'   => /* translators: 1: the session's current status, 2: the status that was asked for */ sprintf( __( 'invalid transition: %1$s → %2$s', 'mankai-crm' ), $from_status, $status ),
 			);
 		}
 	}
@@ -1204,7 +1204,7 @@ function mankai_portal_auto_action_change_status( $action, $entity_id, $entity_t
 		return array(
 			'type'    => 'change_status',
 			'success' => false,
-			'label'   => 'invalid status: ' . $status,
+			'label'   => /* translators: %s: the status that was asked for */ sprintf( __( 'invalid status: %s', 'mankai-crm' ), $status ),
 		);
 	}
 
@@ -1213,7 +1213,7 @@ function mankai_portal_auto_action_change_status( $action, $entity_id, $entity_t
 		return array(
 			'type'    => 'change_status',
 			'success' => false,
-			'label'   => 'skipped: recursion guard',
+			'label'   => __( 'skipped: recursion guard', 'mankai-crm' ),
 		);
 	}
 	$guard[ $guard_key ] = true;
@@ -1287,7 +1287,7 @@ function mankai_portal_auto_action_create_action_item( $action, $entity_id ) {
 		'title'       => $title,
 		'body'        => $description,
 		'due_at'      => ( '' !== $due_date ) ? $due_date : null,
-		'cta_label'   => 'Mark done',
+		'cta_label'   => __( 'Mark done', 'mankai-crm' ),
 		'session_id'  => $session_id,
 		'project_id'  => $entity_id,
 		'notify_mode' => 'now',
@@ -1304,7 +1304,7 @@ function mankai_portal_auto_action_create_action_item( $action, $entity_id ) {
 					'title'           => $title,
 					'body'            => $description,
 					'due_at'          => ( '' !== $due_date ) ? $due_date : null,
-					'cta_label'       => 'Mark done',
+					'cta_label'       => __( 'Mark done', 'mankai-crm' ),
 					'session_id'      => $session_id,
 					'project_id'      => $entity_id,
 					'notify'          => 1,
@@ -1331,7 +1331,7 @@ function mankai_portal_auto_action_create_action_item( $action, $entity_id ) {
  * @return array              Result with type, success, and label.
  */
 function mankai_portal_auto_action_notify_admin( $action, $entity_id, $entity_type ) {
-	$subject = $action['subject'] ?? 'CRM Notification';
+	$subject = $action['subject'] ?? __( 'CRM Notification', 'mankai-crm' );
 	$message = $action['message'] ?? '';
 
 	if ( ! $message ) {
@@ -1678,7 +1678,7 @@ function mankai_portal_auto_action_fire_webhook( $action, $entity_id, $entity_ty
 		return array(
 			'type'    => 'fire_webhook',
 			'success' => false,
-			'label'   => 'URL empty',
+			'label'   => __( 'URL empty', 'mankai-crm' ),
 		);
 	}
 
@@ -1687,7 +1687,7 @@ function mankai_portal_auto_action_fire_webhook( $action, $entity_id, $entity_ty
 		return array(
 			'type'    => 'fire_webhook',
 			'success' => false,
-			'label'   => 'URL blocked by SSRF protection',
+			'label'   => __( 'URL blocked by SSRF protection', 'mankai-crm' ),
 		);
 	}
 
@@ -1734,7 +1734,7 @@ function mankai_portal_auto_action_fire_webhook( $action, $entity_id, $entity_ty
 		return array(
 			'type'    => 'fire_webhook',
 			'success' => false,
-			'label'   => 'Webhook failed: ' . $msg,
+			'label'   => /* translators: %s: the error the webhook call returned */ sprintf( __( 'Webhook failed: %s', 'mankai-crm' ), $msg ),
 		);
 	}
 
@@ -1748,7 +1748,7 @@ function mankai_portal_auto_action_fire_webhook( $action, $entity_id, $entity_ty
 		return array(
 			'type'      => 'fire_webhook',
 			'success'   => false,
-			'label'     => 'Webhook HTTP ' . $code,
+			'label'     => /* translators: %s: the HTTP status code the webhook answered with */ sprintf( __( 'Webhook HTTP %s', 'mankai-crm' ), $code ),
 			'http_code' => $code,
 		);
 	}
@@ -1775,14 +1775,14 @@ function mankai_portal_auto_action_send_document( $action, $entity_id, $entity_t
 		return array(
 			'type'    => 'send_document',
 			'success' => false,
-			'label'   => 'No template_id',
+			'label'   => __( 'No template_id', 'mankai-crm' ),
 		);
 	}
 	if ( ! function_exists( 'mankai_portal_doc_send_to_project' ) ) {
 		return array(
 			'type'    => 'send_document',
 			'success' => false,
-			'label'   => 'Document module not loaded',
+			'label'   => __( 'Document module not loaded', 'mankai-crm' ),
 		);
 	}
 	$result = mankai_portal_doc_send_to_project( $template_id, $entity_id );
@@ -2519,7 +2519,7 @@ function mankai_portal_automation_apply_session_presets( $session_id, $source = 
 		$included   = absint( $st_data['preset_included_images'] ?? $st_data['max_gallery_images'] ?? 0 );
 
 		$gallery_data = array(
-			'title'        => get_the_title( $session_id ) . ' Gallery',
+			'title'        => /* translators: %s: the session's title */ sprintf( __( '%s Gallery', 'mankai-crm' ), get_the_title( $session_id ) ),
 			'session_id'   => $session_id,
 			'client_uid'   => $client_uid,
 			'status'       => 'draft',

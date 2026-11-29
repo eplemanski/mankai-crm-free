@@ -1,26 +1,21 @@
 <?php
 /**
- * Freemius SDK bootstrap (licensing + updates authority).
+ * Freemius SDK bootstrap (opt-in connection and Account screen).
  *
  * Loaded from mankai-crm.php immediately after the PHP/WP requirements gate and
  * BEFORE src/bootstrap.php so Freemius initializes early (official pattern:
  * top of the main plugin file, right after the header).
  *
- * Product: id 35099, slug mankai-crm, premium_slug mankai-crm-pro. Helper: mankai_fs().
+ * Product: id 35099, slug mankai-crm. Helper: mankai_fs().
  *
  * Local testing (wp-config.php — never commit the secret):
  *   define( 'WP_FS__DEV_MODE', true );
  *   define( 'WP_FS__SKIP_EMAIL_ACTIVATION', true );
  *   define( 'WP_FS__mankai-crm_SECRET_KEY', 'sk_…' );
  *
- * LICENSE POLICY (Scope M / Free+Premium):
- *   Freemius is the sole licensing/update authority. Product mode is
- *   Free+Premium (`is_premium_only` => false). The Free studio engine on
- *   desktop staff CRM is NOT hard-bricked without a license. This file only starts
- *   the SDK (opt-in, the Account screen, updates, uninstall); it asks no licence
- *   question, and no free file does. The licence layer (mankai_portal_can() and the
- *   Freemius licence readers) is the Pro plugin's: src/pro/licence/, loaded by
- *   src/pro/bootstrap__premium_only.php, which the free build does not contain.
+ * What this file does: it starts the Freemius SDK, which gives the opt-in prompt, the Account screen and the
+ * uninstall hook. This plugin is updated only through WordPress.org. Nothing in this file switches a feature on or off, and
+ * nothing else in the free plugin does.
  *
  * @package Mankai_CRM
  */
@@ -34,17 +29,12 @@ if ( ! defined( 'MANKAI_PORTAL_DIR' ) ) {
 	define( 'MANKAI_PORTAL_DIR', dirname( __DIR__, 2 ) . '/' );
 }
 
-/**
- * Updater backend selector. Freemius is the only supported production backend.
- */
-if ( ! defined( 'MANKAI_PORTAL_UPDATER_BACKEND' ) ) {
-	define( 'MANKAI_PORTAL_UPDATER_BACKEND', 'freemius' );
-}
-
-// Early Composer autoload (dompdf and the Freemius SDK).
-$mankai_portal_autoload = MANKAI_PORTAL_DIR . 'vendor/autoload.php';
-if ( is_readable( $mankai_portal_autoload ) ) {
-	require_once $mankai_portal_autoload;
+// The Freemius SDK's own start file, not Composer's autoloader: that one also loads the 80 function files of
+// thecodingmachine/safe (a library the PDF engine's CSS parser needs) on every request, about 160 files and 2.4 MB.
+// The PDF engine loads vendor/autoload.php itself, when a PDF is made (mankai_portal_invoice_pdf_available() and the like).
+$mankai_portal_freemius_start = MANKAI_PORTAL_DIR . 'vendor/freemius/wordpress-sdk/start.php';
+if ( is_readable( $mankai_portal_freemius_start ) ) {
+	require_once $mankai_portal_freemius_start;
 } else {
 	add_action(
 		'admin_notices',
@@ -70,7 +60,7 @@ if ( ! function_exists( 'mankai_fs' ) ) {
 
 		if ( ! isset( $mankai_fs_instance ) ) {
 			// Include Freemius SDK.
-			// SDK is auto-loaded through Composer.
+			// The SDK was loaded above, from its start file.
 
 			/*
 			 * Audit A7-12 follow-up. The class_exists() guard below kept the *init*
@@ -99,10 +89,10 @@ if ( ! function_exists( 'mankai_fs' ) ) {
 					'has_paid_plans'    => true,
 					'is_org_compliant'  => true,
 					// Attach Freemius under the existing Mankai CRM top-level menu so
-					// Account appears in the hover flyout (admin.php?page=cp-ledger-portal-account).
+					// Account appears in the hover flyout (admin.php?page=mankai-crm-menu-account).
 					// After connecting, land on the staff door — not the leftover parent slug.
 					'menu'              => array(
-						'slug'        => 'cp-ledger-portal',
+						'slug'        => 'mankai-crm-menu',
 						'first-path'  => 'admin.php?page=mankai',
 						'account'     => true,
 						'contact'     => false,
@@ -173,28 +163,6 @@ if ( $mankai_fs && is_object( $mankai_fs ) && method_exists( $mankai_fs, 'add_fi
 	}
 }
 
-/**
- * One-time cleanup of retired custom-license options/transients/crons.
- */
-function mankai_portal_freemius_migrate_legacy_license_storage() {
-	if ( get_option( 'mankai_portal_freemius_legacy_license_cleaned', '' ) === '1' ) {
-		return;
-	}
-
-	delete_option( 'mankai_portal_license' );
-	delete_option( 'mankai_portal_license_key' );
-	delete_option( 'mankai_portal_update_activation_error' );
-	delete_option( 'mankai_portal_update_last_backup' );
-	delete_transient( 'mankai_portal_update_data' );
-	delete_transient( 'mankai_portal_lic_admin_check' );
-
-	foreach ( array( 'cp_portal_license_daily_check', 'cp_portal_license_retry_check' ) as $hook ) {
-		wp_clear_scheduled_hook( $hook );
-	}
-
-	update_option( 'mankai_portal_freemius_legacy_license_cleaned', '1', false );
-}
-
 // Freemius uninstall cleanup via after_uninstall (no uninstall.php for Freemius data).
 $mankai_portal_lifecycle = MANKAI_PORTAL_DIR . 'src/core/lifecycle.php';
 if ( is_readable( $mankai_portal_lifecycle ) ) {
@@ -203,13 +171,4 @@ if ( is_readable( $mankai_portal_lifecycle ) ) {
 $mankai_portal_fs = function_exists( 'mankai_fs' ) ? mankai_fs() : null;
 if ( $mankai_portal_fs && is_object( $mankai_portal_fs ) && method_exists( $mankai_portal_fs, 'add_action' ) && function_exists( 'mankai_portal_run_uninstall' ) ) {
 	$mankai_portal_fs->add_action( 'after_uninstall', 'mankai_portal_run_uninstall' );
-}
-
-add_action( 'admin_init', 'mankai_portal_freemius_migrate_legacy_license_storage', 5 );
-
-// Soft-load premium module bootstrap (Freemius-stripped from Free ZIP): it brings the licence layer
-// (src/pro/licence/) and the Pro modules. Not part of the required Free manifest — absence must not fatal or ARCH-001.
-$mankai_portal_pro_boot = MANKAI_PORTAL_DIR . 'src/pro/bootstrap__premium_only.php';
-if ( is_readable( $mankai_portal_pro_boot ) ) {
-	require_once $mankai_portal_pro_boot;
 }

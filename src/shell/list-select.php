@@ -159,7 +159,7 @@ function mankai_admin_portal_list_select_enqueue() {
 	wp_enqueue_script( 'mankai-list-select', trailingslashit( MANKAI_PORTAL_URL ) . $js, array(), mankai_portal_get_asset_version( $js ), true );
 	wp_localize_script(
 		'mankai-list-select',
-		'cpListSelect',
+		'mankaiListSelect',
 		array(
 			'ajaxUrl'  => admin_url( 'admin-ajax.php' ),
 			/* translators: %d: how many items are picked */
@@ -191,8 +191,7 @@ function mankai_admin_portal_list_select_request_ids( $nonce_action, $sanitize =
 	if ( ! current_user_can( $capability ) ) {
 		wp_send_json_error( array( 'message' => __( 'You can’t delete these.', 'mankai-crm' ) ), 403 );
 	}
-	// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each id goes through $sanitize below.
-	$raw = isset( $_POST['ids'] ) ? (array) wp_unslash( $_POST['ids'] ) : array();
+	$raw = isset( $_POST['ids'] ) ? array_map( 'sanitize_text_field', (array) wp_unslash( $_POST['ids'] ) ) : array();
 	$ids = array();
 	foreach ( $raw as $one ) {
 		$id = is_scalar( $one ) ? call_user_func( $sanitize, (string) $one ) : '';

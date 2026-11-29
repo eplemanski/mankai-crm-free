@@ -387,3 +387,117 @@ body.wp-admin .cp-comm-log .cp-ap-pagination {
 		text-align: right;
 	}
 }
+
+body.cp-admin-portal.cp-admin-portal--settings .cp-admin-portal-content .cp-cs-suppress {
+	width: 100%;
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+body.cp-admin-portal.cp-admin-portal--settings .cp-admin-portal-content .cp-cs-suppress__table {
+	width: 100%;
+	margin: 0;
+	border-collapse: collapse;
+}
+
+body.cp-admin-portal.cp-admin-portal--settings .cp-admin-portal-content .cp-cs-suppress__row {
+	border-top: 1px solid #e2e8f0;
+}
+
+body.cp-admin-portal.cp-admin-portal--settings .cp-admin-portal-content .cp-cs-suppress__th,
+body.cp-admin-portal.cp-admin-portal--settings .cp-admin-portal-content .cp-cs-suppress__td {
+	padding: 10px 12px;
+	color: #0f172a;
+	font-size: 13px;
+	line-height: 1.45;
+	text-align: left;
+	vertical-align: top;
+}
+
+body.cp-admin-portal.cp-admin-portal--settings .cp-admin-portal-content .cp-cs-suppress__th {
+	background: #f8fafc;
+	color: #64748b;
+	font-size: 12px;
+	font-weight: 650;
+}
+
+body.cp-admin-portal.cp-admin-portal--settings .cp-admin-portal-content .cp-cs-suppress__address {
+	overflow-wrap: break-word;
+}
+
+body.cp-admin-portal.cp-admin-portal--settings .cp-admin-portal-content .cp-cs-suppress__detail {
+	display: block;
+	margin-top: 2px;
+	color: #64748b;
+	font-size: 12px;
+	overflow-wrap: anywhere;
+}
+
+body.cp-admin-portal.cp-admin-portal--settings .cp-admin-portal-content .cp-cs-suppress__when {
+	white-space: nowrap;
+}
+
+body.cp-admin-portal.cp-admin-portal--settings .cp-admin-portal-content .cp-cs-suppress__td.cp-cs-suppress__actions {
+	text-align: right;
+}
+
+body.cp-admin-portal.cp-admin-portal--settings .cp-admin-portal-content .cp-cs-suppress__ask {
+	display: inline-flex;
+	list-style: none;
+	cursor: pointer;
+}
+
+body.cp-admin-portal.cp-admin-portal--settings .cp-admin-portal-content .cp-cs-suppress__ask::-webkit-details-marker {
+	display: none;
+}
+
+body.cp-admin-portal.cp-admin-portal--settings .cp-admin-portal-content .cp-cs-suppress__confirm {
+	max-width: 240px;
+	margin: 8px 0 0 auto;
+	padding: 10px 12px;
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+	background: #fff;
+	text-align: left;
+}
+
+body.cp-admin-portal.cp-admin-portal--settings .cp-admin-portal-content .cp-cs-suppress__confirm-text {
+	margin: 0 0 8px;
+	font-size: 12px;
+}
+
+body.cp-admin-portal.cp-admin-portal--settings .cp-admin-portal-content .cp-cs-suppress__more {
+	margin: 10px 0 0;
+	color: #64748b;
+	font-size: 12px;
+}
+
+@media (max-width: 600px) {
+
+	body.cp-admin-portal.cp-admin-portal--settings .cp-admin-portal-content .cp-cs-suppress__head {
+		display: none;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--settings .cp-admin-portal-content .cp-cs-suppress__table .cp-cs-suppress__row {
+		display: block;
+		padding: 8px 0;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--settings .cp-admin-portal-content .cp-cs-suppress__table .cp-cs-suppress__row:first-child {
+		border-top: 0;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--settings .cp-admin-portal-content .cp-cs-suppress__table .cp-cs-suppress__td {
+		display: block;
+		padding: 2px 12px;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--settings .cp-admin-portal-content .cp-cs-suppress__table .cp-cs-suppress__td.cp-cs-suppress__actions {
+		text-align: left;
+	}
+
+	body.cp-admin-portal.cp-admin-portal--settings .cp-admin-portal-content .cp-cs-suppress__table .cp-cs-suppress__confirm {
+		margin-left: 0;
+	}
+}

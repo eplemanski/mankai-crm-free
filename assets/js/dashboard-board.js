@@ -1,9 +1,9 @@
 (function() {
-  if (window.cpDashboardBoardReady) {
+  if (window.mankaiDashboardBoardReady) {
     return;
   }
-  window.cpDashboardBoardReady = true;
-  const i18n = window.cpDashboardBoard && window.cpDashboardBoard.i18n || {};
+  window.mankaiDashboardBoardReady = true;
+  const i18n = window.mankaiDashboardBoard && window.mankaiDashboardBoard.i18n || {};
   function initDays() {
     const days = document.querySelectorAll(".cp-ov-days .cp-ov-day");
     const list = document.querySelector(".cp-ov-sessions");

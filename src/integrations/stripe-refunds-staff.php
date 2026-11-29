@@ -150,7 +150,7 @@ function mankai_portal_stripe_refunds_recent_repeat( $payment_id, $amount_cents,
 			return new WP_Error(
 				'cp_refund_repeat',
 				/* translators: 1: refund amount, 2: time it went through */
-				sprintf( __( 'A refund of %1$s on this payment went through at %2$s. To refund the same amount again, wait 10 minutes; a different amount works now.', 'mankai-crm' ), $amount, (string) mysql2date( (string) get_option( 'time_format', 'g:i a' ), (string) $row['date'] ) )
+				sprintf( __( 'A refund of %1$s on this payment went through at %2$s. To refund the same amount again, wait 10 minutes; a different amount works now.', 'mankai-crm' ), $amount, mankai_portal_client_date_wall( 'time', (int) mysql2date( 'U', (string) $row['date'] ) ) )
 			);
 		}
 	}

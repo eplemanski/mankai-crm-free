@@ -139,7 +139,7 @@ export function barLink( href, label, icon ) {
 }
 
 /**
- * A button in the bar that a paid module adds (Create content): a secondary button, a link in the same tab.
+ * A button in the bar that an add-on adds (Create content): a secondary button, a link in the same tab.
  *
  * @param {string} href  Where it goes.
  * @param {string} label The words.

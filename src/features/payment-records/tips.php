@@ -1,6 +1,6 @@
 <?php
 /**
- * Tips: the ledger rules that keep a recorded tip right, with or without Pro.
+ * Tips: the ledger rules that keep a recorded tip right, with or without an add-on.
  *
  * A tip is a payment post of its own next to the payment it came with:
  * payment_category and payment_type `tip`, applies_to_project_balance 0 (the
@@ -12,9 +12,9 @@
  * so no retainer, paid-in-full, receipt or workflow logic runs for it. Its
  * sales tax is 0 (invoices/sales-tax.php).
  *
- * Asking for tips is Pro (src/pro/tips/). Everything here is free on purpose:
- * tips already taken keep adding up, refunding and printing the same way after
- * a licence lapses (money.md section 3).
+ * Asking for tips is an add-on's. Everything here is free on purpose:
+ * tips already taken keep adding up, refunding and printing the same way when
+ * that add-on is not active (money.md section 3).
  *
  * @package Mankai_CRM
  */
@@ -151,7 +151,7 @@ function mankai_portal_record_tip_payment( array $args ) {
 		array(
 			'post_type'   => MANKAI_PORTAL_PAYMENT_CPT,
 			'post_status' => 'publish',
-			'post_title'  => 'Tip - ' . get_the_title( $project_id ),
+			'post_title'  => mankai_i18n_payment_title( 'tip', get_the_title( $project_id ) ),
 		),
 		true
 	);

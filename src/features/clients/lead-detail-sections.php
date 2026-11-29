@@ -177,7 +177,7 @@ function mankai_portal_admin_render_lead_detail_side_panel( int $lead_id, array 
 		'mankai-lead-profile',
 		'assets/js/lead-profile.js',
 		array(
-			'cpLeadProfile' => array(
+			'mankaiLeadProfile' => array(
 				'i18n' => array(
 					'statusTitle'      => __( 'Update status', 'mankai-crm' ),
 					'notesTitle'       => __( 'Internal notes', 'mankai-crm' ),
@@ -217,7 +217,7 @@ function mankai_portal_admin_render_lead_detail_panel_templates( int $lead_id, a
 			<div class="cp-ep-field">
 				<label class="cp-ep-field__label" for="cp-lead-status-select"><?php esc_html_e( 'Status', 'mankai-crm' ); ?></label>
 				<select name="cp_new_status" id="cp-lead-status-select" class="cp-ep-input">
-					<?php foreach ( MANKAI_LEAD_STATUSES as $sk => $sl ) : ?>
+					<?php foreach ( mankai_fb_lead_status_labels() as $sk => $sl ) : ?>
 					<option value="<?php echo esc_attr( $sk ); ?>" <?php selected( $status, $sk ); ?>><?php echo esc_html( $sl ); ?></option>
 					<?php endforeach; ?>
 				</select>

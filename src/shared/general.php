@@ -73,24 +73,24 @@ function mankai_portal_get_appointment_status_label( $status, $start_ts ) {
 
 	if ( 'completed' === $status ) {
 		if ( $start_ts && $start_ts > $now ) {
-			return 'Upcoming';
+			return _x( 'Upcoming', 'appointment status', 'mankai-crm' );
 		}
-		return 'Past';
+		return _x( 'Past', 'appointment status', 'mankai-crm' );
 	}
 	if ( 'failed' === $status ) {
 		if ( $start_ts && $start_ts > $now ) {
-			return 'Upcoming';
+			return _x( 'Upcoming', 'appointment status', 'mankai-crm' );
 		}
-		return 'Missed';
+		return _x( 'Missed', 'appointment status', 'mankai-crm' );
 	}
 	if ( 'approved' === $status || 'confirmed' === $status ) {
-		return 'Confirmed';
+		return _x( 'Confirmed', 'appointment status', 'mankai-crm' );
 	}
 	if ( 'pending' === $status ) {
-		return 'Pending';
+		return _x( 'Pending', 'appointment status', 'mankai-crm' );
 	}
 	if ( $start_ts && $start_ts > $now && $status ) {
-		return 'Upcoming';
+		return _x( 'Upcoming', 'appointment status', 'mankai-crm' );
 	}
 	return $status ? ucfirst( $status ) : '-';
 }

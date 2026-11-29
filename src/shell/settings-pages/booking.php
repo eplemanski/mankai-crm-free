@@ -44,7 +44,7 @@ function mankai_admin_portal_settings_render_golden_hour() {
 		mankai_admin_portal_settings_golden_hour_nodes(
 			array(
 				'nonce'   => wp_create_nonce( 'mankai_cal_save_calendar_settings' ),
-				'referer' => wp_unslash( $_SERVER['REQUEST_URI'] ?? '' ), // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- printed escaped as an attribute value, as wp_referer_field() does.
+				'referer' => mankai_request_server_uri(), // Printed escaped as an attribute value, as wp_referer_field() does.
 			)
 		)
 	);

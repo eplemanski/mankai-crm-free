@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function mankai_quote_sheet_html( array $m, $context = 'pdf' ) {
 	$m       = mankai_quote_sheet_defaults( $m );
-	$title   = trim( __( 'Quote', 'mankai-crm' ) . ' ' . (string) $m['number'] );
+	$title   = trim( _x( 'Quote', 'price quote document', 'mankai-crm' ) . ' ' . (string) $m['number'] );
 	$parties = array(
 		array( __( 'From:', 'mankai-crm' ), $m['issuer'] ),
 		array( __( 'Prepared for:', 'mankai-crm' ), $m['to'] ),
@@ -112,7 +112,7 @@ function mankai_quote_sheet_chip_html( array $m ) {
 function mankai_quote_sheet_intro_html( array $m ) {
 	$name = (string) ( $m['issuer']['name'] ?? '' );
 	/* translators: %s: the studio's name */
-	$from = '' !== $name ? sprintf( __( 'Quote from %s', 'mankai-crm' ), $name ) : __( 'Quote', 'mankai-crm' );
+	$from = '' !== $name ? sprintf( __( 'Quote from %s', 'mankai-crm' ), $name ) : _x( 'Quote', 'price quote document', 'mankai-crm' );
 	/* translators: %s: quote number, e.g. #512 */
 	$ref = implode( ' · ', array_filter( array( '' !== (string) $m['number'] ? sprintf( __( 'Quote %s', 'mankai-crm' ), (string) $m['number'] ) : '', (string) $m['title'] ), 'strlen' ) );
 

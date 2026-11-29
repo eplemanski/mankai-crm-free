@@ -1,8 +1,8 @@
-window.cpFormBuilderStart = function(C, hooks) {
+window.mankaiFormBuilderStart = function(C, hooks) {
   "use strict";
   let stopped = false;
   let statusTimer = null;
-  const fieldPlugins = window.CP_FB_FIELD_PLUGINS || [];
+  const fieldPlugins = window.MANKAI_FB_FIELD_PLUGINS || [];
   function fieldPlugin(type) {
     for (let i = 0; i < fieldPlugins.length; i++) {
       if (fieldPlugins[i] && fieldPlugins[i].type === type) {
@@ -11,7 +11,7 @@ window.cpFormBuilderStart = function(C, hooks) {
     }
     return null;
   }
-  const extensions = (window.CP_FB_BUILDER_EXTENSIONS || []).slice();
+  const extensions = (window.MANKAI_FB_BUILDER_EXTENSIONS || []).slice();
   function extensionEach(hook, ...args) {
     extensions.forEach(function(ext) {
       if (ext && typeof ext[hook] === "function") {
@@ -49,7 +49,7 @@ window.cpFormBuilderStart = function(C, hooks) {
   const $saveBtns = document.querySelectorAll(".cp-fb-btn-save");
   const $saveStatus = document.getElementById("cp-fb-save-status");
   const $searchInput = document.getElementById("cp-fb-field-search");
-  const { genId, el, escHtml, choiceOptionLabel } = window.cpFbParts;
+  const { genId, el, escHtml, choiceOptionLabel } = window.mankaiFbParts;
   function getStep(idx) {
     return form.steps[idx] || null;
   }
@@ -107,7 +107,7 @@ window.cpFormBuilderStart = function(C, hooks) {
     }
     return field;
   }
-  const ICONS = Object.assign({}, window.cpFbParts.ICONS);
+  const ICONS = Object.assign({}, window.mankaiFbParts.ICONS);
   fieldPlugins.forEach(function(p) {
     if (p && p.iconSvg) {
       if (p.icon) {
@@ -760,14 +760,14 @@ window.cpFormBuilderStart = function(C, hooks) {
       plug.bindInspector(field, $inspectorBody);
     }
   }
-  window.cpFbRefreshInspector = function() {
+  window.mankaiFbRefreshInspector = function() {
     const f = getField(selectedFieldId);
     if (f) {
       renderInspectorContent(f);
     }
     renderCanvas();
   };
-  window.cpFbRefreshCanvas = function() {
+  window.mankaiFbRefreshCanvas = function() {
     renderCanvas();
   };
   let canvasRefreshTimer = null;
@@ -872,7 +872,7 @@ window.cpFormBuilderStart = function(C, hooks) {
           }
           setFbSaveDisabled(false);
           if (resp.success) {
-            window.cpPortalUnsavedGuard.saved($layout);
+            window.mankaiPortalUnsavedGuard.saved($layout);
             if (window.mankaiPortalToast) {
               window.mankaiPortalToast.show({
                 variant: "success",
@@ -974,7 +974,10 @@ window.cpFormBuilderStart = function(C, hooks) {
       );
       html += factRow(
         FS.basePrice || "Base price",
-        "$" + parseFloat(st.base_price || 0).toFixed(2)
+        // rules-allow: file-size the price shows the site currency (symbol and decimals from PHP); splitting the file is in docs/BACKLOG.md.
+        (FS.currencySymbol || "$") + parseFloat(st.base_price || 0).toFixed(
+          typeof FS.currencyDecimals === "number" ? FS.currencyDecimals : 2
+        )
       );
       html += factRow(
         FS.retainer || FS.retainerRequired || "Retainer",
@@ -1162,8 +1165,8 @@ window.cpFormBuilderStart = function(C, hooks) {
       );
       clearTimeout(canvasRefreshTimer);
       clearTimeout(statusTimer);
-      delete window.cpFbRefreshInspector;
-      delete window.cpFbRefreshCanvas;
+      delete window.mankaiFbRefreshInspector;
+      delete window.mankaiFbRefreshCanvas;
       extensionEach("stop");
       fieldPlugins.forEach(function(p) {
         if (p && "function" === typeof p.stop) {
@@ -1175,9 +1178,9 @@ window.cpFormBuilderStart = function(C, hooks) {
 };
 (function() {
   "use strict";
-  if (window.cpFormBuilderBooted || !document.getElementById("cp-fb-app") || !window.CP_FB_CONFIG) {
+  if (window.mankaiFormBuilderBooted || !document.getElementById("cp-fb-app") || !window.MANKAI_FB_CONFIG) {
     return;
   }
-  window.cpFormBuilderBooted = true;
-  window.cpFormBuilderStart(window.CP_FB_CONFIG);
+  window.mankaiFormBuilderBooted = true;
+  window.mankaiFormBuilderStart(window.MANKAI_FB_CONFIG);
 })();

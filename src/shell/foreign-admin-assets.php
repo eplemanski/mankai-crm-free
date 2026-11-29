@@ -80,8 +80,9 @@ function mankai_admin_portal_should_keep_admin_asset( $handle, $src ) {
 	if ( '' === $src ) {
 		return true;
 	}
-	$norm = strtolower( str_replace( '\\', '/', $src ) );
-	if ( false !== strpos( $norm, '/wp-includes/' ) ) {
+	$norm    = strtolower( str_replace( '\\', '/', $src ) );
+	$folders = mankai_admin_portal_asset_folders();
+	if ( mankai_admin_portal_src_is_in( $norm, $folders['core'] ) ) {
 		return true;
 	}
 	if ( function_exists( 'admin_url' ) && function_exists( 'wp_parse_url' ) ) {
@@ -96,13 +97,55 @@ function mankai_admin_portal_should_keep_admin_asset( $handle, $src ) {
 			}
 		}
 	}
-	if ( false !== strpos( $norm, '/plugins/mankai-crm/' ) ) {
+	if ( mankai_admin_portal_src_is_in( $norm, $folders['mankai'] ) ) {
 		return true;
 	}
-	if ( false !== strpos( $norm, '/wp-content/plugins/' ) || false !== strpos( $norm, '/wp-content/mu-plugins/' ) ) {
-		return false;
+	return ! mankai_admin_portal_src_is_in( $norm, $folders['plugins'] );
+}
+
+/**
+ * The URL paths of the folders an admin asset can come from, as WordPress gives them (lower case, ending in a slash):
+ * WordPress's own scripts and styles, this plugin, and the plugins and must-use plugins folders.
+ *
+ * @return array{core:string[],mankai:string[],plugins:string[]}
+ */
+function mankai_admin_portal_asset_folders() {
+	static $folders = null;
+	if ( null !== $folders ) {
+		return $folders;
 	}
-	return true;
+	$path    = static function ( $url ) {
+		$p = wp_parse_url( (string) $url, PHP_URL_PATH );
+		return is_string( $p ) && '' !== $p ? strtolower( rtrim( $p, '/' ) . '/' ) : '';
+	};
+	$plugins = array( $path( plugins_url() ) );
+	foreach ( function_exists( 'wp_get_mu_plugins' ) ? array_slice( (array) wp_get_mu_plugins(), 0, 1 ) : array() as $mu ) {
+		$plugins[] = $path( plugins_url( '', (string) $mu ) ); // The must-use plugins folder's address.
+	}
+	$folders = array(
+		'core'    => array_filter( array( $path( includes_url() ) ) ),
+		'mankai'  => array_filter( array( $path( defined( 'MANKAI_PORTAL_URL' ) ? MANKAI_PORTAL_URL : '' ) ) ),
+		'plugins' => array_filter( $plugins ),
+	);
+	return $folders;
+}
+
+/**
+ * Whether an asset address (absolute, or a path from the site root) is inside one of the folders.
+ *
+ * @param string   $src     Lower-case address with forward slashes.
+ * @param string[] $folders URL paths ending in a slash.
+ * @return bool
+ */
+function mankai_admin_portal_src_is_in( $src, array $folders ) {
+	$path = wp_parse_url( $src, PHP_URL_PATH );
+	$path = is_string( $path ) ? $path : $src;
+	foreach ( $folders as $folder ) {
+		if ( 0 === strpos( $path, $folder ) ) {
+			return true;
+		}
+	}
+	return false;
 }
 
 /**

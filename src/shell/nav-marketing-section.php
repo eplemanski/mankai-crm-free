@@ -71,9 +71,9 @@ function mankai_admin_portal_get_website_content_nav_rows() {
 			'icon'  => $icon['gallery'],
 		);
 		// D15: a locked section keeps its row (and its explainer) and carries a badge.
-		if ( function_exists( 'mankai_admin_portal_website_builder_section_locked' )
-			&& mankai_admin_portal_website_builder_section_locked( 'mankai_portfolio' ) ) {
-			$portfolio['badge'] = mankai_admin_portal_website_builder_locked_badge_text();
+		if ( function_exists( 'mankai_admin_portal_website_builder_section_needs_builder' )
+			&& mankai_admin_portal_website_builder_section_needs_builder( 'mankai_portfolio' ) ) {
+			$portfolio['badge'] = mankai_admin_portal_website_builder_needs_builder_badge_text();
 		}
 		$aliases = $alias( 'website-public-galleries-archives', 'website-public-galleries-categories' );
 		if ( ! empty( $aliases ) ) {

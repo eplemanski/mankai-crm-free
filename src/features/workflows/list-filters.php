@@ -45,6 +45,9 @@ function mankai_portal_admin_workflows_trigger_options( array $pool ) {
  */
 function mankai_portal_admin_workflows_list_state( $tab, $search, $enabled, $issues, $trigger ) {
 	list( $custom_wfs, $system_wfs ) = mankai_portal_admin_workflows_split_pools( mankai_portal_wf_get_all() );
+	// A site with no custom workflow, and nothing to write one with, has no Custom tab: the list opens on System.
+	$has_custom                      = (bool) $custom_wfs || mankai_portal_wf_builder_present();
+	$tab                             = $has_custom ? $tab : 'system';
 	$base                            = mankai_admin_portal_url( 'workflows' );
 	$run_stats                       = function_exists( 'mankai_portal_wf_collect_run_stats' ) ? mankai_portal_wf_collect_run_stats() : array();
 	$is_system_tab                   = ( 'system' === $tab );
@@ -56,6 +59,7 @@ function mankai_portal_admin_workflows_list_state( $tab, $search, $enabled, $iss
 		'search_action'   => $base,
 		'search'          => $search,
 		'tab'             => $tab,
+		'has_custom'      => $has_custom,
 		'enabled'         => $enabled,
 		'issues'          => $issues,
 		'trigger'         => $trigger,
@@ -74,8 +78,6 @@ function mankai_portal_admin_workflows_list_state( $tab, $search, $enabled, $iss
 		'is_system_tab'  => $is_system_tab,
 		'filters_active' => '' !== $search || '' !== $enabled || '' !== $issues || '' !== $trigger,
 		'clear_list_url' => $fa['clear_list_url'],
-		// Whether a workflow builder is installed: without one the Custom list says writing workflows is part of Pro.
-		'builder'        => mankai_portal_wf_builder_present(),
 		'run_stats'      => $run_stats,
 	);
 }
@@ -161,6 +163,9 @@ function mankai_portal_admin_workflows_filter_columns( array $fa ) {
 		'custom' => __( 'Custom', 'mankai-crm' ),
 		'system' => __( 'System', 'mankai-crm' ),
 	);
+	if ( isset( $fa['has_custom'] ) && ! $fa['has_custom'] ) {
+		unset( $types['custom'] ); // Nothing to show under it.
+	}
 	$by_type = array();
 	foreach ( array_keys( $types ) as $type ) {
 		$by_type[ $type ] = count( $without( 'trigger', $type ) );
@@ -170,7 +175,7 @@ function mankai_portal_admin_workflows_filter_columns( array $fa ) {
 	$by_errs = $without( 'issues', $tab );
 	$on      = count( array_filter( array_column( $by_on, 'enabled' ) ) );
 	$has     = count( array_filter( $by_errs, static fn( $wf ) => (int) ( $stats[ (string) ( $wf['id'] ?? '' ) ]['errors'] ?? 0 ) > 0 ) );
-	return array(
+	$columns = array(
 		'type'    => array(
 			'key'     => 'wf-type',
 			'label'   => __( 'Type', 'mankai-crm' ),
@@ -222,6 +227,10 @@ function mankai_portal_admin_workflows_filter_columns( array $fa ) {
 			'total'   => count( $by_errs ),
 		),
 	);
+	if ( count( $types ) < 2 ) {
+		unset( $columns['type'] ); // One type is no choice.
+	}
+	return $columns;
 }
 
 /**

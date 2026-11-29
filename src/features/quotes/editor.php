@@ -374,7 +374,7 @@ function mankai_quote_editor_enqueue( array $ctx ) {
 	}
 	$rel = 'assets/js/quote-editor.js';
 	wp_enqueue_script( 'mankai-quote-editor', plugins_url( $rel, MANKAI_PORTAL_FILE ), $deps, mankai_quote_workspace_asset_version( $rel ), true );
-	wp_localize_script( 'mankai-quote-editor', 'cpQuoteEditor', mankai_quote_editor_script_data( $ctx ) );
+	wp_localize_script( 'mankai-quote-editor', 'mankaiQuoteEditor', mankai_quote_editor_script_data( $ctx ) );
 }
 
 /**

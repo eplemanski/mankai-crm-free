@@ -1,6 +1,6 @@
 (function() {
   const HANDLE = "mankai-gallery-proofs-ready";
-  const parts = window.CpGalleryEditorParts = window.CpGalleryEditorParts || {};
+  const parts = window.MankaiGalleryEditorParts = window.MankaiGalleryEditorParts || {};
   if (parts[HANDLE]) {
     return;
   }
@@ -69,7 +69,7 @@
       return;
     }
     running = true;
-    cfg = window.cpGalleryProofsReady || {};
+    cfg = window.mankaiGalleryProofsReady || {};
     document.addEventListener("cp-gallery-proofs-line", onLine);
     offs.push(
       () => document.removeEventListener("cp-gallery-proofs-line", onLine)

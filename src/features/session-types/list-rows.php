@@ -107,7 +107,7 @@ function mankai_portal_admin_session_types_price_caption( array $st, $cur_sym ) 
 	} elseif ( $deposit < 0 ) {
 		$parts[] = __( 'Pay in full at booking', 'mankai-crm' );
 	} elseif ( ! empty( $st['retainer_required'] ) && $deposit > 0 ) {
-		$parts[] = $cur_sym . number_format( $deposit, 0 ) . ' ' . __( 'deposit', 'mankai-crm' );
+		$parts[] = sprintf( /* translators: %s: the deposit amount with its currency symbol */ __( '%s deposit', 'mankai-crm' ), $cur_sym . number_format( $deposit, 0 ) );
 	}
 	return implode( __( ' · ', 'mankai-crm' ), $parts );
 }

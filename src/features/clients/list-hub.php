@@ -33,12 +33,8 @@ function mankai_admin_portal_clients_hub_should_render() {
  * @return string
  */
 function mankai_admin_portal_clients_hub_list_url( array $list_data, $page = 1 ) {
-	$url  = (string) ( $list_data['base_url'] ?? '' );
-	$args = array();
-	$type = (string) ( $list_data['type_filter'] ?? '' );
-	if ( '' !== $type ) {
-		$args['cp_type'] = $type;
-	}
+	$url    = (string) ( $list_data['base_url'] ?? '' );
+	$args   = mankai_admin_portal_clients_list_view_args( $list_data );
 	$search = (string) ( $list_data['search_term'] ?? '' );
 	if ( '' !== $search ) {
 		$args['cp_search'] = $search;
@@ -245,7 +241,7 @@ function mankai_admin_portal_clients_hub_session_lines( $user_id ) {
 		if ( $date_raw ) {
 			$ts = strtotime( $date_raw );
 			if ( $ts ) {
-				$date_fmt = date_i18n( 'D, M j', $ts );
+				$date_fmt = mankai_portal_client_date_wall( 'weekday_short', $ts );
 			}
 		}
 		$dur = absint( get_post_meta( $sid, 'mankai_duration', true ) );
@@ -387,11 +383,11 @@ function mankai_admin_portal_clients_hub_pane_data( $kind, $id, array $entry = a
 	}
 	$first = (string) get_user_meta( $id, 'first_name', true );
 	$last  = (string) get_user_meta( $id, 'last_name', true );
-	$name  = trim( $first . ' ' . $last );
+	$name  = mankai_i18n_full_name( $first, $last );
 	if ( '' === $name ) {
 		$name = (string) $user->display_name;
 	}
-	$phone = mankai_portal_user_phone( $id );
+	$phone   = mankai_portal_user_phone( $id );
 	$notes   = (string) get_user_meta( $id, 'mankai_user_preferences', true );
 	$metrics = function_exists( 'mankai_admin_portal_client_list_metrics_for_uids' )
 		? ( mankai_admin_portal_client_list_metrics_for_uids( array( $id ) )[ $id ] ?? array() )
@@ -446,7 +442,7 @@ function mankai_admin_portal_clients_hub_enqueue( array $cfg ) {
 		$ver,
 		true
 	);
-	wp_localize_script( 'mankai-clients-hub', 'cpClientsHub', $cfg );
+	wp_localize_script( 'mankai-clients-hub', 'mankaiClientsHub', $cfg );
 	// The pane's Actions menu and Personal data section (src/features/privacy/client-actions.php).
 	if ( function_exists( 'mankai_privacy_client_enqueue' ) ) {
 		mankai_privacy_client_enqueue();
@@ -461,12 +457,11 @@ function mankai_admin_portal_clients_hub_enqueue( array $cfg ) {
 function mankai_admin_portal_clients_hub_echo_search( array $list_data ) {
 	$action = (string) ( $list_data['search_action'] ?? $list_data['base_url'] ?? '' );
 	$search = (string) ( $list_data['search_term'] ?? '' );
-	$type   = (string) ( $list_data['type_filter'] ?? '' );
 	$sort   = (string) ( $list_data['users_sort'] ?? '' );
 	$order  = (string) ( $list_data['users_order'] ?? '' );
-	mankai_portal_echo_get_form_open( $action, 'cp-admin-filter-search cp-ap-list-search-form cp-cl-hub-search', array( 'cp_type', 'cp_users_sort', 'cp_users_order', 'cp_search' ), 'search' );
-	if ( $type ) {
-		echo '<input type="hidden" name="cp_type" value="' . esc_attr( $type ) . '" />';
+	mankai_portal_echo_get_form_open( $action, 'cp-admin-filter-search cp-ap-list-search-form cp-cl-hub-search', array( 'cp_type', 'cp_tag', 'cp_users_sort', 'cp_users_order', 'cp_search' ), 'search' );
+	foreach ( mankai_admin_portal_clients_list_view_args( $list_data ) as $name => $value ) {
+		echo '<input type="hidden" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '" />';
 	}
 	if ( 'last_activity' === $sort ) {
 		echo '<input type="hidden" name="cp_users_sort" value="last_activity" />';
@@ -508,7 +503,7 @@ function mankai_admin_portal_clients_hub_row_data( array $entry, array $metrics_
 		}
 		$id   = (int) $user->ID;
 		$kind = 'user';
-		$name = trim( $user->first_name . ' ' . $user->last_name );
+		$name = mankai_i18n_full_name( $user->first_name, $user->last_name );
 		if ( '' === $name ) {
 			$name = (string) $user->display_name;
 		}
@@ -665,7 +660,7 @@ function mankai_admin_portal_render_clients_hub() {
 		return;
 	}
 
-	$list_data      = function_exists( 'mankai_clients_get_list_data' ) ? mankai_clients_get_list_data( $_GET ) : array();
+	$list_data      = function_exists( 'mankai_clients_get_list_data' ) ? mankai_clients_get_list_data( mankai_request_get_source() ) : array();
 	$classified     = isset( $list_data['classified'] ) && is_array( $list_data['classified'] ) ? $list_data['classified'] : array();
 	$metrics_by_uid = isset( $list_data['metrics_by_uid'] ) && is_array( $list_data['metrics_by_uid'] ) ? $list_data['metrics_by_uid'] : array();
 	$hub_label      = (string) ( $list_data['hub_label'] ?? __( 'Clients', 'mankai-crm' ) );

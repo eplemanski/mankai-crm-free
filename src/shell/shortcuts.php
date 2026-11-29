@@ -6,8 +6,8 @@
  * letter opens a page. Ctrl/Cmd+K and "/" (the command palette) were already there. The phone surface has none of
  * these: the script is not loaded there and the palette is handed no go-to keys.
  *
- * - assets/js/cp-shortcuts.js        Ctrl/Cmd+S and the sheet (data: window.cpShortcuts)
- * - assets/js/cp-command-palette.js  "?" and the go-to keys, beside Ctrl/Cmd+K and "/" (data: cpCommandPalette.goTo)
+ * - assets/js/cp-shortcuts.js        Ctrl/Cmd+S and the sheet (data: window.mankaiShortcuts)
+ * - assets/js/cp-command-palette.js  "?" and the go-to keys, beside Ctrl/Cmd+K and "/" (data: mankaiCommandPalette.goTo)
  *
  * @package Mankai_CRM
  */
@@ -57,7 +57,7 @@ function mankai_shortcuts_go_to_keys( $is_mobile_surface = false ) {
  * What the shortcut sheet lists and says. A key named "mod" shows as Ctrl, or the Command key on a Mac.
  *
  * @param array<string, array{label: string, url: string}> $go_to The go-to keys.
- * @return array<string, mixed> Words and rows for window.cpShortcuts.
+ * @return array<string, mixed> Words and rows for window.mankaiShortcuts.
  */
 function mankai_shortcuts_sheet_data( array $go_to ) {
 	$rows = array(
@@ -92,6 +92,7 @@ function mankai_shortcuts_sheet_data( array $go_to ) {
 		'close' => __( 'Close', 'mankai-crm' ),
 		'then'  => __( 'then', 'mankai-crm' ),
 		'or'    => __( 'or', 'mankai-crm' ),
+		'ctrl'  => _x( 'Ctrl', 'the Control key as printed on a keyboard in your language', 'mankai-crm' ),
 		'rows'  => $rows,
 	);
 }
@@ -115,5 +116,5 @@ function mankai_shortcuts_enqueue( $version, array $go_to = array() ) {
 		$version . '.' . filemtime( $path ),
 		true
 	);
-	wp_localize_script( 'mankai-shortcuts', 'cpShortcuts', mankai_shortcuts_sheet_data( $go_to ) );
+	wp_localize_script( 'mankai-shortcuts', 'mankaiShortcuts', mankai_shortcuts_sheet_data( $go_to ) );
 }

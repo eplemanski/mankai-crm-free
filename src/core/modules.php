@@ -2,7 +2,7 @@
 /**
  * Product module dimmers (sessions, galleries, print).
  *
- * Entitlement reads existing foundation `features.*` keys and ignores
+ * The module state reads existing foundation `features.*` keys and ignores
  * portal_mode. One-shot migrate writes those feature flags from portal_mode
  * without resetting shell.menu_items or calling apply_defaults.
  *
@@ -285,6 +285,3 @@ function mankai_portal_modules_prepare_feature_update( array $existing_features,
 if ( function_exists( 'add_action' ) ) {
 	add_action( 'admin_init', 'mankai_portal_maybe_migrate_module_flags', 11 );
 }
-
-require_once __DIR__ . '/appt-type-migrate.php';
-require_once __DIR__ . '/lead-appt-migrate.php';

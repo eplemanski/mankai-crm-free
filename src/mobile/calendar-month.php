@@ -148,7 +148,7 @@ function mankai_mobile_calendar_tile_label( $date_label, array $tile ) {
 		$parts[] = sprintf( _n( '%d blocked time', '%d blocked times', $blocks, 'mankai-crm' ), $blocks );
 	}
 	if ( ! empty( $tile['closed'] ) ) {
-		$parts[] = __( 'Closed', 'mankai-crm' );
+		$parts[] = _x( 'Closed', 'calendar: a day with no bookable hours', 'mankai-crm' );
 	}
 	return implode( ', ', $parts );
 }
@@ -175,8 +175,8 @@ function mankai_mobile_calendar_month_labels( $ym, $span = 12 ) {
 	for ( $i = -$span; $i <= $span; $i++ ) {
 		$month                             = $base->modify( sprintf( '%+d months', $i ) );
 		$labels[ $month->format( 'Y-m' ) ] = array(
-			wp_date( 'F Y', $month->getTimestamp() ),
-			wp_date( 'M Y', $month->getTimestamp() ),
+			mankai_portal_client_date( 'month_year', $month->getTimestamp() ),
+			mankai_portal_client_date( 'month_abbr_year', $month->getTimestamp() ),
 		);
 	}
 	return $labels;
@@ -232,5 +232,28 @@ function mankai_mobile_calendar_data( array $day_events, array $day_labels, arra
 		'dayEvents'  => $day_events,
 		'dayLabels'  => $day_labels,
 		'dateLabels' => $date_labels,
+	);
+}
+
+/**
+ * The short weekday and month names the phone's day pickers show, in the language of the page.
+ *
+ * @return array{dayNames:string[],monthNames:string[],weekStart:int,clock24:bool} Weekdays from Sunday, months from January, the day a week starts on (0 is Sunday) and whether times are on a 24-hour clock.
+ */
+function mankai_mobile_short_date_names() {
+	global $wp_locale;
+	$days   = array();
+	$months = array();
+	for ( $i = 0; $i < 7; $i++ ) {
+		$days[] = $wp_locale->get_weekday_abbrev( $wp_locale->get_weekday( $i ) );
+	}
+	for ( $m = 1; $m <= 12; $m++ ) {
+		$months[] = $wp_locale->get_month_abbrev( $wp_locale->get_month( $m ) );
+	}
+	return array(
+		'dayNames'   => $days,
+		'monthNames' => $months,
+		'weekStart'  => mankai_cal_week_start(),
+		'clock24'    => mankai_cal_clock_is_24_hour(),
 	);
 }

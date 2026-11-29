@@ -3,7 +3,7 @@
  * The Overview's To do card: the five things most worth doing now, as one flat list, and the way to the rest.
  *
  * One rule picks the five. The card's sources are kinds of work, in this order: Session tasks (a module plugs
- * them in through the `mankai_dashboard_overview_todo_groups` filter; the Pro checklists do), Replies, New
+ * them in through the `mankai_dashboard_overview_todo_groups` filter; the add-on checklists do), Replies, New
  * inquiries, Payments past due and Quote changes requested. Each source hands over its rows most urgent first:
  * the task that is the most late, the reply waiting longest, the newest inquiry, the most overdue payment, the
  * quote asked about longest ago. The card takes each kind's most urgent row in the kinds' order, then, while it

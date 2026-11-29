@@ -68,7 +68,7 @@ function mankai_conv_staff_communications_redirect() {
 		if ( $cid ) {
 			$args['conversation'] = $cid;
 		}
-		$url = admin_url( add_query_arg( $args, 'admin.php?page=cp-ledger-portal-communications' ) );
+		$url = admin_url( add_query_arg( $args, 'admin.php?page=mankai-crm-menu-communications' ) );
 	}
 	wp_safe_redirect( $url );
 	exit;
@@ -84,7 +84,7 @@ function mankai_conv_staff_list_url( array $args = array() ) {
 	if ( defined( 'MANKAI_ADMIN_PORTAL_ACTIVE' ) && function_exists( 'mankai_admin_portal_url' ) ) {
 		return mankai_admin_portal_url( 'conversations', $args );
 	}
-	return add_query_arg( array_merge( array( 'page' => 'cp-ledger-portal-communications' ), $args ), admin_url( 'admin.php' ) );
+	return add_query_arg( array_merge( array( 'page' => 'mankai-crm-menu-communications' ), $args ), admin_url( 'admin.php' ) );
 }
 
 /**
@@ -95,7 +95,7 @@ function mankai_conv_staff_list_url( array $args = array() ) {
 function mankai_conv_staff_status_labels() {
 	return array(
 		'open'     => __( 'Open', 'mankai-crm' ),
-		'closed'   => __( 'Closed', 'mankai-crm' ),
+		'closed'   => _x( 'Closed', 'conversation status: closed', 'mankai-crm' ),
 		'archived' => __( 'Archived', 'mankai-crm' ),
 		'spam'     => __( 'Spam', 'mankai-crm' ),
 	);
@@ -116,14 +116,7 @@ function mankai_conv_staff_relative_time( $utc ) {
 	if ( ! $ts ) {
 		return '-';
 	}
-	if ( ! function_exists( 'human_time_diff' ) ) {
-		return $utc;
-	}
-	return sprintf(
-		/* translators: %s: relative time, e.g. "3 hours" */
-		__( '%s ago', 'mankai-crm' ),
-		human_time_diff( $ts, time() )
-	);
+	return mankai_portal_time_ago( $ts, time() );
 }
 
 /**

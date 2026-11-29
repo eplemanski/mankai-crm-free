@@ -44,13 +44,12 @@ function mankai_portal_session_mail_when( $date, $time = '', $minutes = 0 ) {
 		return $out;
 	}
 	if ( '' !== $ymd ) {
-		$out['date'] = wp_date( (string) get_option( 'date_format', 'F j, Y' ), $at->getTimestamp() );
+		$out['date'] = mankai_portal_client_date( 'long', $at->getTimestamp() );
 	}
 	if ( '' !== $hi ) {
-		$format      = (string) get_option( 'time_format', 'g:i a' );
-		$out['time'] = wp_date( $format, $at->getTimestamp() );
+		$out['time'] = mankai_portal_client_date( 'time', $at->getTimestamp() );
 		if ( absint( $minutes ) > 0 ) {
-			$out['time'] .= ' - ' . wp_date( $format, $at->getTimestamp() + 60 * absint( $minutes ) );
+			$out['time'] .= ' - ' . mankai_portal_client_date( 'time', $at->getTimestamp() + 60 * absint( $minutes ) );
 		}
 	}
 	return $out;

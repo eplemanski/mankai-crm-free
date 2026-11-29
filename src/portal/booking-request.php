@@ -118,12 +118,13 @@ function mankai_bf_post_answers_json() {
 
 /**
  * The booking answers a started checkout keeps until the payment is confirmed (Stripe Checkout and the PayPal
- * order store the same thing): the listed fields as text, and the answers as their cleaned, re-encoded JSON.
+ * order store the same thing): the listed fields as text, and the answers as their cleaned, re-encoded JSON. The
+ * marketing box (mankai_email_consent) is kept too, so the paid replay records what the person ticked.
  *
  * @return array<string,string>
  */
 function mankai_bf_checkout_post_data() {
-	$keys = array( 'form_id', 'mode', 'session_type_key', 'form_post_id', 'client_fname', 'client_lname', 'client_email', 'client_phone', '_cp_bf_book_date', '_cp_bf_book_time', 'appt_date', 'appt_slot', 'appt_slot_end', 'signature', 'contract_agree', 'contract_shown', 'coupon_id', 'coupon_code', 'coupon_pct', 'coupon_applies', 'gc_id', 'gc_balance', 'gc_deduct', 'booking_addons' );
+	$keys = array( 'form_id', 'mode', 'session_type_key', 'form_post_id', 'client_fname', 'client_lname', 'client_email', 'client_phone', '_cp_bf_book_date', '_cp_bf_book_time', 'appt_date', 'appt_slot', 'appt_slot_end', 'signature', 'contract_agree', 'contract_shown', 'coupon_id', 'coupon_code', 'coupon_pct', 'coupon_applies', 'gc_id', 'gc_balance', 'gc_deduct', 'booking_addons', 'mankai_email_consent' );
 	$data = array();
 	foreach ( $keys as $key ) {
 		$posted = mankai_bf_post_field( $key, 'text', null );

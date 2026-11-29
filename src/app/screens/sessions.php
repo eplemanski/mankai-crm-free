@@ -3,7 +3,7 @@
  * The sessions screen: what the browser needs to draw `route=sessions` (the sessions workspace, three panes: the
  * rail, the work chrome with the selected session's title, status and Actions, and the session's view) and the
  * `sessions` resource it reads and writes. The rail and the chrome are drawn from data; the session's view, its
- * Actions menu (it holds the rows paid modules add through `mankai_portal_session_actions_menu`), its side panels and
+ * Actions menu (it holds the rows add-ons add through `mankai_portal_session_actions_menu`), its side panels and
  * the panel root stay server-made (CONTRACT.md section 5e). The callbacks are in ../resources/sessions.php, read
  * only when one of its operations is asked for.
  *
@@ -215,7 +215,7 @@ function mankai_app_resource_sessions( $resources ) {
 /**
  * What the session view needs on the page that its markup does not bring (mankai_workspace_render_page() loads them
  * for the PHP page): the media library (adding files to a session) and, on another route's page (a visit to Sessions may then be drawn in place) the scripts and styles the sessions route
- * loads: the free and paid modules give them through `mankai_app_route_assets`, with the route they ask about set
+ * loads: the free and add-ons give them through `mankai_app_route_assets`, with the route they ask about set
  * to sessions while they run.
  *
  * @return void

@@ -56,6 +56,9 @@ function mankai_bf_submit_insert_lead( $user_id, $user_email, $form_post_id, $va
 		// this exit; the shutdown handler releases the slot lock.
 		wp_send_json_error( array( 'message' => __( 'We could not save your inquiry. Any charge is being refunded automatically. Please try again or contact us.', 'mankai-crm' ) ) );
 	}
+	if ( function_exists( 'mankai_bf_submit_record_consent' ) ) {
+		mankai_bf_submit_record_consent( (int) $lead_id, (int) $user_id ); // The marketing box (booking-submit-checks.php).
+	}
 
 	return $lead_id;
 }
@@ -108,7 +111,7 @@ function mankai_bf_submit_lead_register_record_replay( $lead_id, $payment_requir
 				'currency' => (string) $bf_expected_currency,
 				'note'     => 'Lead #' . $lead_id . ' committed; payment record pending',
 				'recipe'   => array(
-					'post_title' => sanitize_text_field( (string) ( $settings['payment_label'] ?? 'Planning fee' ) ) . ' - lead #' . $lead_id,
+					'post_title' => sanitize_text_field( (string) ( $settings['payment_label'] ?? mankai_i18n_booking_payment_label( 'planning_fee' ) ) ) . ' - lead #' . $lead_id,
 					'meta'       => array(
 						'client_user_id'             => $user_id,
 						'amount'                     => (float) $effective_payment,
@@ -119,7 +122,7 @@ function mankai_bf_submit_lead_register_record_replay( $lead_id, $payment_requir
 						'payment_method'             => $is_stripe_txn ? 'stripe' : 'paypal',
 						'gateway_provider'           => $is_stripe_txn ? 'stripe' : 'paypal',
 						'gateway_transaction_id'     => $payment_txn,
-						'payment_note'               => sanitize_text_field( (string) ( $settings['payment_label'] ?? 'Planning fee' ) ),
+						'payment_note'               => sanitize_text_field( (string) ( $settings['payment_label'] ?? mankai_i18n_booking_payment_label( 'planning_fee' ) ) ),
 						'payment_type'               => 'planning_fee',
 						'payment_category'           => 'planning_fee',
 						'applies_to_project_balance' => 0,

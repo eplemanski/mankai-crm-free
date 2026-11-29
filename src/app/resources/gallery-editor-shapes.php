@@ -92,7 +92,7 @@ function mankai_app_gallery_editor_shape_open( $id, array $gallery, array $args 
 }
 
 /**
- * The stylesheets the editor's pieces queued while the answer was made (a paid module's switch or video tile queues its
+ * The stylesheets the editor's pieces queued while the answer was made (an add-on's switch or video tile queues its
  * own, as the PHP page prints them in its footer): the plugin's own files only, each with its address and version, taken
  * off the queue. The browser adds the ones the page does not have, as the PHP page's footer would, and takes them away
  * when the editor is left.
@@ -394,7 +394,7 @@ function mankai_app_gallery_editor_shape_panes( $id, array $gallery, array $imag
  */
 function mankai_app_gallery_editor_session_day( $session_id ) {
 	$day = get_post_meta( $session_id, 'mankai_session_date', true );
-	return $day ? (string) date_i18n( get_option( 'date_format' ), strtotime( (string) $day ) ) : '';
+	return $day ? mankai_portal_client_date_wall( 'long', strtotime( (string) $day ) ) : '';
 }
 
 /**

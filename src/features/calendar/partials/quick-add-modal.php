@@ -210,7 +210,7 @@ function mankai_cal_quick_modal_step_client( $is_ph ) {
 						<div class="cp-cal-quick-contact cp-nsw__contact" id="cp-cal-quick-contact">
 							<div class="cp-cal-quick-contact-pane cp-nsw__contact-pane" id="cp-cal-quick-contact-search" role="tabpanel" aria-labelledby="cp-cal-quick-contact-tab-search" data-cp-contact-pane="search">
 								<?php
-								// The shared client picker; the people arrive from the page script (CpCalQuickContact.setPeople()).
+								// The shared client picker; the people arrive from the page script (MankaiCalQuickContact.setPeople()).
 								echo mankai_admin_portal_client_picker_html( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the picker returns escaped markup.
 									array(
 										'id'         => 'cp-cal-quick-person-filter',
@@ -283,7 +283,7 @@ function mankai_cal_quick_modal_duration_field() {
 			'cp-cal-quick-duration-hours',
 			'24',
 			'1',
-			__( 'Hours', 'mankai-crm' ),
+			_x( 'Hours', 'number of hours in a stepper', 'mankai-crm' ),
 			__( 'Increase hours', 'mankai-crm' ),
 			__( 'Decrease hours', 'mankai-crm' ),
 		),

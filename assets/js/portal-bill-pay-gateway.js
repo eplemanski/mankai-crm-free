@@ -122,7 +122,7 @@
     });
   }
   document.addEventListener("DOMContentLoaded", function() {
-    const D = window.cpBillPayGateway;
+    const D = window.mankaiBillPayGateway;
     if (!D) {
       return;
     }

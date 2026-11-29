@@ -82,21 +82,21 @@ function mankai_gallery_ingest_gallery_exists( $gallery_id ) {
 function mankai_gallery_ingest_inspect_file( array $file ) {
 	$error = isset( $file['error'] ) ? (int) $file['error'] : ( defined( 'UPLOAD_ERR_NO_FILE' ) ? UPLOAD_ERR_NO_FILE : 4 );
 	if ( 0 !== $error ) {
-		return new WP_Error( 'upload_error', 'File upload failed.', array( 'status' => 400 ) );
+		return new WP_Error( 'upload_error', __( 'File upload failed.', 'mankai-crm' ), array( 'status' => 400 ) );
 	}
 
 	$tmp = isset( $file['tmp_name'] ) ? (string) $file['tmp_name'] : '';
 	if ( '' === $tmp || ! is_file( $tmp ) || ! is_readable( $tmp ) ) {
-		return new WP_Error( 'missing_file', 'No file received.', array( 'status' => 400 ) );
+		return new WP_Error( 'missing_file', __( 'No file received.', 'mankai-crm' ), array( 'status' => 400 ) );
 	}
 
 	$bytes = isset( $file['size'] ) ? (int) $file['size'] : (int) filesize( $tmp );
 	if ( $bytes < 1 ) {
-		return new WP_Error( 'empty_file', 'File is empty.', array( 'status' => 400 ) );
+		return new WP_Error( 'empty_file', __( 'File is empty.', 'mankai-crm' ), array( 'status' => 400 ) );
 	}
 	$max = function_exists( 'wp_max_upload_size' ) ? (int) wp_max_upload_size() : 0;
 	if ( $max > 0 && $bytes > $max ) {
-		return new WP_Error( 'file_too_large', 'File exceeds the upload size limit.', array( 'status' => 400 ) );
+		return new WP_Error( 'file_too_large', __( 'File exceeds the upload size limit.', 'mankai-crm' ), array( 'status' => 400 ) );
 	}
 
 	// Type, the kind's size limit and the real content (ingest-types.php).
@@ -254,7 +254,19 @@ function mankai_gallery_ensure_blob_derivatives( $gallery_id, $blob_id ) {
 	if ( '' === $original ) {
 		return;
 	}
-	mankai_gallery_ingest_write_derivatives( $original, $dir, $gallery_id, false );
+	$ready = static function () use ( $dir ) {
+		clearstatcache();
+		return is_file( $dir . '/thumb.jpg' ) && is_file( $dir . '/preview.jpg' );
+	};
+	$build = static function () use ( $original, $dir, $gallery_id ) {
+		mankai_gallery_ingest_write_derivatives( $original, $dir, $gallery_id, false );
+	};
+	// One request per photo makes them; one that comes meanwhile waits and uses them (preview-sizes.php).
+	if ( function_exists( 'mankai_gallery_build_once' ) ) {
+		mankai_gallery_build_once( $dir, $ready, $build );
+	} else {
+		$build();
+	}
 }
 
 /**
@@ -374,16 +386,16 @@ function mankai_gallery_ingest_upload_mimes() {
 function mankai_gallery_ingest_file( $gallery_id, $file, $args = array() ) {
 	$gallery_id = absint( $gallery_id );
 	if ( ! $gallery_id || ! mankai_gallery_ingest_gallery_exists( $gallery_id ) ) {
-		return new WP_Error( 'unknown_gallery', 'Gallery not found.', array( 'status' => 404 ) );
+		return new WP_Error( 'unknown_gallery', __( 'Gallery not found.', 'mankai-crm' ), array( 'status' => 404 ) );
 	}
 	if ( ! is_array( $file ) ) {
-		return new WP_Error( 'missing_file', 'No file received.', array( 'status' => 400 ) );
+		return new WP_Error( 'missing_file', __( 'No file received.', 'mankai-crm' ), array( 'status' => 400 ) );
 	}
 
 	$require_uploaded = ! empty( $args['require_uploaded'] );
 	$tmp_in           = isset( $file['tmp_name'] ) ? (string) $file['tmp_name'] : '';
 	if ( $require_uploaded && ( '' === $tmp_in || ! is_uploaded_file( $tmp_in ) ) ) {
-		return new WP_Error( 'not_upload', 'File upload failed.', array( 'status' => 400 ) );
+		return new WP_Error( 'not_upload', __( 'File upload failed.', 'mankai-crm' ), array( 'status' => 400 ) );
 	}
 
 	$inspected = mankai_gallery_ingest_inspect_file( $file );
@@ -437,7 +449,7 @@ function mankai_gallery_ingest_stage_upload( array $file, $tmp_dir, $ext, $requi
 	$tmp_basename = uniqid( 'ing_', true ) . '.' . $ext;
 	$tmp_dest     = $tmp_dir . '/' . $tmp_basename;
 	if ( function_exists( 'mankai_gallery_path_is_safe' ) && ! mankai_gallery_path_is_safe( $tmp_dest ) ) {
-		return new WP_Error( 'unsafe_path', 'Ingest path is not confined to private storage.', array( 'status' => 500 ) );
+		return new WP_Error( 'unsafe_path', __( 'Ingest path is not confined to private storage.', 'mankai-crm' ), array( 'status' => 500 ) );
 	}
 	$staged = function_exists( 'mankai_private_media_place_upload' )
 		? mankai_private_media_place_upload(
@@ -452,7 +464,7 @@ function mankai_gallery_ingest_stage_upload( array $file, $tmp_dir, $ext, $requi
 		)
 		: null;
 	if ( ! is_string( $staged ) ) {
-		return new WP_Error( 'copy_failed', 'Could not stage the upload.', array( 'status' => 500 ) );
+		return new WP_Error( 'copy_failed', __( 'Could not stage the upload.', 'mankai-crm' ), array( 'status' => 500 ) );
 	}
 	return $tmp_dest;
 }
@@ -500,7 +512,7 @@ function mankai_gallery_ingest_store( $gallery_id, $staged, array $inspected, ar
 	list( $sha, $crc ) = mankai_gallery_ingest_hashes( $staged );
 	if ( 64 !== strlen( $sha ) ) {
 		wp_delete_file( $staged );
-		return new WP_Error( 'checksum', 'Could not checksum the upload.', array( 'status' => 500 ) );
+		return new WP_Error( 'checksum', __( 'Could not checksum the upload.', 'mankai-crm' ), array( 'status' => 500 ) );
 	}
 
 	$blob_id = mankai_gallery_ingest_insert_blob( $gallery_id, $sha, $crc, $inspected );
@@ -540,7 +552,7 @@ function mankai_gallery_ingest_store( $gallery_id, $staged, array $inspected, ar
 	);
 	if ( false === $updated ) {
 		mankai_gallery_fail_closed_cleanup_blob( $gallery_id, $blob_id );
-		return new WP_Error( 'blob_update', 'Could not finalize blob row.', array( 'status' => 500 ) );
+		return new WP_Error( 'blob_update', __( 'Could not finalize blob row.', 'mankai-crm' ), array( 'status' => 500 ) );
 	}
 
 	$image = mankai_gallery_ingest_add_image_row( $gallery_id, $blob_id, (string) $inspected['name'], $args );
@@ -601,7 +613,7 @@ function mankai_gallery_ingest_insert_blob( $gallery_id, $sha, $crc, array $insp
 	$inserted = $wpdb->insert( mankai_gallery_blobs_table(), $row, $format );
 	$blob_id  = (int) $wpdb->insert_id;
 	if ( ! $inserted || $blob_id < 1 ) {
-		return new WP_Error( 'blob_insert', 'Could not create blob row.', array( 'status' => 500 ) );
+		return new WP_Error( 'blob_insert', __( 'Could not create blob row.', 'mankai-crm' ), array( 'status' => 500 ) );
 	}
 	return $blob_id;
 }
@@ -625,20 +637,20 @@ function mankai_gallery_ingest_insert_blob( $gallery_id, $sha, $crc, array $insp
 function mankai_gallery_ingest_place_original( $gallery_id, $blob_id, $staged, $ext, $move ) {
 	$dir = function_exists( 'mankai_gallery_blob_dir' ) ? mankai_gallery_blob_dir( $gallery_id, $blob_id ) : '';
 	if ( '' === $dir ) {
-		return new WP_Error( 'unsafe_path', 'Blob directory is not confined to private storage.', array( 'status' => 500 ) );
+		return new WP_Error( 'unsafe_path', __( 'Blob directory is not confined to private storage.', 'mankai-crm' ), array( 'status' => 500 ) );
 	}
 	if ( function_exists( 'wp_mkdir_p' ) ) {
 		mankai_private_media_mkdir( $dir );
 	}
 	if ( ! is_dir( $dir ) || ( function_exists( 'mankai_gallery_path_is_safe' ) && ! mankai_gallery_path_is_safe( $dir ) ) ) {
-		return new WP_Error( 'mkdir_failed', 'Could not create blob directory.', array( 'status' => 500 ) );
+		return new WP_Error( 'mkdir_failed', __( 'Could not create blob directory.', 'mankai-crm' ), array( 'status' => 500 ) );
 	}
 	$basename = 'original.' . $ext;
 	$original = $dir . '/' . $basename;
 	if ( 'rename' === $move ) {
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename -- same-disk move of our own assembled upload (see above).
 		if ( ! rename( $staged, $original ) || ! is_file( $original ) ) {
-			return new WP_Error( 'move_failed', 'Could not store the original file.', array( 'status' => 500 ) );
+			return new WP_Error( 'move_failed', __( 'Could not store the original file.', 'mankai-crm' ), array( 'status' => 500 ) );
 		}
 		return $original;
 	}
@@ -664,7 +676,7 @@ function mankai_gallery_ingest_place_original( $gallery_id, $blob_id, $staged, $
 		wp_delete_file( $staged );
 	}
 	if ( ! is_string( $finalized ) ) {
-		return new WP_Error( 'move_failed', 'Could not store the original file.', array( 'status' => 500 ) );
+		return new WP_Error( 'move_failed', __( 'Could not store the original file.', 'mankai-crm' ), array( 'status' => 500 ) );
 	}
 	return $original;
 }
@@ -701,7 +713,7 @@ function mankai_gallery_ingest_add_image_row( $gallery_id, $blob_id, $name, arra
 		'print_sizes_ordered' => array(),
 	);
 	if ( ! function_exists( 'mankai_gallery_upsert_image_row' ) || ! mankai_gallery_upsert_image_row( $gallery_id, $image ) ) {
-		return new WP_Error( 'image_insert', 'Could not create gallery image row.', array( 'status' => 500 ) );
+		return new WP_Error( 'image_insert', __( 'Could not create gallery image row.', 'mankai-crm' ), array( 'status' => 500 ) );
 	}
 
 	if ( function_exists( 'mankai_portal_get_gallery_images' ) && function_exists( 'mankai_portal_save_gallery_images' ) ) {
@@ -755,10 +767,10 @@ function mankai_gallery_ingest_staff_urls( $gallery_id, $blob_id ) {
 function mankai_portal_ajax_gallery_ingest() {
 	$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- this is the nonce, checked next.
 	if ( ! mankai_gallery_ingest_nonce_is_valid( $nonce ) ) {
-		wp_send_json_error( array( 'message' => 'Invalid nonce.' ), 403 );
+		wp_send_json_error( array( 'message' => __( 'Invalid nonce.', 'mankai-crm' ) ), 403 );
 	}
 	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_send_json_error( array( 'message' => 'Insufficient permissions.' ), 403 );
+		wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'mankai-crm' ) ), 403 );
 	}
 
 	$gallery_id = absint( wp_unslash( $_POST['gallery_id'] ?? 0 ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
@@ -768,7 +780,7 @@ function mankai_portal_ajax_gallery_ingest() {
 		$args['sort_order'] = absint( $sort_raw );
 	}
 
-	$result = mankai_gallery_ingest_file( $gallery_id, isset( $_FILES['file'] ) ? $_FILES['file'] : array(), $args ); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- nonce verified by mankai_gallery_ingest_nonce_is_valid() above; the upload array is validated in mankai_gallery_ingest_file() (is_uploaded_file, extension/MIME allowlist, getimagesize, random stored name, sanitize_file_name).
+	$result = mankai_gallery_ingest_file( $gallery_id, mankai_request_file( 'file' ), $args ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce verified by the caller; the upload is checked by mankai_gallery_ingest_file().
 	if ( is_wp_error( $result ) ) {
 		wp_send_json_error(
 			array(

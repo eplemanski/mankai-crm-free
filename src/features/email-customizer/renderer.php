@@ -1,8 +1,8 @@
 <?php
 /**
  * The Emails route (email-customizer): each email's on/off switch and Send test (the list is drawn by the browser). The editor that
- * changes an email's words and layout is the Pro module in src/pro/email-customizer/; this file only
- * offers it the hooks it plugs into (mankai_portal_email_can_customize_templates, mankai_portal_email_customizer_list_urls,
+ * changes an email's words and layout is an add-on; this file only
+ * offers it the hooks it plugs into (mankai_portal_email_customizer_list_urls,
  * mankai_portal_email_customizer_row_links and mankai_portal_email_customizer_editor).
  *
  * @package Mankai_CRM
@@ -45,9 +45,9 @@ function mankai_admin_portal_email_customizer_page() {
 		$screen = 'edit';
 	}
 
-	if ( '' !== $screen && mankai_portal_email_can_customize_templates() && has_action( 'mankai_portal_email_customizer_editor' ) ) {
+	if ( '' !== $screen && mankai_portal_email_editor_module_present() ) {
 		/**
-		 * Prints the editor for one screen of this route. The Pro module answers it.
+		 * Prints the editor for one screen of this route. The add-on answers it.
 		 *
 		 * @param string $screen   'design' (the shared design), 'edit' (one email) or 'new' (a studio email of its own).
 		 * @param string $edit_key The email being edited ('' for the design and for a new one).

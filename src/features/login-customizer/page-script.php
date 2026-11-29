@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * The login page script's data (window.cpLoginPage): the photo slides that have an image, the layout,
+ * The login page script's data (window.mankaiLoginPage): the photo slides that have an image, the layout,
  * the field placeholders, the busy-button label and the photo credit's "Photo by".
  *
  * @param array  $cfg    Login customizer settings.

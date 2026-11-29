@@ -48,7 +48,7 @@ foreach ( $mankai_appointments as $mankai_idx => $mankai_appt ) :
 		);
 	// Which session the sheets are about, on one line under their title: its day, time and client.
 	if ( '' === $mankai_date_label && $mankai_date_ymd ) {
-		$mankai_date_label = wp_date( 'D, M j', (int) strtotime( $mankai_date_ymd . ' 12:00:00' ) );
+		$mankai_date_label = mankai_portal_client_date( 'weekday_short', (int) strtotime( $mankai_date_ymd . ' 12:00:00' ) );
 	}
 	$mankai_context = implode( ' · ', array_filter( array( $mankai_date_label, $mankai_time_label, $mankai_client_str ) ) );
 	// Once the shoot has happened (completed or delivered) the row says so, so a saved outcome shows on the list.
@@ -57,7 +57,7 @@ foreach ( $mankai_appointments as $mankai_idx => $mankai_appt ) :
 	/* translators: %s: the session's title */
 	$mankai_actions_label = sprintf( __( 'Actions for %s', 'mankai-crm' ), $mankai_title_str );
 	/**
-	 * Filters the next step the outcome sheet offers once a session is marked completed (Pro mileage:
+	 * Filters the next step the outcome sheet offers once a session is marked completed (an add-on's mileage step:
 	 * Log the drive). Nothing by default.
 	 *
 	 * @param array{label?:string,url?:string,icon?:string} $mankai_done_link The link: label, url and an optional

@@ -5,15 +5,15 @@
     return;
   }
   const page = document.querySelector(".mk-blog-editor-page");
-  const cfg = window.cpBlogEditor.cfg;
-  const editingTpl = window.cpBlogEditor.editingTpl;
-  const untitledLbl = window.cpBlogEditor.untitledLbl;
-  const savingLbl = window.cpBlogEditor.savingLbl;
-  const saveLbl = window.cpBlogEditor.saveLbl;
-  const savedTitle = window.cpBlogEditor.savedTitle;
-  const errTitle = window.cpBlogEditor.errTitle;
-  const genericErr = window.cpBlogEditor.genericErr;
-  const statusI18n = window.cpBlogEditor.statusI18n;
+  const cfg = window.mankaiBlogPostEditor.cfg;
+  const editingTpl = window.mankaiBlogPostEditor.editingTpl;
+  const untitledLbl = window.mankaiBlogPostEditor.untitledLbl;
+  const savingLbl = window.mankaiBlogPostEditor.savingLbl;
+  const saveLbl = window.mankaiBlogPostEditor.saveLbl;
+  const savedTitle = window.mankaiBlogPostEditor.savedTitle;
+  const errTitle = window.mankaiBlogPostEditor.errTitle;
+  const genericErr = window.mankaiBlogPostEditor.genericErr;
+  const statusI18n = window.mankaiBlogPostEditor.statusI18n;
   let saving = false;
   const tabs = shell.querySelectorAll(".cp-doc-editor-rail__tab");
   const panels = shell.querySelectorAll(".cp-doc-editor-rail__panel");
@@ -216,7 +216,7 @@
       if (d.schedule !== null && d.schedule !== void 0 && scheduleInput && d.schedule !== "") {
         scheduleInput.value = d.schedule;
       }
-      window.cpPortalUnsavedGuard.saved(form);
+      window.mankaiPortalUnsavedGuard.saved(form);
       let okMsg = d.message || "";
       if (d.scheduled_at) {
         okMsg = okMsg ? okMsg + " \xB7 " + d.scheduled_at : d.scheduled_at;

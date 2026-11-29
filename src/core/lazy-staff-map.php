@@ -42,7 +42,7 @@ mankai_portal_lazy_register(
 			),
 			array(
 				'hook'    => 'admin_init',
-				'if_page' => array( 'cp-ledger-portal-sessions' ),
+				'if_page' => array( 'mankai-crm-menu-sessions' ),
 			),
 		),
 	)
@@ -165,13 +165,13 @@ mankai_portal_lazy_register(
 			array(
 				'hook'     => 'admin_init',
 				'callback' => 'mankai_portal_admin_intake_forms_early_actions',
-				'if_page'  => array( 'cp-ledger-portal-intake-forms' ),
+				'if_page'  => array( 'mankai-crm-menu-intake-forms' ),
 			),
 			array(
 				'hook'     => 'admin_init',
 				'callback' => 'mankai_portal_admin_forms_early_actions',
 				'gate'     => 'or',
-				'if_page'  => array( 'cp-ledger-portal-forms' ),
+				'if_page'  => array( 'mankai-crm-menu-forms' ),
 				'if_route' => array( 'forms' ),
 			),
 		),
@@ -200,7 +200,7 @@ mankai_portal_lazy_register(
 			),
 			array(
 				'hook'    => 'admin_init',
-				'if_page' => array( 'cp-ledger-portal-galleries' ),
+				'if_page' => array( 'mankai-crm-menu-galleries' ),
 			),
 		),
 	)
@@ -218,7 +218,7 @@ mankai_portal_lazy_register(
 			),
 			array(
 				'hook'    => 'admin_init',
-				'if_page' => array( 'cp-ledger-portal-leads' ),
+				'if_page' => array( 'mankai-crm-menu-leads' ),
 			),
 		),
 	)
@@ -236,7 +236,7 @@ mankai_portal_lazy_register(
 		'hooks'  => array(
 			array(
 				'hook'    => 'admin_init',
-				'if_page' => array( 'cp-ledger-portal-users' ),
+				'if_page' => array( 'mankai-crm-menu-users' ),
 			),
 		),
 	)
@@ -257,7 +257,7 @@ mankai_portal_lazy_register(
 				'priority' => 5,
 				'gate'     => 'or',
 				'if_route' => array( 'doc-templates' ),
-				'if_page'  => array( 'cp-ledger-portal-doc-templates' ),
+				'if_page'  => array( 'mankai-crm-menu-doc-templates' ),
 			),
 		),
 	)
@@ -277,7 +277,7 @@ mankai_portal_lazy_register(
 		'hooks'      => array(
 			array(
 				'hook'    => 'admin_init',
-				'if_page' => array( 'cp-ledger-portal-workflows' ),
+				'if_page' => array( 'mankai-crm-menu-workflows' ),
 			),
 		),
 	)
@@ -290,7 +290,7 @@ mankai_portal_lazy_register(
 		'hooks'  => array(
 			array(
 				'hook'    => 'admin_init',
-				'if_page' => array( 'cp-ledger-portal-calendar' ),
+				'if_page' => array( 'mankai-crm-menu-calendar' ),
 			),
 		),
 	)
@@ -348,12 +348,12 @@ mankai_portal_lazy_register(
 		'hooks'      => array(
 			array(
 				'hook'    => 'admin_init',
-				'if_page' => array( 'cp-ledger-portal-login' ),
+				'if_page' => array( 'mankai-crm-menu-login' ),
 			),
 			array(
 				'hook'     => 'admin_enqueue_scripts',
 				'callback' => 'mankai_portal_login_page_enqueue',
-				'if_page'  => array( 'cp-ledger-portal-login' ),
+				'if_page'  => array( 'mankai-crm-menu-login' ),
 			),
 		),
 	)
@@ -366,7 +366,7 @@ mankai_portal_lazy_register(
 		'hooks'  => array(
 			array(
 				'hook'    => 'admin_init',
-				'if_page' => array( 'cp-ledger-portal-setup' ),
+				'if_page' => array( 'mankai-crm-menu-setup' ),
 			),
 		),
 	)
@@ -376,7 +376,7 @@ mankai_portal_lazy_register(
 	'features/email-customizer/renderer.php',
 	array(
 		'routes' => array( 'email-customizer' ),
-		// The editor's saves (mankai_ec_save, mankai_ec_delete, mankai_ec_layout_save, mankai_ec_image_check) are the Pro module's: src/pro/email-customizer/bootstrap.php.
+		// The editor's saves (mankai_ec_save, mankai_ec_delete, mankai_ec_layout_save, mankai_ec_image_check) are the email editor add-on's.
 		'ajax'   => array(
 			'mankai_ec_toggle'    => 'mankai_admin_portal_ec_ajax_toggle',
 			'mankai_ec_send_test' => 'mankai_admin_portal_ec_ajax_send_test',
@@ -391,7 +391,7 @@ mankai_portal_lazy_register(
 		'hooks'  => array(
 			array(
 				'hook'    => 'admin_init',
-				'if_page' => array( 'cp-ledger-portal-portal-foundation' ),
+				'if_page' => array( 'mankai-crm-menu-portal-foundation' ),
 			),
 		),
 	)
@@ -407,7 +407,7 @@ mankai_portal_lazy_register(
 		'hooks'  => array(
 			array(
 				'hook'    => 'admin_init',
-				'if_page' => array( 'cp-ledger-portal-portal-foundation' ),
+				'if_page' => array( 'mankai-crm-menu-portal-foundation' ),
 			),
 			array(
 				'hook'     => 'admin_init',
@@ -495,7 +495,7 @@ mankai_portal_lazy_register(
 			),
 			array(
 				'hook'    => 'admin_init',
-				'if_page' => array( 'cp-ledger-portal-print-orders' ),
+				'if_page' => array( 'mankai-crm-menu-print-orders' ),
 			),
 		),
 	)

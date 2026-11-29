@@ -58,7 +58,7 @@ function mankai_gallery_csv_escape_cell( $value ) {
  */
 function mankai_portal_maybe_export_gallery_selections_csv() {
 	if ( ! function_exists( 'mankai_admin_portal_is_legacy_page_or_staff_route' )
-		|| ! mankai_admin_portal_is_legacy_page_or_staff_route( 'cp-ledger-portal-galleries', 'galleries' ) ) {
+		|| ! mankai_admin_portal_is_legacy_page_or_staff_route( 'mankai-crm-menu-galleries', 'galleries' ) ) {
 		return;
 	}
 	if ( empty( $_GET['cp_export_selections'] ) ) {
@@ -169,7 +169,7 @@ function mankai_portal_maybe_download_gallery_selections_zip() {
 	}
 
 	if ( ! function_exists( 'mankai_admin_portal_is_legacy_page_or_staff_route' )
-		|| ! mankai_admin_portal_is_legacy_page_or_staff_route( 'cp-ledger-portal-galleries', 'galleries' ) ) {
+		|| ! mankai_admin_portal_is_legacy_page_or_staff_route( 'mankai-crm-menu-galleries', 'galleries' ) ) {
 		return;
 	}
 
@@ -183,7 +183,7 @@ function mankai_portal_maybe_download_gallery_selections_zip() {
  */
 function mankai_portal_maybe_handle_gallery_create_redirect() {
 	if ( ! function_exists( 'mankai_admin_portal_is_legacy_page_or_staff_route' )
-		|| ! mankai_admin_portal_is_legacy_page_or_staff_route( 'cp-ledger-portal-galleries', 'galleries' ) ) {
+		|| ! mankai_admin_portal_is_legacy_page_or_staff_route( 'mankai-crm-menu-galleries', 'galleries' ) ) {
 		return;
 	}
 	if ( empty( $_GET['cp_add_gallery'] ) && empty( $_GET['cp_deliver_gallery'] ) ) {
@@ -353,10 +353,10 @@ function mankai_portal_admin_render_deliver_gallery_form_inner( $session_id, $wr
 		}
 		$form_html = (string) ob_get_clean();
 		if ( $wrap_card ) {
-			echo '<div class="cp-admin-card cp-deliver-gallery-card">' . $form_html . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo '<div class="cp-admin-card cp-deliver-gallery-card">' . $form_html . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $form_html is the buffered form above, whose every value is escaped where it is printed.
 			return;
 		}
-		echo $form_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo $form_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $form_html is the buffered form above, whose every value is escaped where it is printed.
 		return;
 	}
 
@@ -413,10 +413,10 @@ function mankai_portal_admin_render_deliver_gallery_form_inner( $session_id, $wr
 	$form_html = (string) ob_get_clean();
 
 	if ( $wrap_card ) {
-		echo '<div class="cp-admin-card cp-deliver-gallery-card">' . $form_html . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo '<div class="cp-admin-card cp-deliver-gallery-card">' . $form_html . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $form_html is the buffered form above, whose every value is escaped where it is printed.
 		return;
 	}
-	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $form_html is the buffered form above, whose every value is escaped where it is printed.
 	echo $form_html;
 }
 
@@ -603,8 +603,8 @@ function mankai_portal_gallery_editor_booking_facts( $session_id, array $gallery
 	$duration = absint( get_post_meta( $session_id, 'mankai_session_duration', true ) );
 	$ts       = $date_raw ? strtotime( $date_raw ) : false;
 	if ( $ts ) {
-		$out['day']       = date_i18n( 'l, F j, Y', $ts );
-		$out['day_short'] = date_i18n( 'M j, Y', $ts );
+		$out['day']       = mankai_portal_client_date_wall( 'long_weekday', $ts );
+		$out['day_short'] = mankai_portal_client_date_wall( 'short_year', $ts );
 	}
 	if ( $time_raw && function_exists( 'mankai_portal_format_session_time_range' ) ) {
 		$out['time'] = (string) mankai_portal_format_session_time_range( $time_raw, $duration, $date_raw );

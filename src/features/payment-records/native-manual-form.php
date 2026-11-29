@@ -45,7 +45,7 @@ function mankai_portal_manual_payment_redirect( $notice, $project_id = 0 ) {
 				? mankai_portal_get_admin_bookkeeping_page_url( array( 'cp_native_notice' => $notice ) )
 				: add_query_arg(
 					array(
-						'page'             => 'cp-ledger-portal-bookkeeping',
+						'page'             => 'mankai-crm-menu-bookkeeping',
 						'cp_native_notice' => $notice,
 					),
 					admin_url( 'admin.php' )
@@ -53,7 +53,7 @@ function mankai_portal_manual_payment_redirect( $notice, $project_id = 0 ) {
 		);
 		exit;
 	}
-	$args = array( 'page' => 'cp-ledger-portal-settings' );
+	$args = array( 'page' => 'mankai-crm-menu-settings' );
 	if ( $project_id ) {
 		$args['cp_project_id'] = absint( $project_id );
 	}
@@ -185,7 +185,7 @@ function mankai_portal_handle_admin_manual_payment_native() {
 		array(
 			'post_type'   => MANKAI_PORTAL_PAYMENT_CPT,
 			'post_status' => 'publish',
-			'post_title'  => 'Manual payment - ' . get_the_title( $project_id ),
+			'post_title'  => mankai_i18n_payment_title( 'manual', get_the_title( $project_id ) ),
 		),
 		true
 	);
@@ -330,7 +330,7 @@ function mankai_portal_manual_payment_record( array $in ) {
 		array(
 			'post_type'   => MANKAI_PORTAL_PAYMENT_CPT,
 			'post_status' => 'publish',
-			'post_title'  => 'Manual payment - ' . get_the_title( $project_id ),
+			'post_title'  => mankai_i18n_payment_title( 'manual', get_the_title( $project_id ) ),
 		),
 		true
 	);

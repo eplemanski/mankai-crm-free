@@ -1,6 +1,6 @@
 (function() {
   "use strict";
-  const cfg = window.cpPrintShopEditor || {};
+  const cfg = window.mankaiPrintShopEditor || {};
   const i18n = cfg.i18n || {};
   let dirty = false;
   let mediaFrame = null;
@@ -430,7 +430,7 @@
       goGrid();
       return;
     }
-    window.cpPortalUnsavedGuard.ask().then(function(ok) {
+    window.mankaiPortalUnsavedGuard.ask().then(function(ok) {
       if (!ok) {
         return;
       }
@@ -462,7 +462,7 @@
     Object.keys(extra || {}).forEach(function(k) {
       body.set(k, extra[k]);
     });
-    return fetch(cfg.ajaxUrl || "/wp-admin/admin-ajax.php", {
+    return fetch(cfg.ajaxUrl, {
       method: "POST",
       credentials: "same-origin",
       headers: {
@@ -582,8 +582,8 @@
     if (!editor) {
       return;
     }
-    if (window.cpPortalUnsavedGuard && typeof window.cpPortalUnsavedGuard.init === "function") {
-      guard = window.cpPortalUnsavedGuard.init({
+    if (window.mankaiPortalUnsavedGuard && typeof window.mankaiPortalUnsavedGuard.init === "function") {
+      guard = window.mankaiPortalUnsavedGuard.init({
         root: editor,
         exitSelector: "a.cp-nav-back, a.cp-ap-context-command-bar__back",
         saveSelector: ""

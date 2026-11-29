@@ -28,7 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function mankai_portal_invoice_sheet_html( array $model, string $context = 'pdf' ): string {
 	$m       = mankai_portal_invoice_sheet_finish( $model );
-	$title   = trim( __( 'Invoice', 'mankai-crm' ) . ' ' . (string) $m['inv_no'] );
+	$title   = '' !== (string) $m['inv_no'] ? sprintf( /* translators: %s: invoice number, e.g. 512 */ __( 'Invoice #%s', 'mankai-crm' ), (string) $m['inv_no'] ) : __( 'Invoice', 'mankai-crm' );
 	$parties = array(
 		array( __( 'Bill from:', 'mankai-crm' ), $m['issuer'] ),
 		array( __( 'Bill to:', 'mankai-crm' ), $m['to'] ),
@@ -68,8 +68,8 @@ function mankai_portal_invoice_sheet_intro_html( array $m ) {
 	$name = (string) ( $m['issuer']['name'] ?? '' );
 	/* translators: %s: the studio's name */
 	$from = '' !== $name ? sprintf( __( 'Invoice from %s', 'mankai-crm' ), $name ) : __( 'Invoice', 'mankai-crm' );
-	/* translators: %s: invoice number, e.g. #512 */
-	$ref = implode( ' · ', array_filter( array( '' !== (string) $m['inv_no'] ? sprintf( __( 'Invoice %s', 'mankai-crm' ), (string) $m['inv_no'] ) : '', (string) $m['inv_title'] ), 'strlen' ) );
+	/* translators: %s: invoice number, e.g. 512 */
+	$ref = implode( ' · ', array_filter( array( '' !== (string) $m['inv_no'] ? sprintf( __( 'Invoice #%s', 'mankai-crm' ), (string) $m['inv_no'] ) : '', (string) $m['inv_title'] ), 'strlen' ) );
 
 	$facts = array(
 		array( __( 'Issued:', 'mankai-crm' ), (string) $m['issued'] ),

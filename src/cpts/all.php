@@ -25,19 +25,19 @@ add_action( 'init', 'mankai_portal_register_core_post_types', 1 );
  */
 function mankai_portal_register_core_post_types() {
 	$payment_labels = array(
-		'name'               => 'Client Payments',
-		'singular_name'      => 'Client Payment',
-		'menu_name'          => 'Client Payments',
-		'name_admin_bar'     => 'Client Payment',
-		'add_new'            => 'Add New',
-		'add_new_item'       => 'Add New Client Payment',
-		'edit_item'          => 'Edit Client Payment',
-		'new_item'           => 'New Client Payment',
-		'view_item'          => 'View Client Payment',
-		'search_items'       => 'Search Client Payments',
-		'not_found'          => 'No client payments found.',
-		'not_found_in_trash' => 'No client payments found in Trash.',
-		'all_items'          => 'All Client Payments',
+		'name'               => _x( 'Client Payments', 'post type general name', 'mankai-crm' ),
+		'singular_name'      => _x( 'Client Payment', 'post type singular name', 'mankai-crm' ),
+		'menu_name'          => _x( 'Client Payments', 'admin menu', 'mankai-crm' ),
+		'name_admin_bar'     => _x( 'Client Payment', 'add new on admin bar', 'mankai-crm' ),
+		'add_new'            => _x( 'Add New', 'record', 'mankai-crm' ),
+		'add_new_item'       => __( 'Add New Client Payment', 'mankai-crm' ),
+		'edit_item'          => __( 'Edit Client Payment', 'mankai-crm' ),
+		'new_item'           => __( 'New Client Payment', 'mankai-crm' ),
+		'view_item'          => __( 'View Client Payment', 'mankai-crm' ),
+		'search_items'       => __( 'Search Client Payments', 'mankai-crm' ),
+		'not_found'          => __( 'No client payments found.', 'mankai-crm' ),
+		'not_found_in_trash' => __( 'No client payments found in Trash.', 'mankai-crm' ),
+		'all_items'          => __( 'All Client Payments', 'mankai-crm' ),
 	);
 
 	$payment_args = array(
@@ -72,19 +72,19 @@ function mankai_portal_register_core_post_types() {
 
 	// Session CPT - always registered so payments/queries work; menu visibility is mode-gated.
 	$session_labels = array(
-		'name'               => 'Client Sessions',
-		'singular_name'      => 'Client Session',
-		'menu_name'          => 'Client Sessions',
-		'name_admin_bar'     => 'Client Session',
-		'add_new'            => 'Add New',
-		'add_new_item'       => 'Add New Client Session',
-		'edit_item'          => 'Edit Client Session',
-		'new_item'           => 'New Client Session',
-		'view_item'          => 'View Client Session',
-		'search_items'       => 'Search Client Sessions',
-		'not_found'          => 'No client sessions found.',
-		'not_found_in_trash' => 'No client sessions found in Trash.',
-		'all_items'          => 'All Client Sessions',
+		'name'               => _x( 'Client Sessions', 'post type general name', 'mankai-crm' ),
+		'singular_name'      => _x( 'Client Session', 'post type singular name', 'mankai-crm' ),
+		'menu_name'          => _x( 'Client Sessions', 'admin menu', 'mankai-crm' ),
+		'name_admin_bar'     => _x( 'Client Session', 'add new on admin bar', 'mankai-crm' ),
+		'add_new'            => _x( 'Add New', 'record', 'mankai-crm' ),
+		'add_new_item'       => __( 'Add New Client Session', 'mankai-crm' ),
+		'edit_item'          => __( 'Edit Client Session', 'mankai-crm' ),
+		'new_item'           => __( 'New Client Session', 'mankai-crm' ),
+		'view_item'          => __( 'View Client Session', 'mankai-crm' ),
+		'search_items'       => __( 'Search Client Sessions', 'mankai-crm' ),
+		'not_found'          => __( 'No client sessions found.', 'mankai-crm' ),
+		'not_found_in_trash' => __( 'No client sessions found in Trash.', 'mankai-crm' ),
+		'all_items'          => __( 'All Client Sessions', 'mankai-crm' ),
 	);
 
 	$session_args = array(
@@ -116,19 +116,19 @@ function mankai_portal_register_core_post_types() {
 	// Standalone invoice accounts (Strategy A: payments use project_id meta = this post ID).
 	if ( defined( 'MANKAI_PORTAL_INVOICE_CPT' ) && ! post_type_exists( MANKAI_PORTAL_INVOICE_CPT ) ) {
 		$inv_labels = array(
-			'name'               => 'Invoices',
-			'singular_name'      => 'Invoice',
-			'menu_name'          => 'Invoices',
-			'name_admin_bar'     => 'Invoice',
-			'add_new'            => 'Add New',
-			'add_new_item'       => 'Add New Invoice',
-			'edit_item'          => 'Edit Invoice',
-			'new_item'           => 'New Invoice',
-			'view_item'          => 'View Invoice',
-			'search_items'       => 'Search Invoices',
-			'not_found'          => 'No invoices found.',
-			'not_found_in_trash' => 'No invoices found in Trash.',
-			'all_items'          => 'All Invoices',
+			'name'               => _x( 'Invoices', 'post type general name', 'mankai-crm' ),
+			'singular_name'      => _x( 'Invoice', 'post type singular name', 'mankai-crm' ),
+			'menu_name'          => _x( 'Invoices', 'admin menu', 'mankai-crm' ),
+			'name_admin_bar'     => _x( 'Invoice', 'add new on admin bar', 'mankai-crm' ),
+			'add_new'            => _x( 'Add New', 'record', 'mankai-crm' ),
+			'add_new_item'       => __( 'Add New Invoice', 'mankai-crm' ),
+			'edit_item'          => __( 'Edit Invoice', 'mankai-crm' ),
+			'new_item'           => __( 'New Invoice', 'mankai-crm' ),
+			'view_item'          => __( 'View Invoice', 'mankai-crm' ),
+			'search_items'       => __( 'Search Invoices', 'mankai-crm' ),
+			'not_found'          => __( 'No invoices found.', 'mankai-crm' ),
+			'not_found_in_trash' => __( 'No invoices found in Trash.', 'mankai-crm' ),
+			'all_items'          => __( 'All Invoices', 'mankai-crm' ),
 		);
 		$inv_args   = array(
 			'labels'              => $inv_labels,
@@ -155,19 +155,19 @@ function mankai_portal_register_core_post_types() {
 
 	// Gallery CPT - always registered; menu visibility is mode-gated.
 	$gallery_labels = array(
-		'name'               => 'Client Galleries',
-		'singular_name'      => 'Client Gallery',
-		'menu_name'          => 'Galleries',
-		'name_admin_bar'     => 'Gallery',
-		'add_new'            => 'Add New',
-		'add_new_item'       => 'Add New Gallery',
-		'edit_item'          => 'Edit Gallery',
-		'new_item'           => 'New Gallery',
-		'view_item'          => 'View Gallery',
-		'search_items'       => 'Search Galleries',
-		'not_found'          => 'No galleries found.',
-		'not_found_in_trash' => 'No galleries found in Trash.',
-		'all_items'          => 'All Galleries',
+		'name'               => _x( 'Client Galleries', 'post type general name', 'mankai-crm' ),
+		'singular_name'      => _x( 'Client Gallery', 'post type singular name', 'mankai-crm' ),
+		'menu_name'          => _x( 'Galleries', 'admin menu', 'mankai-crm' ),
+		'name_admin_bar'     => _x( 'Gallery', 'add new on admin bar', 'mankai-crm' ),
+		'add_new'            => _x( 'Add New', 'record', 'mankai-crm' ),
+		'add_new_item'       => __( 'Add New Gallery', 'mankai-crm' ),
+		'edit_item'          => __( 'Edit Gallery', 'mankai-crm' ),
+		'new_item'           => __( 'New Gallery', 'mankai-crm' ),
+		'view_item'          => __( 'View Gallery', 'mankai-crm' ),
+		'search_items'       => __( 'Search Galleries', 'mankai-crm' ),
+		'not_found'          => __( 'No galleries found.', 'mankai-crm' ),
+		'not_found_in_trash' => __( 'No galleries found in Trash.', 'mankai-crm' ),
+		'all_items'          => __( 'All Galleries', 'mankai-crm' ),
 	);
 
 	$gallery_args = array(
@@ -196,19 +196,19 @@ function mankai_portal_register_core_post_types() {
 	// Expenses (bookkeeping cost tracking; UI primarily plugin/Bookkeeping).
 	if ( defined( 'MANKAI_PORTAL_EXPENSE_CPT' ) && ! post_type_exists( MANKAI_PORTAL_EXPENSE_CPT ) ) {
 		$exp_labels = array(
-			'name'               => 'Expenses',
-			'singular_name'      => 'Expense',
-			'menu_name'          => 'Expenses',
-			'name_admin_bar'     => 'Expense',
-			'add_new'            => 'Add New',
-			'add_new_item'       => 'Add New Expense',
-			'edit_item'          => 'Edit Expense',
-			'new_item'           => 'New Expense',
-			'view_item'          => 'View Expense',
-			'search_items'       => 'Search Expenses',
-			'not_found'          => 'No expenses found.',
-			'not_found_in_trash' => 'No expenses found in Trash.',
-			'all_items'          => 'All Expenses',
+			'name'               => _x( 'Expenses', 'post type general name', 'mankai-crm' ),
+			'singular_name'      => _x( 'Expense', 'post type singular name', 'mankai-crm' ),
+			'menu_name'          => _x( 'Expenses', 'admin menu', 'mankai-crm' ),
+			'name_admin_bar'     => _x( 'Expense', 'add new on admin bar', 'mankai-crm' ),
+			'add_new'            => _x( 'Add New', 'record', 'mankai-crm' ),
+			'add_new_item'       => __( 'Add New Expense', 'mankai-crm' ),
+			'edit_item'          => __( 'Edit Expense', 'mankai-crm' ),
+			'new_item'           => __( 'New Expense', 'mankai-crm' ),
+			'view_item'          => __( 'View Expense', 'mankai-crm' ),
+			'search_items'       => __( 'Search Expenses', 'mankai-crm' ),
+			'not_found'          => __( 'No expenses found.', 'mankai-crm' ),
+			'not_found_in_trash' => __( 'No expenses found in Trash.', 'mankai-crm' ),
+			'all_items'          => __( 'All Expenses', 'mankai-crm' ),
 		);
 		$exp_args   = array(
 			'labels'              => $exp_labels,
@@ -296,9 +296,9 @@ function mankai_portal_register_native_cpt_submenus() {
 	}
 
 	add_submenu_page(
-		'cp-ledger-portal',
-		'Payments',
-		'&nbsp;&nbsp;Payments',
+		'mankai-crm-menu',
+		__( 'Payments', 'mankai-crm' ),
+		'&nbsp;&nbsp;' . __( 'Payments', 'mankai-crm' ),
 		'manage_options',
 		'edit.php?post_type=' . MANKAI_PORTAL_PAYMENT_CPT
 	);
@@ -338,8 +338,8 @@ add_action( 'add_meta_boxes', 'mankai_portal_register_native_meta_boxes', 20 );
  */
 function mankai_portal_register_native_meta_boxes() {
 	add_meta_box(
-		'cp-portal-payment-core-meta',
-		'Mankai Payment Details',
+		'mankai-portal-payment-core-meta',
+		__( 'Mankai Payment Details', 'mankai-crm' ),
 		'mankai_portal_render_payment_meta_box',
 		MANKAI_PORTAL_PAYMENT_CPT,
 		'normal',
@@ -387,27 +387,27 @@ function mankai_portal_render_payment_meta_box( $post ) {
 	}
 
 	$status_options = array(
-		'completed' => 'Completed',
-		'pending'   => 'Pending',
-		'failed'    => 'Failed',
-		'refunded'  => 'Refunded',
-		'canceled'  => 'Canceled',
+		'completed' => __( 'Completed', 'mankai-crm' ),
+		'pending'   => __( 'Pending', 'mankai-crm' ),
+		'failed'    => __( 'Failed', 'mankai-crm' ),
+		'refunded'  => __( 'Refunded', 'mankai-crm' ),
+		'canceled'  => __( 'Canceled', 'mankai-crm' ),
 	);
 
 	$type_options = array(
-		'deposit'      => 'Deposit',
-		'installment'  => 'Installment',
-		'payoff'       => 'Payoff',
-		'pay_in_full'  => 'Pay in Full',
-		'planning_fee' => 'Planning Fee',
-		'manual'       => 'Manual',
+		'deposit'      => __( 'Deposit', 'mankai-crm' ),
+		'installment'  => __( 'Installment', 'mankai-crm' ),
+		'payoff'       => __( 'Payoff', 'mankai-crm' ),
+		'pay_in_full'  => __( 'Pay in Full', 'mankai-crm' ),
+		'planning_fee' => __( 'Planning Fee', 'mankai-crm' ),
+		'manual'       => __( 'Manual', 'mankai-crm' ),
 	);
 
 	echo '<table class="form-table" role="presentation">';
 	echo '<tr><th scope="row"><label for="cp-payment-project-id">' . esc_html__( 'Linked record', 'mankai-crm' ) . '</label></th><td><input id="cp-payment-project-id" class="small-text" type="number" min="0" step="1" name="cp_portal_payment_meta[project_id]" value="' . esc_attr( (string) $meta['project_id'] ) . '" /></td></tr>';
-	echo '<tr><th scope="row"><label for="cp-payment-client-user-id">Client</label></th><td><input id="cp-payment-client-user-id" class="small-text" type="number" min="0" step="1" name="cp_portal_payment_meta[client_user_id]" value="' . esc_attr( (string) $meta['client_user_id'] ) . '" /></td></tr>';
-	echo '<tr><th scope="row"><label for="cp-payment-client-username">Client name</label></th><td><input id="cp-payment-client-username" class="regular-text" type="text" name="cp_portal_payment_meta[client_username]" value="' . esc_attr( (string) $meta['client_username'] ) . '" /></td></tr>';
-	echo '<tr><th scope="row"><label for="cp-payment-amount">Amount</label></th><td><input id="cp-payment-amount" class="regular-text" type="number" min="0" step="0.01" name="cp_portal_payment_meta[amount]" value="' . esc_attr( (string) $meta['amount'] ) . '" /></td></tr>';
+	echo '<tr><th scope="row"><label for="cp-payment-client-user-id">' . esc_html__( 'Client', 'mankai-crm' ) . '</label></th><td><input id="cp-payment-client-user-id" class="small-text" type="number" min="0" step="1" name="cp_portal_payment_meta[client_user_id]" value="' . esc_attr( (string) $meta['client_user_id'] ) . '" /></td></tr>';
+	echo '<tr><th scope="row"><label for="cp-payment-client-username">' . esc_html__( 'Client name', 'mankai-crm' ) . '</label></th><td><input id="cp-payment-client-username" class="regular-text" type="text" name="cp_portal_payment_meta[client_username]" value="' . esc_attr( (string) $meta['client_username'] ) . '" /></td></tr>';
+	echo '<tr><th scope="row"><label for="cp-payment-amount">' . esc_html__( 'Amount', 'mankai-crm' ) . '</label></th><td><input id="cp-payment-amount" class="regular-text" type="number" min="0" step="0.01" name="cp_portal_payment_meta[amount]" value="' . esc_attr( (string) $meta['amount'] ) . '" /></td></tr>';
 	if ( function_exists( 'mankai_portal_launch_usd_only' ) && mankai_portal_launch_usd_only() ) {
 		echo '<tr><th scope="row"><label for="cp-payment-currency">' . esc_html__( 'Currency', 'mankai-crm' ) . '</label></th><td>';
 		echo '<input type="hidden" name="cp_portal_payment_meta[currency]" value="USD" />';
@@ -416,29 +416,29 @@ function mankai_portal_render_payment_meta_box( $post ) {
 	} else {
 		echo '<tr><th scope="row"><label for="cp-payment-currency">' . esc_html__( 'Currency', 'mankai-crm' ) . '</label></th><td><input id="cp-payment-currency" class="regular-text" type="text" name="cp_portal_payment_meta[currency]" value="' . esc_attr( (string) $meta['currency'] ) . '" placeholder="USD" /></td></tr>';
 	}
-	echo '<tr><th scope="row"><label for="cp-payment-paid-at">Date paid</label></th><td><input id="cp-payment-paid-at" class="regular-text" type="text" name="cp_portal_payment_meta[paid_at]" value="' . esc_attr( (string) $meta['paid_at'] ) . '" placeholder="2026-01-15 14:30:00" /></td></tr>';
+	echo '<tr><th scope="row"><label for="cp-payment-paid-at">' . esc_html__( 'Date paid', 'mankai-crm' ) . '</label></th><td><input id="cp-payment-paid-at" class="regular-text" type="text" name="cp_portal_payment_meta[paid_at]" value="' . esc_attr( (string) $meta['paid_at'] ) . '" placeholder="2026-01-15 14:30:00" /></td></tr>';
 
 	$current_status = sanitize_key( (string) $meta['payment_status'] );
-	echo '<tr><th scope="row"><label for="cp-payment-status">Payment Status</label></th><td><select id="cp-payment-status" name="cp_portal_payment_meta[payment_status]">';
+	echo '<tr><th scope="row"><label for="cp-payment-status">' . esc_html__( 'Payment Status', 'mankai-crm' ) . '</label></th><td><select id="cp-payment-status" name="cp_portal_payment_meta[payment_status]">';
 	foreach ( $status_options as $status_key => $status_label ) {
 		echo '<option value="' . esc_attr( (string) $status_key ) . '"' . selected( $current_status, (string) $status_key, false ) . '>' . esc_html( (string) $status_label ) . '</option>';
 	}
 	echo '</select></td></tr>';
 
 	$current_type = sanitize_key( (string) $meta['payment_type'] );
-	echo '<tr><th scope="row"><label for="cp-payment-type">Payment Type</label></th><td><select id="cp-payment-type" name="cp_portal_payment_meta[payment_type]">';
-	echo '<option value="">Choose a type...</option>';
+	echo '<tr><th scope="row"><label for="cp-payment-type">' . esc_html__( 'Payment Type', 'mankai-crm' ) . '</label></th><td><select id="cp-payment-type" name="cp_portal_payment_meta[payment_type]">';
+	echo '<option value="">' . esc_html__( 'Choose a type...', 'mankai-crm' ) . '</option>';
 	foreach ( $type_options as $type_key => $type_label ) {
 		echo '<option value="' . esc_attr( (string) $type_key ) . '"' . selected( $current_type, (string) $type_key, false ) . '>' . esc_html( (string) $type_label ) . '</option>';
 	}
 	echo '</select></td></tr>';
 
-	echo '<tr><th scope="row"><label for="cp-payment-method">Method</label></th><td><input id="cp-payment-method" class="regular-text" type="text" name="cp_portal_payment_meta[payment_method]" value="' . esc_attr( (string) $meta['payment_method'] ) . '" placeholder="PayPal, card, or manual" /></td></tr>';
-	echo '<tr><th scope="row"><label for="cp-payment-category">Category</label></th><td><input id="cp-payment-category" class="regular-text" type="text" name="cp_portal_payment_meta[payment_category]" value="' . esc_attr( (string) $meta['payment_category'] ) . '" placeholder="' . esc_attr__( 'Session payment, planning fee, or adjustment', 'mankai-crm' ) . '" /></td></tr>';
-	echo '<tr><th scope="row"><label for="cp-payment-provider">Gateway Provider</label></th><td><input id="cp-payment-provider" class="regular-text" type="text" name="cp_portal_payment_meta[gateway_provider]" value="' . esc_attr( (string) $meta['gateway_provider'] ) . '" /></td></tr>';
-	echo '<tr><th scope="row"><label for="cp-payment-txn">Gateway Transaction ID</label></th><td><input id="cp-payment-txn" class="regular-text" type="text" name="cp_portal_payment_meta[gateway_transaction_id]" value="' . esc_attr( (string) $meta['gateway_transaction_id'] ) . '" /></td></tr>';
-	echo '<tr><th scope="row">Applies to balance</th><td><label><input type="hidden" name="cp_portal_payment_meta[applies_to_project_balance]" value="0" /><input type="checkbox" name="cp_portal_payment_meta[applies_to_project_balance]" value="1"' . checked( ! empty( $meta['applies_to_project_balance'] ), true, false ) . ' /> ' . esc_html__( 'Count toward the balance', 'mankai-crm' ) . '</label></td></tr>';
-	echo '<tr><th scope="row"><label for="cp-payment-note">Payment Note</label></th><td><textarea id="cp-payment-note" class="large-text" rows="4" name="cp_portal_payment_meta[payment_note]">' . esc_textarea( (string) $meta['payment_note'] ) . '</textarea></td></tr>';
+	echo '<tr><th scope="row"><label for="cp-payment-method">' . esc_html__( 'Method', 'mankai-crm' ) . '</label></th><td><input id="cp-payment-method" class="regular-text" type="text" name="cp_portal_payment_meta[payment_method]" value="' . esc_attr( (string) $meta['payment_method'] ) . '" placeholder="' . esc_attr__( 'PayPal, card, or manual', 'mankai-crm' ) . '" /></td></tr>';
+	echo '<tr><th scope="row"><label for="cp-payment-category">' . esc_html__( 'Category', 'mankai-crm' ) . '</label></th><td><input id="cp-payment-category" class="regular-text" type="text" name="cp_portal_payment_meta[payment_category]" value="' . esc_attr( (string) $meta['payment_category'] ) . '" placeholder="' . esc_attr__( 'Session payment, planning fee, or adjustment', 'mankai-crm' ) . '" /></td></tr>';
+	echo '<tr><th scope="row"><label for="cp-payment-provider">' . esc_html__( 'Gateway Provider', 'mankai-crm' ) . '</label></th><td><input id="cp-payment-provider" class="regular-text" type="text" name="cp_portal_payment_meta[gateway_provider]" value="' . esc_attr( (string) $meta['gateway_provider'] ) . '" /></td></tr>';
+	echo '<tr><th scope="row"><label for="cp-payment-txn">' . esc_html__( 'Gateway Transaction ID', 'mankai-crm' ) . '</label></th><td><input id="cp-payment-txn" class="regular-text" type="text" name="cp_portal_payment_meta[gateway_transaction_id]" value="' . esc_attr( (string) $meta['gateway_transaction_id'] ) . '" /></td></tr>';
+	echo '<tr><th scope="row">' . esc_html__( 'Applies to balance', 'mankai-crm' ) . '</th><td><label><input type="hidden" name="cp_portal_payment_meta[applies_to_project_balance]" value="0" /><input type="checkbox" name="cp_portal_payment_meta[applies_to_project_balance]" value="1"' . checked( ! empty( $meta['applies_to_project_balance'] ), true, false ) . ' /> ' . esc_html__( 'Count toward the balance', 'mankai-crm' ) . '</label></td></tr>';
+	echo '<tr><th scope="row"><label for="cp-payment-note">' . esc_html__( 'Payment Note', 'mankai-crm' ) . '</label></th><td><textarea id="cp-payment-note" class="large-text" rows="4" name="cp_portal_payment_meta[payment_note]">' . esc_textarea( (string) $meta['payment_note'] ) . '</textarea></td></tr>';
 	echo '</table>';
 }
 

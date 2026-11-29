@@ -230,7 +230,7 @@ function mankai_portal_login_code_deliver( WP_User $user, $redirect_to = '', arr
 	$issued = mankai_portal_login_code_issue( $user );
 	$link   = add_query_arg(
 		array(
-			'action'  => 'cp-code',
+			'action'  => 'mankai-code',
 			'cp_link' => $issued['selector'] . '-' . $issued['code'],
 		),
 		wp_login_url( $redirect_to )
@@ -305,9 +305,7 @@ function mankai_portal_login_code_mail( $to, $code, $link, array $copy = array()
 		// Named after the studio, not "WordPress", when the studio's sender has no address and mankai_mail() uses its own.
 		'from_name'    => $studio,
 	);
-	return function_exists( 'mankai_mail' )
-		? mankai_mail( $to, $subject, $html, $args )
-		: wp_mail( $to, $subject, $html, $headers );
+	return mankai_mail( $to, $subject, $html, $args );
 }
 
 /**

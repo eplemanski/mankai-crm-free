@@ -1,5 +1,5 @@
 (function() {
-  const cfg = window.cpSysHealthConn || {};
+  const cfg = window.mankaiSysHealthConn || {};
   const btns = document.querySelectorAll(".cp-syshealth-test-btn");
   if (!btns.length || !cfg.url) {
     return;
@@ -55,11 +55,15 @@
             json.data.message || ""
           );
         } else {
-          const msg = json && json.data && json.data.message ? json.data.message : "Request failed.";
+          const msg = json && json.data && json.data.message ? json.data.message : cfg.requestFailed || "Request failed.";
           setResult(slot, false, msg);
         }
       }).catch(function() {
-        setResult(slot, false, "Network error.");
+        setResult(
+          slot,
+          false,
+          cfg.networkError || "Network error."
+        );
       }).finally(function() {
         btn.disabled = false;
         btn.textContent = orig;

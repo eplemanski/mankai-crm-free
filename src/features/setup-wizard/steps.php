@@ -265,8 +265,8 @@ function mankai_portal_setup_wizard_step_welcome( array $s, array $ctx ) {
 }
 
 /**
- * The plan line on the welcome step. The free build says in one plain line what the separate Mankai Pro plugin
- * adds; the Pro plugin prints its own line instead (mankai_portal_setup_wizard_plan_note).
+ * The plan line on the welcome step. The free build says in one plain line what a separate add-on plugin
+ * adds; the add-on prints its own line instead (mankai_portal_setup_wizard_plan_note).
  *
  * @param array<string,mixed> $s Wizard state.
  * @return void
@@ -413,7 +413,7 @@ function mankai_portal_setup_wizard_logo_field( $id, $name, $label, $hint, $url 
 			</span>
 			<span class="cp-setup__upload-name" data-empty="<?php esc_attr_e( 'No logo yet', 'mankai-crm' ); ?>"><?php echo '' !== $file ? esc_html( $file ) : esc_html__( 'No logo yet', 'mankai-crm' ); ?></span>
 			<button type="button" class="cp-setup__upload-remove" data-logo-clear="<?php echo esc_attr( $id ); ?>" <?php echo '' === $url ? 'hidden' : ''; ?>><?php esc_html_e( 'Remove', 'mankai-crm' ); ?></button>
-			<button type="button" class="cp-setup__affix-btn" data-logo-pick="<?php echo esc_attr( $id ); ?>"><?php echo '' === $url ? esc_html__( 'Upload', 'mankai-crm' ) : esc_html__( 'Replace', 'mankai-crm' ); ?></button>
+			<button type="button" class="cp-setup__affix-btn" data-logo-pick="<?php echo esc_attr( $id ); ?>"><?php echo '' === $url ? esc_html_x( 'Upload', 'button: upload a file', 'mankai-crm' ) : esc_html__( 'Replace', 'mankai-crm' ); ?></button>
 			<input type="hidden" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_url( $url ); ?>" />
 		</div>
 		<p class="cp-setup__hint"><?php echo esc_html( $hint ); ?></p>

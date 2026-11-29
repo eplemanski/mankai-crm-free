@@ -71,7 +71,7 @@ add_action( 'wp_enqueue_scripts', 'mankai_gc_purchase_enqueue_portal_css', 12 );
 /**
  * Prints the PayPal JS SDK tag for the gift card form.
  *
- * It prints in place, before the page script that reads window.cpGcPayPal, and loads under its own
+ * It prints in place, before the page script that reads window.mankaiGcPayPal, and loads under its own
  * namespace (data-namespace) so it cannot clash with the booking form's copy of the SDK.
  *
  * @param string $client_id PayPal client ID.
@@ -88,8 +88,44 @@ function mankai_gc_print_paypal_sdk_tag( $client_id, $currency ) {
 				),
 				'https://www.paypal.com/sdk/js'
 			),
-			'data-namespace' => 'cpGcPayPal',
+			'data-namespace' => 'mankaiGcPayPal',
 		)
+	);
+}
+
+/**
+ * What the gift card purchase script reads (window.mankaiGcPurchase): its endpoint, nonce, gateways and translated messages.
+ *
+ * @param string $ajax_url      admin-ajax.php URL.
+ * @param string $nonce         Purchase nonce.
+ * @param bool   $stripe_ready  Whether Stripe checkout is set up.
+ * @param bool   $paypal_ready  Whether PayPal is set up.
+ * @return array<string, mixed>
+ */
+function mankai_gc_purchase_script_data( $ajax_url, $nonce, $stripe_ready, $paypal_ready ) {
+	return array(
+		'ajaxUrl' => $ajax_url,
+		'nonce'   => $nonce,
+		'stripe'  => $stripe_ready,
+		'paypal'  => $paypal_ready,
+		'i18n'    => mankai_gc_purchase_script_words(),
+	);
+}
+
+/**
+ * The messages the gift card purchase script shows, translated (window.mankaiGcPurchase.i18n).
+ *
+ * @return array<string, string>
+ */
+function mankai_gc_purchase_script_words() {
+	return array(
+		'amountRange'    => mankai_gc_amount_range_message(),
+		'recipientEmail' => __( 'Please enter a valid recipient email.', 'mankai-crm' ),
+		'checkoutFailed' => __( 'Could not start checkout.', 'mankai-crm' ),
+		'network'        => __( 'Network error.', 'mankai-crm' ),
+		'wrong'          => __( 'Something went wrong.', 'mankai-crm' ),
+		'payFailed'      => __( 'Payment failed. Please try again.', 'mankai-crm' ),
+		'payCancelled'   => __( 'Payment cancelled.', 'mankai-crm' ),
 	);
 }
 
@@ -155,13 +191,13 @@ function mankai_gc_shortcode_purchase_page() {
 				<button type="button" class="cp-gc-preset" data-val="<?php echo esc_attr( $p ); ?>"><?php echo esc_html( function_exists( 'mankai_portal_get_currency_symbol' ) ? mankai_portal_get_currency_symbol( $currency ) : '$' ); ?><?php echo esc_html( (string) $p ); ?></button>
 				<?php endforeach; ?>
 			</div>
-			<span class="cp-gc-field__hint"><?php echo esc_html__( 'Or enter a custom amount ($10 - $5,000)', 'mankai-crm' ); ?></span>
+			<span class="cp-gc-field__hint"><?php echo esc_html( mankai_gc_custom_amount_hint( $currency ) ); ?></span>
 			<input type="number" id="cp-gc-amount" min="10" max="5000" step="1" placeholder="<?php echo esc_attr__( 'Custom amount', 'mankai-crm' ); ?>" />
 		</div>
 		</fieldset>
 
 		<fieldset class="mk-fieldgrid">
-			<legend class="mk-eyebrow"><?php echo esc_html__( 'From and to', 'mankai-crm' ); ?></legend>
+			<legend class="mk-eyebrow"><?php echo esc_html_x( 'From and to', 'gift card: who it is from and to', 'mankai-crm' ); ?></legend>
 		<div class="cp-gc-row">
 			<div class="cp-gc-field">
 				<label for="cp-gc-buyer"><?php echo esc_html__( 'Your Name', 'mankai-crm' ); ?></label>
@@ -213,12 +249,7 @@ function mankai_gc_shortcode_purchase_page() {
 			'mankai-portal-gift-card-purchase',
 			'assets/js/portal-gift-card-purchase.js',
 			array(
-				'cpGcPurchase' => array(
-					'ajaxUrl' => $ajax_url,
-					'nonce'   => $nonce,
-					'stripe'  => (bool) $stripe_ready,
-					'paypal'  => (bool) $pp_id,
-				),
+				'mankaiGcPurchase' => mankai_gc_purchase_script_data( $ajax_url, $nonce, (bool) $stripe_ready, (bool) $pp_id ),
 			)
 		);
 		?>

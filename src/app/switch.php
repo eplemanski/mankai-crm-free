@@ -127,7 +127,8 @@ function mankai_app_route_of_screen( $screen ) {
  *                 (src/app/screen-assets.php).
  *
  * A screen is kept only for a route that has an entry in the stylesheet bundle map
- * (assets/css/staff-css-bundles.json): without one an in-place visit would draw it unstyled.
+ * (assets/css/staff-css-bundles.json): without one an in-place visit would draw it unstyled. A screen that carries
+ * its own `chunk_url` and `styles` (an add-on's, mankai_api_app_module()) is kept whatever its route.
  *
  * @return array<string,array{chunk:string,css_route:string,body_class:string,title:string,first:array<int,array{id:string,resource:string,op:string}>}>
  */
@@ -162,7 +163,7 @@ function mankai_app_screens_read() {
 		$route = mankai_app_route_name( $route );
 		if ( '' !== $route && is_array( $screen ) ) {
 			$screen = mankai_app_screen_normalize( $route, $screen );
-			if ( mankai_app_route_has_bundle( $screen['css_route'] ) ) {
+			if ( mankai_app_route_has_bundle( $screen['css_route'], $screen ) ) {
 				$screens[ $route ] = $screen;
 			}
 		}
@@ -218,12 +219,18 @@ function mankai_app_screen_normalize( $route, array $screen ) {
 
 /**
  * Whether a route has an entry in the stylesheet bundle map. When the map cannot be read (no staff CSS code
- * loaded), nothing is refused here: the page then loads its files one by one as it does today.
+ * loaded), nothing is refused here: the page then loads its files one by one as it does today. A screen built
+ * outside Mankai (mankai_api_app_module()) that carries its own chunk and its own stylesheets is let through
+ * whatever its route: it brings what an in-place visit needs to draw it styled.
  *
- * @param string $route Route name.
+ * @param string              $route  Route name.
+ * @param array<string,mixed> $screen The screen, filled in (mankai_app_screen_normalize()); none for the route alone.
  * @return bool
  */
-function mankai_app_route_has_bundle( $route ) {
+function mankai_app_route_has_bundle( $route, array $screen = array() ) {
+	if ( '' !== (string) ( $screen['chunk_url'] ?? '' ) && ! empty( $screen['styles'] ) ) {
+		return true;
+	}
 	if ( ! function_exists( 'mankai_portal_get_staff_css_bundle_config' ) || ! function_exists( 'mankai_portal_staff_css_route_key' ) ) {
 		return true;
 	}

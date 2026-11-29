@@ -1,13 +1,13 @@
 (function() {
-  const ajaxUrl = window.cpQview.ajaxUrl;
-  const nonce = window.cpQview.nonce;
+  const ajaxUrl = window.mankaiQview.ajaxUrl;
+  const nonce = window.mankaiQview.nonce;
   const modal = document.getElementById("cp-fb-qview-modal");
   const bodyEl = document.getElementById("cp-fb-qview-modal-body");
   if (!modal || !bodyEl) {
     return;
   }
   function openModal(postId) {
-    bodyEl.innerHTML = '<p class="cp-shell-popup__state">' + window.cpQview.i18n.loading + "</p>";
+    bodyEl.innerHTML = '<p class="cp-shell-popup__state">' + window.mankaiQview.i18n.loading + "</p>";
     modal.hidden = false;
     modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
@@ -28,11 +28,11 @@
       if (resp.success && resp.data && resp.data.html) {
         bodyEl.innerHTML = resp.data.html;
       } else {
-        const msg = resp.data && resp.data.message ? resp.data.message : window.cpQview.i18n.unableToLoad;
+        const msg = resp.data && resp.data.message ? resp.data.message : window.mankaiQview.i18n.unableToLoad;
         bodyEl.innerHTML = '<p class="cp-shell-popup__state cp-shell-popup__state--error">' + String(msg) + "</p>";
       }
     }).catch(function() {
-      bodyEl.innerHTML = '<p class="cp-shell-popup__state cp-shell-popup__state--error">' + window.cpQview.i18n.networkError + "</p>";
+      bodyEl.innerHTML = '<p class="cp-shell-popup__state cp-shell-popup__state--error">' + window.mankaiQview.i18n.networkError + "</p>";
     });
   }
   function closeModal() {

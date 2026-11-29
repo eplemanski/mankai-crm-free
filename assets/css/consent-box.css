@@ -1,0 +1,30 @@
+.mk-consent-box {
+	margin: 16px 0 0;
+	font-size: 14px;
+	line-height: 1.45;
+}
+
+.mk-consent-box__label {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	cursor: pointer;
+}
+
+.mk-consent-box__input {
+	flex: 0 0 auto;
+	width: 18px;
+	height: 18px;
+	margin: 1px 0 0;
+	accent-color: var(--bf-accent, currentcolor);
+}
+
+.mk-consent-box__notice {
+	margin: 6px 0 0 28px;
+	font-size: 12px;
+	color: #525252;
+}
+
+.cp-bf-consent {
+	margin-top: 18px;
+}

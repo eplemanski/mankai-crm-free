@@ -1,10 +1,10 @@
 (function() {
-  if (window.cpSvBookingReminderBound) {
+  if (window.mankaiSvBookingReminderBound) {
     return;
   }
-  window.cpSvBookingReminderBound = true;
-  const ajaxUrl = window.cpSessionReminders.ajaxUrl;
-  const I = window.cpSessionReminders.i18n;
+  window.mankaiSvBookingReminderBound = true;
+  const ajaxUrl = window.mankaiSessionReminders.ajaxUrl;
+  const I = window.mankaiSessionReminders.i18n;
   function toast(variant, title, message) {
     if (window.mankaiPortalToast) {
       window.mankaiPortalToast.show({

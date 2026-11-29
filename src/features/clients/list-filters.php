@@ -5,7 +5,7 @@
  * popup holding the shared filter menu, src/shell/filter-menu.php). Both lists load their filters,
  * search, order and pages in place (src/shell/live-list.php); the classic list's stay on it.
  *
- * Loaded from users-page.php.
+ * Loaded from users-page.php. The tag filter reads the client tags (tags.php).
  *
  * @package Mankai_CRM
  */
@@ -14,8 +14,32 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once __DIR__ . '/tags.php';
+
 /**
- * The list's address with its search and order and a type ('' for everyone), on the first page.
+ * The list's address with its type, tag, search and order, some of them changed, on the first page.
+ *
+ * @param array<string,mixed>  $list_data From mankai_clients_get_list_data().
+ * @param array<string,string> $set       cp_type and cp_tag to set ('' for none).
+ * @param string               $base      The list's URL; default the list data's base_url.
+ * @return string
+ */
+function mankai_admin_portal_clients_list_url( array $list_data, array $set, $base = '' ) {
+	$query = array_merge(
+		array(
+			'cp_type'   => (string) ( $list_data['type_filter'] ?? '' ),
+			'cp_tag'    => (string) ( $list_data['tag_filter'] ?? '' ),
+			'cp_search' => (string) ( $list_data['search_term'] ?? '' ),
+		),
+		$set,
+		(array) ( $list_data['sort_preserve'] ?? array() )
+	);
+	$query = array_filter( array_map( 'strval', $query ), 'strlen' );
+	return add_query_arg( array_map( 'rawurlencode', $query ), '' !== (string) $base ? (string) $base : (string) ( $list_data['base_url'] ?? '' ) );
+}
+
+/**
+ * The list's address with its tag, search and order and a type ('' for everyone), on the first page.
  *
  * @param array<string,mixed> $list_data From mankai_clients_get_list_data().
  * @param string              $type      'client', 'lead' or ''.
@@ -23,15 +47,130 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return string
  */
 function mankai_admin_portal_clients_list_type_url( array $list_data, $type, $base = '' ) {
-	$query = array_merge(
-		array(
-			'cp_type'   => (string) $type,
-			'cp_search' => (string) ( $list_data['search_term'] ?? '' ),
-		),
-		(array) ( $list_data['sort_preserve'] ?? array() )
+	return mankai_admin_portal_clients_list_url( $list_data, array( 'cp_type' => (string) $type ), $base );
+}
+
+/**
+ * The type and tag the list is narrowed to, as address arguments (those in force only).
+ *
+ * @param array<string,mixed> $list_data From mankai_clients_get_list_data().
+ * @return array<string,string>
+ */
+function mankai_admin_portal_clients_list_view_args( array $list_data ) {
+	$args = array(
+		'cp_type' => (string) ( $list_data['type_filter'] ?? '' ),
+		'cp_tag'  => (string) ( $list_data['tag_filter'] ?? '' ),
 	);
-	$query = array_filter( array_map( 'strval', $query ), 'strlen' );
-	return add_query_arg( array_map( 'rawurlencode', $query ), '' !== (string) $base ? (string) $base : (string) ( $list_data['base_url'] ?? '' ) );
+	return array_filter( $args, 'strlen' );
+}
+
+/**
+ * The tag the list is narrowed to, from its address arguments (slashed, as read from $_GET), or ''.
+ *
+ * @param array<string,mixed> $get_args The address arguments.
+ * @return string A clean tag.
+ */
+function mankai_admin_portal_clients_list_tag_arg( $get_args ) {
+	$raw = is_array( $get_args ) && isset( $get_args['cp_tag'] ) && is_scalar( $get_args['cp_tag'] ) ? (string) $get_args['cp_tag'] : '';
+	return '' === $raw ? '' : mankai_client_tag_clean( wp_unslash( $raw ) );
+}
+
+/**
+ * The directory rows that have the tag the address asks for (everyone when it asks for none). A lead with no
+ * account has no tags.
+ *
+ * @param array<int,array<string,mixed>> $classified Directory rows.
+ * @param array<string,mixed>            $get_args   The address arguments.
+ * @return array<int,array<string,mixed>>
+ */
+function mankai_admin_portal_clients_list_in_tag( array $classified, $get_args ) {
+	$tag = mankai_admin_portal_clients_list_tag_arg( $get_args );
+	if ( '' === $tag ) {
+		return $classified;
+	}
+	return array_filter(
+		$classified,
+		static function ( $item ) use ( $tag ) {
+			$user = $item['user'] ?? null;
+			return empty( $item['is_email_only_lead'] ) && is_object( $user ) && mankai_client_has_tag( (int) $user->ID, $tag );
+		}
+	);
+}
+
+/**
+ * The list data with the tag the address asks for carried: `tag_filter`, and in the view's arguments and the Last
+ * activity order link.
+ *
+ * @param array<string,mixed> $list_data The list data mankai_clients_get_list_data() built.
+ * @param array<string,mixed> $get_args  The address arguments.
+ * @return array<string,mixed>
+ */
+function mankai_admin_portal_clients_list_with_tag( array $list_data, $get_args ) {
+	$tag                     = mankai_admin_portal_clients_list_tag_arg( $get_args );
+	$list_data['tag_filter'] = $tag;
+	if ( '' !== $tag ) {
+		$list_data['list_profile_args']['cp_tag'] = $tag;
+		$list_data['last_activity_sort_url']      = add_query_arg( 'cp_tag', rawurlencode( $tag ), (string) $list_data['last_activity_sort_url'] );
+	}
+	return $list_data;
+}
+
+/**
+ * The studio's tags in use as a filter menu section, each with how many clients have it; picking the one in force
+ * takes it off. No section when no client is tagged.
+ *
+ * @param array<string,mixed> $list_data From mankai_clients_get_list_data().
+ * @param string              $base      The list's URL; default the list data's base_url.
+ * @return array<string,mixed>|null
+ */
+function mankai_admin_portal_clients_list_tag_section( array $list_data, $base = '' ) {
+	$current = mankai_client_tag_key( (string) ( $list_data['tag_filter'] ?? '' ) );
+	$options = array();
+	foreach ( mankai_client_tags_in_use() as $row ) {
+		$on        = '' !== $current && mankai_client_tag_key( $row['tag'] ) === $current;
+		$options[] = array(
+			'label'  => $row['tag'],
+			'count'  => (int) $row['count'],
+			'active' => $on,
+			'url'    => mankai_admin_portal_clients_list_url( $list_data, array( 'cp_tag' => $on ? '' : $row['tag'] ), $base ),
+		);
+	}
+	if ( array() === $options ) {
+		return null;
+	}
+	return array(
+		'label'   => __( 'Tag', 'mankai-crm' ),
+		'limit'   => 5,
+		'options' => $options,
+	);
+}
+
+/**
+ * The Type column's filter: the Type choices and, below them, the tags in use. Its words name the type, else the
+ * tag, in force; Clear takes both off.
+ *
+ * @param array<string,mixed> $list_data From mankai_clients_get_list_data().
+ * @return array{display:string,active:bool,sections:array<int,array<string,mixed>>,clear_url:string}
+ */
+function mankai_admin_portal_clients_list_column_filter( array $list_data ) {
+	$type    = (string) ( $list_data['type_filter'] ?? '' );
+	$tag     = (string) ( $list_data['tag_filter'] ?? '' );
+	$choices = mankai_admin_portal_clients_list_type_choices();
+	$section = mankai_admin_portal_clients_list_type_section( $list_data );
+	unset( $section['label'] ); // The column's menu is titled Type already.
+	$tags = mankai_admin_portal_clients_list_tag_section( $list_data );
+	return array(
+		'display'   => $choices[ $type ] ?? ( '' !== $tag ? $tag : __( 'Type', 'mankai-crm' ) ),
+		'active'    => isset( $choices[ $type ] ) || '' !== $tag,
+		'sections'  => $tags ? array( $section, $tags ) : array( $section ),
+		'clear_url' => mankai_admin_portal_clients_list_url(
+			$list_data,
+			array(
+				'cp_type' => '',
+				'cp_tag'  => '',
+			)
+		),
+	);
 }
 
 /**
@@ -123,19 +262,11 @@ function mankai_admin_portal_clients_list_in_type( array $classified, $type ) {
  * @return void
  */
 function mankai_admin_portal_clients_hub_echo_table_head( array $list_data ) {
-	$type    = (string) ( $list_data['type_filter'] ?? '' );
-	$choices = mankai_admin_portal_clients_list_type_choices();
-	$section = mankai_admin_portal_clients_list_type_section( $list_data );
-	unset( $section['label'] ); // The column's menu is titled Type already.
 	$filter = mankai_admin_portal_column_filter_html(
 		array(
-			'key'       => 'cl-type',
-			'label'     => __( 'Type', 'mankai-crm' ),
-			'display'   => $choices[ $type ] ?? __( 'Type', 'mankai-crm' ),
-			'active'    => isset( $choices[ $type ] ),
-			'sections'  => array( $section ),
-			'clear_url' => mankai_admin_portal_clients_list_type_url( $list_data, '' ),
-		)
+			'key'   => 'cl-type',
+			'label' => __( 'Type', 'mankai-crm' ),
+		) + mankai_admin_portal_clients_list_column_filter( $list_data )
 	);
 	echo '<th scope="col" class="cp-cl-th cp-admin-col-client">' . esc_html__( 'Client', 'mankai-crm' ) . '</th>';
 	echo '<th scope="col" class="cp-cl-th cp-admin-col-type">' . $filter . '</th>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- mankai_admin_portal_column_filter_html() returns escaped markup.
@@ -160,7 +291,7 @@ function mankai_admin_portal_clients_hub_echo_table_head( array $list_data ) {
  */
 function mankai_admin_portal_clients_hub_echo_empty( array $list_data ) {
 	echo '<div class="crm-empty crm-empty--ap-list" role="status" data-cp-live-links>';
-	if ( '' !== (string) ( $list_data['type_filter'] ?? '' ) || '' !== (string) ( $list_data['search_term'] ?? '' ) ) {
+	if ( '' !== (string) ( $list_data['type_filter'] ?? '' ) . (string) ( $list_data['tag_filter'] ?? '' ) . (string) ( $list_data['search_term'] ?? '' ) ) {
 		echo '<p class="crm-empty__title">' . esc_html__( 'No people match your filters', 'mankai-crm' ) . '</p>';
 		echo '<p class="crm-empty__text">' . esc_html__( 'Try a different search or clear the filters.', 'mankai-crm' ) . '</p>';
 		echo '<a href="' . esc_url( (string) ( $list_data['base_url'] ?? '' ) ) . '" class="crm-btn crm-btn--secondary crm-empty__cta">' . esc_html__( 'Clear filters', 'mankai-crm' ) . '</a>';

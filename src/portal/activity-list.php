@@ -40,10 +40,7 @@ function mankai_portal_act_list_date_text( $ts ) {
 	if ( ! $ts ) {
 		return '';
 	}
-	if ( function_exists( 'date_i18n' ) ) {
-		return wp_date( 'M j, Y', $ts );
-	}
-	return gmdate( 'M j, Y', $ts );
+	return mankai_portal_client_date( 'short_year', $ts );
 }
 
 /**
@@ -72,7 +69,7 @@ function mankai_portal_act_list_row_data( $entry, $last_seen ) {
 	$project = mankai_portal_act_list_plain( $project );
 
 	if ( '' === $title ) {
-		$title = $project ? $project : __( 'Update', 'mankai-crm' );
+		$title = $project ? $project : _x( 'Update', 'noun: a project update', 'mankai-crm' );
 	}
 
 	$need = '';

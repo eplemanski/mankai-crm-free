@@ -69,7 +69,7 @@ $mankai_day_label = array(
 			</label>
 			<div class="cpm-field-row" data-times="<?php echo esc_attr( $mankai_dow ); ?>"<?php echo $mankai_checked ? '' : ' hidden'; ?>>
 				<div class="cpm-field">
-					<label class="cpm-label" for="<?php echo esc_attr( $mankai_day_id ); ?>-start"><?php esc_html_e( 'Start', 'mankai-crm' ); ?></label>
+					<label class="cpm-label" for="<?php echo esc_attr( $mankai_day_id ); ?>-start"><?php echo esc_html_x( 'Start', 'start time of a day in the availability hours', 'mankai-crm' ); ?></label>
 					<input class="cpm-input" type="time" id="<?php echo esc_attr( $mankai_day_id ); ?>-start"
 						data-day="<?php echo esc_attr( $mankai_dow ); ?>" data-field="start"
 						aria-label="<?php echo esc_attr( sprintf( /* translators: %s: weekday name */ __( '%s start time', 'mankai-crm' ), $mankai_name ) ); ?>"

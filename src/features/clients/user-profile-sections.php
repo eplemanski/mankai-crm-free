@@ -24,7 +24,7 @@ function mankai_admin_portal_user_profile_render_page( $user, array $view ) {
 
 
 	<?php
-	$user_registered_fmt = $user->user_registered ? date_i18n( get_option( 'date_format' ), strtotime( $user->user_registered ) ) : '-';
+	$user_registered_fmt = $user->user_registered ? mankai_portal_client_date_wall( 'long', strtotime( $user->user_registered ) ) : '-';
 	$entity_count        = count( $sessions );
 	$currency_sym        = function_exists( 'mankai_portal_get_currency_symbol' ) ? mankai_portal_get_currency_symbol() : '$';
 	?>
@@ -210,7 +210,7 @@ function mankai_admin_portal_user_profile_render_story_card( array $view ) {
 				'mankai-user-profile-timeline',
 				'assets/js/user-profile-timeline.js',
 				array(
-					'cpUserTimeline' => array(
+					'mankaiUserTimeline' => array(
 						/* translators: 1: current slide number, 2: total slides */
 						'counter' => __( '%1$d of %2$d', 'mankai-crm' ),
 					),
@@ -421,8 +421,8 @@ function mankai_admin_portal_user_profile_render_appointments( $lead_appointment
 			<?php
 			foreach ( $lead_appointments as $ap ) :
 				$ap_ts    = $ap['sort_ts'] ? (int) $ap['sort_ts'] : strtotime( $ap['date'] . ' ' . $ap['time'] );
-				$date_txt = $ap_ts ? date_i18n( get_option( 'date_format' ), $ap_ts ) : $ap['date'];
-				$time_txt = $ap_ts ? date_i18n( get_option( 'time_format' ), $ap_ts ) : $ap['time'];
+				$date_txt = $ap_ts ? mankai_portal_client_date_wall( 'long', $ap_ts ) : $ap['date'];
+				$time_txt = $ap_ts ? mankai_portal_client_date_wall( 'time', $ap_ts ) : $ap['time'];
 				$is_past  = $ap_ts && $ap_ts < current_time( 'timestamp' );
 				?>
 			<div class="cp-up-thread<?php echo $is_past ? ' cp-up-thread--past' : ''; ?>">
@@ -629,7 +629,7 @@ function mankai_admin_portal_user_profile_render_panels( $user_id, $prefs, $form
 			'mankai-user-profile',
 			'assets/js/user-profile.js',
 			array(
-				'cpUserProfile' => array(
+				'mankaiUserProfile' => array(
 					'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 					'i18n'    => array(
 						'composeEmail'      => __( 'Compose email', 'mankai-crm' ),

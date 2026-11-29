@@ -73,7 +73,7 @@ function mankai_workspace_porders_panel_post( $panel ) {
 	foreach ( mankai_workspace_porders_panel_fields()[ $panel ] ?? array() as $field ) {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- panel AJAX / workspace save verified the nonce.
 		if ( 'cp_pof_tracking_url' === $field ) {
-			$out[ $field ] = isset( $_POST[ $field ] ) ? trim( (string) wp_unslash( $_POST[ $field ] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized where it is saved: esc_url_raw() for an http(s) link, else sanitize_text_field().
+			$out[ $field ] = isset( $_POST[ $field ] ) ? trim( wp_kses_data( wp_unslash( $_POST[ $field ] ) ) ) : ''; // A link keeps its %20-style bytes; esc_url_raw() and sanitize_text_field() run where it is saved.
 		} else {
 			$out[ $field ] = isset( $_POST[ $field ] ) ? sanitize_text_field( wp_unslash( $_POST[ $field ] ) ) : '';
 		}

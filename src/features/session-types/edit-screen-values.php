@@ -230,7 +230,7 @@ function mankai_portal_admin_session_type_edit_featured_image_url( $featured_ima
 
 /**
  * When the type can be booked: its offer window, its saved availability mode with a plain summary of it, slot
- * rules, and whether a module supplies the add-on catalog. The Pro availability module adds the type's own days,
+ * rules, and whether a module supplies the add-on catalog's editor. The availability add-on adds the type's own days,
  * hours and dates for its editor (filter `mankai_portal_session_type_edit_availability_values`).
  *
  * @param array<string, mixed> $item Stored session type row.
@@ -238,7 +238,7 @@ function mankai_portal_admin_session_type_edit_featured_image_url( $featured_ima
  */
 function mankai_portal_admin_session_type_edit_availability_values( $item ) {
 	$offering_window  = mankai_portal_session_type_normalize_offering_window( $item['offering_window'] ?? '' );
-	$st_addons_module = function_exists( 'mankai_session_addons_offered' ) && mankai_session_addons_offered();
+	$st_addons_module = (bool) has_action( 'mankai_portal_session_type_addons_editor' );
 	$slot_duration    = isset( $item['slot_duration'] ) ? (int) $item['slot_duration'] : 0;
 	$buffer_before    = isset( $item['buffer_before'] ) ? (int) $item['buffer_before'] : 0;
 	$buffer_after     = isset( $item['buffer_after'] ) ? (int) $item['buffer_after'] : 0;

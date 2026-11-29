@@ -1,8 +1,8 @@
 (function() {
-  if (window.cpGalleryNewReady) {
+  if (window.mankaiGalleryNewReady) {
     return;
   }
-  window.cpGalleryNewReady = true;
+  window.mankaiGalleryNewReady = true;
   const FORM = "[data-cp-gal-new-form]";
   const BUTTON = "[data-cp-gal-new-create]";
   const NOTE = "[data-cp-gal-new-unpicked]";

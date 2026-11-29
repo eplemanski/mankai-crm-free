@@ -4,8 +4,8 @@
  * for the browser-drawn page.
  *
  * `page` answers what the PHP page prints for the builder, from the same functions: the form and the data the builder's
- * script reads (mankai_fb_builder_script_data(), the object the page prints as window.CP_FB_CONFIG), the command bar's
- * words and the piece a paid module puts under the Steps list (server-made, refused like any
+ * script reads (mankai_fb_builder_script_data(), the object the page prints as window.MANKAI_FB_CONFIG), the command bar's
+ * words and the piece an add-on puts under the Steps list (server-made, refused like any
  * server-made pane that would hold code). `save` stores a form through mankai_fb_save_builder_form(), the function the
  * builder's admin-ajax handler calls, after the version check: a tab left open over another tab's save is refused with
  * `conflict`. `strings` is the frame's words.
@@ -37,7 +37,7 @@ function mankai_app_forms_builder_may_use( array $args ) {
  * The page: the form, the builder's data, the command bar's words and the paid steps piece.
  *
  * @param array<string,mixed> $args `cp_edit_form`: a session type's key, or an intake or contact form's post ID.
- * @return array<string,mixed> mankai_app_ok( … ), `not_found`, or `server` when the paid piece cannot be hosted.
+ * @return array<string,mixed> mankai_app_ok( … ), `not_found`, or `server` when the add-on piece cannot be hosted.
  */
 function mankai_app_forms_builder_op_page( array $args ) {
 	$key = (string) ( $args['cp_edit_form'] ?? '' );
@@ -50,7 +50,7 @@ function mankai_app_forms_builder_op_page( array $args ) {
 	}
 	$form    = $target['form'];
 	$context = $target['context'];
-	// The steps list's piece a paid module prints (the Add Step button); server-made, with no script of its own.
+	// The steps list's piece an add-on prints (the Add Step button); server-made, with no script of its own.
 	$steps = mankai_app_pane_html(
 		static function () {
 			do_action( 'mankai_fb_builder_steps_panel' );
@@ -81,7 +81,7 @@ function mankai_app_forms_builder_op_page( array $args ) {
  * @return array<string,mixed> mankai_app_ok( { message, post_id, version } ), `invalid`, `not_found`, `conflict`.
  */
 function mankai_app_forms_builder_op_save( array $args ) {
-	$form = json_decode( (string) ( $args['form_data'] ?? '' ), true );
+	$form = mankai_fb_sanitize_form_data( json_decode( (string) ( $args['form_data'] ?? '' ), true ) ); // Every string cleaned as it is decoded (the same cleaning the save applies).
 	if ( ! is_array( $form ) || empty( $form['form_id'] ) ) {
 		return mankai_app_fail( 'invalid', __( 'Invalid form data.', 'mankai-crm' ), array( 'form_data' => __( 'Invalid form data.', 'mankai-crm' ) ) );
 	}

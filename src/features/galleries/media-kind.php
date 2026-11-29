@@ -1,11 +1,11 @@
 <?php
 /**
  * Photos and videos in a gallery. A gallery row is a video when its blob's kind is 'video' (blobs
- * table 1.1.0); media-library rows and older blobs are photos. Adding videos is the Pro video module's
- * (src/pro/gallery-video/), which says so through the mankai_gallery_video_enabled filter; videos already in a
- * gallery are shown and played with or without it (video-media.php, video-client.php, video-editor-tile.php).
+ * table 1.1.0); media-library rows and older blobs are photos. Adding videos is the video add-on's, which
+ * plugs into the upload hooks; videos already in a gallery are shown and played
+ * with or without it (video-media.php, video-client.php, video-editor-tile.php).
  *
- * The rules that hold with or without Pro live here, in free code:
+ * The rules that hold with or without an add-on live here, in free code:
  * - videos are never picked, printed, put in Download all, or counted as photos;
  * - client pages and the editor show every row, videos included (mankai_gallery_visible_rows()).
  *
@@ -16,16 +16,6 @@
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
-}
-
-/**
- * Whether the Pro video module is on: it adds videos (upload types, size limit, poster tools). Videos already in a
- * gallery are shown either way.
- *
- * @return bool
- */
-function mankai_gallery_video_enabled() {
-	return function_exists( 'apply_filters' ) && (bool) apply_filters( 'mankai_gallery_video_enabled', false );
 }
 
 /**

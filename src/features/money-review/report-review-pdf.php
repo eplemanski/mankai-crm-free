@@ -85,7 +85,7 @@ function mankai_portal_money_review_pdf_cover( array $brand, array $s ) {
 		),
 		array(
 			'value' => mankai_portal_money_review_money( (float) $s['kept'], $cur ),
-			'label' => __( 'Kept', 'mankai-crm' ),
+			'label' => _x( 'Kept', 'money kept after expenses', 'mankai-crm' ),
 			/* translators: %d: percent of money in that was kept */
 			'note'  => $in > 0 && (float) $s['kept'] > 0 ? sprintf( __( '%d%% of money in', 'mankai-crm' ), (int) round( 100 * (float) $s['kept'] / $in ) ) : '',
 		),
@@ -253,7 +253,7 @@ function mankai_portal_money_review_pdf_categories( array $f ) {
 		$rows[] = array( (string) $cat['label'], number_format_i18n( (int) $cat['count'] ), mankai_portal_money_review_exact( (float) $cat['total'], (string) $f['currency'] ), number_format_i18n( round( 100 * (float) $cat['total'] / $out ) ) . '%', array( 'html' => mankai_portal_report_pdf_bar( 100 * (float) $cat['total'] / (float) $cats[0]['total'], 'red' ) ) );
 	}
 	return mankai_portal_report_pdf_table(
-		array( __( 'Category', 'mankai-crm' ), __( 'Expenses', 'mankai-crm' ), __( 'Amount', 'mankai-crm' ), __( 'Share', 'mankai-crm' ), '' ),
+		array( __( 'Category', 'mankai-crm' ), __( 'Expenses', 'mankai-crm' ), __( 'Amount', 'mankai-crm' ), _x( 'Share', 'table column: share of the total', 'mankai-crm' ), '' ),
 		$rows,
 		array( '', 'num', 'num', 'num', 'bar' ),
 		array( __( 'Total', 'mankai-crm' ), number_format_i18n( (int) $f['out']['count'] ), mankai_portal_money_review_exact( $out, (string) $f['currency'] ), '', '' )
@@ -282,7 +282,7 @@ function mankai_portal_money_review_pdf_selling( $n, array $f ) {
 		/* translators: 1: session type or "Print orders", 2: money */
 		sprintf( __( '%1$s brought in %2$s', 'mankai-crm' ), (string) $lead['label'], mankai_portal_money_review_money( (float) $lead['total'], $cur ) ),
 		mankai_portal_money_review_selling_line( $f, $lead ),
-		mankai_portal_report_pdf_table( array( __( 'What it paid for', 'mankai-crm' ), __( 'Sessions', 'mankai-crm' ), __( 'Payments', 'mankai-crm' ), __( 'Money in', 'mankai-crm' ), __( 'Share', 'mankai-crm' ), '' ), $rows, array( '', 'num', 'num', 'num', 'num', 'bar' ) )
+		mankai_portal_report_pdf_table( array( __( 'What it paid for', 'mankai-crm' ), __( 'Sessions', 'mankai-crm' ), __( 'Payments', 'mankai-crm' ), __( 'Money in', 'mankai-crm' ), _x( 'Share', 'table column: share of the total', 'mankai-crm' ), '' ), $rows, array( '', 'num', 'num', 'num', 'num', 'bar' ) )
 	);
 }
 
@@ -342,6 +342,6 @@ function mankai_portal_money_review_pdf_methods( $n, array $f ) {
 		/* translators: 1: payment method, 2: its share */
 		sprintf( __( '%1$s brought in %2$s of it', 'mankai-crm' ), (string) $methods[0]['label'], number_format_i18n( round( 100 * (float) $methods[0]['total'] / $in ) ) . '%' ),
 		$line,
-		mankai_portal_report_pdf_table( array( __( 'Method', 'mankai-crm' ), __( 'Payments', 'mankai-crm' ), __( 'Money in', 'mankai-crm' ), __( 'Share', 'mankai-crm' ), '' ), $rows, array( '', 'num', 'num', 'num', 'bar' ) )
+		mankai_portal_report_pdf_table( array( __( 'Method', 'mankai-crm' ), __( 'Payments', 'mankai-crm' ), __( 'Money in', 'mankai-crm' ), _x( 'Share', 'table column: share of the total', 'mankai-crm' ), '' ), $rows, array( '', 'num', 'num', 'num', 'bar' ) )
 	);
 }

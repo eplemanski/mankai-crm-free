@@ -76,7 +76,7 @@ function mankai_portal_session_documents_templates_url( $session_id ) {
 	}
 	return add_query_arg(
 		array(
-			'page'          => 'cp-ledger-portal-doc-templates',
+			'page'          => 'mankai-crm-menu-doc-templates',
 			'cp_doc_entity' => $session_id,
 		),
 		admin_url( 'admin.php' )
@@ -210,10 +210,10 @@ function mankai_portal_session_documents_send_card( $session_id, array $template
 	echo '</div>';
 	echo '</form>';
 	mankai_portal_print_script_file_inline(
-		'cp-session-doc-send',
+		'mankai-session-doc-send',
 		'assets/js/session-doc-send.js',
 		array(
-			'cpSessionDocSend' => array(
+			'mankaiSessionDocSend' => array(
 				'ajaxUrl'      => admin_url( 'admin-ajax.php' ),
 				'pickTemplate' => __( 'Please choose a template.', 'mankai-crm' ),
 				/* translators: %s: the document's title */

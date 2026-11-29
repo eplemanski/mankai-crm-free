@@ -1,6 +1,6 @@
 (function() {
   "use strict";
-  const D = window.cpTasksDeck = window.cpTasksDeck || {};
+  const D = window.mankaiTasksDeck = window.mankaiTasksDeck || {};
   D.parts = D.parts || {};
   if (D.parts.flows || !D.parts.main) {
     return;
@@ -59,8 +59,8 @@
       ui.layer.addEventListener("input", onInput);
       ui.layer.addEventListener("change", onChange);
       ui.layer.addEventListener("keydown", onFieldKey);
-      if (window.cpPortalUnsavedGuard) {
-        window.cpPortalUnsavedGuard.autoInit();
+      if (window.mankaiPortalUnsavedGuard) {
+        window.mankaiPortalUnsavedGuard.autoInit();
       }
     }
     return ui.layer;
@@ -113,8 +113,8 @@
         }),
         sheet
       );
-      if (window.cpPortalUnsavedGuard) {
-        window.cpPortalUnsavedGuard.autoInit();
+      if (window.mankaiPortalUnsavedGuard) {
+        window.mankaiPortalUnsavedGuard.autoInit();
       }
     }
     if (!sheet.classList.contains("cp-tasks-deck-sheet")) {
@@ -203,7 +203,7 @@
     });
   };
   function leaveGuarded(proceed) {
-    const guard = window.cpPortalUnsavedGuard;
+    const guard = window.mankaiPortalUnsavedGuard;
     if (!guard || !L) {
       proceed();
       return;
@@ -544,8 +544,8 @@
     setBusy(true, busyLabel);
     return act(item, opt, extra).then(
       function(answer) {
-        if (window.cpPortalUnsavedGuard && L) {
-          window.cpPortalUnsavedGuard.saved(L.root);
+        if (window.mankaiPortalUnsavedGuard && L) {
+          window.mankaiPortalUnsavedGuard.saved(L.root);
         }
         finish(item, opt, answer);
       },
@@ -642,7 +642,7 @@
         const holder = document.createElement("div");
         holder.innerHTML = data.html || "";
         const dialog = holder.firstElementChild;
-        if (!dialog || !window.cpChoiceDialog) {
+        if (!dialog || !window.mankaiChoiceDialog) {
           return;
         }
         dialog.style.zIndex = "var(--ds-popup-z-dialog, 500200)";
@@ -669,7 +669,7 @@
           attributes: true,
           attributeFilter: ["class"]
         });
-        window.cpChoiceDialog.open(dialog.id, D.active());
+        window.mankaiChoiceDialog.open(dialog.id, D.active());
       },
       function(err) {
         fail(err);
@@ -695,7 +695,7 @@
       opt.gallery.nonce
     ).then(
       function(answer) {
-        window.cpChoiceDialog.close(dialogId);
+        window.mankaiChoiceDialog.close(dialogId);
         D.complete(item, "done", {
           message: answer.message || "",
           tally: answer.tally || opt.label
@@ -706,7 +706,7 @@
         if (label) {
           label.textContent = was;
         }
-        window.cpChoiceDialog.close(dialogId);
+        window.mankaiChoiceDialog.close(dialogId);
         if (err.code === "proofs_question" && L) {
           openGallery(opt);
         } else {

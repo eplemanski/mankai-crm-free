@@ -1,5 +1,5 @@
 (function() {
-  if (window.cpInvoiceSheetFrame) {
+  if (window.mankaiInvoiceSheetFrame) {
     return;
   }
   const SHEET_WIDTH = 816;
@@ -97,6 +97,6 @@
       document.querySelectorAll(AUTO).forEach((frame) => measure(frame));
     });
   }
-  window.cpInvoiceSheetFrame = { fit, measure };
+  window.mankaiInvoiceSheetFrame = { fit, measure };
   document.querySelectorAll(AUTO).forEach(watch);
 })();

@@ -149,6 +149,20 @@ function mankai_website_enqueue_public_assets() {
 	wp_enqueue_style( 'mankai-website-motion' );
 	wp_enqueue_script( 'mankai-website-motion' );
 	wp_enqueue_script( 'mankai-website-nav' );
+	wp_localize_script(
+		'mankai-website-nav',
+		'mankaiWebsiteNavWords',
+		array(
+			'photograph' => __( 'Photograph', 'mankai-crm' ),
+			'close'      => __( 'Close', 'mankai-crm' ),
+			'previous'   => __( 'Previous', 'mankai-crm' ),
+			'next'       => __( 'Next', 'mankai-crm' ),
+			'pause'      => __( 'Pause', 'mankai-crm' ),
+			'play'       => __( 'Play', 'mankai-crm' ),
+			'copyLink'   => __( 'Copy link', 'mankai-crm' ),
+			'copied'     => __( 'Copied!', 'mankai-crm' ),
+		)
+	);
 }
 
 /**

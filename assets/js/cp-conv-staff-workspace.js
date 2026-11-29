@@ -1,4 +1,4 @@
-window.CpConvPageHost.register("workspace", function(host) {
+window.MankaiConvPageHost.register("workspace", function(host) {
   "use strict";
   const root = document.querySelector("[data-cp-conv-workspace]");
   const rowsEl = root ? root.querySelector("[data-cp-conv-rows]") : null;
@@ -6,6 +6,10 @@ window.CpConvPageHost.register("workspace", function(host) {
   let poller = null;
   const tokenRe = /\{[a-z0-9_]+\}/i;
   let qrDocBound = false;
+  function cw(key, fallback) {
+    const words = window.mankaiConversationWords || {};
+    return words[key] || fallback;
+  }
   if (!root) {
     return;
   }
@@ -153,7 +157,7 @@ window.CpConvPageHost.register("workspace", function(host) {
       );
       send.setAttribute(
         "aria-label",
-        mode === "note" ? "Add note" : "Send reply"
+        mode === "note" ? cw("addNote", "Add note") : cw("sendReply", "Send reply")
       );
     }
     const buttons = form.querySelectorAll(".composer__mode");
@@ -191,7 +195,10 @@ window.CpConvPageHost.register("workspace", function(host) {
           );
           if (err) {
             err.hidden = false;
-            err.textContent = "This reply still contains an unresolved {token}. Resolve or remove it before sending.";
+            err.textContent = cw(
+              "replyToken",
+              "This reply still contains an unresolved {token}. Resolve or remove it before sending."
+            );
           }
         }
       },
@@ -242,7 +249,10 @@ window.CpConvPageHost.register("workspace", function(host) {
             input.value = "";
           }
           showComposerError(
-            "That template still has an unresolved token and was not inserted."
+            cw(
+              "templateToken",
+              "That template still has an unresolved token and was not inserted."
+            )
           );
           return;
         }
@@ -288,7 +298,10 @@ window.CpConvPageHost.register("workspace", function(host) {
           return;
         }
         showComposerError(
-          last ? "That action cannot be nudged again yet." : "No open action to nudge."
+          last ? cw(
+            "nudgeAgain",
+            "That action cannot be nudged again yet."
+          ) : cw("nudgeNone", "No open action to nudge.")
         );
       }
     });
@@ -327,6 +340,10 @@ window.CpConvPageHost.register("workspace", function(host) {
       "[data-cp-card-milestone-wrap]"
     );
     const milestoneEl = panel.querySelector("[data-cp-card-milestone]");
+    const milestonePrompt = () => new Option(
+      cw("milestoneOption", "Choose which milestone invoice\u2026"),
+      ""
+    );
     const invoiceWrap = panel.querySelector(
       "[data-cp-card-invoice-wrap]"
     );
@@ -524,7 +541,7 @@ window.CpConvPageHost.register("workspace", function(host) {
         milestoneWrap.hidden = true;
       }
       if (milestoneEl) {
-        milestoneEl.innerHTML = '<option value="">Choose which milestone invoice\u2026</option>';
+        milestoneEl.replaceChildren(milestonePrompt());
         milestoneEl.value = "";
       }
     }
@@ -620,7 +637,10 @@ window.CpConvPageHost.register("workspace", function(host) {
       const usable = usableObjects(list);
       completeStep(1, actionLabel());
       if (type === "pay_invoice") {
-        setStepTitle(2, "Which invoice do you want to pay?");
+        setStepTitle(
+          2,
+          cw("whichInvoice", "Which invoice do you want to pay?")
+        );
         renderInvoiceChoices(usable);
         if (usable.length === 1) {
           completeStep(
@@ -655,12 +675,14 @@ window.CpConvPageHost.register("workspace", function(host) {
         milestoneWrap.hidden = false;
       }
       if (milestoneEl) {
-        milestoneEl.innerHTML = '<option value="">Choose which milestone invoice\u2026</option>';
-        let i;
-        for (i = 0; i < list.length; i++) {
+        milestoneEl.replaceChildren(milestonePrompt());
+        for (let i = 0; i < list.length; i++) {
           const opt = document.createElement("option");
           opt.value = String(list[i].id);
-          opt.textContent = list[i].usable ? list[i].label : list[i].label + ", not available";
+          opt.textContent = list[i].usable ? list[i].label : cw(
+            "milestoneUnavailable",
+            "%s, not available"
+          ).replace("%s", list[i].label);
           opt.disabled = !list[i].usable;
           milestoneEl.appendChild(opt);
         }
@@ -677,18 +699,33 @@ window.CpConvPageHost.register("workspace", function(host) {
       if (isSessionMode() && type === "pay_invoice" && !objectId) {
         if (stateEl) {
           stateEl.hidden = false;
-          stateEl.textContent = "Which invoice do you want to pay?";
+          stateEl.textContent = cw(
+            "whichInvoice",
+            "Which invoice do you want to pay?"
+          );
         }
-        setSend(false, "Which invoice do you want to pay?");
+        setSend(
+          false,
+          cw("whichInvoice", "Which invoice do you want to pay?")
+        );
         return;
       }
       const obj = selectedObject();
       if (obj && obj.needs_milestone && !objectId) {
         if (stateEl) {
           stateEl.hidden = false;
-          stateEl.textContent = obj.milestone_invoices && obj.milestone_invoices.length ? "Choose which milestone invoice." : "This job has no milestone invoices yet.";
+          stateEl.textContent = obj.milestone_invoices && obj.milestone_invoices.length ? cw(
+            "milestoneChoose",
+            "Choose which milestone invoice."
+          ) : cw(
+            "milestoneNone",
+            "This job has no milestone invoices yet."
+          );
         }
-        setSend(false, "Choose which milestone invoice.");
+        setSend(
+          false,
+          cw("milestoneChoose", "Choose which milestone invoice.")
+        );
         return;
       }
       const url = panel.querySelector("[data-cp-card-url]");
@@ -723,7 +760,10 @@ window.CpConvPageHost.register("workspace", function(host) {
           data.reason || data.auth_message || ""
         );
       }).catch(function() {
-        setSend(false, "Could not preview this action.");
+        setSend(
+          false,
+          cw("previewFail", "Could not preview this action.")
+        );
       });
     }
     function onTypeChange() {
@@ -737,7 +777,7 @@ window.CpConvPageHost.register("workspace", function(host) {
       }
       completeStep(1, actionLabel());
       if (type === "custom") {
-        setStepTitle(2, "Destination URL");
+        setStepTitle(2, cw("destinationUrl", "Destination URL"));
         hideMilestone();
         hideInvoices();
         if (objectEl) {
@@ -751,10 +791,10 @@ window.CpConvPageHost.register("workspace", function(host) {
         goToStep(3);
         return;
       }
-      setStepTitle(2, "What is it for?");
+      setStepTitle(2, cw("whatFor", "What is it for?"));
       objectEl.disabled = true;
       if (objectEl.tagName === "SELECT") {
-        objectEl.innerHTML = '<option value="">Choose one\u2026</option>';
+        objectEl.innerHTML = '<option value="">' + cw("chooseOne", "Choose one\u2026") + "</option>";
       } else {
         objectEl.value = "";
       }
@@ -786,7 +826,10 @@ window.CpConvPageHost.register("workspace", function(host) {
           for (i = 0; i < list.length; i++) {
             const opt = document.createElement("option");
             opt.value = String(list[i].id);
-            opt.textContent = list[i].usable ? list[i].label : list[i].label + ", not available";
+            opt.textContent = list[i].usable ? list[i].label : cw(
+              "milestoneUnavailable",
+              "%s, not available"
+            ).replace("%s", list[i].label);
             opt.disabled = !list[i].usable;
             objectEl.appendChild(opt);
           }
@@ -943,7 +986,7 @@ window.CpConvPageHost.register("workspace", function(host) {
           const url = panel.querySelector("[data-cp-card-url]");
           completeStep(
             2,
-            url && url.value ? String(url.value) : "Custom link"
+            url && url.value ? String(url.value) : cw("customLink", "Custom link")
           );
           goToStep(3);
           return;
@@ -999,7 +1042,10 @@ window.CpConvPageHost.register("workspace", function(host) {
           return res.json();
         }).then(function(data) {
           if (!data || !data.ok) {
-            const why = data && (data.message || data.preview && data.preview.auth_message || data.reason) || "Could not send that action.";
+            const why = data && (data.message || data.preview && data.preview.auth_message || data.reason) || cw(
+              "sendActionFail",
+              "Could not send that action."
+            );
             setSend(false, why);
             if (authEl && data && data.preview && data.preview.auth_message) {
               authEl.hidden = false;
@@ -1012,7 +1058,13 @@ window.CpConvPageHost.register("workspace", function(host) {
             poller.poke();
           }
         }).catch(function() {
-          setSend(false, "Could not send that action.");
+          setSend(
+            false,
+            cw(
+              "sendActionFail",
+              "Could not send that action."
+            )
+          );
         });
       });
     }
@@ -1173,8 +1225,7 @@ window.CpConvPageHost.register("workspace", function(host) {
     }
     if (data.counts) {
       const keys = Object.keys(data.counts);
-      let i;
-      for (i = 0; i < keys.length; i++) {
+      for (let i = 0; i < keys.length; i++) {
         const link = root.querySelector(
           '.cp-conv-workspace__bucket[data-bucket="' + keys[i] + '"] .cp-conv-workspace__bucket-count'
         );
@@ -1183,7 +1234,13 @@ window.CpConvPageHost.register("workspace", function(host) {
         }
       }
     }
-    rowsEl.innerHTML = data.html || '<div class="cp-conv-workspace__list-empty empty-state" role="status"><p>No conversations in this bucket.</p></div>';
+    rowsEl.innerHTML = data.html || '<div class="cp-conv-workspace__list-empty empty-state" role="status"><p></p></div>';
+    if (!data.html) {
+      rowsEl.querySelector("p").textContent = cw(
+        "bucketEmpty",
+        "No conversations in this bucket."
+      );
+    }
     markSelected(selectedId());
   }
   function loadList(nextBucket, nextSearch, push) {
@@ -1201,8 +1258,7 @@ window.CpConvPageHost.register("workspace", function(host) {
       );
     }
     const active = root.querySelectorAll(".cp-conv-workspace__bucket");
-    let i;
-    for (i = 0; i < active.length; i++) {
+    for (let i = 0; i < active.length; i++) {
       active[i].classList.toggle(
         "is-active",
         active[i].getAttribute("data-bucket") === b
@@ -1425,7 +1481,7 @@ window.CpConvPageHost.register("workspace", function(host) {
           empty: "search"
         } : { text: words.none };
       }
-      window.CpClientPicker.setRows(
+      window.MankaiClientPicker.setRows(
         picker,
         results.map(function(item) {
           return {
@@ -1446,8 +1502,8 @@ window.CpConvPageHost.register("workspace", function(host) {
         aborter.abort();
       }
       aborter = new window.AbortController();
-      window.CpClientPicker.wait(picker, true);
-      window.CpClientPicker.setState(picker, {
+      window.MankaiClientPicker.wait(picker, true);
+      window.MankaiClientPicker.setState(picker, {
         text: words.searching,
         loading: true
       });
@@ -1471,8 +1527,8 @@ window.CpConvPageHost.register("workspace", function(host) {
         if (error && "AbortError" === error.name || mine !== request) {
           return;
         }
-        window.CpClientPicker.wait(picker, false);
-        window.CpClientPicker.setState(picker, {
+        window.MankaiClientPicker.wait(picker, false);
+        window.MankaiClientPicker.setState(picker, {
           text: words.failed,
           retry: words.tryAgain
         });
@@ -1481,8 +1537,8 @@ window.CpConvPageHost.register("workspace", function(host) {
     function reset() {
       contact = null;
       input.value = "";
-      window.CpClientPicker.clear(picker, { silent: true });
-      window.CpClientPicker.setRows(picker, [], {});
+      window.MankaiClientPicker.clear(picker, { silent: true });
+      window.MankaiClientPicker.setRows(picker, [], {});
       body.value = "";
       setError("");
       syncSend();
@@ -1664,4 +1720,4 @@ window.CpConvPageHost.register("workspace", function(host) {
     bindThread();
   }
 });
-window.CpConvPageHost.auto();
+window.MankaiConvPageHost.auto();

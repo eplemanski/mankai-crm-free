@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @return string
  */
-function mankai_portal_pro_push_prefs_key() {
+function mankai_phone_push_prefs_key() {
 	return 'mankai_portal_push_prefs';
 }
 
@@ -26,7 +26,7 @@ function mankai_portal_pro_push_prefs_key() {
  *
  * @return string[]
  */
-function mankai_portal_pro_push_pref_flags() {
+function mankai_phone_push_pref_flags() {
 	return array(
 		'messages',
 		'chat_requests',
@@ -46,11 +46,11 @@ function mankai_portal_pro_push_pref_flags() {
  *
  * @return array<string,mixed>
  */
-function mankai_portal_pro_push_default_prefs() {
+function mankai_phone_push_default_prefs() {
 	$prefs = array(
 		'reminder_lead_hours' => 2,
 	);
-	foreach ( mankai_portal_pro_push_pref_flags() as $key ) {
+	foreach ( mankai_phone_push_pref_flags() as $key ) {
 		$prefs[ $key ] = true;
 	}
 	return $prefs;
@@ -63,7 +63,7 @@ function mankai_portal_pro_push_default_prefs() {
  * @param mixed $value Stored value.
  * @return bool
  */
-function mankai_portal_pro_push_pref_flag( $value ) {
+function mankai_phone_push_pref_flag( $value ) {
 	if ( is_bool( $value ) ) {
 		return $value;
 	}
@@ -83,7 +83,7 @@ function mankai_portal_pro_push_pref_flag( $value ) {
  * @param mixed $value Stored value.
  * @return int
  */
-function mankai_portal_pro_push_lead_hours( $value ) {
+function mankai_phone_push_lead_hours( $value ) {
 	if ( is_bool( $value ) || ! is_numeric( $value ) ) {
 		return 2;
 	}
@@ -97,16 +97,16 @@ function mankai_portal_pro_push_lead_hours( $value ) {
  * @param array $raw Stored or submitted preferences.
  * @return array<string,mixed>
  */
-function mankai_portal_pro_push_sanitize_prefs( array $raw ) {
+function mankai_phone_push_sanitize_prefs( array $raw ) {
 	$clean = array();
-	foreach ( mankai_portal_pro_push_pref_flags() as $key ) {
+	foreach ( mankai_phone_push_pref_flags() as $key ) {
 		if ( ! array_key_exists( $key, $raw ) ) {
 			continue;
 		}
-		$clean[ $key ] = mankai_portal_pro_push_pref_flag( $raw[ $key ] );
+		$clean[ $key ] = mankai_phone_push_pref_flag( $raw[ $key ] );
 	}
 	if ( array_key_exists( 'reminder_lead_hours', $raw ) ) {
-		$clean['reminder_lead_hours'] = mankai_portal_pro_push_lead_hours( $raw['reminder_lead_hours'] );
+		$clean['reminder_lead_hours'] = mankai_phone_push_lead_hours( $raw['reminder_lead_hours'] );
 	}
 	return $clean;
 }
@@ -117,16 +117,16 @@ function mankai_portal_pro_push_sanitize_prefs( array $raw ) {
  * @param int $user_id User ID.
  * @return array<string,mixed>
  */
-function mankai_portal_pro_push_get_prefs( $user_id ) {
-	$defaults = mankai_portal_pro_push_default_prefs();
+function mankai_phone_push_get_prefs( $user_id ) {
+	$defaults = mankai_phone_push_default_prefs();
 	if ( ! function_exists( 'get_user_meta' ) ) {
 		return $defaults;
 	}
-	$stored = get_user_meta( (int) $user_id, mankai_portal_pro_push_prefs_key(), true );
+	$stored = get_user_meta( (int) $user_id, mankai_phone_push_prefs_key(), true );
 	if ( ! is_array( $stored ) ) {
 		return $defaults;
 	}
-	return array_merge( $defaults, mankai_portal_pro_push_sanitize_prefs( $stored ) );
+	return array_merge( $defaults, mankai_phone_push_sanitize_prefs( $stored ) );
 }
 
 /**
@@ -134,7 +134,7 @@ function mankai_portal_pro_push_get_prefs( $user_id ) {
  *
  * @return array<string,string>
  */
-function mankai_portal_pro_push_event_map() {
+function mankai_phone_push_event_map() {
 	return array(
 		'message.client'           => 'messages',
 		'card.completed'           => 'messages',
@@ -168,13 +168,13 @@ function mankai_portal_pro_push_event_map() {
  * @param mixed $event Event name.
  * @return string|null Group name, empty string for the test event, or null.
  */
-function mankai_portal_pro_push_event_group( $event ) {
+function mankai_phone_push_event_group( $event ) {
 	if ( ! is_string( $event ) ) {
 		return null;
 	}
 	if ( 'test' === $event ) {
 		return '';
 	}
-	$map = mankai_portal_pro_push_event_map();
+	$map = mankai_phone_push_event_map();
 	return array_key_exists( $event, $map ) ? $map[ $event ] : null;
 }

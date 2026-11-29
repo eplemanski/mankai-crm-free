@@ -66,7 +66,7 @@ function mankai_portal_session_overlap_when( array $row ) {
 		return (string) ( $row['when'] ?? '' );
 	}
 	/* translators: 1: start time, 2: end time. */
-	return sprintf( __( '%1$s to %2$s', 'mankai-crm' ), (string) $row['start_label'], (string) $row['end_label'] );
+	return sprintf( _x( '%1$s to %2$s', 'a range from a start to an end', 'mankai-crm' ), (string) $row['start_label'], (string) $row['end_label'] );
 }
 
 /**
@@ -160,7 +160,7 @@ function mankai_portal_session_wanted_slot_text( $session_id ) {
 	if ( ! is_array( $wanted ) || empty( $wanted['date'] ) || ( '' !== $now['date'] && '' !== $now['time'] ) ) {
 		return '';
 	}
-	$day  = (string) date_i18n( (string) get_option( 'date_format' ), (int) strtotime( (string) $wanted['date'] . ' 12:00:00' ) );
+	$day  = mankai_portal_client_date_wall( 'long', (int) strtotime( (string) $wanted['date'] . ' 12:00:00' ) );
 	$time = mankai_cal_slot_clock_label( (string) ( $wanted['time'] ?? '' ) );
 	$when = '' !== $time
 		/* translators: 1: date, 2: time. */

@@ -3,10 +3,10 @@
   if (!overlay || !overlay.hasAttribute("data-cp-quick-create-client")) {
     return;
   }
-  const ajaxUrl = window.cpQuickCreateClient.ajaxUrl;
-  const clientNonce = window.cpQuickCreateClient.clientNonce;
-  const leadNonce = window.cpQuickCreateClient.leadNonce;
-  const i18n = window.cpQuickCreateClient.i18n;
+  const ajaxUrl = window.mankaiQuickCreateClient.ajaxUrl;
+  const clientNonce = window.mankaiQuickCreateClient.clientNonce;
+  const leadNonce = window.mankaiQuickCreateClient.leadNonce;
+  const i18n = window.mankaiQuickCreateClient.i18n;
   function toast(variant, title, message) {
     if (window.mankaiPortalToast) {
       window.mankaiPortalToast.show({
@@ -304,7 +304,7 @@
       });
     });
   }
-  if (window.cpQuickCreateClient.openOnLoad) {
+  if (window.mankaiQuickCreateClient.openOnLoad) {
     openModal();
     try {
       const url = new URL(window.location.href);

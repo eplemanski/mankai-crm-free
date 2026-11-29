@@ -667,3 +667,29 @@ function mankai_portal_maybe_ensure_overhead_invoice_account() {
 	mankai_portal_get_or_create_overhead_invoice_account_id();
 }
 add_action( 'admin_init', 'mankai_portal_maybe_ensure_overhead_invoice_account', 15 );
+
+/**
+ * The overhead account's name in the language in force, wherever its title is read (the expense list, its export, the
+ * phone app, payments): it was made with the English name ("Overhead"), and a studio reading the CRM in another
+ * language reads its own word for it. A name the studio changed stays as it is (mankai_i18n_stock_text()).
+ *
+ * @param string $title   Post title.
+ * @param int    $post_id Post ID.
+ * @return string
+ */
+function mankai_portal_expense_overhead_title( $title, $post_id = 0 ) {
+	$id = absint( get_option( MANKAI_PORTAL_OPT_OVERHEAD_INVOICE_ACCOUNT_ID, 0 ) );
+	if ( ! $id || (int) $post_id !== $id || ! function_exists( 'mankai_i18n_stock_text' ) ) {
+		return $title;
+	}
+	// the_title is printed as returned, so the title handed back is cleaned like a post title (wp_kses_post()).
+	return wp_kses_post(
+		(string) mankai_i18n_stock_text(
+			(string) $title,
+			static function () {
+				return __( 'Overhead', 'mankai-crm' );
+			}
+		)
+	);
+}
+add_filter( 'the_title', 'mankai_portal_expense_overhead_title', 10, 2 );

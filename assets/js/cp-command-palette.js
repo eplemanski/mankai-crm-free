@@ -1,8 +1,14 @@
 (function() {
-  const cfg = window.cpCommandPalette || {};
+  const cfg = window.mankaiCommandPalette || {};
   const items = Array.isArray(cfg.items) ? cfg.items : [];
   const inputPlaceholder = typeof cfg.placeholder === "string" && cfg.placeholder ? cfg.placeholder : "Search anything\u2026";
   const strNoMatches = typeof cfg.noMatches === "string" && cfg.noMatches ? cfg.noMatches : "No matches";
+  const L = cfg.words && typeof cfg.words === "object" ? cfg.words : {};
+  function escHtml(s) {
+    const d = document.createElement("div");
+    d.textContent = String(s);
+    return d.innerHTML.replace(/"/g, "&quot;");
+  }
   const ajaxUrl = typeof cfg.ajaxUrl === "string" ? cfg.ajaxUrl : "";
   const searchNonce = typeof cfg.searchNonce === "string" ? cfg.searchNonce : "";
   const groupLabels = cfg.groupLabels && typeof cfg.groupLabels === "object" ? cfg.groupLabels : {};
@@ -164,7 +170,7 @@
     if (suggestedCache) {
       return suggestedCache;
     }
-    const order = [
+    const order = Array.isArray(cfg.suggestOrder) && cfg.suggestOrder.length === 10 ? cfg.suggestOrder : [
       "Dashboard",
       "Clients",
       "Calendar",
@@ -183,8 +189,8 @@
         byTitle[t] = it;
       }
     });
-    if (byTitle.Messages && byTitle.Inbox) {
-      delete byTitle.Inbox;
+    if (byTitle[order[6]] && byTitle[order[7]]) {
+      delete byTitle[order[7]];
     }
     const picked = [];
     order.forEach(function(t) {
@@ -242,7 +248,7 @@
     overlay2.className = "cp-cmd-palette";
     overlay2.setAttribute("hidden", "");
     overlay2.setAttribute("data-cp-esc-layer", "");
-    overlay2.innerHTML = '<div class="cp-cmd-palette__dialog" role="dialog" aria-modal="true" aria-label="Search"><div class="cp-cmd-palette__search"><span class="cp-cmd-palette__spinner" aria-hidden="true"></span><svg class="cp-cmd-palette__search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><input type="search" class="cp-cmd-palette__input" id="cp-cmd-palette-input" autocomplete="off" spellcheck="false" /><kbd class="cp-cmd-palette__esc" data-cp-cmd-close aria-hidden="true">Esc</kbd></div><ul class="cp-cmd-palette__list" id="cp-cmd-palette-list" role="listbox"></ul><p class="cp-cmd-palette__hint"><span><kbd>\u2191</kbd><kbd>\u2193</kbd> to navigate</span><span><kbd>\u21B5</kbd> to open</span><span><kbd>esc</kbd> to close</span></p></div>';
+    overlay2.innerHTML = '<div class="cp-cmd-palette__dialog" role="dialog" aria-modal="true" aria-label="' + escHtml(L.search || "Search") + '"><div class="cp-cmd-palette__search"><span class="cp-cmd-palette__spinner" aria-hidden="true"></span><svg class="cp-cmd-palette__search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><input type="search" class="cp-cmd-palette__input" id="cp-cmd-palette-input" autocomplete="off" spellcheck="false" /><kbd class="cp-cmd-palette__esc" data-cp-cmd-close aria-hidden="true">' + escHtml(L.esc || "Esc") + '</kbd></div><ul class="cp-cmd-palette__list" id="cp-cmd-palette-list" role="listbox"></ul><p class="cp-cmd-palette__hint"><span><kbd>\u2191</kbd><kbd>\u2193</kbd> ' + escHtml(L.hintNavigate || "to navigate") + "</span><span><kbd>\u21B5</kbd> " + escHtml(L.hintOpen || "to open") + "</span><span><kbd>" + escHtml((L.esc || "Esc").toLowerCase()) + "</kbd> " + escHtml(L.hintClose || "to close") + "</span></p></div>";
     document.body.appendChild(overlay2);
     const phInput = document.getElementById("cp-cmd-palette-input");
     if (phInput) {
@@ -583,7 +589,7 @@
       const empty = document.createElement("li");
       empty.className = "cp-cmd-palette__empty";
       empty.setAttribute("role", "status");
-      const illustUrl = typeof cpCommandPalette !== "undefined" && cpCommandPalette.illustUrl ? String(cpCommandPalette.illustUrl) : "";
+      const illustUrl = typeof mankaiCommandPalette !== "undefined" && mankaiCommandPalette.illustUrl ? String(mankaiCommandPalette.illustUrl) : "";
       if (illustUrl) {
         const img = document.createElement("img");
         img.className = "cp-illust cp-illust--search";
@@ -616,14 +622,14 @@
     const cur = selectable[activeIndex];
     const u = cur && cur.url ? String(cur.url).trim() : "";
     if (u && u !== "#") {
-      window.cpPortalUnsavedGuard.leavePage().then(function(ok) {
+      window.mankaiPortalUnsavedGuard.leavePage().then(function(ok) {
         if (ok) {
           window.location.href = u;
         }
       });
     }
   }
-  window.cpOpenCommandPalette = open;
+  window.mankaiOpenCommandPalette = open;
   function paletteOpen() {
     return !!overlay && !overlay.hasAttribute("hidden");
   }
@@ -652,7 +658,7 @@
     }
     e.preventDefault();
     if (page.url !== window.location.href) {
-      window.cpPortalUnsavedGuard.leavePage().then(function(ok) {
+      window.mankaiPortalUnsavedGuard.leavePage().then(function(ok) {
         if (ok) {
           window.location.href = page.url;
         }
@@ -686,9 +692,9 @@
       open();
       return;
     }
-    if ((e.key === "?" || e.code === "Slash" && e.shiftKey) && !(e.ctrlKey || e.metaKey || e.altKey) && !typingTarget(e.target) && !paletteOpen() && typeof window.cpOpenShortcutSheet === "function") {
+    if ((e.key === "?" || e.code === "Slash" && e.shiftKey) && !(e.ctrlKey || e.metaKey || e.altKey) && !typingTarget(e.target) && !paletteOpen() && typeof window.mankaiOpenShortcutSheet === "function") {
       e.preventDefault();
-      window.cpOpenShortcutSheet();
+      window.mankaiOpenShortcutSheet();
       return;
     }
     if (Object.keys(goTo).length && goToKey(e)) {

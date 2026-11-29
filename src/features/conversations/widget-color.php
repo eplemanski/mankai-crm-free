@@ -3,7 +3,7 @@
  * The chat bubble's colour: the studio's one choice (Settings > Chat assistant) and what the launcher works out from it.
  *
  * The choice is `widget_color` inside the `mankai_conv_settings` option; empty means the charcoal default. The bubble
- * is free, so nothing here asks about a licence. The launcher needs four solid colours, worked out here and handed to
+ * is free. The launcher needs four solid colours, worked out here and handed to
  * it as page data (widget.php), which sets them as custom properties on its host: the disc, the disc on hover, the
  * icon and words, and a thin edge for a colour so light it would vanish on the white ring.
  *

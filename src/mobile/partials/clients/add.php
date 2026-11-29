@@ -24,14 +24,19 @@ $mankai_form_id    = 'cpm-add-client-form';
 	<p class="cpm-form-intro"><?php esc_html_e( 'Creates a WordPress account for portal access.', 'mankai-crm' ); ?></p>
 	<p id="cpm-add-client-error" class="cpm-form-msg" role="alert" hidden></p>
 	<div class="cpm-field-row">
-		<div class="cpm-field">
-			<label class="cpm-label" for="cpm-ac-first"><?php esc_html_e( 'First name', 'mankai-crm' ); ?> <span class="cpm-label__req" aria-hidden="true">*</span></label>
-			<input class="cpm-input" type="text" id="cpm-ac-first" name="cp_client_first" required autocomplete="given-name" placeholder="<?php esc_attr_e( 'Jane', 'mankai-crm' ); ?>" />
-		</div>
-		<div class="cpm-field">
-			<label class="cpm-label" for="cpm-ac-last"><?php esc_html_e( 'Last name', 'mankai-crm' ); ?></label>
-			<input class="cpm-input" type="text" id="cpm-ac-last" name="cp_client_last" autocomplete="family-name" placeholder="<?php esc_attr_e( 'Smith', 'mankai-crm' ); ?>" />
-		</div>
+		<?php foreach ( mankai_i18n_name_field_order() as $mankai_name_part ) : ?>
+			<?php if ( 'first' === $mankai_name_part ) : ?>
+				<div class="cpm-field">
+					<label class="cpm-label" for="cpm-ac-first"><?php esc_html_e( 'First name', 'mankai-crm' ); ?> <span class="cpm-label__req" aria-hidden="true">*</span></label>
+					<input class="cpm-input" type="text" id="cpm-ac-first" name="cp_client_first" required autocomplete="given-name" placeholder="<?php esc_attr_e( 'Jane', 'mankai-crm' ); ?>" />
+				</div>
+			<?php else : ?>
+				<div class="cpm-field">
+					<label class="cpm-label" for="cpm-ac-last"><?php esc_html_e( 'Last name', 'mankai-crm' ); ?></label>
+					<input class="cpm-input" type="text" id="cpm-ac-last" name="cp_client_last" autocomplete="family-name" placeholder="<?php esc_attr_e( 'Smith', 'mankai-crm' ); ?>" />
+				</div>
+			<?php endif; ?>
+		<?php endforeach; ?>
 	</div>
 	<div class="cpm-field">
 		<label class="cpm-label" for="cpm-ac-email"><?php esc_html_e( 'Email', 'mankai-crm' ); ?> <span class="cpm-label__req" aria-hidden="true">*</span></label>

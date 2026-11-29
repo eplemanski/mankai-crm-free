@@ -101,7 +101,6 @@ function mankai_portal_run_health_checks() {
 	$checks[] = mankai_portal_health_check_core_styles();
 	$checks[] = mankai_portal_health_check_style_dep_integrity();
 	$checks[] = mankai_portal_health_check_asset_safe_mode();
-	$checks[] = mankai_portal_health_check_static_mirror();
 	$checks[] = mankai_portal_health_check_app_screens();
 
 	// --- 5. Integrations (config presence only - no live network calls) -----
@@ -596,6 +595,16 @@ if ( ! defined( 'MANKAI_HEALTH_QUICK_TRANSIENT' ) ) {
 }
 
 /**
+ * The language the quick summary is written in: its failed checks are named in the language in force, so a summary
+ * kept in another language is made again.
+ *
+ * @return string
+ */
+function mankai_portal_health_quick_lang() {
+	return function_exists( 'mankai_i18n_wanted_locale' ) ? (string) mankai_i18n_wanted_locale() : '';
+}
+
+/**
  * Cheap, transient-cached subset of health checks for the every-request path.
  *
  * Runs ONLY O(1)-ish checks (file_exists on core files, a get_option for
@@ -605,12 +614,12 @@ if ( ! defined( 'MANKAI_HEALTH_QUICK_TRANSIENT' ) ) {
  * subset does not recompute on every page load.
  *
  * @param bool $force Bypass + refresh the cache.
- * @return array{fail:int,warn:int,overall:string,fails:array<int,string>}
+ * @return array{fail:int,warn:int,overall:string,fails:array<int,string>,lang:string}
  */
 function mankai_portal_health_quick_check( $force = false ) {
 	if ( ! $force ) {
 		$cached = get_transient( MANKAI_HEALTH_QUICK_TRANSIENT );
-		if ( is_array( $cached ) && isset( $cached['overall'] ) ) {
+		if ( is_array( $cached ) && isset( $cached['overall'] ) && ( $cached['lang'] ?? '' ) === mankai_portal_health_quick_lang() ) {
 			return $cached;
 		}
 	}
@@ -700,6 +709,7 @@ function mankai_portal_health_quick_check( $force = false ) {
 		'warn'    => (int) $summary['warn'],
 		'overall' => (string) $summary['overall'],
 		'fails'   => $fails,
+		'lang'    => mankai_portal_health_quick_lang(),
 	);
 
 	set_transient( MANKAI_HEALTH_QUICK_TRANSIENT, $result, 5 * MINUTE_IN_SECONDS );

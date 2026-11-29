@@ -336,7 +336,7 @@ function mankai_workspace_url( array $provider, array $args = array() ) {
 	if ( defined( 'MANKAI_ADMIN_PORTAL_ACTIVE' ) && MANKAI_ADMIN_PORTAL_ACTIVE && function_exists( 'mankai_admin_portal_url' ) ) {
 		return mankai_admin_portal_url( $provider['route'], $args );
 	}
-	$args['page'] = 'cp-ledger-portal-' . $provider['route'];
+	$args['page'] = 'mankai-crm-menu-' . $provider['route'];
 	return add_query_arg( $args, admin_url( 'admin.php' ) );
 }
 
@@ -517,11 +517,11 @@ function mankai_workspace_maybe_redirect_wp_admin() {
 	}
 
 	$targets = array(
-		'session'     => array( 'cp-ledger-portal-sessions' ),
-		'client'      => array( 'cp-ledger-portal-users' ),
-		'quote'       => array( 'cp-ledger-portal-quotes' ),
-		'invoice'     => array( 'cp-ledger-portal-invoices' ),
-		'print_order' => array( 'cp-ledger-portal-print-orders' ),
+		'session'     => array( 'mankai-crm-menu-sessions' ),
+		'client'      => array( 'mankai-crm-menu-users' ),
+		'quote'       => array( 'mankai-crm-menu-quotes' ),
+		'invoice'     => array( 'mankai-crm-menu-invoices' ),
+		'print_order' => array( 'mankai-crm-menu-print-orders' ),
 	);
 
 	foreach ( $targets as $entity => $pages ) {
@@ -530,8 +530,8 @@ function mankai_workspace_maybe_redirect_wp_admin() {
 			continue;
 		}
 		$is_entity_page = in_array( $page, $pages, true );
-		// Legacy generic page (page=cp-ledger-portal&cp_edit_session=…).
-		$is_legacy_edit = ( 'cp-ledger-portal' === $page )
+		// Legacy generic page (page=mankai-crm-menu&cp_edit_session=…).
+		$is_legacy_edit = ( 'mankai-crm-menu' === $page )
 			&& ( ! empty( $_GET[ $provider['edit_param'] ] ) || ! empty( $_GET[ $provider['id_param'] ] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		if ( ! $is_entity_page && ! $is_legacy_edit ) {
 			continue;
@@ -539,7 +539,7 @@ function mankai_workspace_maybe_redirect_wp_admin() {
 		if ( mankai_workspace_request_has_subview( $entity ) ) {
 			return; // Sub-screen: keep rendering where requested.
 		}
-		$state = mankai_workspace_get_state( $provider, $_GET ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$state = mankai_workspace_get_state( $provider, mankai_request_get_source() ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$state = mankai_workspace_apply_default_selection( $provider, $state );
 		$args  = array_merge( mankai_workspace_state_query_args( $provider, $state ), mankai_workspace_selection_args( $provider, $state ) );
 		wp_safe_redirect( mankai_workspace_url( $provider, $args ) );
@@ -576,7 +576,7 @@ function mankai_workspace_render_entity_request( $entity, $force = false ) {
 	$current_route = isset( $GLOBALS['mankai_admin_portal_current_route'] ) ? trim( (string) $GLOBALS['mankai_admin_portal_current_route'], '/' ) : null;
 	if ( null !== $current_route && $current_route !== $provider['route']
 		&& defined( 'MANKAI_ADMIN_PORTAL_ACTIVE' ) && MANKAI_ADMIN_PORTAL_ACTIVE && ! headers_sent() ) {
-		$state = mankai_workspace_get_state( $provider, $_GET ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$state = mankai_workspace_get_state( $provider, mankai_request_get_source() ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$state = mankai_workspace_apply_default_selection( $provider, $state );
 		$args  = array_merge( mankai_workspace_state_query_args( $provider, $state ), mankai_workspace_selection_args( $provider, $state ) );
 		wp_safe_redirect( mankai_workspace_url( $provider, $args ) );
@@ -1112,7 +1112,7 @@ function mankai_workspace_row_group_label( array $provider, array $state, $pid )
 	$d         = gmdate( 'Y-m-d', $ts );
 
 	if ( 'past' === $state['view'] ) {
-		return date_i18n( 'F, Y', $ts );
+		return mankai_portal_client_date_wall( 'month_year', $ts );
 	}
 
 	if ( $d === $today_ymd ) {
@@ -1127,30 +1127,7 @@ function mankai_workspace_row_group_label( array $provider, array $state, $pid )
 	return __( 'Later', 'mankai-crm' );
 }
 
-/**
- * Compact money label for list rows ("$800" / "EUR 1,200").
- *
- * @param float  $amount   Amount.
- * @param string $currency Currency code.
- * @return string
- */
-function mankai_workspace_money_short( $amount, $currency ) {
-	$symbols = array(
-		'USD' => '$',
-		'EUR' => '€',
-		'GBP' => '£',
-		'AUD' => 'A$',
-		'CAD' => 'C$',
-		'NZD' => 'NZ$',
-	);
-	$cur     = strtoupper( (string) $currency );
-	$num     = number_format_i18n( (float) $amount, 2 );
-	$num     = preg_replace( '/[.,]00$/', '', $num );
-	if ( isset( $symbols[ $cur ] ) ) {
-		return $symbols[ $cur ] . $num;
-	}
-	return $cur . ' ' . $num;
-}
+require_once __DIR__ . '/money-short.php'; // Compact money label for list rows.
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Counts (transient-cached, single scan)
@@ -1384,7 +1361,7 @@ function mankai_workspace_counts_on_meta( $meta_id, $post_id, $meta_key, $value 
  * @param array $provider Provider config.
  */
 function mankai_workspace_render_page( array $provider ) {
-	$state = mankai_workspace_get_state( $provider, $_GET ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$state = mankai_workspace_get_state( $provider, mankai_request_get_source() ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	$state = mankai_workspace_apply_default_selection( $provider, $state );
 
 	// Assets: CSS is registered in the shared desktop maps; JS is page-scoped.
@@ -1501,10 +1478,10 @@ function mankai_workspace_render_page( array $provider ) {
 			'invDeleteMsg'       => __( 'Permanently delete this invoice? This cannot be undone.', 'mankai-crm' ),
 			'invDelete'          => __( 'Delete', 'mankai-crm' ),
 			'invDeleted'         => __( 'Invoice deleted.', 'mankai-crm' ),
-		) + mankai_workspace_porders_script_strings(),
+		) + mankai_workspace_porders_script_strings() + mankai_workspace_edit_script_strings(),
 	);
 	// cp-workspace.js reads this; it prints just before the script in the footer.
-	wp_add_inline_script( 'mankai-workspace', 'window.cpWorkspaceBoot = ' . wp_json_encode( $boot ) . ';', 'before' );
+	wp_add_inline_script( 'mankai-workspace', 'window.mankaiWorkspaceBoot = ' . wp_json_encode( $boot ) . ';', 'before' );
 
 	echo '<div class="wrap admin-page-layout cp-ws-wrap" id="cp-ws-wrap">';
 
@@ -1824,7 +1801,7 @@ function mankai_workspace_list_rail_compose_label( array $provider ) {
 		return (string) $provider['labels']['compose'];
 	}
 	$new = (string) ( $provider['labels']['new'] ?? '' );
-	return ltrim( $new, "+ \t" );
+	return (string) preg_replace( '/^[\s+\x{FF0B}]+/u', '', $new ); // Any leading plus sign goes, the ASCII or the full-width one.
 }
 
 /**
@@ -1948,7 +1925,7 @@ function mankai_workspace_render_sessions_split_menus( array $provider, $id ) {
 	// The rows come from their data (src/features/sessions/actions-menu-rows.php); a screen that draws them itself fills the
 	// placeholders. The rows a module adds are its own markup, in between.
 	echo mankai_portal_session_view_part( 'session-menu-before', array( 'rows' => mankai_portal_session_menu_rows_before( $id, $a ) ), 'mankai_portal_session_render_menu_rows' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where built.
-	// Rows a module adds for this session, given its ID (Pro mileage: Log a trip).
+	// Rows a module adds for this session, given its ID (a row such as Log a trip).
 	do_action( 'mankai_portal_session_actions_menu', $id );
 	echo mankai_portal_session_view_part( 'session-menu-after', array( 'rows' => mankai_portal_session_menu_rows_after( $a ) ), 'mankai_portal_session_render_menu_rows' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where built.
 	echo '</div></details>';

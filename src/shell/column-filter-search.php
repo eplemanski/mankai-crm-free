@@ -117,7 +117,7 @@ function mankai_admin_portal_column_filter_person( $user_id ) {
  * @return array{id:int,name:string,email:string,avatar_url:string}
  */
 function mankai_admin_portal_column_filter_person_of( WP_User $user ) {
-	$name = trim( (string) $user->first_name . ' ' . (string) $user->last_name );
+	$name = mankai_i18n_full_name( (string) $user->first_name, (string) $user->last_name );
 	return array(
 		'id'         => (int) $user->ID,
 		'name'       => '' !== $name ? $name : (string) $user->display_name,
@@ -310,7 +310,7 @@ function mankai_admin_portal_column_filter_search_strings() {
 
 /**
  * Load the search script with the picker's (once per page). The nonce and the words go to the script
- * as window.cpColFilterSearch.
+ * as window.mankaiColFilterSearch.
  *
  * @return void
  */
@@ -330,7 +330,7 @@ function mankai_admin_portal_column_filter_search_enqueue() {
 	wp_enqueue_script( 'mankai-column-filter-search', trailingslashit( MANKAI_PORTAL_URL ) . $js, array( 'mankai-column-filter', 'mankai-client-picker' ), mankai_portal_get_asset_version( $js ), true );
 	wp_localize_script(
 		'mankai-column-filter-search',
-		'cpColFilterSearch',
+		'mankaiColFilterSearch',
 		array(
 			'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 			'nonce'   => wp_create_nonce( 'mankai_column_filter_search' ),

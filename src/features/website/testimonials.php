@@ -334,7 +334,7 @@ function mankai_website_render_testimonial_panel_form( $post = null ) {
 	echo '</div>';
 
 	echo '<div class="mk-tm-panel-form__field">';
-	echo '<label class="mk-tm-panel-form__label" for="mk_quote_text">' . esc_html__( 'Quote', 'mankai-crm' ) . '</label>';
+	echo '<label class="mk-tm-panel-form__label" for="mk_quote_text">' . esc_html_x( 'Quote', 'testimonial: the quote text', 'mankai-crm' ) . '</label>';
 	echo '<div class="mk-tm-resize">';
 	echo '<textarea id="mk_quote_text" name="_mankai_quote_text" rows="4" class="large-text cp-pe-field__input" placeholder="' . esc_attr__( 'The testimonial quote…', 'mankai-crm' ) . '">' . esc_textarea( $quote_text ) . '</textarea>';
 	echo '<button type="button" class="mk-tm-resize__grip" aria-label="' . esc_attr__( 'Resize quote field', 'mankai-crm' ) . '"></button>';
@@ -454,7 +454,7 @@ function mankai_website_ajax_save_testimonial() {
 	$in = array();
 	foreach ( mankai_website_testimonial_field_names() as $name ) {
 		if ( isset( $_POST[ $name ] ) && is_scalar( $_POST[ $name ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified above.
-			$in[ $name ] = wp_unslash( (string) $_POST[ $name ] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- verified above; each field is sanitized by mankai_website_save_testimonial().
+			$in[ $name ] = '_mankai_quote_text' === $name ? wp_kses_post( wp_unslash( (string) $_POST[ $name ] ) ) : sanitize_text_field( wp_unslash( (string) $_POST[ $name ] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified above; the quote is the only field that keeps HTML.
 		}
 	}
 	$saved = mankai_website_save_testimonial( $in );

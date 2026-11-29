@@ -133,7 +133,7 @@ function mankai_gchat_wording_sample_vars() {
 		'name'      => __( 'Jordan', 'mankai-crm' ),
 		'email'     => __( 'jordan@example.com', 'mankai-crm' ),
 		'reply_by'  => mankai_gchat_reply_by_label(),
-		'amount'    => '$150',
+		'amount'    => function_exists( 'mankai_fb_booking_picker_price_label' ) ? (string) mankai_fb_booking_picker_price_label( 150 ) : '150',
 		'delivery'  => __( '2 weeks', 'mankai-crm' ),
 		'notice'    => __( '3 days', 'mankai-crm' ),
 		'policy'    => __( 'Free changes up to 48 hours before your session.', 'mankai-crm' ),

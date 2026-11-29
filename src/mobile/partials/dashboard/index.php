@@ -2,7 +2,7 @@
 /**
  * Mobile Dashboard - home.
  *
- * Section order: Header (greeting + golden hour) → Coming up → (To do, from the Pro checklists) → Unanswered messages.
+ * Section order: Header (greeting + golden hour) → Coming up → (To do, from the add-on checklists) → Unanswered messages.
  *
  * @package Mankai_CRM
  *
@@ -32,7 +32,7 @@ $mankai_header_primary_action = isset( $mankai_header_primary_action ) && is_arr
 	mankai_mobile_header(
 		array(
 			/* translators: 1: time-of-day greeting such as "Good morning", 2: first name */
-			'title'          => sprintf( __( '%1$s, %2$s', 'mankai-crm' ), $mankai_greeting, $mankai_name ),
+			'title'          => sprintf( _x( '%1$s, %2$s', 'staff phone home greeting with the staff first name', 'mankai-crm' ), $mankai_greeting, $mankai_name ),
 			'golden_hour'    => $mankai_golden_hour,
 			'primary_action' => $mankai_header_primary_action,
 		)
@@ -67,7 +67,7 @@ $mankai_header_primary_action = isset( $mankai_header_primary_action ) && is_arr
 		<?php endif; ?>
 	</section>
 
-	<?php do_action( 'mankai_portal_mobile_dashboard_after_coming_up' ); // A section a module adds between Coming up and messages (the Pro checklists' To do). ?>
+	<?php do_action( 'mankai_portal_mobile_dashboard_after_coming_up' ); // A section a module adds between Coming up and messages (the add-on checklists' To do). ?>
 
 	<section class="cpm-dashboard__section cpm-dashboard__section--messages" aria-labelledby="cpm-dash-messages-heading">
 		<h2 id="cpm-dash-messages-heading" class="cpm-dashboard__heading cpm-dashboard__heading--section">
@@ -100,6 +100,8 @@ if ( ! empty( $mankai_today ) ) {
 				'outcomeNonce' => wp_create_nonce( 'mankai_dash_event_outcome' ),
 				'calNonce'     => wp_create_nonce( 'mankai_cal_nonce' ),
 				'i18n'         => array(
+					'dayNames'    => mankai_mobile_short_date_names()['dayNames'],
+					'monthNames'  => mankai_mobile_short_date_names()['monthNames'],
 					'saving'      => __( 'Saving…', 'mankai-crm' ),
 					'cancel'      => __( 'Cancel', 'mankai-crm' ),
 					'confirm'     => __( 'Confirm reschedule', 'mankai-crm' ),

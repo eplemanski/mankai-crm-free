@@ -1,6 +1,6 @@
 (function() {
   const HANDLE = "mankai-gallery-editor-proofs";
-  const parts = window.CpGalleryEditorParts = window.CpGalleryEditorParts || {};
+  const parts = window.MankaiGalleryEditorParts = window.MankaiGalleryEditorParts || {};
   if (parts[HANDLE]) {
     return;
   }
@@ -153,7 +153,7 @@
     const holder = document.createElement("div");
     holder.innerHTML = html || "";
     const dialog = holder.firstElementChild;
-    if (!dialog || ASK_DIALOG !== dialog.id || !window.cpChoiceDialog) {
+    if (!dialog || ASK_DIALOG !== dialog.id || !window.mankaiChoiceDialog) {
       return null;
     }
     const old = document.getElementById(ASK_DIALOG);
@@ -168,7 +168,7 @@
         if ("Escape" === event.key) {
           event.stopImmediatePropagation();
           event.preventDefault();
-          window.cpChoiceDialog.close(ASK_DIALOG);
+          window.mankaiChoiceDialog.close(ASK_DIALOG);
         }
       };
       const closed = new window.MutationObserver(() => {
@@ -183,7 +183,7 @@
       abandon = () => {
         closed.disconnect();
         window.removeEventListener("keydown", onKey, true);
-        window.cpChoiceDialog.close(ASK_DIALOG);
+        window.mankaiChoiceDialog.close(ASK_DIALOG);
         dialog.remove();
         abandon = null;
         resolve(false);
@@ -193,10 +193,10 @@
         const go = event.target instanceof Element && event.target.closest("[data-cp-g-ask-go]");
         if (go) {
           answer = true;
-          window.cpChoiceDialog.close(ASK_DIALOG);
+          window.mankaiChoiceDialog.close(ASK_DIALOG);
         }
       });
-      window.cpChoiceDialog.open(ASK_DIALOG, from);
+      window.mankaiChoiceDialog.open(ASK_DIALOG, from);
       closed.observe(dialog, {
         attributes: true,
         attributeFilter: ["class"]
@@ -291,8 +291,8 @@
         }
         tile.remove();
       }
-      if (window.cpGalleryUploadRecount) {
-        window.cpGalleryUploadRecount();
+      if (window.mankaiGalleryUploadRecount) {
+        window.mankaiGalleryUploadRecount();
       }
       applyState(data.state);
       toast("success", data.message);
@@ -379,11 +379,11 @@
       const holder = document.createElement("div");
       holder.innerHTML = data.html || "";
       const dialog = holder.firstElementChild;
-      if (!dialog || !window.cpChoiceDialog) {
+      if (!dialog || !window.mankaiChoiceDialog) {
         return;
       }
       document.body.appendChild(dialog);
-      window.cpChoiceDialog.open(dialog.id, from || null);
+      window.mankaiChoiceDialog.open(dialog.id, from || null);
     }).catch((err) => {
       if (STOPPED === err) {
         return;
@@ -420,8 +420,8 @@
       if (label) {
         label.textContent = was;
       }
-      if (window.cpChoiceDialog) {
-        window.cpChoiceDialog.close("cp-g-deliver-dialog");
+      if (window.mankaiChoiceDialog) {
+        window.mankaiChoiceDialog.close("cp-g-deliver-dialog");
       }
       if ("proofs_question" === err.code) {
         openDeliver(
@@ -496,12 +496,12 @@
     }
     running = true;
     generation++;
-    cfg = window.cpGalleryEditorProofs || {};
+    cfg = window.mankaiGalleryEditorProofs || {};
     T = cfg.i18n || {};
     proofs = new Set(cfg.proofs || []);
     tags = !!cfg.tags;
     busy = false;
-    window.cpGRemoveImage = removeImage;
+    window.mankaiGRemoveImage = removeImage;
     listen(document, "click", onClick);
     listen(document, "click", onRemoveTile);
     listen(document, "cp-gallery-uploaded", onUploaded);
@@ -522,13 +522,13 @@
     }
     const deliver = document.getElementById("cp-g-deliver-dialog");
     if (deliver) {
-      if (window.cpChoiceDialog) {
-        window.cpChoiceDialog.close("cp-g-deliver-dialog");
+      if (window.mankaiChoiceDialog) {
+        window.mankaiChoiceDialog.close("cp-g-deliver-dialog");
       }
       deliver.remove();
     }
-    if (window.cpGRemoveImage === removeImage) {
-      delete window.cpGRemoveImage;
+    if (window.mankaiGRemoveImage === removeImage) {
+      delete window.mankaiGRemoveImage;
     }
   }
   parts[HANDLE] = { start, stop, running: () => running };

@@ -182,6 +182,16 @@ function mankai_cal_location_switches_nodes() {
 }
 
 /**
+ * The User-Agent of the two location lookups: the plugin's name and version. WordPress's own default carries the
+ * site's address, which neither service is sent.
+ *
+ * @return string
+ */
+function mankai_cal_location_user_agent() {
+	return 'MankaiCRM/' . ( defined( 'MANKAI_PORTAL_VERSION' ) ? MANKAI_PORTAL_VERSION : '1.0' );
+}
+
+/**
  * Geocode a free-text address or place via Nominatim (cached). Returns lat/lng or null.
  *
  * Sends the address text to nominatim.openstreetmap.org, and only while the studio has switched address
@@ -220,7 +230,7 @@ function mankai_cal_geocode_address( $query ) {
 		array(
 			'timeout' => 12,
 			'headers' => array(
-				'User-Agent' => 'MankaiCRM/' . ( defined( 'MANKAI_PORTAL_VERSION' ) ? MANKAI_PORTAL_VERSION : '1.0' ),
+				'User-Agent' => mankai_cal_location_user_agent(),
 			),
 		)
 	);
@@ -273,7 +283,15 @@ function mankai_cal_fetch_sunrise_sunset_results( $date_ymd, $lat, $lng ) {
 		return new WP_Error( 'sun_times_off', mankai_cal_location_off_message( 'sun_times' ) );
 	}
 	$url  = 'https://api.sunrise-sunset.org/json?lat=' . rawurlencode( (string) $lat ) . '&lng=' . rawurlencode( (string) $lng ) . '&date=' . rawurlencode( $date_ymd ) . '&formatted=0';
-	$resp = wp_remote_get( $url, array( 'timeout' => 10 ) );
+	$resp = wp_remote_get(
+		$url,
+		array(
+			'timeout' => 10,
+			'headers' => array(
+				'User-Agent' => mankai_cal_location_user_agent(),
+			),
+		)
+	);
 	if ( is_wp_error( $resp ) ) {
 		return $resp;
 	}
@@ -337,7 +355,9 @@ function mankai_cal_get_cached_golden_hour_payload( $date_ymd, $lat, $lng ) {
 	if ( $lat < -90 || $lat > 90 || $lng < -180 || $lng > 180 ) {
 		return new WP_Error( 'bad_coords', __( 'Invalid coordinates.', 'mankai-crm' ) );
 	}
-	$cache_key = 'mankai_cal_gh_' . md5( $date_ymd . '|' . $lat . '|' . $lng );
+	// The times are written in the language in force ("7:42 PM", "19:42"), and the calendar and the booking page may differ.
+	$lang      = function_exists( 'mankai_i18n_wanted_locale' ) ? (string) mankai_i18n_wanted_locale() : '';
+	$cache_key = 'mankai_cal_gh_' . md5( $date_ymd . '|' . $lat . '|' . $lng . '|' . $lang );
 	$cached    = get_transient( $cache_key );
 	if ( is_array( $cached ) && ! empty( $cached['available'] ) ) {
 		return $cached;
@@ -347,9 +367,8 @@ function mankai_cal_get_cached_golden_hour_payload( $date_ymd, $lat, $lng ) {
 		return $res;
 	}
 	$tz  = wp_timezone();
-	$tf  = get_option( 'time_format' );
-	$fmt = static function ( DateTimeImmutable $dt ) use ( $tf ) {
-		return wp_date( $tf, $dt->getTimestamp() );
+	$fmt = static function ( DateTimeImmutable $dt ) {
+		return mankai_portal_client_date( 'time', $dt->getTimestamp() );
 	};
 	try {
 		$sunrise_utc = new DateTimeImmutable( (string) $res['sunrise'] );

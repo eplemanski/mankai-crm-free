@@ -10,7 +10,7 @@ import { h } from '../../shell/dom.js';
 import { mediaPicker } from '../../kit/media-picker.js';
 import { toolbar } from '../doc-templates-edit/toolbar.js';
 
-/** The columns of a gallery block the body editor inserts (the PHP page's script: mkBlogEditor.galleryColumns). */
+/** The columns of a gallery block the body editor inserts (the PHP page's script: mankaiBlogEditor.galleryColumns). */
 const GALLERY_COLUMNS = 3;
 
 /**
@@ -197,7 +197,7 @@ export function wireMediaButtons( ctx, root ) {
 		async ( event ) => {
 			event.preventDefault();
 			const items = await images.open();
-			const api = window.CpDocTiptap;
+			const api = window.MankaiDocTiptap;
 			if ( items.length && api && api.insertImages ) {
 				api.insertImages(
 					items.map( ( item ) => ( {
@@ -216,7 +216,7 @@ export function wireMediaButtons( ctx, root ) {
 		async ( event ) => {
 			event.preventDefault();
 			const items = await gallery.open();
-			const api = window.CpDocTiptap;
+			const api = window.MankaiDocTiptap;
 			if ( items.length && api && api.insertGallery ) {
 				api.insertGallery( items, { cols: GALLERY_COLUMNS, root } );
 			}

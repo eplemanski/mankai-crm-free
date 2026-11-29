@@ -1,5 +1,5 @@
 (function() {
-  if (window.cpStEditorRules) {
+  if (window.mankaiStEditorRules) {
     return;
   }
   const PHASE_FIELDS = {
@@ -30,7 +30,7 @@
   }
   function money(strings, amount) {
     const dec = typeof strings.curDec === "number" && strings.curDec >= 0 ? strings.curDec : 2;
-    return (strings.curSym || "$") + num(amount).toLocaleString("en-US", {
+    return (strings.curSym || "$") + num(amount).toLocaleString(strings.lang || "en-US", {
       maximumFractionDigits: dec
     });
   }
@@ -443,7 +443,7 @@
       (id) => setFacts(root, id, rows[id])
     );
   }
-  window.cpStEditorRules = {
+  window.mankaiStEditorRules = {
     money,
     chosenPay,
     phasePrice,

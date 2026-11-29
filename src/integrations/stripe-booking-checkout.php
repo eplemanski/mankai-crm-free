@@ -65,6 +65,23 @@ function mankai_portal_stripe_booking_checkout_request() {
 }
 
 /**
+ * The admin-ajax entry of mankai_portal_stripe_booking_checkout(): its work runs in an output buffer of its own, so stray
+ * output cannot corrupt the JSON. The buffer helper is in the lazy booking-form module, loaded first.
+ *
+ * @return void
+ */
+function mankai_portal_stripe_booking_checkout_buffered() {
+	if ( function_exists( 'mankai_portal_stripe_require_booking_form' ) ) {
+		mankai_portal_stripe_require_booking_form();
+	}
+	if ( function_exists( 'mankai_bf_ajax_buffered' ) ) {
+		mankai_bf_ajax_buffered( 'mankai_portal_stripe_booking_checkout' );
+		return;
+	}
+	mankai_portal_stripe_booking_checkout();
+}
+
+/**
  * Checks the request is one the booking form sent, within its budget, and that Stripe is set up.
  *
  * Stripe checkout AJAX is eager; booking math lives in the lazy booking-form module.
@@ -74,9 +91,6 @@ function mankai_portal_stripe_booking_checkout_request() {
 function mankai_portal_stripe_booking_checkout_guard() {
 	if ( function_exists( 'mankai_portal_stripe_require_booking_form' ) ) {
 		mankai_portal_stripe_require_booking_form();
-	}
-	if ( function_exists( 'mankai_bf_ajax_output_guard' ) ) {
-		mankai_bf_ajax_output_guard();
 	}
 	if ( ! check_ajax_referer( 'mankai_bf_submit', '_nonce', false ) ) {
 		mankai_portal_stripe_booking_checkout_nonce_failure();
@@ -91,7 +105,7 @@ function mankai_portal_stripe_booking_checkout_guard() {
 	}
 
 	if ( ! mankai_portal_stripe_is_configured() ) {
-		wp_send_json_error( 'Stripe is not configured.' );
+		wp_send_json_error( __( 'Stripe is not configured.', 'mankai-crm' ) );
 	}
 
 	if ( function_exists( 'mankai_portal_stripe_require_booking_form' ) ) {
@@ -116,7 +130,7 @@ function mankai_portal_stripe_booking_checkout_plan( array $request, $user_id ) 
 	// Server-side amount computation: never trust client-submitted amounts.
 	// One source of truth shared with the PayPal order endpoint (PAY-001).
 	if ( ! function_exists( 'mankai_bf_compute_public_checkout' ) ) {
-		wp_send_json_error( 'Checkout is unavailable. Please contact us.' );
+		wp_send_json_error( __( 'Checkout is unavailable. Please contact us.', 'mankai-crm' ) );
 	}
 	$checkout = mankai_bf_compute_public_checkout(
 		array(
@@ -140,14 +154,14 @@ function mankai_portal_stripe_booking_checkout_plan( array $request, $user_id ) 
 	$gc_id       = $checkout['gc_card'] ? (string) $checkout['gc_card']['id'] : '';
 
 	if ( $amount <= 0 ) {
-		wp_send_json_error( 'No payment required after discounts.' );
+		wp_send_json_error( __( 'No payment required after discounts.', 'mankai-crm' ) );
 	}
 
 	$currency = strtolower( $checkout['currency'] );
 	if ( function_exists( 'mankai_portal_gateway_stripe_currency_lower' ) ) {
 		$currency = mankai_portal_gateway_stripe_currency_lower( $currency );
 	}
-	$desc = sanitize_text_field( $settings['payment_label'] ?? 'Booking Payment' );
+	$desc = sanitize_text_field( $settings['payment_label'] ?? __( 'Booking Payment', 'mankai-crm' ) );
 
 	$amount_cents = mankai_portal_stripe_amount_to_minor_units( $amount, $currency );
 
@@ -376,9 +390,9 @@ function mankai_portal_stripe_booking_session_data( array $plan, $token, $sessio
 }
 
 /**
- * Creates the Stripe Checkout Session, expiring it before the slot hold lapses.
+ * Creates the Stripe Checkout Session, expiring it before the slot hold expires.
  *
- * Expire the session before the slot hold lapses, so nobody can pay for a
+ * Expire the session before the slot hold expires, so nobody can pay for a
  * slot that has been released to other clients.
  *
  * @param array<string,mixed> $session_data From mankai_portal_stripe_booking_session_data().
@@ -524,4 +538,48 @@ function mankai_portal_stripe_booking_checkout_earlier_session_open( $owner, $to
 	}
 	$prev = get_transient( 'mankai_stripe_owner_cs_' . md5( (string) $owner ) );
 	return is_array( $prev ) && ! empty( $prev['cs_id'] ) && (string) ( $prev['token'] ?? '' ) !== (string) $token;
+}
+
+/**
+ * Release slot hold + gift-card reservation for an abandoned/failed Stripe booking checkout (moved here from stripe.php).
+ * An unpaid checkout is announced as abandoned first, while its row still exists
+ * (mankai_abandoned_checkout_announce(), src/features/payment-integrity/abandoned-checkouts.php).
+ *
+ * @param string $token Booking checkout token.
+ * @return void
+ */
+function mankai_portal_stripe_release_booking_checkout_reservations( $token ) {
+	$token = sanitize_text_field( (string) $token );
+	if ( '' === $token ) {
+		return;
+	}
+	if ( function_exists( 'mankai_pi_stripe_booking_completed_id' ) && mankai_pi_stripe_booking_completed_id( $token ) ) {
+		return;
+	}
+	$stored = function_exists( 'mankai_pi_stripe_booking_row' ) ? mankai_pi_stripe_booking_row( $token ) : get_transient( 'mankai_stripe_booking_' . $token );
+	if ( is_array( $stored ) && in_array( (string) ( $stored['status'] ?? '' ), array( 'paid', 'completed' ), true ) ) {
+		return;
+	}
+	if ( is_array( $stored ) ) {
+		$hold  = isset( $stored['hold'] ) && is_array( $stored['hold'] ) ? $stored['hold'] : array();
+		$owner = (string) ( $hold['owner'] ?? $token );
+		// A newer checkout from the same browser tab owns this hold now (the
+		// client came back and paid again): leave it in place.
+		$latest     = 0 === strpos( $owner, 'v_' ) ? get_transient( 'mankai_stripe_owner_cs_' . md5( $owner ) ) : false;
+		$superseded = is_array( $latest ) && ! empty( $latest['token'] ) && ! hash_equals( (string) $latest['token'], $token );
+		// Abandoned, unless the client went on to a newer checkout from the same tab.
+		if ( ! $superseded && function_exists( 'mankai_abandoned_checkout_announce' ) ) {
+			mankai_abandoned_checkout_announce( $token, $stored );
+		}
+		if ( ! $superseded && ! empty( $hold['date'] ) && ! empty( $hold['time'] ) && function_exists( 'mankai_pi_slot_hold_release' ) ) {
+			mankai_pi_slot_hold_release( (string) $hold['date'], (string) $hold['time'], $owner );
+		}
+		delete_transient( 'mankai_stripe_booking_' . $token );
+	}
+	if ( function_exists( 'mankai_pi_stripe_pending_delete' ) ) {
+		mankai_pi_stripe_pending_delete( 'booking', $token );
+	}
+	if ( function_exists( 'mankai_gc_release_stripe_booking_reservation' ) ) {
+		mankai_gc_release_stripe_booking_reservation( $token );
+	}
 }

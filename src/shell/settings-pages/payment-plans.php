@@ -109,7 +109,7 @@ function mankai_admin_portal_settings_payment_reminders_node() {
 	// Said once, after a save: which late days were left out and why.
 	$left = get_transient( 'mankai_portal_pay_reminders_late_note' );
 	if ( is_array( $left ) && $left ) {
-		if ( empty( $GLOBALS['mankai_app_settings_reading'] ) ) { // The drawn page reads it and leaves it (it lapses).
+		if ( empty( $GLOBALS['mankai_app_settings_reading'] ) ) { // The drawn page reads it and leaves it (it expires).
 			delete_transient( 'mankai_portal_pay_reminders_late_note' );
 		}
 		/* translators: %s: the days left out, like "14" or "14, 21" */

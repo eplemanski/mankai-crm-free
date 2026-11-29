@@ -30,8 +30,8 @@ add_action( 'admin_post_mankai_portal_complete_wizard', 'mankai_portal_handle_co
  * @return void
  */
 function mankai_portal_wizard_persist_from_post() {
-	// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- callers verify the nonce; each field is sanitized where it is read.
-	$post = wp_unslash( $_POST );
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- callers verify the nonce; each field is sanitized where it is read.
+	$post = mankai_request_post_all( array( 'url' => array( 'cp_setup_logo_url', 'cp_setup_logo_url_light' ) ) ); // Callers verify the nonce and the capability first; each field is cleaned again where it is used.
 	$post = is_array( $post ) ? $post : array();
 
 	$settings  = mankai_portal_get_portal_foundation_settings();
@@ -515,7 +515,7 @@ function mankai_portal_setup_wizard_finish_without_processor() {
  */
 function mankai_portal_setup_wizard_crm_urls() {
 	if ( ! defined( 'MANKAI_ADMIN_PORTAL_ACTIVE' ) || ! MANKAI_ADMIN_PORTAL_ACTIVE || ! function_exists( 'mankai_admin_portal_url' ) ) {
-		return array( 'home' => admin_url( 'admin.php?page=cp-ledger-portal' ) );
+		return array( 'home' => admin_url( 'admin.php?page=mankai-crm-menu' ) );
 	}
 	return array(
 		'home'     => mankai_admin_portal_url(),

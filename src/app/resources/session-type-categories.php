@@ -314,7 +314,7 @@ function mankai_app_categories_op_strings( array $args ) {
 			'name'             => __( 'Name', 'mankai-crm' ),
 			'types'            => __( 'Session types', 'mankai-crm' ),
 			'shown'            => __( 'Shown', 'mankai-crm' ),
-			'order'            => __( 'Order', 'mankai-crm' ),
+			'order'            => _x( 'Order', 'sort order', 'mankai-crm' ),
 			'actions'          => __( 'Actions', 'mankai-crm' ),
 			'empty'            => __( 'No categories yet. Use the add control in the bar above - for example Portraits, Weddings or Headshots - then pick one on each session type.', 'mankai-crm' ),
 			'move_up'          => __( 'Move up', 'mankai-crm' ),

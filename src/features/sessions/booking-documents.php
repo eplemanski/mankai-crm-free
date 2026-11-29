@@ -26,7 +26,7 @@ function mankai_portal_session_documents_pill_date( $when ) {
 	}
 	$raw = trim( is_scalar( $when ) ? (string) $when : '' );
 	$ts  = '' === $raw ? false : strtotime( $raw );
-	return $ts ? date_i18n( 'M j, Y', $ts ) : '';
+	return $ts ? mankai_portal_client_date_wall( 'short_year', $ts ) : '';
 }
 
 /**

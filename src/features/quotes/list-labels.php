@@ -240,7 +240,7 @@ function mankai_quote_workspace_list_tile_parts( $ts, $now ) {
 	$year = (string) wp_date( 'Y', $ts );
 	return array(
 		'none'  => false,
-		'month' => (string) wp_date( 'M', $ts ),
+		'month' => mankai_portal_client_date( 'month_abbr', $ts ),
 		'day'   => (string) wp_date( 'j', $ts ),
 		'year'  => wp_date( 'Y', (int) $now ) !== $year ? $year : '',
 	);
@@ -310,7 +310,7 @@ function mankai_quote_workspace_list_group( array $rec, $view, $now ) {
 	if ( 'accepted' === $view || 'drafts' === $view ) {
 		$ts = mankai_quote_workspace_list_tile_ts( $rec );
 		return array(
-			'label' => (string) wp_date( 'F Y', $ts ),
+			'label' => (string) mankai_portal_client_date( 'month_year', $ts ),
 			'key'   => array( 0, 0 - $ts, $tie ),
 		);
 	}

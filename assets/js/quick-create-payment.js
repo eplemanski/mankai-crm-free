@@ -1,9 +1,9 @@
 (function() {
   const overlay = document.getElementById("cp-qc-payment-overlay");
-  if (!overlay || window.cpQcPaymentReady) {
+  if (!overlay || window.mankaiQcPaymentReady) {
     return;
   }
-  window.cpQcPaymentReady = true;
+  window.mankaiQcPaymentReady = true;
   const form = document.getElementById("cp-qc-payment-form");
   const errEl = document.getElementById("cp-qc-payment-error");
   const submitBtn = document.getElementById("cp-qc-payment-submit");
@@ -15,11 +15,11 @@
   const amountInput = document.getElementById("cp-qc-payment-amount");
   const receiptWrap = document.getElementById("cp-qc-payment-receipt");
   const receiptText = document.getElementById("cp-qc-payment-receipt-text");
-  const ajaxUrl = window.cpQcPayment.ajaxUrl;
-  const nonce = window.cpQcPayment.nonce;
-  const lookupNonce = window.cpQcPayment.lookupNonce;
-  const today = window.cpQcPayment.today;
-  const i18n = window.cpQcPayment.i18n;
+  const ajaxUrl = window.mankaiQcPayment.ajaxUrl;
+  const nonce = window.mankaiQcPayment.nonce;
+  const lookupNonce = window.mankaiQcPayment.lookupNonce;
+  const today = window.mankaiQcPayment.today;
+  const i18n = window.mankaiQcPayment.i18n;
   let current = null;
   let opens = 0;
   function toast(variant, title, message) {

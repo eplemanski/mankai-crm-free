@@ -42,7 +42,7 @@ function mankai_portal_booking_pay_summary( array $in ) {
 	foreach ( (array) ( $in['addons'] ?? array() ) as $i => $line_total ) {
 		$lines[] = array(
 			'id'         => 'a' . $i,
-			'label'      => 'Add-on',
+			'label'      => __( 'Add-on', 'mankai-crm' ),
 			'line_total' => round( max( 0.0, (float) $line_total ), 2 ),
 		);
 	}

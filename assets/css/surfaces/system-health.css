@@ -284,6 +284,7 @@ body.cp-admin-portal.cp-admin-portal--system-health .cp-syshealth-detail-note {
 	font-size: 12px;
 	line-height: 1.5;
 	color: #64748b;
+	overflow-wrap: anywhere;
 }
 
 body.cp-admin-portal.cp-admin-portal--system-health .cp-syshealth-row__status .cp-admin-status {

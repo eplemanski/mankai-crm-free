@@ -350,7 +350,8 @@ function mankai_portal_lazy_require( $rel ) {
 	if ( isset( $GLOBALS['mankai_portal_lazy_required'][ $rel ] ) ) {
 		return;
 	}
-	$path = mankai_portal_lazy_abs_path( $rel );
+	$spec = mankai_portal_lazy_registry()[ $rel ] ?? array();
+	$path = isset( $spec['file'] ) ? (string) $spec['file'] : mankai_portal_lazy_abs_path( $rel ); // An add-on's file names its full path.
 	if ( ! is_readable( $path ) ) {
 		return;
 	}

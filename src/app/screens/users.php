@@ -86,6 +86,7 @@ function mankai_app_resource_clients( $resources ) {
 				'permission' => $view,
 				'args'       => array(
 					'cp_type'        => 'key',
+					'cp_tag'         => 'text',
 					'cp_search'      => 'text',
 					'cp_users_sort'  => 'key',
 					'cp_users_order' => 'key',
@@ -124,6 +125,7 @@ function mankai_app_resource_clients( $resources ) {
 					'id'       => 'int',
 					'version'  => 'text',
 					'password' => 'password',
+					'language' => 'text',
 				),
 			),
 			'create'  => array(
@@ -151,9 +153,47 @@ function mankai_app_resource_clients( $resources ) {
 					'version' => 'text',
 				),
 			),
-		),
+		) + mankai_app_clients_option_ops(),
 	);
 	return $resources;
+}
+
+/**
+ * The writes of an account's own options on the drawer: `tag` (add or take off one tag) and `keep_from_ai` (the Keep
+ * away from AI switch), each for someone who may edit the account (mankai_app_clients_may_change()).
+ *
+ * @return array<string,array<string,mixed>>
+ */
+function mankai_app_clients_option_ops() {
+	return array(
+		'tag'          => array(
+			'callback'   => 'mankai_app_clients_op_tag',
+			'permission' => 'mankai_app_clients_may_change',
+			'write'      => true,
+			'args'       => array(
+				'id'      => 'int',
+				'version' => 'text',
+				'add'     => array(
+					'type' => 'text',
+					'max'  => 200,
+				),
+				'remove'  => array(
+					'type' => 'text',
+					'max'  => 200,
+				),
+			),
+		),
+		'keep_from_ai' => array(
+			'callback'   => 'mankai_app_clients_op_keep_from_ai',
+			'permission' => 'mankai_app_clients_may_change',
+			'write'      => true,
+			'args'       => array(
+				'id'      => 'int',
+				'version' => 'text',
+				'keep'    => 'bool',
+			),
+		),
+	);
 }
 
 /**

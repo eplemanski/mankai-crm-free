@@ -274,7 +274,7 @@ function mankai_portal_maybe_capture_paypal_return() {
 
 /**
  * The pay panel's Pay button: queues assets/js/portal-bill-pay-gateway.js (the amount check, then a Stripe
- * checkout or a PayPal order and the redirect) with its values as window.cpBillPayGateway. Returns what
+ * checkout or a PayPal order and the redirect) with its values as window.mankaiBillPayGateway. Returns what
  * prints in place: nothing on a page load (the script prints in the footer, once), the script tags when
  * the page is rendered over AJAX or REST. Until sweep 3 this returned the same code as an inline script.
  *
@@ -308,7 +308,7 @@ function mankai_portal_billing_gateway_js( $ajax_url, $nonce, $gateway = 'paypal
 		),
 	);
 	ob_start();
-	mankai_portal_queue_script_file( 'mankai-bill-pay-gateway', 'assets/js/portal-bill-pay-gateway.js', array( 'cpBillPayGateway' => $data ) );
+	mankai_portal_queue_script_file( 'mankai-bill-pay-gateway', 'assets/js/portal-bill-pay-gateway.js', array( 'mankaiBillPayGateway' => $data ) );
 	return (string) ob_get_clean();
 }
 
@@ -661,7 +661,7 @@ function mankai_portal_get_and_clear_billing_capture_flash() {
 
 	// Opaque token in URL survives object-cache / transient quirks better than user-keyed flashes alone.
 	// Consume only when the payload is bound to this user. Leave a foreign or unbound token for the payer.
-	$tid = mankai_request_get_text( 'cp_bpay_flash' );
+	$tid = mankai_request_get_text( 'mankai_bpay_flash' );
 	if ( $tid && preg_match( '/^[A-Za-z0-9_-]{8,40}$/', $tid ) ) {
 		$tkey   = 'mankai_portal_bpay_flash_' . $tid;
 		$result = get_transient( $tkey );
@@ -737,7 +737,7 @@ function mankai_portal_handle_billing_gateway_redirects() {
 
 	$pid  = $has_pp ? mankai_request_get_int( 'cp_pp_project' ) : mankai_request_get_int( 'cp_stripe_project' );
 	$args = array(
-		'cp_bpay_flash' => $flash_id,
+		'mankai_bpay_flash' => $flash_id,
 	);
 	if ( $pid ) {
 		$args['cp_bill_project'] = $pid;
@@ -755,7 +755,7 @@ add_filter( 'query_vars', 'mankai_portal_bpay_register_query_vars' );
  * @return array Query variables including the billing flash key.
  */
 function mankai_portal_bpay_register_query_vars( $vars ) {
-	$vars[] = 'cp_bpay_flash';
+	$vars[] = 'mankai_bpay_flash';
 	return $vars;
 }
 

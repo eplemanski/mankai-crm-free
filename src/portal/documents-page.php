@@ -110,15 +110,15 @@ function mankai_portal_hub_collect_quotes( $user_id ) {
 			'label' => mankai_get_quote_status_label( (string) $status ),
 			'class' => 'cp-pill',
 		);
-		$title = sanitize_text_field( (string) ( $q->post_title ? $q->post_title : __( 'Quote', 'mankai-crm' ) ) );
+		$title = sanitize_text_field( (string) ( $q->post_title ? $q->post_title : _x( 'Quote', 'price quote document', 'mankai-crm' ) ) );
 		$url   = $view_base ? add_query_arg( 'quote_id', absint( $q->ID ), $view_base ) : '#';
 
 		$items[] = array(
 			'kind'        => 'quote',
 			'ts'          => $ts,
 			'title'       => $title,
-			'subtitle'    => $total ? $total : __( 'Quote', 'mankai-crm' ),
-			'type_label'  => __( 'Quote', 'mankai-crm' ),
+			'subtitle'    => $total ? $total : _x( 'Quote', 'price quote document', 'mankai-crm' ),
+			'type_label'  => _x( 'Quote', 'price quote document', 'mankai-crm' ),
 			'badge'       => $si['label'],
 			'badge_class' => $si['class'],
 			'url'         => $url,
@@ -191,7 +191,7 @@ function mankai_portal_hub_collect_docs_photographer( $user_id ) {
 					/* translators: 1: session title, 2: formatted date */
 					__( '%1$s - %2$s', 'mankai-crm' ),
 					$sess_title,
-					date_i18n( get_option( 'date_format' ), strtotime( $sess_date ) )
+					mankai_portal_client_date_wall( 'long', strtotime( $sess_date ) )
 				)
 				: $sess_title;
 			$type = mankai_portal_hub_get_type_label_for_instance( $inst );
@@ -412,7 +412,7 @@ function mankai_portal_render_document_signing_view( $project_id, $instance_id )
 		$sent_lbl = sprintf(
 			/* translators: %s: formatted date */
 			__( 'Sent %s', 'mankai-crm' ),
-			date_i18n( get_option( 'date_format' ), strtotime( $rendered_at ) )
+			mankai_portal_client_date_wall( 'long', strtotime( $rendered_at ) )
 		);
 	}
 	$html  = '<div class="cp-documents-page cp-doc-sign-view cp-dv' . ( $is_pwa ? ' cp-doc-sign-view--pwa' : '' ) . '" data-cp-dv data-signed="' . ( $is_signed ? '1' : '0' ) . '">';
@@ -459,7 +459,7 @@ function mankai_portal_render_document_signing_view( $project_id, $instance_id )
 
 	if ( $is_signed ) {
 		$signed_ts    = ! empty( $instance['signed_at'] ) ? strtotime( $instance['signed_at'] ) : false;
-		$signed_date  = $signed_ts ? date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $signed_ts ) : '';
+		$signed_date  = $signed_ts ? mankai_portal_client_date_wall( 'long', $signed_ts ) . ' ' . mankai_portal_client_date_wall( 'time', $signed_ts ) : '';
 		$signer_name  = sanitize_text_field( (string) ( $instance['signature'] ?? '' ) );
 		$signer_email = sanitize_text_field( (string) ( mankai_portal_doc_with_booking_evidence( $project_id, $instance )['signer_email'] ?? '' ) ); // Read through from the booking copy of the same signing.
 
@@ -508,7 +508,7 @@ function mankai_portal_render_document_signing_view( $project_id, $instance_id )
 		mankai_portal_print_script_file(
 			'mankai-portal-document-sign',
 			'assets/js/portal-document-sign.js',
-			array( 'cpDocSign' => mankai_portal_document_sign_script_data( $project_id, $instance_id, $nonce, $ajax_url, mankai_portal_doc_content_fingerprint( $project_id, $instance ) ) )
+			array( 'mankaiDocSign' => mankai_portal_document_sign_script_data( $project_id, $instance_id, $nonce, $ajax_url, mankai_portal_doc_content_fingerprint( $project_id, $instance ) ) )
 		);
 		$html .= (string) ob_get_clean();
 	}

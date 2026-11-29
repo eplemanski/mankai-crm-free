@@ -1,6 +1,6 @@
 (function() {
   "use strict";
-  if (window.CpConvPageHost) {
+  if (window.MankaiConvPageHost) {
     return;
   }
   const GLOBALS = ["mankaiConversationPoll"];
@@ -147,8 +147,8 @@
     window.jQuery(document).on("heartbeat-tick", onTick);
   }
   function cleanUp() {
-    if (window.cpChoiceDialog) {
-      window.cpChoiceDialog.close(DIALOG);
+    if (window.mankaiChoiceDialog) {
+      window.mankaiChoiceDialog.close(DIALOG);
     }
     document.querySelectorAll("body > #" + DIALOG).forEach(function(dialog) {
       dialog.remove();
@@ -221,7 +221,7 @@
       start(window.mankaiConversationPoll);
     }
   }
-  window.CpConvPageHost = {
+  window.MankaiConvPageHost = {
     register,
     start,
     stop,

@@ -1,8 +1,8 @@
 (function() {
-  if (window.__cpShellFailsafe) {
+  if (window.__mankaiShellFailsafe) {
     return;
   }
-  window.__cpShellFailsafe = 1;
+  window.__mankaiShellFailsafe = 1;
   function isMobile() {
     try {
       return window.matchMedia("(max-width:1024px)").matches;

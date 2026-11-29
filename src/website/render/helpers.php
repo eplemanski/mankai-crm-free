@@ -430,7 +430,7 @@ function mankai_website_render_filter_bar( $class, $aria_label, $taxonomy = 'man
 	}
 	$html  = '<div class="' . mankai_website_render_esc_attr( $class ) . '" role="toolbar" aria-label="' . mankai_website_render_esc_attr( $aria_label ) . '">';
 	$html .= '<button type="button" class="' . mankai_website_render_esc_attr( $class ) . '__btn is-active" data-mk-filter="all" aria-pressed="true">';
-	$html .= mankai_website_render_esc_html( __( 'All', 'mankai-crm' ) );
+	$html .= mankai_website_render_esc_html( _x( 'All', 'filter on the public site: every category', 'mankai-crm' ) );
 	$html .= '</button>';
 	foreach ( $terms as $term ) {
 		if ( ! is_object( $term ) || empty( $term->slug ) ) {

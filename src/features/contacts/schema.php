@@ -102,11 +102,7 @@ function mankai_contact_schema_install() {
 	) {$charset_collate};";
 
 	if ( ! function_exists( 'dbDelta' ) ) {
-		$upgrade_php = ABSPATH . 'wp-admin/includes/upgrade.php';
-		if ( ! file_exists( $upgrade_php ) ) {
-			return false;
-		}
-		require_once $upgrade_php;
+		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 	}
 	dbDelta( $sql_contacts );
 	dbDelta( $sql_emails );

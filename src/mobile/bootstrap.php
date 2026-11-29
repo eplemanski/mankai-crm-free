@@ -215,7 +215,8 @@ function mankai_admin_portal_get_mobile_renderer_for( $route_slug ) {
  *  - 'mobile'               dedicated mobile renderer (registry above).
  *  - 'desktop-interstitial' not in the phone app: the shell shows the "best on
  *                           a bigger screen" page (partials/shared/desktop-redirect.php)
- *                           instead of the desktop UI, with no way into the desktop view.
+ *                           instead of the desktop UI, with an "Open the full page" link
+ *                           to the same page on the desktop CRM.
  *  - 'responsive-desktop'   the desktop callback is served on the mobile
  *                           surface: only for routes that just redirect.
  *
@@ -279,6 +280,29 @@ function mankai_mobile_route_support( $route_slug ) {
 	$base   = explode( '/', trim( (string) $route_slug, '/' ) )[0] ?? '';
 	$matrix = mankai_mobile_get_route_support_matrix();
 	return isset( $matrix[ $base ] ) ? (string) $matrix[ $base ] : 'desktop-interstitial';
+}
+
+/**
+ * The address of the page being shown, on the desktop CRM: the same route and query, with ?cp_surface=desktop.
+ * The "Open the full page" link of a page the phone app does not have. Empty for a page that does not exist.
+ *
+ * @return string
+ */
+function mankai_mobile_desktop_page_url() {
+	if ( ! empty( $GLOBALS['mankai_admin_portal_is_404'] ) || ! function_exists( 'mankai_admin_portal_url' ) ) {
+		return '';
+	}
+	$route = isset( $GLOBALS['mankai_admin_portal_current_route'] ) ? (string) $GLOBALS['mankai_admin_portal_current_route'] : '';
+	$args  = array();
+	foreach ( mankai_request_query_raw() as $key => $value ) { // The cleaned copy of the query; this only rebuilds the page's own address for a link.
+		$key = sanitize_key( (string) $key );
+		if ( '' === $key || 'page' === $key || 'route' === $key || 'cp_surface' === $key || ! is_scalar( $value ) ) {
+			continue;
+		}
+		$args[ $key ] = sanitize_text_field( wp_unslash( (string) $value ) );
+	}
+	$args['cp_surface'] = 'desktop';
+	return mankai_admin_portal_url( trim( $route, '/' ), $args );
 }
 
 /**

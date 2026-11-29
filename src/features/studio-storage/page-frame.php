@@ -149,12 +149,12 @@ function mankai_portal_storage_when_words( $ts ) {
 	} elseif ( wp_date( 'Y-m-d', time() - DAY_IN_SECONDS ) === $day ) {
 		$words = __( 'Yesterday', 'mankai-crm' );
 	} else {
-		$words = wp_date( substr( $day, 0, 4 ) === substr( $today, 0, 4 ) ? 'M j' : 'M j, Y', $ts );
+		$words = mankai_portal_client_date( substr( $day, 0, 4 ) === substr( $today, 0, 4 ) ? 'short' : 'short_year', $ts );
 	}
 	return array(
 		'day'  => (string) $words,
-		'time' => (string) wp_date( get_option( 'time_format', 'g:i a' ), $ts ),
-		'full' => (string) wp_date( 'F j, Y ' . get_option( 'time_format', 'g:i a' ), $ts ),
+		'time' => mankai_portal_client_date( 'time', $ts ),
+		'full' => mankai_portal_client_date( 'long_fixed', $ts ) . ' ' . mankai_portal_client_date( 'time', $ts ),
 	);
 }
 
@@ -492,7 +492,7 @@ function mankai_portal_storage_print_thumbs_script() {
 		'mankai-files-thumbs',
 		'assets/js/files-thumbs.js',
 		array(
-			'cpFilesThumbs' => array(
+			'mankaiFilesThumbs' => array(
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'nonce'   => wp_create_nonce( 'mankai_portal_storage' ),
 				'action'  => 'mankai_portal_storage_thumbs',

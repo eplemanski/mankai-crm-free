@@ -109,7 +109,7 @@ function mankai_render_quick_create_payment_modal() {
 }
 
 /**
- * The Record payment form's script and its data (window.cpQcPayment).
+ * The Record payment form's script and its data (window.mankaiQcPayment).
  *
  * @param string $nonce The form's save nonce.
  * @param string $today Today on the site's clock (Y-m-d).
@@ -120,7 +120,7 @@ function mankai_render_quick_create_payment_script( $nonce, $today ) {
 		'mankai-quick-create-payment',
 		'assets/js/quick-create-payment.js',
 		array(
-			'cpQcPayment' => array(
+			'mankaiQcPayment' => array(
 				'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
 				'nonce'       => $nonce,
 				'lookupNonce' => wp_create_nonce( 'mankai_portal_payment_chooser' ),

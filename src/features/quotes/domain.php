@@ -66,7 +66,7 @@ function mankai_quote_register_cpt() {
 		array(
 			'labels'              => array(
 				'name'          => __( 'Quotes', 'mankai-crm' ),
-				'singular_name' => __( 'Quote', 'mankai-crm' ),
+				'singular_name' => _x( 'Quote', 'price quote document', 'mankai-crm' ),
 			),
 			'public'              => false,
 			'show_ui'             => false,

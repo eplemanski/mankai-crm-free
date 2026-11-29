@@ -23,6 +23,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// Every PDF that is made under these options may be set in a CJK font (src/shared/pdf-fonts.php).
+require_once dirname( __DIR__, 2 ) . '/shared/pdf-fonts.php';
+
 if ( ! function_exists( 'mankai_pdf_safe_dompdf_options' ) ) {
 	/**
 	 * Build safe Dompdf constructor options (remote fetch disabled, chroot confined).

@@ -25,6 +25,11 @@ function mankai_portal_get_payment_plan_presets() {
 	$presets  = isset( $settings['payment_plan_presets'] ) && is_array( $settings['payment_plan_presets'] )
 		? $settings['payment_plan_presets']
 		: array();
+	foreach ( $presets as $i => $preset ) {
+		if ( is_array( $preset ) && isset( $preset['key'], $preset['label'] ) ) {
+			$presets[ $i ]['label'] = mankai_portal_plan_label_for_client( (string) $preset['key'], (string) $preset['label'] );
+		}
+	}
 	return array_values( $presets );
 }
 

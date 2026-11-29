@@ -1,8 +1,8 @@
 (function() {
-  if (window.cpSessionBasicsPanelReady) {
+  if (window.mankaiSessionBasicsPanelReady) {
     return;
   }
-  window.cpSessionBasicsPanelReady = true;
+  window.mankaiSessionBasicsPanelReady = true;
   document.addEventListener("change", (event) => {
     const select = event.target;
     if (!(select instanceof HTMLSelectElement) || !select.hasAttribute("data-cp-se-type-saved")) {

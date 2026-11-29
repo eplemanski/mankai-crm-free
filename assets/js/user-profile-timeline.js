@@ -22,7 +22,7 @@
     });
     slides[i].classList.add("is-active");
     cur = i;
-    cntEl.textContent = window.cpUserTimeline.counter.replace("%1$d", String(i + 1)).replace("%2$d", String(total));
+    cntEl.textContent = window.mankaiUserTimeline.counter.replace("%1$d", String(i + 1)).replace("%2$d", String(total));
     prev.disabled = i === 0;
     next.disabled = i === total - 1;
   }

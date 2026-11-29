@@ -1,5 +1,5 @@
 (function() {
-  const L = window.cpDocInstanceDelete.strings, A = window.cpDocInstanceDelete.ajaxUrl;
+  const L = window.mankaiDocInstanceDelete.strings, A = window.mankaiDocInstanceDelete.ajaxUrl;
   document.querySelectorAll("[data-cp-doc-delete]:not([data-cp-doc-bound])").forEach(function(b) {
     b.setAttribute("data-cp-doc-bound", "1");
     b.addEventListener("click", function() {

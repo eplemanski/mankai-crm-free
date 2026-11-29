@@ -13,7 +13,7 @@ import { hostedScripts } from './hosted.js';
  * drawn them. An element bound before is left as it is.
  */
 export function guardUnsaved() {
-	const guard = window.cpPortalUnsavedGuard;
+	const guard = window.mankaiPortalUnsavedGuard;
 	if ( guard && 'function' === typeof guard.autoInit ) {
 		guard.autoInit();
 	}
@@ -25,7 +25,7 @@ export function guardUnsaved() {
  * @param {Element} el The guarded element.
  */
 export function markSaved( el ) {
-	const guard = window.cpPortalUnsavedGuard;
+	const guard = window.mankaiPortalUnsavedGuard;
 	if ( guard && 'function' === typeof guard.saved ) {
 		guard.saved( el );
 	}
@@ -35,7 +35,7 @@ export function markSaved( el ) {
  * Reused list scripts that listen for cp:live-swap, by the ready flag each sets on window.
  * column-filter.js forgets its open panel on it.
  */
-const LISTENERS = [ 'cpColumnFilterReady' ];
+const LISTENERS = [ 'mankaiColumnFilterReady' ];
 
 /**
  * Shows a toast.
@@ -106,8 +106,8 @@ export function alertMessage( message ) {
  * @param {Element} root Where the rows are.
  */
 export function scanFilesThumbs( root ) {
-	if ( 'function' === typeof window.cpFilesThumbsScan ) {
-		window.cpFilesThumbsScan( root );
+	if ( 'function' === typeof window.mankaiFilesThumbsScan ) {
+		window.mankaiFilesThumbsScan( root );
 	}
 }
 
@@ -131,7 +131,7 @@ export function mediaFrame( options ) {
  * @param {Element} root The picker (`[data-cp-client-picker]`).
  */
 export function setUpClientPicker( root ) {
-	const api = window.CpClientPicker;
+	const api = window.MankaiClientPicker;
 	if ( root && api && 'function' === typeof api.get ) {
 		api.get( root );
 	}
@@ -145,7 +145,7 @@ export function setUpClientPicker( root ) {
  * @return {boolean} Whether it was offered.
  */
 export function offerUndo( undo ) {
-	const api = window.cpUndo;
+	const api = window.mankaiUndo;
 	if ( ! undo || ! undo.token || ! api || 'function' !== typeof api.offer ) {
 		return false;
 	}
@@ -160,7 +160,7 @@ export function offerUndo( undo ) {
  * @return {boolean} Whether the guard was there.
  */
 export function guardInit() {
-	const guard = window.cpPortalUnsavedGuard;
+	const guard = window.mankaiPortalUnsavedGuard;
 	if ( ! guard || 'function' !== typeof guard.autoInit ) {
 		return false;
 	}
@@ -216,7 +216,7 @@ export function refitTopNav( doc ) {
  * @return {boolean} Whether cp-undo.js took it (it then loads the page).
  */
 export function offerUndoAfterReload( undo, address ) {
-	const api = window.cpUndo;
+	const api = window.mankaiUndo;
 	if ( ! undo || ! api || 'function' !== typeof api.offerAfterReload ) {
 		return false;
 	}
@@ -234,13 +234,13 @@ export function offerUndoAfterReload( undo, address ) {
  */
 export const unsavedGuard = {
 	bind() {
-		const api = window.cpPortalUnsavedGuard;
+		const api = window.mankaiPortalUnsavedGuard;
 		if ( api && 'function' === typeof api.autoInit ) {
 			api.autoInit();
 		}
 	},
 	mayLeave( el ) {
-		const api = window.cpPortalUnsavedGuard;
+		const api = window.mankaiPortalUnsavedGuard;
 		return api && el && 'function' === typeof api.confirmLeave
 			? Promise.resolve( api.confirmLeave( el ) ).then( Boolean )
 			: Promise.resolve( true );
@@ -257,7 +257,7 @@ export const unsavedGuard = {
 		);
 	},
 	ask() {
-		const api = window.cpPortalUnsavedGuard;
+		const api = window.mankaiPortalUnsavedGuard;
 		return api && 'function' === typeof api.ask
 			? Promise.resolve( api.ask() ).then( Boolean )
 			: Promise.resolve( true );
@@ -268,13 +268,13 @@ export const unsavedGuard = {
 	 * @param {Element} el The form.
 	 */
 	saved( el ) {
-		const api = window.cpPortalUnsavedGuard;
+		const api = window.mankaiPortalUnsavedGuard;
 		if ( api && el && 'function' === typeof api.saved ) {
 			api.saved( el );
 		}
 	},
 	/**
-	 * Starts a guard on an element by hand, as an editor's own script does (cpPortalUnsavedGuard.init()), for a root the
+	 * Starts a guard on an element by hand, as an editor's own script does (mankaiPortalUnsavedGuard.init()), for a root the
 	 * server does not mark with [data-cp-unsaved-guard].
 	 *
 	 * @param {Element} el   The root.
@@ -282,7 +282,7 @@ export const unsavedGuard = {
 	 * @return {Object|null} The guard (markDirty(), markClean(), disable()), or null when the script is not on the page.
 	 */
 	init( el, opts ) {
-		const api = window.cpPortalUnsavedGuard;
+		const api = window.mankaiPortalUnsavedGuard;
 		return api && 'function' === typeof api.init
 			? api.init( Object.assign( { root: el }, opts ) )
 			: null;
@@ -323,7 +323,7 @@ export const unsavedGuard = {
 			} );
 	},
 	reset( el ) {
-		const api = window.cpPortalUnsavedGuard;
+		const api = window.mankaiPortalUnsavedGuard;
 		if ( api && el && 'function' === typeof api.reset ) {
 			api.reset( el );
 		}
@@ -332,7 +332,7 @@ export const unsavedGuard = {
 
 /**
  * Page scripts that bind to a page's own elements when it loads (settings.js's page parts, the watermark studio,
- * the Thank-you reward cards): each registers its start on window.cpPageScripts, and a page load starts it once.
+ * the Thank-you reward cards): each registers its start on window.mankaiPageScripts, and a page load starts it once.
  * A page the browser draws starts them after drawing, and stops them before it goes, as a page load and the
  * next one would. Each start finds its own markup or does nothing.
  */
@@ -344,7 +344,7 @@ export const pageScripts = {
 	 *                    observers).
 	 */
 	start() {
-		const all = window.cpPageScripts || {};
+		const all = window.mankaiPageScripts || {};
 		const stops = Object.keys( all )
 			.map( ( name ) =>
 				'function' === typeof all[ name ] ? all[ name ]() : null
@@ -380,7 +380,7 @@ export function promptText( question ) {
  * @param {Element} el What holds them.
  */
 export function setUpPickers( el ) {
-	const api = window.CpClientPicker;
+	const api = window.MankaiClientPicker;
 	if ( ! api || 'function' !== typeof api.get ) {
 		return;
 	}
@@ -396,7 +396,7 @@ export function setUpPickers( el ) {
  * @return {string} Its markup, or '' without the script.
  */
 export function loaderLogo() {
-	const api = window.cpMankaiLoader;
+	const api = window.mankaiLoaderApi;
 	return api && 'function' === typeof api.logo
 		? String( api.logo() || '' )
 		: '';
@@ -412,12 +412,12 @@ export const calendarScripts = {
 	/**
 	 * Starts the calendar on its markup, just put in the page.
 	 *
-	 * @param {Object}   data           What the PHP page gives it as window.cpCalPage.
+	 * @param {Object}   data           What the PHP page gives it as window.mankaiCalPage.
 	 * @param {Function} replaceAddress How it changes the address without a visit.
 	 * @return {boolean} Whether it started.
 	 */
 	start( data, replaceAddress ) {
-		const host = window.CpCalPageHost;
+		const host = window.MankaiCalPageHost;
 		if ( ! host || 'function' !== typeof host.start ) {
 			return false;
 		}
@@ -426,7 +426,7 @@ export const calendarScripts = {
 	},
 	/** Stops the calendar: its listeners, timers and globals go. */
 	stop() {
-		const host = window.CpCalPageHost;
+		const host = window.MankaiCalPageHost;
 		if ( host && 'function' === typeof host.stop ) {
 			host.stop();
 		}
@@ -438,7 +438,7 @@ export const calendarScripts = {
 	 * @return {Function} Unbinds it.
 	 */
 	bindBar( bar ) {
-		const bind = window.cpShellCommandBarBind;
+		const bind = window.mankaiShellCommandBarBind;
 		return 'function' === typeof bind ? bind( bar ) : () => {};
 	},
 	/**
@@ -448,8 +448,8 @@ export const calendarScripts = {
 	 * @param {Element} bar The bar.
 	 */
 	bindSearch( bar ) {
-		if ( 'function' === typeof window.cpHubExpandSearchBind ) {
-			window.cpHubExpandSearchBind( bar );
+		if ( 'function' === typeof window.mankaiHubExpandSearchBind ) {
+			window.mankaiHubExpandSearchBind( bar );
 		}
 	},
 	/**
@@ -458,7 +458,7 @@ export const calendarScripts = {
 	 * @return {boolean} True when it does.
 	 */
 	viewRemembered() {
-		const cfg = window.cpListMemoryCfg;
+		const cfg = window.mankaiListMemoryCfg;
 		return Boolean( cfg && cfg.calendar );
 	},
 	/**
@@ -467,7 +467,7 @@ export const calendarScripts = {
 	 * @return {{listeners: number, timers: number}} The counts.
 	 */
 	counts() {
-		const host = window.CpCalPageHost;
+		const host = window.MankaiCalPageHost;
 		return host && 'function' === typeof host.counts
 			? host.counts()
 			: { listeners: 0, timers: 0 };
@@ -483,7 +483,7 @@ export const calendarScripts = {
  * @param {Element} el What holds the sheets.
  */
 export function refitSheets( el ) {
-	const api = window.cpInvoiceSheetFrame;
+	const api = window.mankaiInvoiceSheetFrame;
 	if ( ! api || 'function' !== typeof api.measure || ! el ) {
 		return;
 	}
@@ -493,13 +493,13 @@ export function refitSheets( el ) {
 }
 
 /**
- * The shared client picker's script (assets/js/client-picker.js, window.CpClientPicker: setRows, wait,
+ * The shared client picker's script (assets/js/client-picker.js, window.MankaiClientPicker: setRows, wait,
  * setState, clear, focus), for a screen that answers a remote picker's searches itself.
  *
  * @return {Object|null} Its API, or null when it is not on the page.
  */
 export function clientPickerApi() {
-	const api = window.CpClientPicker;
+	const api = window.MankaiClientPicker;
 	return api && 'function' === typeof api.setRows ? api : null;
 }
 
@@ -520,7 +520,7 @@ export const conversationScripts = {
 	 * @return {boolean} Whether they started.
 	 */
 	start( poll, navigate ) {
-		const host = window.CpConvPageHost;
+		const host = window.MankaiConvPageHost;
 		if ( ! host || 'function' !== typeof host.start ) {
 			return false;
 		}
@@ -534,7 +534,7 @@ export const conversationScripts = {
 	stop() {
 		forgetStop();
 		forgetStop = () => {};
-		const host = window.CpConvPageHost;
+		const host = window.MankaiConvPageHost;
 		if ( host && 'function' === typeof host.stop ) {
 			host.stop();
 		}
@@ -545,7 +545,7 @@ export const conversationScripts = {
 	 * @return {{listeners: number, timers: number}} The counts.
 	 */
 	counts() {
-		const host = window.CpConvPageHost;
+		const host = window.MankaiConvPageHost;
 		return host && 'function' === typeof host.counts
 			? host.counts()
 			: { listeners: 0, timers: 0 };

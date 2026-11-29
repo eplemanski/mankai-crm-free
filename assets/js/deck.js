@@ -1,8 +1,8 @@
 (function() {
-  if (window.cpDeckReady) {
+  if (window.mankaiDeckReady) {
     return;
   }
-  window.cpDeckReady = true;
+  window.mankaiDeckReady = true;
   const root = document.querySelector(".cp-deck");
   if (!root) {
     return;

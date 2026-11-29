@@ -127,8 +127,8 @@ function mankai_app_quick_emails_heading( $count ) {
  * @return array<string,mixed>
  */
 function mankai_app_quick_emails_answer( array $args, $saved = '', $id = '' ) {
-	$all             = mankai_comm_quick_emails_all();
-	$search          = (string) ( $args['cp_qe_search'] ?? '' );
+	$all             = mankai_comm_quick_emails_follow_stock( mankai_comm_quick_emails_all() );
+	$search         = (string) ( $args['cp_qe_search'] ?? '' );
 	$found           = mankai_comm_quick_emails_found( $all, $search );
 	$page            = mankai_comm_quick_emails_page( $found, (int) ( $args['cp_qe_page'] ?? 1 ) );
 	$rows            = array_map( 'mankai_app_shape_quick_email', $page['items'] );
@@ -173,7 +173,7 @@ function mankai_app_quick_emails_refusal( array $args ) {
 	if ( '' === $id ) {
 		return mankai_app_fail( 'invalid', '', array( 'id' => __( 'Reload the page and try again.', 'mankai-crm' ) ) );
 	}
-	foreach ( mankai_comm_quick_emails_all() as $qe ) {
+	foreach ( mankai_comm_quick_emails_follow_stock( mankai_comm_quick_emails_all() ) as $qe ) {
 		if ( (string) ( $qe['id'] ?? '' ) !== $id ) {
 			continue;
 		}

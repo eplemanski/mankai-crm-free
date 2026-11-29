@@ -179,7 +179,7 @@ function mankai_portal_admin_coupons_row_parts( array $c ) {
 	$on   = ! empty( $c['active'] );
 	return array(
 		'discount'     => (string) $c['discount_pct'] . '%',
-		'applies'      => ucfirst( (string) ( $c['applies_to'] ?? 'retainer' ) ),
+		'applies'      => mankai_portal_admin_coupons_filter_choices( 'applies' )[ (string) ( $c['applies_to'] ?? 'retainer' ) ] ?? ucfirst( (string) ( $c['applies_to'] ?? 'retainer' ) ),
 		'usage'        => (string) (int) ( $c['used_count'] ?? 0 ) . ' / ' . ( $max ? (string) $max : '∞' ),
 		/* translators: %d: WordPress user ID */
 		'who'          => $user ? $user->display_name : ( $au ? sprintf( __( 'User #%d', 'mankai-crm' ), $au ) : __( 'Anyone', 'mankai-crm' ) ),

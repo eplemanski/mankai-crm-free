@@ -3,7 +3,8 @@
  * an app page: the screen owns these behaviours, one owner each): a row opens its person's drawer, Edit
  * opens over it, + New client and every add-client trigger on the page open New client (the shared Add
  * client pop-up stays closed here), the scrims, Cancel, × and Escape close, and the writes go through
- * the resource `clients` (save, create, give portal access; reset password in foot-actions.js). The
+ * the resource `clients` (save, create, give portal access; reset password in foot-actions.js; tags and
+ * Keep away from AI in options.js). The
  * address keeps the open person and New client, as the PHP script keeps them.
  */
 import { toast, confirm } from '../../kit/feedback.js';
@@ -13,6 +14,7 @@ import { markSaved } from '../../shell/legacy.js';
 import { drawPerson, setStatus } from './drawer.js';
 import { drawAdd, drawEdit, formValues } from './forms.js';
 import { bindFoot } from './foot-actions.js';
+import { bindOptions } from './options.js';
 import { bindPeople } from './people-events.js';
 import { clientsOp, paneAddress } from './state.js';
 
@@ -36,6 +38,12 @@ export class People {
 			edit: () => this.openEdit(),
 			grant: ( control ) => this.grant( control ),
 			write: ( op, args, control ) => this.write( op, args, control ),
+		} );
+		bindOptions( ctx, panes.view, {
+			person: () => this.s.person,
+			write: ( op, args, control ) => this.write( op, args, control ),
+			show: ( person ) => this.show( person ),
+			fail: ( message ) => this.fail( message ),
 		} );
 		bindPeople( ctx, panes, this );
 	}

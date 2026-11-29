@@ -25,7 +25,6 @@ require_once __DIR__ . '/booking-claim.php';
 function mankai_bf_submit_guard_request() {
 	$internal = ! empty( $GLOBALS['mankai_bf_internal_stripe_complete'] ) || ! empty( $GLOBALS['mankai_bf_internal_paypal_complete'] );
 	if ( ! $internal ) {
-		mankai_bf_ajax_output_guard();
 		if ( ! mankai_bf_request_nonce_valid( 'nonce' ) ) {
 			mankai_bf_send_nonce_error();
 		}
@@ -173,6 +172,16 @@ function mankai_bf_submit_session_type_pricing( $settings, $mode, $session_type_
 				$st_row = $_pf_st;
 				break;
 			}
+		}
+		// An archived or switched-off type is never bookable, also when a crafted submit names it (the booking page
+		// and the paid checkout already refuse it; a free booking never reaches the checkout).
+		if ( $st_row && function_exists( 'mankai_bf_session_type_is_active' ) && ! mankai_bf_session_type_is_active( $st_row ) ) {
+			wp_send_json_error(
+				array(
+					'message' => __( 'This session is not available.', 'mankai-crm' ),
+					'code'    => 'cp_bf_type_inactive',
+				)
+			);
 		}
 		if ( $st_row ) {
 			// Same booking-time view as the checkout math, so a locked add-on
@@ -331,6 +340,35 @@ function mankai_bf_submit_identity() {
 	return array(
 		'user_id'         => $user_id,
 		'bf_pending_user' => $bf_pending_user,
+	);
+}
+
+/**
+ * Records the marketing box of a booking that went through (mankai_consent_box_record_from_post()): for the address the
+ * guest typed, else the signed-in client's own. A booking held under a placeholder (a guest typed an existing client's
+ * address, booking-claim.php) is not linked to any account: nothing proves the typed address is theirs.
+ *
+ * @param int $lead_id The inquiry's lead, 0 for a session booking.
+ * @param int $user_id The account the booking is under.
+ * @return void
+ */
+function mankai_bf_submit_record_consent( $lead_id, $user_id ) {
+	if ( ! function_exists( 'mankai_consent_box_record_from_post' ) ) {
+		return;
+	}
+	$user_id = absint( $user_id );
+	if ( function_exists( 'mankai_portal_user_is_unconfirmed_placeholder' ) && mankai_portal_user_is_unconfirmed_placeholder( $user_id ) ) {
+		$user_id = 0;
+	}
+	$typed = (string) mankai_bf_post_field( 'client_email', 'email', '' );
+	$user  = '' === $typed && $user_id ? get_userdata( $user_id ) : false;
+	mankai_consent_box_record_from_post(
+		'booking',
+		'' !== $typed ? $typed : ( $user ? (string) $user->user_email : '' ),
+		array(
+			'lead_id' => absint( $lead_id ),
+			'user_id' => $user_id,
+		)
 	);
 }
 

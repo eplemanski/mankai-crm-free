@@ -1,9 +1,9 @@
 (function() {
-  if (window.cpFilesThumbsReady) {
+  if (window.mankaiFilesThumbsReady) {
     return;
   }
-  window.cpFilesThumbsReady = true;
-  const cfg = window.cpFilesThumbs || {};
+  window.mankaiFilesThumbsReady = true;
+  const cfg = window.mankaiFilesThumbs || {};
   if (!cfg.ajaxUrl || !window.fetch) {
     return;
   }
@@ -136,7 +136,7 @@
       }
     });
   }
-  window.cpFilesThumbsScan = scan;
+  window.mankaiFilesThumbsScan = scan;
   scan(document);
   document.addEventListener("cp:live-swap", function() {
     scan(document);

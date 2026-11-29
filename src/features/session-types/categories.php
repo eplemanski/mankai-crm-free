@@ -197,6 +197,13 @@ function mankai_session_type_categories_settings() {
 function mankai_session_type_categories( bool $active_only = true ): array {
 	$settings = mankai_session_type_categories_settings();
 	$rows     = mankai_session_type_categories_sanitize( $settings['session_type_categories'] ?? array() );
+	// A shipped name the studio never changed reads in the language now in force; the saved name is not touched
+	// (the save path reads the option itself, not this list).
+	if ( function_exists( 'mankai_portal_category_name_for_client' ) ) {
+		foreach ( $rows as $i => $row ) {
+			$rows[ $i ]['name'] = mankai_portal_category_name_for_client( (string) $row['key'], (string) $row['name'] );
+		}
+	}
 	if ( ! $active_only ) {
 		return $rows;
 	}
@@ -326,9 +333,9 @@ function mankai_session_type_portfolio_choice_label( array $choice ) {
 	}
 	$status        = (string) ( $choice['status'] ?? '' );
 	$status_labels = array(
-		'draft'   => function_exists( '__' ) ? __( 'Draft', 'mankai-crm' ) : 'Draft',
-		'pending' => function_exists( '__' ) ? __( 'Pending', 'mankai-crm' ) : 'Pending',
-		'private' => function_exists( '__' ) ? __( 'Private', 'mankai-crm' ) : 'Private',
+		'draft'   => __( 'Draft', 'mankai-crm' ),
+		'pending' => __( 'Pending', 'mankai-crm' ),
+		'private' => __( 'Private', 'mankai-crm' ),
 	);
 	if ( 'publish' !== $status && isset( $status_labels[ $status ] ) ) {
 		$label .= ' — ' . $status_labels[ $status ];
@@ -845,7 +852,7 @@ function mankai_session_type_categories_handle_save() {
 	$req = array();
 	foreach ( array( 'cp_stc_action', 'cp_stc_key', 'cp_stc_name', 'cp_stc_active', 'cp_stc_delete', 'cp_stc_move', 'cp_stc_new_name', 'cp_stc' ) as $field ) {
 		if ( isset( $_REQUEST[ $field ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- check_admin_referer() above.
-			$req[ $field ] = wp_unslash( $_REQUEST[ $field ] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized field by field inside apply_request().
+			$req[ $field ] = map_deep( wp_unslash( $_REQUEST[ $field ] ), 'sanitize_text_field' ); // Cleaned again field by field inside apply_request().
 		}
 	}
 
@@ -912,7 +919,7 @@ function mankai_session_type_categories_store_request( array $req ) {
 
 if ( function_exists( 'add_action' ) ) {
 	// Public requests too: the services page reads these keys, and the booking
-	// route answers a public URL (same reasoning as core/booking-route-migrate).
+	// route answers a public URL.
 	add_action( 'init', 'mankai_session_type_categories_maybe_upgrade', 3 );
 	add_action( 'admin_post_mankai_session_type_categories_save', 'mankai_session_type_categories_handle_save' );
 }

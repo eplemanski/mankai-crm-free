@@ -189,7 +189,7 @@ function mankai_portal_stripe_checkout_kind( $session ) {
 	$project_id = absint( $meta['project_id'] ?? 0 );
 	$user_id    = absint( $meta['user_id'] ?? 0 );
 	if ( $project_id > 0 && $user_id > 0 ) {
-		return 'tip' === $type ? 'tip' : 'bill_pay'; // A tip on its own (src/pro/tips/), recorded like a bill payment.
+		return 'tip' === $type ? 'tip' : 'bill_pay'; // A tip on its own, recorded like a bill payment.
 	}
 	return 'unknown';
 }
@@ -418,10 +418,10 @@ add_action( 'wp_ajax_mankai_portal_stripe_create_checkout', 'mankai_portal_strip
  */
 function mankai_portal_stripe_create_checkout() {
 	if ( ! is_user_logged_in() ) {
-		wp_send_json_error( 'Not logged in.' );
+		wp_send_json_error( __( 'Not logged in.', 'mankai-crm' ) );
 	}
 	if ( ! isset( $_POST['_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_nonce'] ) ), 'mankai_portal_billing' ) ) {
-		wp_send_json_error( 'Security check failed.' );
+		wp_send_json_error( __( 'Security check failed.', 'mankai-crm' ) );
 	}
 
 	$user_id    = get_current_user_id();
@@ -429,25 +429,25 @@ function mankai_portal_stripe_create_checkout() {
 	$amount     = isset( $_POST['amount'] ) ? mankai_portal_to_float( sanitize_text_field( wp_unslash( $_POST['amount'] ) ) ) : 0;
 
 	if ( ! $project_id ) {
-		wp_send_json_error( 'Invalid project.' );
+		wp_send_json_error( __( 'Invalid project.', 'mankai-crm' ) );
 	}
 
 	if ( ! function_exists( 'mankai_portal_user_can_pay_toward_entity' ) || ! mankai_portal_user_can_pay_toward_entity( $user_id, $project_id ) || ! mankai_portal_invoice_is_client_visible( $project_id ) ) {
-		wp_send_json_error( 'Access denied.' );
+		wp_send_json_error( __( 'Access denied.', 'mankai-crm' ) );
 	}
 
 	$min_due   = mankai_portal_calc_min_due( $project_id );
 	$remaining = mankai_portal_calc_remaining( $project_id );
 
 	if ( $amount < ( $min_due - MANKAI_PORTAL_TOLERANCE ) ) {
-		wp_send_json_error( 'Payment must be at least ' . mankai_portal_format_money( $min_due, mankai_portal_get_currency( $project_id ) ) . '.' );
+		wp_send_json_error( sprintf( /* translators: %s: the smallest payment allowed, as money */ __( 'Payment must be at least %s.', 'mankai-crm' ), mankai_portal_format_money( $min_due, mankai_portal_get_currency( $project_id ) ) ) );
 	}
 	if ( $amount > ( $remaining + MANKAI_PORTAL_TOLERANCE ) ) {
-		wp_send_json_error( 'Payment cannot exceed remaining balance.' );
+		wp_send_json_error( __( 'Payment cannot exceed remaining balance.', 'mankai-crm' ) );
 	}
 
 	if ( ! mankai_portal_stripe_is_configured() ) {
-		wp_send_json_error( 'Stripe is not configured.' );
+		wp_send_json_error( __( 'Stripe is not configured.', 'mankai-crm' ) );
 	}
 
 	$currency     = function_exists( 'mankai_portal_gateway_stripe_currency_lower' )
@@ -482,7 +482,7 @@ function mankai_portal_stripe_create_checkout() {
 		'cancel_url'                                    => $cancel_url,
 		'client_reference_id'                           => 'project_' . $project_id . '_user_' . $user_id,
 		'line_items[0][price_data][currency]'           => $currency ? $currency : 'usd',
-		'line_items[0][price_data][product_data][name]' => 'Payment for ' . $title,
+		'line_items[0][price_data][product_data][name]' => sprintf( /* translators: %s: the invoice or session title */ __( 'Payment for %s', 'mankai-crm' ), $title ),
 		'line_items[0][price_data][unit_amount]'        => $amount_cents,
 		'line_items[0][quantity]'                       => 1,
 		'metadata[project_id]'                          => $project_id,
@@ -493,7 +493,7 @@ function mankai_portal_stripe_create_checkout() {
 	if ( $user && $user->user_email ) {
 		$session_data['customer_email'] = $user->user_email;
 	}
-	// Checkout parameters, last stop before Stripe: a tip line (src/pro/tips/), autopay's card set-up. Args: entity, client, amount.
+	// Checkout parameters, last stop before Stripe: a tip line, autopay's card set-up. Args: entity, client, amount.
 	$session_data = (array) apply_filters( 'mankai_portal_stripe_billpay_session_data', $session_data, $project_id, $user_id, $amount );
 
 	$result = mankai_portal_stripe_api_request( 'checkout/sessions', $session_data );
@@ -503,7 +503,7 @@ function mankai_portal_stripe_create_checkout() {
 	}
 
 	if ( empty( $result['url'] ) ) {
-		wp_send_json_error( 'Could not create Stripe checkout session.' );
+		wp_send_json_error( __( 'Could not create Stripe checkout session.', 'mankai-crm' ) );
 	}
 
 	wp_send_json_success(
@@ -599,7 +599,7 @@ function mankai_portal_maybe_capture_stripe_return() {
 		return null;
 	}
 	if ( ! is_user_logged_in() ) {
-		return array( 'error' => 'Not logged in.' );
+		return array( 'error' => __( 'Not logged in.', 'mankai-crm' ) );
 	}
 
 	$user_id    = get_current_user_id();
@@ -607,30 +607,30 @@ function mankai_portal_maybe_capture_stripe_return() {
 	$session_id = mankai_portal_stripe_checkout_session_id( mankai_request_get_text( 'cp_stripe_session' ) );
 
 	if ( ! $project_id || ! $session_id ) {
-		return array( 'error' => 'Missing payment data.' );
+		return array( 'error' => __( 'Missing payment data.', 'mankai-crm' ) );
 	}
 
 	$dedup_key = '_mankai_stripe_session_' . $session_id;
 	if ( get_transient( $dedup_key ) ) {
 		return array(
 			'success'    => true,
-			'message'    => 'Payment already on file.',
+			'message'    => __( 'Payment already on file.', 'mankai-crm' ),
 			'project_id' => $project_id,
 		);
 	}
 
 	if ( ! function_exists( 'mankai_portal_user_can_pay_toward_entity' ) || ! mankai_portal_user_can_pay_toward_entity( $user_id, $project_id ) ) {
-		return array( 'error' => 'Access denied.' );
+		return array( 'error' => __( 'Access denied.', 'mankai-crm' ) );
 	}
 
 	$checkout = mankai_portal_stripe_api_request( 'checkout/sessions/' . $session_id, array(), 'GET' );
 
 	if ( is_wp_error( $checkout ) ) {
-		return array( 'error' => 'Could not verify payment: ' . $checkout->get_error_message() );
+		return array( 'error' => sprintf( /* translators: %s: the reason Stripe gave */ __( 'Could not verify payment: %s', 'mankai-crm' ), $checkout->get_error_message() ) );
 	}
 
 	if ( 'complete' !== ( $checkout['status'] ?? '' ) || 'paid' !== ( $checkout['payment_status'] ?? '' ) ) {
-		return array( 'error' => 'Payment was not completed. Status: ' . ( $checkout['status'] ?? 'unknown' ) );
+		return array( 'error' => sprintf( /* translators: %s: PayPal status. */ __( 'Payment was not completed. Status: %s', 'mankai-crm' ), $checkout['status'] ?? 'unknown' ) );
 	}
 
 	if ( ! mankai_portal_stripe_verify_billpay_checkout_binding( $checkout, $project_id, $user_id ) ) {
@@ -647,7 +647,7 @@ function mankai_portal_maybe_capture_stripe_return() {
 	$pi_id        = mankai_portal_stripe_normalize_payment_intent_id( $checkout['payment_intent'] ?? null );
 
 	if ( $amount_total <= 0 ) {
-		return array( 'error' => 'Invalid payment amount.' );
+		return array( 'error' => __( 'Invalid payment amount.', 'mankai-crm' ) );
 	}
 
 	if ( $pi_id && function_exists( 'mankai_portal_find_payment_id_by_gateway_transaction_id' ) && mankai_portal_find_payment_id_by_gateway_transaction_id( $pi_id ) ) {
@@ -656,7 +656,7 @@ function mankai_portal_maybe_capture_stripe_return() {
 
 	$lock_id = mankai_portal_stripe_capture_lock_id( $pi_id, $session_id );
 	if ( '' === $lock_id ) {
-		return array( 'error' => 'Invalid payment data.' );
+		return array( 'error' => __( 'Invalid payment data.', 'mankai-crm' ) );
 	}
 
 	$taken = mankai_portal_stripe_billpay_return_take_lock( $lock_id, $pi_id, $dedup_key, $project_id );
@@ -777,7 +777,7 @@ function mankai_portal_stripe_webhook_note_dispute( $event ) {
 					? mankai_portal_stripe_minor_units_to_amount( $amount, strtolower( $currency ) )
 					: ( $amount / 100 ),
 				'currency' => $currency,
-				'note'     => 'Stripe dispute — review in the Stripe Dashboard. CRM balances were not changed.',
+				'note'     => __( 'Stripe dispute — review in the Stripe Dashboard. CRM balances were not changed.', 'mankai-crm' ),
 			),
 			__( 'A Stripe dispute needs review. This is not a refund; check the charge in Stripe.', 'mankai-crm' )
 		);
@@ -1049,8 +1049,8 @@ function mankai_portal_stripe_require_booking_form() {
 	}
 }
 
-add_action( 'wp_ajax_mankai_portal_stripe_booking_checkout', 'mankai_portal_stripe_booking_checkout' );
-add_action( 'wp_ajax_nopriv_mankai_portal_stripe_booking_checkout', 'mankai_portal_stripe_booking_checkout' );
+add_action( 'wp_ajax_mankai_portal_stripe_booking_checkout', 'mankai_portal_stripe_booking_checkout_buffered' );
+add_action( 'wp_ajax_nopriv_mankai_portal_stripe_booking_checkout', 'mankai_portal_stripe_booking_checkout_buffered' );
 /**
  * Creates a Stripe Checkout Session for a booking and sends the session URL as JSON.
  *
@@ -1084,7 +1084,7 @@ function mankai_portal_stripe_booking_checkout() {
 	$result                          = mankai_portal_stripe_booking_create_session( $session_data );
 
 	if ( is_wp_error( $result ) || empty( $result['url'] ) ) {
-		wp_send_json_error( is_wp_error( $result ) ? $result->get_error_message() : 'Could not create Stripe checkout session.' );
+		wp_send_json_error( is_wp_error( $result ) ? $result->get_error_message() : __( 'Could not create Stripe checkout session.', 'mankai-crm' ) );
 	}
 
 	mankai_portal_stripe_booking_checkout_bind_session( $result, $token, $hold );
@@ -1150,43 +1150,7 @@ function mankai_portal_stripe_booking_cancel_handler() {
 	mankai_portal_stripe_release_booking_checkout_reservations( $token );
 }
 
-/**
- * Release slot hold + gift-card reservation for an abandoned/failed Stripe booking checkout.
- *
- * @param string $token Booking checkout token.
- * @return void
- */
-function mankai_portal_stripe_release_booking_checkout_reservations( $token ) {
-	$token = sanitize_text_field( (string) $token );
-	if ( '' === $token ) {
-		return;
-	}
-	if ( function_exists( 'mankai_pi_stripe_booking_completed_id' ) && mankai_pi_stripe_booking_completed_id( $token ) ) {
-		return;
-	}
-	$stored = function_exists( 'mankai_pi_stripe_booking_row' ) ? mankai_pi_stripe_booking_row( $token ) : get_transient( 'mankai_stripe_booking_' . $token );
-	if ( is_array( $stored ) && in_array( (string) ( $stored['status'] ?? '' ), array( 'paid', 'completed' ), true ) ) {
-		return;
-	}
-	if ( is_array( $stored ) ) {
-		$hold  = isset( $stored['hold'] ) && is_array( $stored['hold'] ) ? $stored['hold'] : array();
-		$owner = (string) ( $hold['owner'] ?? $token );
-		// A newer checkout from the same browser tab owns this hold now (the
-		// client came back and paid again): leave it in place.
-		$latest     = 0 === strpos( $owner, 'v_' ) ? get_transient( 'mankai_stripe_owner_cs_' . md5( $owner ) ) : false;
-		$superseded = is_array( $latest ) && ! empty( $latest['token'] ) && ! hash_equals( (string) $latest['token'], $token );
-		if ( ! $superseded && ! empty( $hold['date'] ) && ! empty( $hold['time'] ) && function_exists( 'mankai_pi_slot_hold_release' ) ) {
-			mankai_pi_slot_hold_release( (string) $hold['date'], (string) $hold['time'], $owner );
-		}
-		delete_transient( 'mankai_stripe_booking_' . $token );
-	}
-	if ( function_exists( 'mankai_pi_stripe_pending_delete' ) ) {
-		mankai_pi_stripe_pending_delete( 'booking', $token );
-	}
-	if ( function_exists( 'mankai_gc_release_stripe_booking_reservation' ) ) {
-		mankai_gc_release_stripe_booking_reservation( $token );
-	}
-}
+// mankai_portal_stripe_release_booking_checkout_reservations() is in stripe-booking-checkout.php.
 
 // ═══════════════════════════════════════════════════════════════
 // Stripe: print order return capture (completes pending orders)
@@ -1359,7 +1323,7 @@ function mankai_portal_maybe_capture_stripe_print_order_return() {
 				array(
 					'post_type'   => defined( 'MANKAI_PORTAL_PAYMENT_CPT' ) ? MANKAI_PORTAL_PAYMENT_CPT : 'mankai_crm_payment',
 					'post_status' => 'publish',
-					'post_title'  => 'Print Order - ' . get_the_title( $gallery_id ),
+					'post_title'  => mankai_i18n_payment_title( 'print_order', get_the_title( $gallery_id ) ),
 				),
 				true
 			);
@@ -1375,9 +1339,9 @@ function mankai_portal_maybe_capture_stripe_print_order_return() {
 							'txn_id'   => $pi_id,
 							'amount'   => $rounded,
 							'currency' => $currency,
-							'note'     => 'Stripe print order insert failed after payment (gallery #' . $gallery_id . ')',
+							'note'     => sprintf( /* translators: %d: the gallery's number. */ __( 'Stripe print order insert failed after payment (gallery #%d)', 'mankai-crm' ), (int) $gallery_id ),
 							'recipe'   => array(
-								'post_title' => 'Print Order - ' . get_the_title( $gallery_id ),
+								'post_title' => mankai_i18n_payment_title( 'print_order', get_the_title( $gallery_id ) ),
 								'meta'       => array(
 									'client_user_id'     => $user_id,
 									'project_id'         => $session_id ?: 0,

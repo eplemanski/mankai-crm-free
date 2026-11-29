@@ -33,6 +33,5 @@ function mankai_conv_rest_message_labels( array &$out, $audience ) {
 		}
 	}
 	$ts                = strtotime( (string) ( $out['created_at'] ?? '' ) . ' UTC' );
-	$format            = (string) get_option( 'date_format', 'F j, Y' ) . ' ' . (string) get_option( 'time_format', 'g:i a' );
-	$out['time_label'] = ( $ts && function_exists( 'wp_date' ) ) ? (string) wp_date( $format, $ts ) : '';
+	$out['time_label'] = $ts ? mankai_portal_client_date( 'long', $ts ) . ' ' . mankai_portal_client_date( 'time', $ts ) : '';
 }

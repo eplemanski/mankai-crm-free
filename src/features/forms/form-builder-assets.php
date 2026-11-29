@@ -1,9 +1,9 @@
 <?php
 /**
  * Form builder: the script files it loads, on the PHP page and on the browser-drawn page, and the scripts, styles and
- * data a paid module adds to it. The PHP page prints them in place (form-builder-page.php); the browser-drawn page
+ * data an add-on adds to it. The PHP page prints them in place (form-builder-page.php); the browser-drawn page
  * queues them for the footer of the page load that draws the builder (the builder is an editor, reached by a page load).
- * A paid module names what it adds on the `mankai_fb_builder_app_assets` filter; nothing here names a module.
+ * An add-on names what it adds on the `mankai_fb_builder_app_assets` filter; nothing here names a module.
  *
  * @package Mankai_CRM
  */
@@ -26,7 +26,7 @@ function mankai_fb_builder_base_scripts() {
 }
 
 /**
- * What paid modules add to the builder, each as `script` (a path from the plugin folder), optionally `style` (the same)
+ * What add-ons add to the builder, each as `script` (a path from the plugin folder), optionally `style` (the same)
  * and `data` (window property => JSON-encodable data printed just before the script), plus `media` when it needs
  * WordPress's media library. Anything that is not one of these is left out.
  *
@@ -34,7 +34,7 @@ function mankai_fb_builder_base_scripts() {
  */
 function mankai_fb_builder_app_assets() {
 	/**
-	 * Scripts, styles and data paid modules add to the form builder (handle suffix => script, style, data, media).
+	 * Scripts, styles and data add-ons add to the form builder (handle suffix => script, style, data, media).
 	 *
 	 * @param array<string,array<string,mixed>> $assets What is added so far.
 	 */
@@ -78,7 +78,7 @@ function mankai_fb_builder_asset_path_ok( $rel ) {
 }
 
 /**
- * Queues the builder's scripts and what paid modules add, for the footer of a page load that draws the builder: the
+ * Queues the builder's scripts and what add-ons add, for the footer of a page load that draws the builder: the
  * paid scripts first (they register their field types and extensions as they load, before the builder starts), with
  * their data printed just before each.
  *

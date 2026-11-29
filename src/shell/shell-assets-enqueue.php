@@ -85,7 +85,7 @@ function mankai_admin_portal_mobile_style_parts() {
  */
 function mankai_admin_portal_enqueue_shell_mobile_assets() {
 	// One stylesheet cut into parts: each depends on the one before, and the last one carries the handle that the
-	// phone's other sheets (person avatar, Pro phone pages) depend on, so they print after all of it.
+	// phone's other sheets (person avatar, add-on phone pages) depend on, so they print after all of it.
 	$mobile_parts = mankai_admin_portal_mobile_style_parts();
 	$mobile_deps  = array( 'mankai-admin-portal-shell' );
 	$mobile_last  = count( $mobile_parts ) - 1;
@@ -117,6 +117,12 @@ function mankai_admin_portal_enqueue_shell_mobile_assets() {
 				'nonce'   => wp_create_nonce( 'mankai_mobile_ajax' ),
 			)
 		);
+	}
+	// A title that would be cut gets the room of the action's words: the action keeps its icon only.
+	$fit_js_rel  = 'assets/js/mobile/header-fit.js';
+	$fit_js_path = dirname( __DIR__, 2 ) . '/' . $fit_js_rel;
+	if ( file_exists( $fit_js_path ) ) {
+		wp_enqueue_script( 'mankai-mobile-header-fit', plugins_url( $fit_js_rel, MANKAI_PORTAL_FILE ), array(), (string) filemtime( $fit_js_path ), true );
 	}
 }
 
@@ -256,9 +262,9 @@ function mankai_admin_portal_enqueue_shell_popup_assets( $version ) {
  * Today's Tasks: its stylesheet (unless the staff-overlays bundle already carries it) and the deck's scripts.
  *
  * The main script (handle mankai-minibrain) starts the deck. The kit (words, icons, the request) loads before it; the cards,
- * the hands (drag and keys), the sheets over them (flows, with the Later picker) and the rewards (fx) join it through window.cpTasksDeck and load
- * after it. The request address, the nonce and every word on screen reach them as window.cpTasksDeckConfig and
- * window.cpTasksDeckText, printed with the kit.
+ * the hands (drag and keys), the sheets over them (flows, with the Later picker) and the rewards (fx) join it through window.mankaiTasksDeck and load
+ * after it. The request address, the nonce and every word on screen reach them as window.mankaiTasksDeckConfig and
+ * window.mankaiTasksDeckText, printed with the kit.
  *
  * @param string $version           Plugin version, the cache-buster.
  * @param bool   $is_mobile_surface Whether the phone surface renders.
@@ -314,9 +320,9 @@ function mankai_admin_portal_enqueue_shell_minibrain_assets( $version, $is_mobil
 	if ( null !== $initial_count ) {
 		$deck_config['initialCount'] = $initial_count;
 	}
-	wp_localize_script( 'mankai-minibrain-kit', 'cpTasksDeckConfig', $deck_config );
+	wp_localize_script( 'mankai-minibrain-kit', 'mankaiTasksDeckConfig', $deck_config );
 	if ( function_exists( 'mankai_minibrain_script_text' ) ) {
-		wp_localize_script( 'mankai-minibrain-kit', 'cpTasksDeckText', mankai_minibrain_script_text() );
+		wp_localize_script( 'mankai-minibrain-kit', 'mankaiTasksDeckText', mankai_minibrain_script_text() );
 	}
 	// "Deliver now" on a gallery card shows the shared choice dialog, which arrives by AJAX.
 	if ( ! $is_mobile_surface && function_exists( 'mankai_admin_portal_choice_dialog_enqueue' ) ) {
@@ -345,18 +351,39 @@ function mankai_admin_portal_enqueue_shell_command_palette( $version, $is_mobile
 		$go_to = function_exists( 'mankai_shortcuts_go_to_keys' ) ? mankai_shortcuts_go_to_keys( $is_mobile_surface ) : array();
 		wp_localize_script(
 			'mankai-command-palette',
-			'cpCommandPalette',
+			'mankaiCommandPalette',
 			array(
 				'items'       => mankai_crm_ux_command_palette_items(),
 				'goTo'        => $go_to,
 				'placeholder' => __( 'Search clients, sessions, invoices, payments…', 'mankai-crm' ),
 				'noMatches'   => __( 'No matches', 'mankai-crm' ),
+				'searchError' => __( 'Search failed. Check your connection and try again.', 'mankai-crm' ),
+				'words'       => array(
+					'search'       => __( 'Search', 'mankai-crm' ),
+					'esc'          => __( 'Esc', 'mankai-crm' ),
+					'hintNavigate' => __( 'to navigate', 'mankai-crm' ),
+					'hintOpen'     => __( 'to open', 'mankai-crm' ),
+					'hintClose'    => __( 'to close', 'mankai-crm' ),
+				),
+				'suggestOrder' => array(
+					__( 'Dashboard', 'mankai-crm' ),
+					__( 'Clients', 'mankai-crm' ),
+					__( 'Calendar', 'mankai-crm' ),
+					__( 'Sessions', 'mankai-crm' ),
+					__( 'Galleries', 'mankai-crm' ),
+					__( 'Invoices', 'mankai-crm' ),
+					__( 'Messages', 'mankai-crm' ),
+					__( 'Inbox', 'mankai-crm' ),
+					__( 'Leads', 'mankai-crm' ),
+					__( 'Settings', 'mankai-crm' ),
+				),
 				'illustUrl'   => function_exists( 'mankai_illust_url' ) ? mankai_illust_url( 'no-search-results' ) : '',
 				'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
 				'searchNonce' => wp_create_nonce( 'mankai_portal_global_search' ),
 				'groupLabels' => array(
 					'actions'    => __( 'Actions', 'mankai-crm' ),
 					'nav'        => __( 'Navigation', 'mankai-crm' ),
+					'jump'       => __( 'Jump to', 'mankai-crm' ),
 					'clients'    => __( 'Clients', 'mankai-crm' ),
 					'financials' => __( 'Financials', 'mankai-crm' ),
 					'sessions'   => __( 'Sessions', 'mankai-crm' ),

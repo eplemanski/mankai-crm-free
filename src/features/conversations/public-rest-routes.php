@@ -3,10 +3,13 @@
  * Route registration for the public (visitor) conversation REST routes.
  *
  * `mankai_conv_public_rest_register()` (public-rest.php) calls these in a fixed
- * order, so the routes register in the same sequence they always have. Every
- * route is open (`__return_true`), each with a comment above it saying how the
- * handler checks the caller itself: the signed visitor cookie, rate limits, the
- * CSRF token and origin check, and the honeypot.
+ * order, so the routes register in the same sequence they always have. Only the
+ * two routes a visitor reaches before they hold anything are open (`__return_true`):
+ * bootstrap and the first message, which mint the signed visitor cookie. Each has
+ * a comment saying how the handler checks the caller itself (rate limits, the
+ * honeypot, the first-message timing). Every other route needs that signed cookie
+ * (mankai_conv_public_rest_visitor_permission()), and its handler then checks the
+ * CSRF token and origin on writes and opens only the conversation the cookie names.
  *
  * @package Mankai_CRM
  */
@@ -54,8 +57,8 @@ function mankai_conv_public_rest_register_session_routes() {
 		array(
 			'methods'             => 'GET',
 			'callback'            => 'mankai_conv_public_rest_messages',
-			// Public route: it answers only for the conversation named by the signed visitor cookie (mankai_conv_public_visitor_payload()) and rate limits each address and visitor id.
-			'permission_callback' => '__return_true',
+			// Needs the signed visitor cookie (mankai_conv_public_rest_visitor_permission()); the handler then answers only for the conversation that cookie names and rate limits each address and visitor id.
+			'permission_callback' => 'mankai_conv_public_rest_visitor_permission',
 			'args'                => array(
 				'since_seq' => array(
 					'type'              => 'integer',
@@ -72,8 +75,8 @@ function mankai_conv_public_rest_register_session_routes() {
 		array(
 			'methods'             => 'POST',
 			'callback'            => 'mankai_conv_public_rest_identify',
-			// Public route: the handler rate limits each address and visitor id (5 per 15 minutes), needs the signed visitor cookie and the visitor's CSRF token, and answers the same whether or not the address is known.
-			'permission_callback' => '__return_true',
+			// Needs the signed visitor cookie (mankai_conv_public_rest_visitor_permission()); the handler rate limits each address and visitor id (5 per 15 minutes), needs the visitor's CSRF token, and answers the same whether or not the address is known.
+			'permission_callback' => 'mankai_conv_public_rest_visitor_permission',
 		)
 	);
 
@@ -83,8 +86,8 @@ function mankai_conv_public_rest_register_session_routes() {
 		array(
 			'methods'             => 'POST',
 			'callback'            => 'mankai_conv_public_rest_resume',
-			// Public route: it resumes only the conversation named by the signed visitor cookie and rate limits each address and visitor id.
-			'permission_callback' => '__return_true',
+			// Needs the signed visitor cookie (mankai_conv_public_rest_visitor_permission()); the handler resumes only the conversation that cookie names and rate limits each address and visitor id.
+			'permission_callback' => 'mankai_conv_public_rest_visitor_permission',
 		)
 	);
 
@@ -95,8 +98,8 @@ function mankai_conv_public_rest_register_session_routes() {
 		array(
 			'methods'             => 'POST',
 			'callback'            => 'mankai_conv_public_rest_confirm',
-			// Public route: the handler rate limits each address and visitor id, needs the signed visitor cookie and the visitor's CSRF token, and accepts only the one-time emailed code (mankai_conv_public_code_request()).
-			'permission_callback' => '__return_true',
+			// Needs the signed visitor cookie (mankai_conv_public_rest_visitor_permission()); the handler rate limits each address and visitor id, needs the visitor's CSRF token, and accepts only the one-time emailed code (mankai_conv_public_code_request()).
+			'permission_callback' => 'mankai_conv_public_rest_visitor_permission',
 		)
 	);
 
@@ -106,8 +109,8 @@ function mankai_conv_public_rest_register_session_routes() {
 		array(
 			'methods'             => 'POST',
 			'callback'            => 'mankai_conv_public_rest_resend',
-			// Public route: the handler rate limits each address and visitor id, and needs the signed visitor cookie and the visitor's CSRF token (mankai_conv_public_code_request()).
-			'permission_callback' => '__return_true',
+			// Needs the signed visitor cookie (mankai_conv_public_rest_visitor_permission()); the handler rate limits each address and visitor id and needs the visitor's CSRF token (mankai_conv_public_code_request()).
+			'permission_callback' => 'mankai_conv_public_rest_visitor_permission',
 		)
 	);
 }
@@ -124,8 +127,8 @@ function mankai_conv_public_rest_register_thread_routes() {
 		array(
 			'methods'             => 'GET',
 			'callback'            => 'mankai_conv_public_rest_transcript',
-			// Public route: it answers only for the conversation named by the signed visitor cookie and rate limits each address and visitor id (6 per 10 minutes).
-			'permission_callback' => '__return_true',
+			// Needs the signed visitor cookie (mankai_conv_public_rest_visitor_permission()); the handler answers only for the conversation that cookie names and rate limits each address and visitor id (6 per 10 minutes).
+			'permission_callback' => 'mankai_conv_public_rest_visitor_permission',
 		)
 	);
 
@@ -135,8 +138,8 @@ function mankai_conv_public_rest_register_thread_routes() {
 		array(
 			'methods'             => 'POST',
 			'callback'            => 'mankai_conv_public_rest_close',
-			// Public route: the handler rate limits each address and visitor id, needs the signed visitor cookie and the visitor's CSRF token, and closes only that cookie's conversation.
-			'permission_callback' => '__return_true',
+			// Needs the signed visitor cookie (mankai_conv_public_rest_visitor_permission()); the handler rate limits each address and visitor id, needs the visitor's CSRF token, and closes only that cookie's conversation.
+			'permission_callback' => 'mankai_conv_public_rest_visitor_permission',
 		)
 	);
 
@@ -146,8 +149,8 @@ function mankai_conv_public_rest_register_thread_routes() {
 		array(
 			'methods'             => 'POST',
 			'callback'            => 'mankai_conv_public_rest_new',
-			// Public route: the handler rate limits each address and visitor id, needs the signed visitor cookie and the visitor's CSRF token, and starts a thread only for that visitor.
-			'permission_callback' => '__return_true',
+			// Needs the signed visitor cookie (mankai_conv_public_rest_visitor_permission()); the handler rate limits each address and visitor id, needs the visitor's CSRF token, and starts a thread only for that visitor.
+			'permission_callback' => 'mankai_conv_public_rest_visitor_permission',
 		)
 	);
 
@@ -157,8 +160,8 @@ function mankai_conv_public_rest_register_thread_routes() {
 		array(
 			'methods'             => 'POST',
 			'callback'            => 'mankai_conv_public_rest_csat',
-			// Public route: the handler rate limits each address and visitor id, and needs the signed visitor cookie, the visitor's CSRF token and a same-site origin.
-			'permission_callback' => '__return_true',
+			// Needs the signed visitor cookie (mankai_conv_public_rest_visitor_permission()); the handler rate limits each address and visitor id, and needs the visitor's CSRF token (or the rating link's grant) and a same-site origin.
+			'permission_callback' => 'mankai_conv_public_rest_visitor_permission',
 			'args'                => array(
 				'score' => array(
 					'type'              => 'integer',
@@ -167,6 +170,25 @@ function mankai_conv_public_rest_register_thread_routes() {
 				),
 			),
 		)
+	);
+}
+
+/**
+ * Permission callback for the visitor routes that act on the visitor's own chat. The request must carry a validly
+ * signed, unexpired visitor cookie (mankai_conv_public_visitor_payload()): a missing, forged, expired or unsigned
+ * cookie is refused before the handler runs. The handler then opens only the conversation that cookie names, and a
+ * write also needs the thread's CSRF token from this site.
+ *
+ * @return true|WP_Error
+ */
+function mankai_conv_public_rest_visitor_permission() {
+	if ( function_exists( 'mankai_conv_public_visitor_uuid' ) && '' !== mankai_conv_public_visitor_uuid() ) {
+		return true;
+	}
+	return new WP_Error(
+		'cp_conv_rest_forbidden',
+		__( 'This chat has timed out. Please reload the page to carry on.', 'mankai-crm' ),
+		array( 'status' => 403 )
 	);
 }
 

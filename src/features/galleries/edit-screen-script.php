@@ -36,8 +36,8 @@ function mankai_portal_gallery_editor_enqueue_script( $gallery_id, $ajax_nonce, 
 	$ver  = file_exists( $path ) ? (string) filemtime( $path ) : ( defined( 'MANKAI_PORTAL_VERSION' ) ? MANKAI_PORTAL_VERSION : '1.0' );
 	wp_enqueue_script( 'mankai-gallery-editor', plugins_url( $rel, MANKAI_PORTAL_FILE ), array(), $ver, true );
 	// One assignment to a line, so the browser-drawn page can name the data without running anything (mankai_app_pane_data_only() in src/app/pane-scripts.php).
-	wp_add_inline_script( 'mankai-gallery-editor', 'window.cpGalI18n = ' . wp_json_encode( mankai_portal_gallery_editor_strings( $cur_status ) ) . ';', 'before' );
-	wp_add_inline_script( 'mankai-gallery-editor', 'window.cpGalleryEditor = ' . wp_json_encode( mankai_portal_gallery_editor_script_data( $gallery_id, $ajax_nonce ) ) . ';', 'before' );
+	wp_add_inline_script( 'mankai-gallery-editor', 'window.mankaiGalI18n = ' . wp_json_encode( mankai_portal_gallery_editor_strings( $cur_status ) ) . ';', 'before' );
+	wp_add_inline_script( 'mankai-gallery-editor', 'window.mankaiGalleryEditor = ' . wp_json_encode( mankai_portal_gallery_editor_script_data( $gallery_id, $ajax_nonce ) ) . ';', 'before' );
 }
 
 /**

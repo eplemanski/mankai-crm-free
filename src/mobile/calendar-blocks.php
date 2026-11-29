@@ -28,7 +28,7 @@ function mankai_mobile_calendar_short_date( $ymd ) {
 	} catch ( Exception $e ) {
 		return $ymd;
 	}
-	return wp_date( 'M j', $noon->getTimestamp() );
+	return mankai_portal_client_date( 'short', $noon->getTimestamp() );
 }
 
 /**
@@ -56,7 +56,7 @@ function mankai_mobile_calendar_block_fields( array $ev ) {
 		$confirm = sprintf( __( 'Remove "%s"? It repeats every week, so every week of it is removed and those times open up for bookings again.', 'mankai-crm' ), $title );
 	} elseif ( $last > $first && preg_match( '/^\d{4}-\d{2}-\d{2}$/', $first ) && preg_match( '/^\d{4}-\d{2}-\d{2}$/', $last ) ) {
 		/* translators: 1: first date of a blocked span, 2: last date, like "Oct 5" and "Oct 7". */
-		$note = sprintf( __( '%1$s to %2$s', 'mankai-crm' ), mankai_mobile_calendar_short_date( $first ), mankai_mobile_calendar_short_date( $last ) );
+		$note = sprintf( _x( '%1$s to %2$s', 'a range from a start to an end', 'mankai-crm' ), mankai_mobile_calendar_short_date( $first ), mankai_mobile_calendar_short_date( $last ) );
 		/* translators: 1: the name of the blocked time, 2: its first date, 3: its last date. */
 		$confirm = sprintf( __( 'Remove "%1$s" (%2$s to %3$s)? All of those days open up for bookings again.', 'mankai-crm' ), $title, mankai_mobile_calendar_short_date( $first ), mankai_mobile_calendar_short_date( $last ) );
 	} else {

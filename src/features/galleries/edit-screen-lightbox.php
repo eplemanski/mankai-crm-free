@@ -35,5 +35,5 @@ function mankai_portal_gallery_editor_enqueue_lightbox() {
 			'of'    => __( '%1$d / %2$d', 'mankai-crm' ),
 		),
 	);
-	wp_add_inline_script( 'mankai-gallery-editor-lightbox', 'window.cpGalleryLightbox = ' . wp_json_encode( $data ) . ';', 'before' );
+	wp_add_inline_script( 'mankai-gallery-editor-lightbox', 'window.mankaiGalleryLightbox = ' . wp_json_encode( $data ) . ';', 'before' );
 }

@@ -31,15 +31,16 @@
   function bindEnableBar($) {
     $("#cp-ls-enable-cb").on("change", function() {
       const bar = $("#cp-ls-enable-bar");
+      const words = window.mankaiLoginCustomizerWords || {};
       if (this.checked) {
         bar.removeClass("is-off").addClass("is-on");
         bar.find(".cp-ls-enable__label").text(
-          "Custom Login Page is Active"
+          words.active || "Custom Login Page is Active"
         );
       } else {
         bar.removeClass("is-on").addClass("is-off");
         bar.find(".cp-ls-enable__label").text(
-          "Custom Login Page is Disabled"
+          words.disabled || "Custom Login Page is Disabled"
         );
       }
     });

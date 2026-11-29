@@ -3,8 +3,8 @@
  * Settings > Client Access > Login page, the parts under the card as nodes (settings-nodes.php): the live preview of
  * the sign-in screen, the rows that open the panels, and the Look panel. The PHP page prints them and the browser
  * draws the same nodes; assets/js/settings-login.js keeps the preview in step with the panels by the data attributes
- * these nodes carry. What Mankai Pro adds (the layout, fonts, button shape and spacing, the screen text and the
- * background photos) arrives as nodes through the filters named below (src/pro/login-design/app/).
+ * these nodes carry. What an add-on adds (the layout, fonts, button shape and spacing, the screen text and the
+ * background photos) arrives as nodes through the filters named below.
  *
  * @package Mankai_CRM
  */
@@ -167,7 +167,7 @@ function mankai_admin_portal_settings_login_edit_pill_node( $panel ) {
 /**
  * The parts under the preview, each with what is set and an Edit button.
  *
- * Free has the Look row only. Mankai Pro changes its line and adds the Screen text and Background photos rows
+ * Free has the Look row only. An add-on changes its line and adds the Screen text and Background photos rows
  * through the filter.
  *
  * @param array<string,mixed> $cfg     Login settings.
@@ -306,7 +306,7 @@ function mankai_admin_portal_settings_login_logo_field_node( array $cfg ) {
 					'placeholder' => __( 'Uses your main logo', 'mankai-crm' ),
 					'attrs'       => array( 'data-cps-lp-field' => 'logo_url' ),
 					'button'      => array(
-						'label' => __( 'Upload', 'mankai-crm' ),
+						'label' => _x( 'Upload', 'button: upload a file', 'mankai-crm' ),
 						'attrs' => array( 'id' => 'cps-login-logo-upload' ),
 					),
 				)
@@ -357,7 +357,7 @@ function mankai_admin_portal_settings_login_colors_node( array $cfg ) {
 }
 
 /**
- * Look panel: the logo and the two button colors. Mankai Pro adds the layout, fonts, button shape and spacing
+ * Look panel: the logo and the two button colors. An add-on adds the layout, fonts, button shape and spacing
  * through the filters at the top and bottom; what a callback still on the old look_start and look_end actions prints
  * follows each, as a server-made piece.
  *
@@ -367,8 +367,7 @@ function mankai_admin_portal_settings_login_colors_node( array $cfg ) {
  */
 function mankai_admin_portal_settings_login_look_drawer_node( array $cfg, $layout ) {
 	/**
-	 * Nodes at the top of the Look panel, before Branding: Mankai Pro adds the Layout choice here
-	 * (src/pro/login-design/).
+	 * Nodes at the top of the Look panel, before Branding: an add-on adds the Layout choice here.
 	 *
 	 * @param array<int,array<string,mixed>> $nodes  Nodes, empty without a module.
 	 * @param array<string,mixed>            $cfg    Login settings.
@@ -376,8 +375,8 @@ function mankai_admin_portal_settings_login_look_drawer_node( array $cfg, $layou
 	 */
 	$start = apply_filters( 'mankai_admin_portal_settings_login_look_start_nodes', array(), $cfg, $layout );
 	/**
-	 * Nodes at the end of the Look panel, after the button colors: Mankai Pro adds the fonts, button shape and
-	 * spacing here (src/pro/login-design/).
+	 * Nodes at the end of the Look panel, after the button colors: an add-on adds the fonts, button shape and
+	 * spacing here.
 	 *
 	 * @param array<int,array<string,mixed>> $nodes  Nodes, empty without a module.
 	 * @param array<string,mixed>            $cfg    Login settings.
@@ -409,8 +408,7 @@ function mankai_admin_portal_settings_login_look_drawer_node( array $cfg, $layou
  */
 function mankai_admin_portal_settings_login_drawers_node( array $cfg, $layout, array $context ) {
 	/**
-	 * Panels after the Look panel, as nodes: Mankai Pro adds the Screen text and Background photos panels here
-	 * (src/pro/login-design/).
+	 * Panels after the Look panel, as nodes: an add-on adds the Screen text and Background photos panels here.
 	 *
 	 * @param array<int,array<string,mixed>> $nodes   Nodes, empty without a module.
 	 * @param array<string,mixed>            $cfg     Login settings.

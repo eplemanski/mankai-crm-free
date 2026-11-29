@@ -19,7 +19,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return array{title:string,description:string,starts:string,then:string}
  */
 function mankai_portal_workflows_system_view_parts( $workflow ) {
-	$title = trim( (string) ( $workflow['title'] ?? '' ) );
+	require_once __DIR__ . '/stock-text.php';
+	$workflow = mankai_portal_wf_follow_stock( (array) $workflow );
+	$title    = trim( (string) ( $workflow['title'] ?? '' ) );
 	if ( '' === $title ) {
 		$title = __( 'Workflow', 'mankai-crm' );
 	}

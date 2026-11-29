@@ -145,8 +145,8 @@
       old.remove();
     }
     mount(build(claim), claim);
-    if (window.CP_BF && window.CP_BF.settings) {
-      window.CP_BF.settings.redirect_url = "";
+    if (window.MANKAI_BF && window.MANKAI_BF.settings) {
+      window.MANKAI_BF.settings.redirect_url = "";
     }
     return reply;
   };

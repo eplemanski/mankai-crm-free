@@ -351,15 +351,15 @@ function mankai_up_story_payment_beat( array $beats, $eid, array $payment_by_ent
 			$p_label  = __( 'Collect balance', 'mankai-crm' );
 			$p_detail = sprintf(
 				/* translators: 1: amount paid, 2: total */
-				__( '$%1$s of $%2$s received so far.', 'mankai-crm' ),
-				number_format( $paid, 2 ),
-				number_format( $total, 2 )
+				__( '%1$s of %2$s received so far.', 'mankai-crm' ),
+				mankai_portal_format_money_plain( $paid ),
+				mankai_portal_format_money_plain( $total )
 			);
 		} else {
 			$retainer = (float) get_post_meta( $eid, 'mankai_retainer_amount', true );
 			$p_label  = $retainer > 0 ? __( 'Collect retainer', 'mankai-crm' ) : __( 'Collect payment', 'mankai-crm' );
 			/* translators: %s: total amount */
-			$p_detail = sprintf( __( '$%s still outstanding.', 'mankai-crm' ), number_format( max( 0, $total - $paid ), 2 ) );
+			$p_detail = sprintf( __( '%s still outstanding.', 'mankai-crm' ), mankai_portal_format_money_plain( max( 0, $total - $paid ) ) );
 		}
 		mankai_up_story_push_beat(
 			$beats,

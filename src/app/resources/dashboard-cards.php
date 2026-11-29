@@ -37,10 +37,10 @@ function mankai_app_dashboard_words( $value ) {
 }
 
 /**
- * An upgrade card a paid module adds under the greeting (the card's parts, as the module makes them), or null.
+ * A note an add-on adds under the greeting (the note's parts, as the add-on makes them), or null.
  *
- * @param array<string,mixed>|null $card The card's parts.
- * @return array{class:string,text:string,cta:array{label:string,url:string,external:bool}|null,dismiss:array{url:string,label:string,aria:string}|null}|null
+ * @param array<string,mixed>|null $card The note's parts.
+ * @return array{class:string,classes:array{text:string,actions:string,cta:string,dismiss:string},text:string,cta:array{label:string,url:string,external:bool}|null,dismiss:array{url:string,label:string,aria:string}|null}|null
  */
 function mankai_app_shape_dashboard_notice( $card ) {
 	if ( ! is_array( $card ) ) {
@@ -48,6 +48,12 @@ function mankai_app_shape_dashboard_notice( $card ) {
 	}
 	return array(
 		'class'   => (string) $card['class'],
+		'classes' => array(
+			'text'    => (string) ( $card['classes']['text'] ?? '' ),
+			'actions' => (string) ( $card['classes']['actions'] ?? '' ),
+			'cta'     => (string) ( $card['classes']['cta'] ?? '' ),
+			'dismiss' => (string) ( $card['classes']['dismiss'] ?? '' ),
+		),
 		'text'    => (string) $card['text'],
 		'cta'     => is_array( $card['cta'] ?? null ) ? array(
 			'label'    => (string) $card['cta']['label'],
@@ -98,26 +104,25 @@ function mankai_app_shape_dashboard_golden_hour_note() {
 
 /**
  * The lines under the greeting, in the order the page prints them on its hook mankai_dashboard_overview_notes:
- * whatever a module adds through the filter `mankai_app_dashboard_notes` (a paid module's licence line adds an
- * upgrade card's parts as { kind: 'upsell', card }). The free Golden hour note is not here: it is the last row of
- * Coming up (mankai_app_shape_dashboard_golden_hour_note()).
+ * whatever an add-on adds through the filter `mankai_app_dashboard_notes` (a note's parts as { kind: 'note', card }).
+ * The Golden hour note is not here: it is the last row of Coming up (mankai_app_shape_dashboard_golden_hour_note()).
  *
- * @return array<int,array<string,mixed>> Each { kind: 'upsell', … }.
+ * @return array<int,array<string,mixed>> Each { kind: 'note', … }.
  */
 function mankai_app_dashboard_notes() {
 	$notes = array();
 	/**
 	 * Filters the lines under the Overview's greeting the browser-drawn page draws. A module adds what it prints on
-	 * mankai_dashboard_overview_notes, as data: { kind: 'upsell', card: the card's parts }.
+	 * mankai_dashboard_overview_notes, as data: { kind: 'note', card: the note's parts }.
 	 *
 	 * @param array<int,array<string,mixed>> $notes The lines so far.
 	 */
 	$added = (array) apply_filters( 'mankai_app_dashboard_notes', array() );
 	foreach ( $added as $item ) {
-		if ( is_array( $item ) && 'upsell' === ( $item['kind'] ?? '' ) ) {
+		if ( is_array( $item ) && 'note' === ( $item['kind'] ?? '' ) ) {
 			$card = mankai_app_shape_dashboard_notice( $item['card'] ?? null );
 			if ( null !== $card ) {
-				$notes[] = array( 'kind' => 'upsell' ) + $card;
+				$notes[] = array( 'kind' => 'note' ) + $card;
 			}
 		}
 	}

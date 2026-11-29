@@ -1,9 +1,9 @@
 (function() {
-  if (window.cpFilesCleanReady) {
+  if (window.mankaiFilesCleanReady) {
     return;
   }
-  window.cpFilesCleanReady = true;
-  const cfg = window.cpFilesClean || {};
+  window.mankaiFilesCleanReady = true;
+  const cfg = window.mankaiFilesClean || {};
   const i18n = cfg.i18n || {};
   const tray = document.getElementById("cp-files-tray");
   const go = document.getElementById("cp-files-tray-delete");

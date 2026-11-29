@@ -706,15 +706,15 @@ body.cp-admin-portal.cp-admin-portal--dashboard .cp-ov-action:focus-visible {
 }
 
 body.cp-admin-portal.cp-admin-portal--dashboard .cp-ov-action svg {
+	flex: none;
 	width: 19px;
 	height: 19px;
 	color: var(--cp-ov-muted);
 }
 
 body.cp-admin-portal.cp-admin-portal--dashboard .cp-ov-action span {
-	overflow: hidden;
-	white-space: nowrap;
-	text-overflow: ellipsis;
+	min-width: 0;
+	overflow-wrap: anywhere;
 }
 
 body.cp-admin-portal.cp-admin-portal--dashboard .cp-ov-action--blue svg {

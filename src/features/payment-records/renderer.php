@@ -283,7 +283,7 @@ function mankai_portal_admin_payment_records_filter_carry_pairs( array $fa, arra
 	$portal = defined( 'MANKAI_ADMIN_PORTAL_ACTIVE' ) && MANKAI_ADMIN_PORTAL_ACTIVE;
 	$pairs  = array();
 	if ( ! $portal && ! in_array( 'page', $exclude, true ) ) {
-		$pairs['page'] = 'cp-ledger-portal-payment-records';
+		$pairs['page'] = 'mankai-crm-menu-payment-records';
 	}
 
 	$search = (string) ( $fa['search'] ?? '' );

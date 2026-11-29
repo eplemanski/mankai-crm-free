@@ -200,6 +200,10 @@ function mankai_portal_money_review_client_key( array $row ) {
 function mankai_portal_money_review_category_key( array $row ) {
 	$key    = '' !== (string) $row['category'] ? (string) $row['category'] : 'other';
 	$labels = mankai_portal_money_review_category_labels();
+	if ( ! isset( $labels[ $key ] ) && function_exists( 'mankai_portal_admin_expenses_category_label' ) ) {
+		// A category an import, the quote conversion or an extension stored: the name the expenses list gives it.
+		return array( $key, mankai_portal_admin_expenses_category_label( $key, $labels ) );
+	}
 	return array( $key, $labels[ $key ] ?? ucfirst( str_replace( array( '_', '-' ), ' ', $key ) ) );
 }
 

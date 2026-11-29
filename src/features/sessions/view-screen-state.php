@@ -60,7 +60,7 @@ function mankai_portal_admin_session_view_record_urls( $session_id ) {
 			array_merge(
 				$sess_list_ctx,
 				array(
-					'page'            => 'cp-ledger-portal',
+					'page'            => 'mankai-crm-menu',
 					'cp_edit_session' => $session_id,
 				)
 			),
@@ -185,7 +185,7 @@ function mankai_portal_admin_session_view_status_client( $meta ) {
 		} elseif ( $client_email_raw ) {
 			$comm_base     = ( defined( 'MANKAI_ADMIN_PORTAL_ACTIVE' ) && MANKAI_ADMIN_PORTAL_ACTIVE && function_exists( 'mankai_admin_portal_url' ) )
 				? mankai_admin_portal_url( 'communications' )
-				: admin_url( 'admin.php?page=cp-ledger-portal-communications' );
+				: admin_url( 'admin.php?page=mankai-crm-menu-communications' );
 			$client_mailto = add_query_arg( 'csearch', $client_email_raw, $comm_base );
 		}
 	}
@@ -325,7 +325,7 @@ function mankai_portal_admin_session_view_gallery( $session_id ) {
 			? mankai_admin_portal_url( 'galleries', $gal_args )
 			: add_query_arg(
 				array(
-					'page'            => 'cp-ledger-portal-galleries',
+					'page'            => 'mankai-crm-menu-galleries',
 					'cp_edit_gallery' => $gallery_id,
 				),
 				admin_url( 'admin.php' )
@@ -355,7 +355,7 @@ function mankai_portal_admin_session_view_gallery( $session_id ) {
 function mankai_portal_admin_session_view_schedule( $meta ) {
 	// ── Date formatting helpers ──
 	$session_date_raw = (string) $meta['session_date'];
-	$session_date_fmt = $session_date_raw ? date_i18n( 'l, F j, Y', strtotime( $session_date_raw ) ) : '-';
+	$session_date_fmt = $session_date_raw ? mankai_portal_client_date_wall( 'long_weekday', strtotime( $session_date_raw ) ) : '-';
 	$session_time_raw = (string) ( $meta['session_time'] ?? '' );
 	$duration_min     = absint( $meta['session_duration'] );
 	// phpcs:ignore Universal.Operators.DisallowShortTernary.Found -- moved unchanged (sweep 5).
@@ -430,7 +430,7 @@ function mankai_portal_admin_session_view_shell_links( $session_id, $meta, $clie
 		} else {
 			$sv_open_client_url = add_query_arg(
 				array(
-					'page'       => 'cp-ledger-portal-users',
+					'page'       => 'mankai-crm-menu-users',
 					'cp_user_id' => $client_id,
 				),
 				admin_url( 'admin.php' )

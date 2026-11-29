@@ -38,7 +38,7 @@ if ( empty( $mankai_users ) ) {
 	);
 }
 foreach ( $mankai_users as $mankai_u ) {
-	$mankai_name = trim( $mankai_u->first_name . ' ' . $mankai_u->last_name );
+	$mankai_name = mankai_i18n_full_name( $mankai_u->first_name, $mankai_u->last_name );
 	if ( '' === $mankai_name ) {
 		$mankai_name = $mankai_u->display_name;
 	}
@@ -50,7 +50,7 @@ foreach ( $mankai_users as $mankai_u ) {
 if ( $mankai_preselect_client_id && ! isset( $mankai_clients[ $mankai_preselect_client_id ] ) ) {
 	$mankai_pre_user = get_userdata( $mankai_preselect_client_id );
 	if ( $mankai_pre_user ) {
-		$mankai_pre_name = trim( $mankai_pre_user->first_name . ' ' . $mankai_pre_user->last_name );
+		$mankai_pre_name = mankai_i18n_full_name( $mankai_pre_user->first_name, $mankai_pre_user->last_name );
 		if ( '' === $mankai_pre_name ) {
 			$mankai_pre_name = $mankai_pre_user->display_name;
 		}
@@ -315,6 +315,8 @@ mankai_portal_print_script_file(
 			'addNonce' => $mankai_add_nonce,
 			'hasTypes' => $mankai_has_types,
 			'i18n'     => array(
+				'dayNames'      => mankai_mobile_short_date_names()['dayNames'],
+				'monthNames'    => mankai_mobile_short_date_names()['monthNames'],
 				'next'          => __( 'Next', 'mankai-crm' ),
 				'creating'      => __( 'Creating…', 'mankai-crm' ),
 				'pickType'      => __( 'Pick a session type.', 'mankai-crm' ),

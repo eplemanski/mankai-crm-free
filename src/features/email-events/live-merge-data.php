@@ -66,6 +66,21 @@ function mankai_portal_email_events_live_client_values( array $context, $project
 }
 
 /**
+ * The greeting line to use: the stored one, or a name-free hello when it needs a name no one knows.
+ *
+ * @param string               $greeting   The stored greeting, such as "Hey {{client_name}},".
+ * @param array<string, mixed> $merge_data Resolved merge values.
+ * @return string
+ */
+function mankai_portal_email_events_greeting_for_merge( $greeting, array $merge_data ) {
+	$greeting = (string) $greeting;
+	if ( false === strpos( $greeting, '{{client_name}}' ) || '' !== trim( (string) ( $merge_data['client_name'] ?? '' ) ) ) {
+		return $greeting;
+	}
+	return _x( 'Hello,', 'email greeting used when the client name is not known', 'mankai-crm' );
+}
+
+/**
  * The context with the session and gallery values a caller did not supply filled in.
  *
  * @param array<string, mixed> $context Event context.
@@ -121,7 +136,7 @@ function mankai_portal_email_events_live_billing_values( array $context, $projec
 		$payment_date = mankai_portal_email_events_normalize_date_label( $context['payment_date'] );
 	}
 	if ( '' === $payment_date ) {
-		$payment_date = date_i18n( 'F j, Y', current_time( 'timestamp' ) );
+		$payment_date = mankai_portal_client_date_wall( 'long', current_time( 'timestamp' ) );
 	}
 
 	return array(
@@ -146,14 +161,14 @@ function mankai_portal_email_events_live_text_values( array $context ) {
 	// EMV-02: no stock template uses these any more (they belonged to the
 	// retired manual_project_update_published), but they stay resolvable for
 	// custom templates. The fallbacks no longer say "project".
-	$update_title = sanitize_text_field( (string) ( $context['update_title'] ?? 'Update' ) );
-	$update_sum   = sanitize_text_field( wp_strip_all_tags( (string) ( $context['update_summary'] ?? 'Your update has been posted.' ) ) );
+	$update_title = sanitize_text_field( (string) ( $context['update_title'] ?? _x( 'Update', 'noun: a project update', 'mankai-crm' ) ) );
+	$update_sum   = sanitize_text_field( wp_strip_all_tags( (string) ( $context['update_summary'] ?? __( 'Your update has been posted.', 'mankai-crm' ) ) ) );
 
-	$document_name   = sanitize_text_field( (string) ( $context['document_name'] ?? 'Document' ) );
-	$document_type   = sanitize_text_field( (string) ( $context['document_type'] ?? 'document' ) );
+	$document_name   = sanitize_text_field( (string) ( $context['document_name'] ?? __( 'Document', 'mankai-crm' ) ) );
+	$document_type   = sanitize_text_field( (string) ( $context['document_type'] ?? __( 'document', 'mankai-crm' ) ) );
 	$document_status = sanitize_text_field( (string) ( $context['document_status'] ?? '' ) );
 	if ( '' === $document_status ) {
-		$document_status = 'External Document';
+		$document_status = __( 'External Document', 'mankai-crm' );
 	}
 
 	return array(

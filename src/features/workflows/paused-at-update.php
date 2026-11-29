@@ -1,17 +1,20 @@
 <?php
 /**
- * Workflows paused once, at the update that let the free version run every stored workflow.
+ * Workflows paused once, at the update that lets the free version run every stored workflow.
  *
- * Before that update a site without the workflow builder kept its studio-written workflows but did not run them,
- * even the ones switched on. Without this step they would all start emailing clients again the moment the site
- * updated. So the first request after the update that knows no builder is active switches off every custom
- * workflow that is switched on and remembers which ones (one option, MANKAI_PORTAL_WF_PAUSED_OPTION). The Workflows
- * list then names them, with Turn on for each and Turn all on (mankai_portal_wf_paused_notice_echo()).
+ * Some sites kept studio-written workflows that were switched on but were not running (the workflow builder that
+ * ran them was not available). Without this step they would all start emailing clients the moment the site
+ * updated. So the first request after the update looks at the switched-on custom workflows and switches off every
+ * one with no run in its history: a run is stored on the record it ran for, so the history tells which workflows
+ * were running, with or without any add-on. The off ones are remembered in one option
+ * (MANKAI_PORTAL_WF_PAUSED_OPTION), and the Workflows list names them, with Turn on for each and Turn all on
+ * (mankai_portal_wf_paused_notice_echo()). A workflow that has run keeps running.
  *
  * It runs to completion once per site, even when a request stops half way (mankai_portal_wf_pause_at_update()),
  * and whatever the studio switches on or off afterwards is never changed by it again. A workflow still in the
  * option older versions kept arrives switched off and joins the list (mankai_portal_wf_pause_migrated()). A fresh
- * install, and a site where a builder is active, only get the stamp. System workflows are never touched. Turning a paused workflow on writes its status and nothing else (list-manage.php).
+ * install only gets the stamp. System workflows are never touched. Turning a paused workflow on writes its status
+ * and nothing else (list-manage.php).
  *
  * @package Mankai_CRM
  */
@@ -23,45 +26,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 /** The step's record: whether it pauses on this site, whether it finished, the ids it switched off, the notice dismissed. */
 const MANKAI_PORTAL_WF_PAUSED_OPTION = 'mankai_portal_wf_paused_at_update';
 
-/** While no builder answer is known: how many requests asked and when the first did, so the wait always ends. */
-const MANKAI_PORTAL_WF_PAUSE_WAIT_OPTION = 'mankai_portal_wf_pause_waiting';
-
-/** The wait for a builder answer ends after this many requests or this many seconds, whichever comes first. */
-const MANKAI_PORTAL_WF_PAUSE_WAIT_REQUESTS = 50;
-const MANKAI_PORTAL_WF_PAUSE_WAIT_SECONDS  = 900;
-
 // After the workflow post type registers (init 5) and before anything on init can start a workflow.
 add_action( 'init', 'mankai_portal_wf_pause_at_update', 6 );
 add_action( 'admin_post_mankai_portal_wf_paused_turn_on_all', 'mankai_portal_wf_handle_paused_turn_on_all' );
 add_action( 'admin_post_mankai_portal_wf_paused_dismiss', 'mankai_portal_wf_handle_paused_dismiss' );
 
 /**
- * Whether a workflow builder is active on this site: true, false, or null while a paid module that may supply one
- * cannot tell yet on this request (the paid module cannot reach its own data). In a build without the paid module nobody
- * answers, and the answer is a known false.
+ * The one-time step: pause the switched-on custom workflows that had not been running.
  *
- * @return bool|null
- */
-function mankai_portal_wf_builder_answer() {
-	/**
-	 * Filters whether a workflow builder is active.
-	 *
-	 * This gates no feature: it only decides whether a one-time safety step pauses anything, and every workflow
-	 * that is on runs whatever it returns once the step has decided. Return null only to say "not known on this
-	 * request" (the paid module cannot reach its own data): the step then records nothing and asks again on a later request,
-	 * and no custom workflow runs meanwhile (mankai_portal_wf_custom_may_run()). The wait is bounded.
-	 *
-	 * @param bool|null $active False unless a builder says so.
-	 */
-	$answer = apply_filters( 'mankai_portal_wf_builder_answer', false );
-	return null === $answer ? null : (bool) $answer;
-}
-
-/**
- * The one-time step: pause the switched-on custom workflows of a site with no active builder.
- *
- * Resumable. The record is claimed first (`paused` says whether this site pauses at all), each workflow's id is
- * written as soon as it is switched off, and `done` is set only at the end. A request that finds the step started
+ * Resumable. The record is claimed first (`paused` says whether this site is paused at all: a fresh install is
+ * not), each workflow's id is written as soon as it is switched off, and `done` is set only at the end. A request that finds the step started
  * and not done, and gets the short lock, carries on with the custom workflows still on. Once `done`, it never runs
  * again, so a workflow the studio turns on afterwards is never touched.
  *
@@ -77,17 +51,10 @@ function mankai_portal_wf_pause_at_update() {
 		return; // Try again on a request where the workflows can be read.
 	}
 	if ( ! is_array( $state ) ) {
-		$fresh   = function_exists( 'mankai_portal_install_kind' ) && 'fresh' === mankai_portal_install_kind();
-		$builder = $fresh ? false : mankai_portal_wf_builder_answer();
-		if ( null === $builder ) {
-			if ( ! mankai_portal_wf_pause_wait_is_over() ) {
-				return; // Not known yet: nothing is recorded, no custom workflow runs, and a later request decides.
-			}
-			$builder = false; // Never known in the time allowed: the safe answer is no builder.
-		}
-		$pause = ! $fresh && ! $builder;
-		add_option( MANKAI_PORTAL_WF_PAUSED_OPTION, mankai_portal_wf_paused_record( array(), $pause, ! $pause ), '', false );
-		if ( ! $pause ) {
+		delete_option( 'mankai_portal_wf_pause_waiting' ); // Left by an earlier release, which waited for an answer that is no longer asked.
+		$fresh = function_exists( 'mankai_portal_install_kind' ) && 'fresh' === mankai_portal_install_kind();
+		add_option( MANKAI_PORTAL_WF_PAUSED_OPTION, mankai_portal_wf_paused_record( array(), ! $fresh, $fresh ), '', false );
+		if ( $fresh ) {
 			return;
 		}
 	}
@@ -105,35 +72,11 @@ function mankai_portal_wf_pause_at_update() {
 }
 
 /**
- * Counts one more request that could not tell whether a builder is active, and says whether the wait is over: it
- * ends after MANKAI_PORTAL_WF_PAUSE_WAIT_REQUESTS requests or MANKAI_PORTAL_WF_PAUSE_WAIT_SECONDS seconds from the
- * first, so a site where the paid module never answers is still decided.
- *
- * @return bool
- */
-function mankai_portal_wf_pause_wait_is_over() {
-	$wait  = get_option( MANKAI_PORTAL_WF_PAUSE_WAIT_OPTION, false );
-	$now   = time();
-	$first = is_array( $wait ) ? (int) ( $wait['first'] ?? 0 ) : 0;
-	$first = $first > 0 ? $first : $now;
-	$count = is_array( $wait ) ? (int) ( $wait['count'] ?? 0 ) + 1 : 1;
-	update_option(
-		MANKAI_PORTAL_WF_PAUSE_WAIT_OPTION,
-		array(
-			'first' => $first,
-			'count' => $count,
-		),
-		false
-	);
-	return $count >= MANKAI_PORTAL_WF_PAUSE_WAIT_REQUESTS || ( $now - $first ) >= MANKAI_PORTAL_WF_PAUSE_WAIT_SECONDS;
-}
-
-/**
  * Whether the studio's own (custom) workflows may run on this request. System workflows are not asked.
  *
- * Yes once the step has decided that this site does not pause, or has finished pausing; yes on a fresh install, which
- * has nothing to pause. No while the step has recorded nothing on a site that is not fresh, and no while it is
- * half way through: the safe state while undecided is paused, never running.
+ * Yes once the step has finished, and yes on a fresh install, which has nothing to pause. No while the step has
+ * recorded nothing on a site that is not fresh, and no while it is half way through: the safe state while it is
+ * undecided is paused, never running.
  *
  * @return bool
  */
@@ -157,7 +100,7 @@ function mankai_portal_wf_get_all_to_run() {
 
 /**
  * Why the engine will not run this workflow now, or '' when it may: the record is missing, or a custom workflow is
- * held while the update's step is undecided.
+ * held while the update's step is under way.
  *
  * @param array $workflow  Workflow array.
  * @param int   $entity_id Entity post ID.
@@ -172,7 +115,8 @@ function mankai_portal_wf_execute_skip_reason( $workflow, $entity_id ) {
 }
 
 /**
- * Switches off the custom workflows still on, recording each id as it goes, then marks the step done.
+ * Switches off the custom workflows still on that have never run, recording each id as it goes, then marks the step
+ * done.
  *
  * @return void
  */
@@ -183,7 +127,7 @@ function mankai_portal_wf_pause_carry_on() {
 	}
 	$ids = array_map( 'strval', (array) ( $state['ids'] ?? array() ) );
 	foreach ( mankai_portal_wf_get_all() as $wf ) {
-		if ( empty( $wf['_system'] ) && ! empty( $wf['enabled'] ) && mankai_portal_wf_set_enabled( $wf, false ) ) {
+		if ( empty( $wf['_system'] ) && ! empty( $wf['enabled'] ) && ! mankai_portal_wf_has_run( (string) $wf['id'] ) && mankai_portal_wf_set_enabled( $wf, false ) ) {
 			$ids = array_values( array_unique( array_merge( $ids, array( (string) $wf['id'] ) ) ) );
 			update_option( MANKAI_PORTAL_WF_PAUSED_OPTION, mankai_portal_wf_paused_record( $ids, true, false ), false );
 		}
@@ -192,10 +136,20 @@ function mankai_portal_wf_pause_carry_on() {
 }
 
 /**
+ * Whether the workflow has run before: its history holds at least one run.
+ *
+ * @param string $workflow_id Workflow id.
+ * @return bool
+ */
+function mankai_portal_wf_has_run( $workflow_id ) {
+	return function_exists( 'mankai_portal_wf_get_activity_rows' ) && (bool) mankai_portal_wf_get_activity_rows( $workflow_id, 800, 1 );
+}
+
+/**
  * What the option holds.
  *
  * @param string[] $ids    Workflow ids the step switched off.
- * @param bool     $paused Whether the step pauses on this site (no active builder, not a fresh install).
+ * @param bool     $paused Whether the step pauses on this site (not a fresh install).
  * @param bool     $done   Whether the step has finished.
  * @return array{ids:string[],dismissed:int,paused:int,done:int}
  */
@@ -267,7 +221,7 @@ function mankai_portal_wf_paused_notice_echo() {
 	$post_url = admin_url( 'admin-post.php' );
 	echo '<div class="notice notice-warning inline cp-portal-notice cp-hub-inline-notice cp-hub-inline-notice--stack cp-admin-notice cp-admin-notice--warning cp-wf-paused-notice" role="status">';
 	echo '<p class="cp-wf-paused-notice__title"><strong>' . esc_html( _n( 'This workflow is paused', 'These workflows are paused', count( $rows ), 'mankai-crm' ) ) . '</strong></p>';
-	echo '<p>' . esc_html__( 'They were switched on, but they had not been running since Mankai Pro stopped on this site. This version runs every workflow, so they were paused rather than starting again on their own. Turn on the ones you still want.', 'mankai-crm' ) . '</p>';
+	echo '<p>' . esc_html__( 'They were switched on, but they had never run. This version runs every workflow that is on, so they were paused rather than starting on their own after the update. Turn on the ones you still want.', 'mankai-crm' ) . '</p>';
 	echo '<ul class="cp-wf-paused-notice__list">';
 	foreach ( $rows as $wf ) {
 		$title = trim( (string) ( $wf['title'] ?? '' ) );

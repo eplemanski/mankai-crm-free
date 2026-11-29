@@ -3,7 +3,7 @@
  * list-filters.php, and mankai_portal_admin_workflows_echo_list_row() in workflows-list-parts.php): Workflow, Type
  * (a column filter), Trigger (one), Steps, Enabled (one), Last run, Runs, Issues (one) and Actions. Every word and value in a
  * row comes from PHP; the controls' clicks are the screen's, known by the map the screen keeps, not by a marker in the
- * markup. A custom workflow's row has the controls a paid module added, before and after Run history, as data.
+ * markup. A custom workflow's row has the controls an add-on added, before and after Run history, as data.
  */
 import { h } from '../../shell/dom.js';
 import { cell, headCell } from '../../kit/cell.js';
@@ -25,13 +25,15 @@ export function headRow( t, meta ) {
 	const th = ( filter, label ) =>
 		headCell(
 			'cp-wf-th' + ( filter ? ' cp-wf-th--' + filter : '' ),
-			filter ? listColumn( meta.columns[ filter ], words ) : label
+			filter && meta.columns[ filter ]
+				? listColumn( meta.columns[ filter ], words )
+				: label
 		);
 	return h(
 		'tr',
 		null,
 		th( '', t( 'col_workflow' ) ),
-		th( 'type' ),
+		th( 'type', t( 'col_type' ) ),
 		th( 'trigger' ),
 		th( '', t( 'col_steps' ) ),
 		th( 'enabled' ),
@@ -43,7 +45,7 @@ export function headRow( t, meta ) {
 }
 
 /**
- * A control on a custom workflow's row (the free list's Open, Turn on / Turn off and Delete, and what a paid module
+ * A control on a custom workflow's row (the free list's Open, Turn on / Turn off and Delete, and what an add-on
  * adds): a link, which runs the row action where the control says so (Delete).
  *
  * @param {Object}   row     The workflow's row.

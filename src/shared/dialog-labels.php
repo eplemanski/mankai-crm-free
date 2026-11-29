@@ -24,7 +24,7 @@ function mankai_portal_dialog_labels() {
 		'confirm'         => __( 'Confirm', 'mankai-crm' ),
 		'continue'        => __( 'Continue', 'mankai-crm' ),
 		'delete'          => __( 'Delete', 'mankai-crm' ),
-		'ok'              => __( 'OK', 'mankai-crm' ),
+		'ok'              => _x( 'OK', 'button: close the message', 'mankai-crm' ),
 		'save'            => __( 'Save', 'mankai-crm' ),
 		'close'           => __( 'Close', 'mankai-crm' ),
 		'copy'            => __( 'Copy', 'mankai-crm' ),

@@ -4,7 +4,7 @@
  *
  * What a session type holds is what a studio sells (price, deposit, payment phases, package, add-ons, scheduling
  * rules), so there is exactly one place that turns posted fields into the stored row. It takes the fields as a person
- * posted them (unslashed), checks the person may, rebuilds the row, stores it, and then tells paid modules what was
+ * posted them (unslashed), checks the person may, rebuilds the row, stores it, and then tells add-ons what was
  * saved. What the form does not post (the paid fields while the module is absent) is carried over from the stored row.
  *
  * @package Mankai_CRM
@@ -36,7 +36,7 @@ function mankai_portal_session_type_save_error( $code, $message ) {
  * or what the browser app's `form` argument turns back into with PHP-style parsing:
  * - `cp_st`: the type's fields (label, key, base_price, deposit_at_booking, milestones, addon_items, ...);
  * - `cp_st_original_key`: the key the type had when the editor opened ('' for a new type);
- * - anything else a paid module posts beside the type (for example `cp_todo_checklist`); the function does not read
+ * - anything else an add-on posts beside the type (for example `cp_todo_checklist`); the function does not read
  *   it, it hands the whole set to the `mankai_portal_session_type_saved` action.
  * The function reads no superglobal and does not check a nonce: the caller (the form handler, the dispatcher) does.
  *
@@ -85,7 +85,7 @@ function mankai_portal_session_type_save( array $posted, $user_id ) {
 	/**
 	 * A session type was saved.
 	 *
-	 * Paid modules store their own fields here instead of reading the request: the editor's form and the browser
+	 * Add-ons store their own fields here instead of reading the request: the editor's form and the browser
 	 * app both reach this.
 	 *
 	 * @param string              $new_key The saved key.
@@ -119,15 +119,16 @@ function mankai_portal_session_type_clean_row( array $posted, array $types ) {
 	$clean      = mankai_portal_session_type_save_base_row( $raw, $new_key, $label_raw, $types, $orig_key );
 	$clean      = mankai_portal_session_type_save_scheduling( $clean, $raw );
 
-	// The type's own weekdays, hours and offered dates are the paid availability module's: it reads them from the
+	// The type's own weekdays, hours and offered dates are the availability add-on's: it reads them from the
 	// form here. Without it the editor posts none of them, so take them from the stored row instead - otherwise
 	// saving any other field on this screen would quietly erase settings the studio gets back with the module.
 	$clean = apply_filters( 'mankai_portal_session_type_clean_availability', $clean, $raw );
+	$clean = mankai_portal_session_type_back_to_studio_calendar( $clean, $raw );
 	$clean = mankai_portal_session_type_carry_availability( $clean, $stored_row );
 
 	// The add-on catalog's editor is the add-ons module's: without it the stored catalog is carried the same way.
 	if ( function_exists( 'mankai_portal_session_type_carry_addon_catalog' ) ) {
-		$clean = mankai_portal_session_type_carry_addon_catalog( $clean, $stored_row );
+		$clean = mankai_portal_session_type_carry_addon_catalog( $clean, $stored_row, $raw );
 	}
 
 	$clean = mankai_portal_session_type_save_payment_fields( $clean, $raw, $stored_row );
@@ -215,7 +216,6 @@ function mankai_portal_session_type_save_base_row( array $raw, $new_key, $label_
 		'retainer_amount'             => mankai_portal_sanitize_decimal( $raw['retainer_amount'] ?? '0' ),
 		'deliverables_included'       => sanitize_textarea_field( (string) ( $raw['deliverables_included'] ?? '' ) ),
 		'add_ons'                     => sanitize_textarea_field( (string) ( $raw['add_ons'] ?? '' ) ),
-		'addon_items'                 => function_exists( 'mankai_portal_sanitize_session_type_addon_items' ) ? mankai_portal_sanitize_session_type_addon_items( $raw['addon_items'] ?? array() ) : array(),
 		'turnaround_days'             => max( 0, absint( $raw['turnaround_days'] ?? 0 ) ),
 		'location_type'               => sanitize_key( (string) ( $raw['location_type'] ?? 'any' ) ),
 		'location_notes'              => sanitize_textarea_field( (string) ( $raw['location_notes'] ?? '' ) ),

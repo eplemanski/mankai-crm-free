@@ -111,14 +111,19 @@ if ( ! empty( $mankai_saved_account ) ) {
 
 			<?php echo wp_kses( mankai_mobile_account_section_open( 'details', __( 'Your details', 'mankai-crm' ) ), mankai_mobile_allowed_html() ); ?>
 			<div class="cpm-field-row">
-				<div class="cpm-field">
-					<label class="cpm-label" for="cpm-acct-fn"><?php esc_html_e( 'First name', 'mankai-crm' ); ?></label>
-					<input class="cpm-input" type="text" id="cpm-acct-fn" name="cp_mobile_first_name" value="<?php echo esc_attr( $mankai_first_name ); ?>" autocomplete="given-name" placeholder="<?php esc_attr_e( 'Jane', 'mankai-crm' ); ?>" />
-				</div>
-				<div class="cpm-field">
-					<label class="cpm-label" for="cpm-acct-ln"><?php esc_html_e( 'Last name', 'mankai-crm' ); ?></label>
-					<input class="cpm-input" type="text" id="cpm-acct-ln" name="cp_mobile_last_name" value="<?php echo esc_attr( $mankai_last_name ); ?>" autocomplete="family-name" placeholder="<?php esc_attr_e( 'Smith', 'mankai-crm' ); ?>" />
-				</div>
+				<?php foreach ( mankai_i18n_name_field_order() as $mankai_name_part ) : ?>
+					<?php if ( 'first' === $mankai_name_part ) : ?>
+						<div class="cpm-field">
+							<label class="cpm-label" for="cpm-acct-fn"><?php esc_html_e( 'First name', 'mankai-crm' ); ?></label>
+							<input class="cpm-input" type="text" id="cpm-acct-fn" name="cp_mobile_first_name" value="<?php echo esc_attr( $mankai_first_name ); ?>" autocomplete="given-name" placeholder="<?php esc_attr_e( 'Jane', 'mankai-crm' ); ?>" />
+						</div>
+					<?php else : ?>
+						<div class="cpm-field">
+							<label class="cpm-label" for="cpm-acct-ln"><?php esc_html_e( 'Last name', 'mankai-crm' ); ?></label>
+							<input class="cpm-input" type="text" id="cpm-acct-ln" name="cp_mobile_last_name" value="<?php echo esc_attr( $mankai_last_name ); ?>" autocomplete="family-name" placeholder="<?php esc_attr_e( 'Smith', 'mankai-crm' ); ?>" />
+						</div>
+					<?php endif; ?>
+				<?php endforeach; ?>
 			</div>
 			<div class="cpm-field">
 				<label class="cpm-label" for="cpm-acct-ph"><?php esc_html_e( 'Phone', 'mankai-crm' ); ?></label>

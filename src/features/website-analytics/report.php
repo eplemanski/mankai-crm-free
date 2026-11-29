@@ -193,7 +193,7 @@ function mankai_portal_analytics_report_sources_pages( array $data ) {
 		__( 'Where they came from', 'mankai-crm' ),
 		( ! $top || $direct === $top['label'] ) ? __( 'Most visitors came straight to your site', 'mankai-crm' ) : sprintf( /* translators: %s: where most visitors came from, e.g. Instagram */ __( 'Most of them found you on %s', 'mankai-crm' ), $top['label'] ),
 		__( '"Direct" is everyone who typed your address or used a bookmark.', 'mankai-crm' ),
-		$rows ? mankai_portal_report_pdf_table( array( __( 'Source', 'mankai-crm' ), __( 'Visitors', 'mankai-crm' ), __( 'Share', 'mankai-crm' ), '' ), $rows, array( '', 'num', 'num', 'bar' ) ) : ''
+		$rows ? mankai_portal_report_pdf_table( array( __( 'Source', 'mankai-crm' ), __( 'Visitors', 'mankai-crm' ), _x( 'Share', 'table column: share of the total', 'mankai-crm' ), '' ), $rows, array( '', 'num', 'num', 'bar' ) ) : ''
 	);
 
 	$pages = (array) $data['pages'];

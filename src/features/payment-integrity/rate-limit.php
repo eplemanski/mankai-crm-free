@@ -172,12 +172,10 @@ function mankai_pi_forwarded_client_ip( $remote_addr, $forwarded ) {
  * @return string Validated IP, or '' when REMOTE_ADDR is missing or invalid.
  */
 function mankai_pi_client_ip() {
-	// phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Every value below is validated with filter_var( FILTER_VALIDATE_IP ) before use; a valid IP contains nothing wp_unslash would change.
 	$server = array();
 	foreach ( array( 'REMOTE_ADDR', 'HTTP_CF_CONNECTING_IP', 'HTTP_X_FORWARDED_FOR' ) as $name ) {
-		$server[ $name ] = ( isset( $_SERVER[ $name ] ) && is_string( $_SERVER[ $name ] ) ) ? trim( $_SERVER[ $name ] ) : '';
+		$server[ $name ] = ( isset( $_SERVER[ $name ] ) && is_string( $_SERVER[ $name ] ) ) ? trim( sanitize_text_field( wp_unslash( $_SERVER[ $name ] ) ) ) : '';
 	}
-	// phpcs:enable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash
 
 	$remote_addr = false !== filter_var( $server['REMOTE_ADDR'], FILTER_VALIDATE_IP ) ? $server['REMOTE_ADDR'] : '';
 	$ip          = $remote_addr;
@@ -364,7 +362,7 @@ function mankai_pi_honeypot_tripped( $field ) {
 	if ( '' === $field || ! isset( $_POST[ $field ] ) ) {
 		return false;
 	}
-	$val = is_string( $_POST[ $field ] ) ? trim( (string) wp_unslash( $_POST[ $field ] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- honeypot: only tested for being non-empty, never stored or printed; a sanitizer could empty a bot's value.
+	$val = is_string( $_POST[ $field ] ) ? trim( sanitize_text_field( wp_unslash( $_POST[ $field ] ) ) ) : '';
 	// phpcs:enable WordPress.Security.NonceVerification.Missing
 	return '' !== $val;
 }

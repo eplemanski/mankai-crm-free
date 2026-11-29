@@ -23,7 +23,7 @@ add_action( 'login_init', 'mankai_portal_login_send_signed_in_on', 5 );
  * @return void
  */
 function mankai_portal_login_send_signed_in_on() {
-	$method = isset( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( (string) wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- compared to a literal.
+	$method = mankai_request_method();
 	// phpcs:disable WordPress.Security.NonceVerification.Recommended -- a plain visit to the sign-in screen; nothing is changed.
 	$action = isset( $_REQUEST['action'] ) ? sanitize_key( wp_unslash( (string) $_REQUEST['action'] ) ) : 'login';
 	if ( 'GET' !== $method || 'login' !== $action || ! empty( $_REQUEST['reauth'] ) || ! empty( $_REQUEST['interim-login'] ) || ! is_user_logged_in() ) {

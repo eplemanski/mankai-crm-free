@@ -1,11 +1,13 @@
 /**
  * The kit: shared pieces that emit today's markup and class names (KIT-CATALOG.md). This object is
- * `ctx.kit` (with `ctx.kitVersion`), for code that cannot import them; screens, free and paid alike (they are
+ * `ctx.kit` (with `ctx.kitVersion`), for code that cannot import them; screens, free and add-on alike (they are
  * built together, CONTRACT.md section 5f), import the files directly. Who owns each behaviour on app markup is
  * written in KIT-CATALOG.md,
  * "Behaviour owners": never two owners.
  */
 import { h, svg, replaceKids, swap } from '../shell/dom.js';
+import { restoreNotices } from '../shell/notices.js';
+import { loadScripts } from '../shell/page.js';
 import { barIcon } from './icons.js';
 import { pageFrame, contentWrap, releaseFrame } from './frame.js';
 import { setCommandBar } from './bar-slot.js';
@@ -56,7 +58,7 @@ import { listController } from './list-controller.js';
 /*
  * Kit parts that only some screens use (CONTRACT.md section 4, "Kit parts some screens use") are not in
  * boot: a free screen imports them directly, so they land in a chunk shared by the screens that import
- * them, and a paid screen asks for them with ctx.kit.load( name ).
+ * them, and an add-on screen asks for them with ctx.kit.load( name ).
  */
 const LAZY = {
 	workspace: () => import( './workspace.js' ),
@@ -90,9 +92,18 @@ function load( name ) {
 		: Promise.reject( new Error( 'No such kit part: ' + name ) );
 }
 
-/** Changes when a kit function's arguments or markup change in a way a paid screen must follow. */
+/**
+ * Changes when a kit function's arguments or markup change in a way an add-on screen must follow. A part only added
+ * (restoreNotices and loadScripts, API 1.1) leaves it as it is.
+ */
 export const kitVersion = '1';
 
+/*
+ * An add-on screen built outside Mankai (src/api/kit/phone.php, mankai_api_app_module()) imports nothing from Mankai,
+ * so the two shell helpers a hosted screen needs are here too: restoreNotices( doc ) puts back the admin notices an
+ * earlier screen held, for a page with no heading of its own; loadScripts( doc, urls ) loads classic scripts the page
+ * does not have yet, in order (absolute addresses: a script on the page is known by its full address).
+ */
 export const kit = Object.freeze( {
 	h,
 	svg,
@@ -150,4 +161,6 @@ export const kit = Object.freeze( {
 	barNewItem,
 	undoToast,
 	listController,
+	restoreNotices,
+	loadScripts,
 } );

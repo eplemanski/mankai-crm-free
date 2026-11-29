@@ -317,6 +317,7 @@ function mankai_conv_portal_drawer_js_config( $conversation ) {
 			'reconnecting' => function_exists( '__' ) ? __( 'Reconnecting…', 'mankai-crm' ) : '',
 			'sending'      => function_exists( '__' ) ? __( 'Sending', 'mankai-crm' ) : 'Sending',
 			'newMessage'   => function_exists( '__' ) ? __( 'New message', 'mankai-crm' ) : 'New message',
+			'image'        => function_exists( '__' ) ? __( 'Image', 'mankai-crm' ) : 'Image',
 		),
 	);
 }

@@ -122,9 +122,9 @@ function mankai_fb_should_print_questionnaire_modal_shell(): bool {
 	// Classic wp-admin: Mankai ledger submenu screens.
 	if ( is_admin() ) {
 		$screen     = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		$screen_ok  = $screen && ( strpos( (string) $screen->id, 'cp-ledger-portal' ) !== false );
+		$screen_ok  = $screen && ( strpos( (string) $screen->id, 'mankai-crm-menu' ) !== false );
 		$page_param = mankai_request_get_text( 'page' );
-		$page_ok    = ( '' !== $page_param && strpos( $page_param, 'cp-ledger-portal' ) === 0 );
+		$page_ok    = ( '' !== $page_param && strpos( $page_param, 'mankai-crm-menu' ) === 0 );
 		if ( $screen_ok || $page_ok ) {
 			return true;
 		}
@@ -160,7 +160,7 @@ function mankai_fb_questionnaire_modal_print(): void {
 		'mankai-questionnaire-answers-modal',
 		'assets/js/questionnaire-answers-modal.js',
 		array(
-			'cpQview' => array(
+			'mankaiQview' => array(
 				'ajaxUrl' => $ajax_url,
 				'nonce'   => $nonce,
 				'i18n'    => array(
@@ -194,7 +194,7 @@ function mankai_fb_admin_questionnaire_answers_url( int $post_id ): string {
 
 	return add_query_arg(
 		array(
-			'page'    => 'cp-ledger-portal-questionnaire',
+			'page'    => 'mankai-crm-menu-questionnaire',
 			'post_id' => $post_id,
 		),
 		admin_url( 'admin.php' )
@@ -225,7 +225,7 @@ function mankai_portal_admin_view_questionnaire_page() {
 
 	if ( $post ) {
 		if ( MANKAI_PORTAL_SESSION_CPT === $post->post_type ) {
-			$back_url = $use_portal_parent ? mankai_admin_portal_url( 'sessions', array( 'cp_edit_session' => $post_id ) ) : admin_url( 'admin.php?page=cp-ledger-portal-sessions&cp_edit_session=' . $post_id );
+			$back_url = $use_portal_parent ? mankai_admin_portal_url( 'sessions', array( 'cp_edit_session' => $post_id ) ) : admin_url( 'admin.php?page=mankai-crm-menu-sessions&cp_edit_session=' . $post_id );
 		} elseif ( MANKAI_PORTAL_LEAD_CPT === $post->post_type ) {
 			if ( $use_portal_parent && function_exists( 'mankai_cal_lead_view_client_url' ) ) {
 				$back_url = mankai_cal_lead_view_client_url( $post_id );
@@ -238,7 +238,7 @@ function mankai_portal_admin_view_questionnaire_page() {
 					)
 				);
 			} else {
-				$back_url = admin_url( 'admin.php?page=cp-ledger-portal-leads&cp_view_lead=' . $post_id );
+				$back_url = admin_url( 'admin.php?page=mankai-crm-menu-leads&cp_view_lead=' . $post_id );
 			}
 		}
 	}
@@ -310,7 +310,7 @@ function mankai_fb_render_questionnaire_view( int $post_id, bool $is_admin = fal
 		}
 	}
 
-	$submitted   = $post ? get_the_date( get_option( 'date_format' ), $post ) : '';
+	$submitted   = $post ? mankai_portal_client_date( 'long', (int) get_post_timestamp( $post ) ) : '';
 	$can_chat    = ! $is_admin && function_exists( 'mankai_conv_portal_drawer_should_render' ) && mankai_conv_portal_drawer_should_render();
 	$support_url = '';
 	if ( ! $is_admin && ! $can_chat && function_exists( 'mankai_portal_get_support_page_url' ) ) {
@@ -414,7 +414,7 @@ function mankai_fb_render_questionnaire_view( int $post_id, bool $is_admin = fal
 			$pdf_name = 'questionnaire-' . sanitize_title( $session_title ? $session_title : (string) $post_id ) . '.pdf';
 			$html    .= '<a class="cp-qv-msg" href="' . esc_url( $pdf_url ) . '" download="' . esc_attr( $pdf_name ) . '">' . esc_html__( 'Download as PDF', 'mankai-crm' ) . '</a>';
 		} else {
-			$html .= '<button type="button" class="cp-qv-msg" onclick="window.print()">' . esc_html__( 'Print', 'mankai-crm' ) . '</button>';
+			$html .= '<button type="button" class="cp-qv-msg" onclick="window.print()">' . esc_html_x( 'Print', 'button: print this page', 'mankai-crm' ) . '</button>';
 		}
 		if ( $can_chat || $support_url ) {
 			$html .= '<span class="cp-qv-foot__dot" aria-hidden="true">&middot;</span>';
@@ -596,7 +596,7 @@ function mankai_fb_questionnaire_build_pdf_html( int $post_id ): string {
 	$title   = $post ? get_the_title( $post ) : '';
 
 	$logo      = function_exists( 'mankai_portal_get_client_logo_url' ) ? mankai_portal_get_client_logo_url( 'light' ) : '';
-	$submitted = $post ? get_the_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $post ) : '';
+	$submitted = $post ? mankai_portal_client_date( 'long', (int) get_post_timestamp( $post ) ) . ' ' . mankai_portal_client_date( 'time', (int) get_post_timestamp( $post ) ) : '';
 
 	$field_map = array();
 	if ( $form && function_exists( 'mankai_fb_flatten_form_fields' ) ) {
@@ -667,7 +667,7 @@ function mankai_fb_questionnaire_build_pdf_html( int $post_id ): string {
 	}
 
 	$css = '@page{margin:48px 44px 56px 44px;}'
-		. "body{font-family:'DejaVu Sans',sans-serif;color:#0f172a;font-size:11px;margin:0;}"
+		. 'body{font-family:' . ( function_exists( 'mankai_pdf_font_stack' ) ? mankai_pdf_font_stack( 'sans', "'DejaVu Sans',sans-serif" ) : "'DejaVu Sans',sans-serif" ) . ';color:#0f172a;font-size:11px;margin:0;}'
 		. '.qp-head{border-bottom:1px solid #e5e7eb;padding-bottom:12px;margin-bottom:4px;}'
 		. '.qp-logo{max-height:40px;margin-bottom:10px;}'
 		. '.qp-title{font-size:18px;font-weight:600;margin:0 0 4px;color:#0f172a;}'
@@ -705,15 +705,15 @@ function mankai_fb_questionnaire_generate_pdf( int $post_id ) {
 	if ( $post_id < 1 || ! mankai_fb_questionnaire_pdf_available() ) {
 		return null;
 	}
-	$html = mankai_fb_questionnaire_build_pdf_html( $post_id );
 	// The PDF engine never fetches URLs (client answers can hold any URL); the studio logo is inlined first.
 	require_once trailingslashit( MANKAI_PORTAL_DIR ) . 'src/features/private-media/pdf-security.php';
+	$html = mankai_fb_questionnaire_build_pdf_html( $post_id );
 	if ( function_exists( 'mankai_pdf_inline_local_images' ) ) {
 		$html = mankai_pdf_inline_local_images( $html );
 	}
 	try {
-		$dompdf = new \Dompdf\Dompdf( mankai_pdf_safe_dompdf_options() );
-		$dompdf->loadHtml( $html );
+		$dompdf = mankai_pdf_new_dompdf();
+		mankai_pdf_load_html( $dompdf, $html );
 		$dompdf->render();
 		$post  = get_post( $post_id );
 		$slug  = $post ? sanitize_title( get_the_title( $post ) ) : '';

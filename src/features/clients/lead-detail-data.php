@@ -39,7 +39,7 @@ function mankai_portal_admin_lead_detail_record( int $lead_id, array $lead ) {
 	$email     = esc_html( $lead['client_email'] ?? '' );
 	$status    = sanitize_key( $lead['lead_status'] ?? 'new' );
 	$notes_raw = isset( $lead['notes'] ) ? (string) $lead['notes'] : '';
-	$created   = $lead['created_at'] ? date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), strtotime( $lead['created_at'] ) ) : get_the_date( '', $lead_id );
+	$created   = $lead['created_at'] ? mankai_portal_client_date_wall( 'long', strtotime( $lead['created_at'] ) ) . ' ' . mankai_portal_client_date_wall( 'time', strtotime( $lead['created_at'] ) ) : mankai_portal_client_date( 'long', (int) get_post_timestamp( $lead_id ) );
 	$form_id   = absint( $lead['intake_form_id'] ?? 0 );
 	$answers   = is_array( $lead['form_answers'] ) ? $lead['form_answers'] : array();
 
@@ -124,7 +124,7 @@ function mankai_portal_admin_lead_detail_heading( int $lead_id, array $lead, arr
 	if ( '' === $title_name ) {
 		$title_name = __( 'Untitled lead', 'mankai-crm' );
 	}
-	$lead_status_label        = ( defined( 'MANKAI_LEAD_STATUSES' ) && isset( MANKAI_LEAD_STATUSES[ $status ] ) ) ? MANKAI_LEAD_STATUSES[ $status ] : $status;
+	$lead_status_label        = '' !== mankai_fb_lead_status_label( $status ) ? mankai_fb_lead_status_label( $status ) : $status;
 	$lead_shell_status_badge  = '<span class="' . esc_attr( $status_pill_class ) . '">' . esc_html( $lead_status_label ) . '</span>';
 	$lead_appt_st_raw         = sanitize_key( (string) get_post_meta( $lead_id, 'mankai_appointment_status', true ) );
 	$lead_appt_st_raw         = $lead_appt_st_raw ? $lead_appt_st_raw : 'scheduled';
@@ -268,8 +268,8 @@ function mankai_portal_admin_lead_detail_overview_facts( int $lead_id, array $le
 		}
 	}
 	$lead_submitted_fmt = $lead['created_at']
-		? date_i18n( get_option( 'date_format' ), strtotime( $lead['created_at'] ) )
-		: get_the_date( '', $lead_id );
+		? mankai_portal_client_date_wall( 'long', strtotime( $lead['created_at'] ) )
+		: mankai_portal_client_date( 'long', (int) get_post_timestamp( $lead_id ) );
 
 	return array(
 		'source_display'     => $source_display,

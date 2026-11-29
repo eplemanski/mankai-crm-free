@@ -35,7 +35,7 @@ function mankai_portal_sessions_detail_links( $session_id ) {
 			array_merge(
 				$sess_list_ctx,
 				array(
-					'page'            => 'cp-ledger-portal',
+					'page'            => 'mankai-crm-menu',
 					'cp_edit_session' => $session_id,
 				)
 			),
@@ -81,7 +81,7 @@ function mankai_portal_sessions_detail_summary( $session_id, $meta, $sess_list_c
 	$session_date_ymd = function_exists( 'mankai_cal_normalize_stored_date_ymd' )
 		? mankai_cal_normalize_stored_date_ymd( $session_date_raw )
 		: ( preg_match( '/^\d{4}-\d{2}-\d{2}$/', $session_date_raw ) ? $session_date_raw : '' );
-	$session_date_fmt = $session_date_raw ? date_i18n( 'l, F j, Y', strtotime( $session_date_raw ) ) : '-';
+	$session_date_fmt = $session_date_raw ? mankai_portal_client_date_wall( 'long_weekday', strtotime( $session_date_raw ) ) : '-';
 	$session_time_raw = (string) ( $meta['session_time'] ?? '' );
 	$duration_min     = absint( $meta['session_duration'] );
 	$time_range_fmt   = function_exists( 'mankai_portal_format_session_time_range' ) ? mankai_portal_format_session_time_range( $session_time_raw, $duration_min ) : '';
@@ -153,7 +153,7 @@ function mankai_portal_sessions_detail_money( $session_id, $sess_list_ctx, $use_
 			array_merge(
 				$sess_list_ctx,
 				array(
-					'page'          => 'cp-ledger-portal',
+					'page'          => 'mankai-crm-menu',
 					'cp_doc_manage' => $session_id,
 				)
 			),
@@ -205,7 +205,7 @@ function mankai_portal_sessions_detail_payment_state( array $detail ) {
 			'state' => 'due',
 			'label' => sprintf(
 				/* translators: %s: remaining balance */
-				__( 'Balance due %s', 'mankai-crm' ),
+				_x( 'Balance due %s', 'balance due as an amount', 'mankai-crm' ),
 				(string) ( $detail['remaining_fmt'] ?? '' )
 			),
 			'sub'   => sprintf(
@@ -249,7 +249,7 @@ function mankai_portal_sessions_detail_gallery( $session_id ) {
 			? mankai_admin_portal_url( 'galleries', $gal_args )
 			: add_query_arg(
 				array(
-					'page'            => 'cp-ledger-portal-galleries',
+					'page'            => 'mankai-crm-menu-galleries',
 					'cp_edit_gallery' => $gallery_id,
 				),
 				admin_url( 'admin.php' )
@@ -383,7 +383,7 @@ function mankai_portal_sessions_detail_related( $session_id, $meta, $post ) {
 					continue; }
 				$appt_date = get_post_meta( $appt_post->ID, 'mankai_appointment_date', true );
 				$appt_time = get_post_meta( $appt_post->ID, 'mankai_appointment_time', true );
-				$display   = $appt_date ? date_i18n( 'M j, Y', strtotime( $appt_date ) ) : '';
+				$display   = $appt_date ? mankai_portal_client_date_wall( 'short_year', strtotime( $appt_date ) ) : '';
 				if ( $appt_time ) {
 					$display .= ' ' . $appt_time; }
 				$appointments[] = array(
@@ -408,7 +408,7 @@ function mankai_portal_sessions_detail_related( $session_id, $meta, $post ) {
 			$comm_threads[] = array(
 				'id'      => (int) ( $row['id'] ?? 0 ),
 				'subject' => $subj,
-				'date'    => $last ? mysql2date( 'M j', $last ) : '',
+				'date'    => $last ? mankai_portal_client_date_wall( 'short', (int) mysql2date( 'U', $last ) ) : '',
 				'url'     => (string) ( $row['url'] ?? '' ),
 			);
 		}
@@ -492,7 +492,7 @@ function mankai_portal_sessions_detail_actions( $session_id, $sess_list_ctx, $us
 			array_merge(
 				$sess_list_ctx,
 				array(
-					'page'                   => 'cp-ledger-portal',
+					'page'                   => 'mankai-crm-menu',
 					'cp_session_post_update' => $session_id,
 				)
 			),

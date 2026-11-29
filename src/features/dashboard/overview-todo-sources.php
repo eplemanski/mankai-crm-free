@@ -39,7 +39,7 @@ function mankai_dashboard_overview_todo_utc_ts( $utc ) {
 
 /**
  * How long something has been waiting, as a pill: a plain solid pill at first, red once it reads two days or
- * more (WordPress rounds, so a day and a half already says "2 days": the colour follows the words).
+ * more (the count rounds, so a day and a half already says "2 days": the colour follows the words).
  *
  * @param int    $since Unix timestamp it started waiting.
  * @param int    $now   Unix timestamp for now.
@@ -51,14 +51,12 @@ function mankai_dashboard_overview_todo_age_pill( $since, $now, $style ) {
 	if ( $since < 1 || (int) $now < $since ) {
 		return array();
 	}
-	$span = human_time_diff( $since, (int) $now );
 	return array(
 		( (int) $now - $since ) >= (int) ( 1.5 * DAY_IN_SECONDS ) ? 'red' : '',
 		'waiting' === $style
 			/* translators: %s: how long, e.g. "2 days" */
-			? sprintf( __( 'Waiting %s', 'mankai-crm' ), $span )
-			/* translators: %s: how long, e.g. "2 days" */
-			: sprintf( __( '%s ago', 'mankai-crm' ), $span ),
+			? sprintf( __( 'Waiting %s', 'mankai-crm' ), mankai_portal_time_span( $since, (int) $now ) )
+			: mankai_portal_time_ago( $since, (int) $now ),
 	);
 }
 
@@ -438,6 +436,27 @@ function mankai_dashboard_overview_todo_kept_is_whole( $cached ) {
 }
 
 /**
+ * The language a kept to-do list was written in. Its rows carry finished words ("Contract not sent yet", a status), so
+ * a list kept in one language is made again for a reader in another (a language switch, a studio member who reads
+ * the CRM in their own profile language).
+ *
+ * @return string
+ */
+function mankai_dashboard_overview_todo_cache_lang() {
+	return function_exists( 'mankai_i18n_wanted_locale' ) ? (string) mankai_i18n_wanted_locale() : ( function_exists( 'determine_locale' ) ? (string) determine_locale() : '' );
+}
+
+/**
+ * Whether a kept to-do list was written in the language in force.
+ *
+ * @param mixed $cached The kept list.
+ * @return bool
+ */
+function mankai_dashboard_overview_todo_cache_lang_ok( $cached ) {
+	return is_array( $cached ) && ( $cached['lang'] ?? null ) === mankai_dashboard_overview_todo_cache_lang();
+}
+
+/**
  * The groups that read a whole list (New inquiries, Payments past due, Quote changes requested), every row of
  * them, kept ten minutes and for one day: the card takes its five rows from them and Today's Tasks goes through
  * all. A change to an invoice, payment, quote, session, lead or client drops them
@@ -448,10 +467,11 @@ function mankai_dashboard_overview_todo_kept_is_whole( $cached ) {
 function mankai_dashboard_overview_todo_kept() {
 	$day    = current_time( 'Y-m-d' );
 	$cached = get_transient( 'mankai_dash_todo_kept_v3' );
-	if ( ( $cached['day'] ?? '' ) === $day && mankai_dashboard_overview_todo_kept_is_whole( $cached ) ) {
+	if ( ( $cached['day'] ?? '' ) === $day && mankai_dashboard_overview_todo_kept_is_whole( $cached ) && mankai_dashboard_overview_todo_cache_lang_ok( $cached ) ) {
 		return $cached;
 	}
 	$data = array(
+		'lang'      => mankai_dashboard_overview_todo_cache_lang(),
 		'day'       => $day,
 		'inquiries' => mankai_dashboard_overview_todo_inquiries_data(),
 		'payments'  => mankai_dashboard_overview_todo_payments_data(),
@@ -603,7 +623,7 @@ function mankai_dashboard_overview_todo_quotes( $limit = 5, $now = 0 ) {
 			'who'         => $rec['who'],
 			'icon'        => 'file',
 			'tone'        => 'teal',
-			'title'       => '' !== $rec['who'] ? $rec['who'] : ( '' !== $rec['name'] ? $rec['name'] : __( 'Quote', 'mankai-crm' ) ),
+			'title'       => '' !== $rec['who'] ? $rec['who'] : ( '' !== $rec['name'] ? $rec['name'] : _x( 'Quote', 'price quote document', 'mankai-crm' ) ),
 			'sub'         => '' !== $rec['who'] && '' !== $rec['name'] ? $rec['name'] . ' · ' . $money : $money,
 			'pill'        => mankai_dashboard_overview_todo_age_pill( $rec['asked'], $now, 'ago' ),
 			'url'         => function_exists( 'mankai_workspace_url' ) && function_exists( 'mankai_quote_workspace_provider_min' ) ? mankai_workspace_url( mankai_quote_workspace_provider_min(), array( 'cp_quote_id' => $rec['id'] ) ) : '',

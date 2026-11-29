@@ -51,7 +51,7 @@ function mankai_app_workflows_op_strings( array $args ) {
 			'back_aria'          => __( 'Back to workflows', 'mankai-crm' ),
 			'back_to'            => __( 'Back to workflows', 'mankai-crm' ),
 			'readonly'           => __( 'System workflow (view only)', 'mankai-crm' ),
-			'readonly_custom'    => __( 'Custom workflow (view only)', 'mankai-crm' ),
+			'readonly_custom'    => __( 'Written with the workflow builder', 'mankai-crm' ),
 		),
 		array( 'writes' => mankai_app_resource_writes( 'workflows' ) )
 	);

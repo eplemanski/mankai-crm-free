@@ -1,8 +1,8 @@
 (function() {
-  if (window.mkBindWebsiteStatusSwitch) {
+  if (window.mankaiBindWebsiteStatusSwitch) {
     return;
   }
-  window.mkBindWebsiteStatusSwitch = 1;
+  window.mankaiBindWebsiteStatusSwitch = 1;
   document.addEventListener("change", function(e) {
     const sw = e.target;
     if (!sw || !sw.getAttribute || !sw.getAttribute("data-mk-status-switch")) {

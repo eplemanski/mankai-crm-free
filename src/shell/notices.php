@@ -32,7 +32,7 @@
  * `remove_action()`, never by clearing a whole hook: ours keep their own
  * registration and nothing has to be re-added. The whole thing is idempotent
  * and gated on {@see mankai_portal_admin_notice_suppression_is_active()}, which
- * matches only the MkPortal shell and the leftover `cp-ledger-portal*` pages.
+ * matches only the MkPortal shell and the leftover `mankai-crm-menu*` pages.
  *
  * OPT-OUT
  * `apply_filters( 'mankai_portal_suppress_admin_notices', true )` - return false
@@ -168,7 +168,7 @@ function mankai_portal_admin_notice_hooks() {
  * Pure screen test (PHPUnit). No WordPress globals.
  *
  * True on the MkPortal shell (admin.php?page=mankai and the front staff host,
- * mobile surface included) and on the leftover `cp-ledger-portal*` pages.
+ * mobile surface included) and on the leftover `mankai-crm-menu*` pages.
  * False everywhere else, so no other plugin's or WordPress's own screens can
  * ever be touched.
  *
@@ -189,7 +189,7 @@ function mankai_portal_admin_notice_suppression_screen_matches( $is_staff_screen
 		return false;
 	}
 	$page = (string) $page_slug;
-	return ( 'cp-ledger-portal' === $page || 0 === strpos( $page, 'cp-ledger-portal-' ) );
+	return ( 'mankai-crm-menu' === $page || 0 === strpos( $page, 'mankai-crm-menu-' ) );
 }
 
 /**

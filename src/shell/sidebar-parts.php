@@ -1,8 +1,7 @@
 <?php
 /**
- * The staff sidebar's parts: mankai_admin_portal_render_sidebar() (shell.php) splits the nav sections, then builds
- * the brand block, the desktop and phone navigation, and the top bar's utility zone or the left rail's footer
- * from these.
+ * The staff top bar's parts: mankai_admin_portal_render_sidebar() (shell.php) splits the nav sections, then builds
+ * the brand mark, the desktop and phone navigation and the bar's utility zone from these.
  *
  * @package Mankai_CRM
  */
@@ -12,8 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Split the nav sections: the `footer` registry group is pinned to the sidebar bottom (above
- * Help & Docs) instead of scrolling with the workspace groups.
+ * Split the nav sections: the `footer` group (Settings) goes to the bar's utility zone instead of the nav row.
  *
  * @param array $sections Nav sections from mankai_admin_portal_get_nav_sections().
  * @return array{0: array, 1: array} The other sections, then the footer group's items.
@@ -70,55 +68,20 @@ function mankai_admin_portal_sidebar_child_routes( $sections ) {
 }
 
 /**
- * The left rail's collapse button, shown beside the brand when the top bar is off.
+ * The top bar's brand block (zone 1): the Mankai mark, linking home.
  *
+ * @param string $brand_text  Brand label, already sanitized.
+ * @param string $portal_home Home URL for the brand link.
  * @return string
  */
-function mankai_admin_portal_render_sidebar_collapse_button_html() {
-	$collapse_label_hide  = __( 'Hide sidebar', 'mankai-crm' );
-	$collapse_label_show  = __( 'Show sidebar', 'mankai-crm' );
-	$collapse_icon_legacy = '<span class="cp-admin-portal-sidebar__collapse-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></span>';
-
-	$collapse_btn_legacy  = '<button type="button" class="cp-admin-portal-sidebar__collapse" id="cp-sidebar-collapse" aria-expanded="true" aria-controls="cp-admin-portal-sidebar" aria-label="' . esc_attr( $collapse_label_hide ) . '" title="' . esc_attr( $collapse_label_hide ) . '" data-label-hide="' . esc_attr( $collapse_label_hide ) . '" data-label-show="' . esc_attr( $collapse_label_show ) . '">';
-	$collapse_btn_legacy .= $collapse_icon_legacy;
-	$collapse_btn_legacy .= '<span class="screen-reader-text">' . esc_html( $collapse_label_hide ) . '</span>';
-	$collapse_btn_legacy .= '</button>';
-
-	return $collapse_btn_legacy;
-}
-
-/**
- * The sidebar's brand block: the Mankai mark in the top bar, the logo, name and collapse button in the left rail.
- *
- * @param bool   $switcher_on         Whether the top bar (workspace switcher UI) renders.
- * @param string $brand_text          Brand label, already sanitized.
- * @param string $portal_home         Home URL for the brand link.
- * @param string $sidebar_logo        Logo URL for a dark background.
- * @param string $collapse_btn_legacy The left rail's collapse button.
- * @return string
- */
-function mankai_admin_portal_render_sidebar_brand_html( $switcher_on, $brand_text, $portal_home, $sidebar_logo, $collapse_btn_legacy ) {
-	$html = '';
-	if ( $switcher_on ) {
-		// Zone 1 of the top bar: the Mankai mark, home. (The workspace switcher
-		// chip used to live here; every group is always visible now.)
-		$html .= '<div class="cp-admin-portal-sidebar__brand cp-admin-portal-sidebar__brand--desktop-only cp-admin-portal-sidebar__brand--mark">';
-		$html .= '<a class="cp-admin-portal-brand cp-admin-portal-brand--mark" href="' . esc_url( $portal_home ) . '" aria-label="' . esc_attr( $brand_text ? $brand_text : __( 'Mankai CRM', 'mankai-crm' ) ) . '" title="' . esc_attr( $brand_text ? $brand_text : __( 'Mankai CRM', 'mankai-crm' ) ) . '">';
-		$html .= mankai_admin_portal_render_brand_mark_svg( 36 );
-		$html .= '<span class="screen-reader-text">' . esc_html( $brand_text ? $brand_text : __( 'Mankai CRM', 'mankai-crm' ) ) . '</span>';
-		$html .= '</a>';
-		$html .= '</div>';
-	} else {
-		$html .= '<div class="cp-admin-portal-sidebar__brand cp-admin-portal-sidebar__brand--desktop-only">';
-		$html .= '<a class="cp-admin-portal-brand cp-admin-portal-brand--sidebar" href="' . esc_url( $portal_home ) . '">';
-		if ( $sidebar_logo ) {
-			$html .= '<img src="' . esc_url( $sidebar_logo ) . '" alt="' . esc_attr( $brand_text ? $brand_text : __( 'CRM', 'mankai-crm' ) ) . '" class="cp-admin-portal-brand__logo" />';
-		}
-		$html .= '<span class="cp-admin-portal-brand__text">' . esc_html( $brand_text ? $brand_text : __( 'Mankai CRM', 'mankai-crm' ) ) . '</span>';
-		$html .= '</a>';
-		$html .= $collapse_btn_legacy;
-		$html .= '</div>';
-	}
+function mankai_admin_portal_render_sidebar_brand_html( $brand_text, $portal_home ) {
+	$label = $brand_text ? $brand_text : __( 'Mankai CRM', 'mankai-crm' );
+	$html  = '<div class="cp-admin-portal-sidebar__brand cp-admin-portal-sidebar__brand--desktop-only cp-admin-portal-sidebar__brand--mark">';
+	$html .= '<a class="cp-admin-portal-brand cp-admin-portal-brand--mark" href="' . esc_url( $portal_home ) . '" aria-label="' . esc_attr( $label ) . '" title="' . esc_attr( $label ) . '">';
+	$html .= mankai_admin_portal_render_brand_mark_svg( 36 );
+	$html .= '<span class="screen-reader-text">' . esc_html( $label ) . '</span>';
+	$html .= '</a>';
+	$html .= '</div>';
 
 	return $html;
 }
@@ -161,9 +124,6 @@ function mankai_admin_portal_render_sidebar_nav_section_html( $section, $active_
  * @return string
  */
 function mankai_admin_portal_render_nav_more_html() {
-	if ( ! function_exists( 'mankai_admin_portal_shell_uses_top_nav' ) || ! mankai_admin_portal_shell_uses_top_nav() ) {
-		return '';
-	}
 	$label = __( 'More', 'mankai-crm' );
 	/* translators: %s: navigation item label. */
 	$toggle = sprintf( __( 'Toggle %s submenu', 'mankai-crm' ), $label );
@@ -214,7 +174,7 @@ function mankai_admin_portal_sidebar_nav_item_state( $item, $active_route, $chil
 	$peer_routes    = ( ! empty( $item['peer_routes'] ) && is_array( $item['peer_routes'] ) ) ? $item['peer_routes'] : array();
 	$no_ext         = empty( $item['external'] );
 	$peer_active    = $no_ext && $peer_routes && in_array( $active_route, $peer_routes, true );
-	$nav_query      = isset( $_GET ) && is_array( $_GET ) ? $_GET : array(); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$nav_query      = mankai_request_get_source(); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	$is_route_match = $no_ext && (
 		function_exists( 'mankai_admin_portal_nav_item_matches_request' )
 			? mankai_admin_portal_nav_item_matches_request( $item, $active_route, $nav_query )
@@ -223,12 +183,11 @@ function mankai_admin_portal_sidebar_nav_item_state( $item, $active_route, $chil
 	$has_children   = ! empty( $item['children'] );
 	$child_active   = $has_children && isset( $child_routes[ $active_route ] ) && $child_routes[ $active_route ] === $item_route;
 	// Nested children mark the parent active (Rev 2.1 related/parent accent).
-	$is_active      = $is_route_match || $peer_active || $child_active;
-	$is_nav_group   = ! empty( $item['nav_group'] );
-	$is_related     = $child_active || ( $peer_active && ! $is_route_match );
-	$top_nav_flyout = function_exists( 'mankai_admin_portal_shell_uses_top_nav' ) && mankai_admin_portal_shell_uses_top_nav();
-	// Top bar: flyouts stay closed on load (hover opens them); sidebar keeps expand.
-	$is_expanded = $top_nav_flyout ? false : ( $is_active || $child_active );
+	$is_active    = $is_route_match || $peer_active || $child_active;
+	$is_nav_group = ! empty( $item['nav_group'] );
+	$is_related   = $child_active || ( $peer_active && ! $is_route_match );
+	// Top bar: flyouts stay closed on load (hover opens them).
+	$is_expanded = false;
 
 	$link_class = 'cp-admin-portal-nav-link';
 	if ( $is_active && ! ( $is_nav_group && $child_active && ! $is_route_match ) ) {
@@ -268,7 +227,6 @@ function mankai_admin_portal_sidebar_nav_item_state( $item, $active_route, $chil
 		'has_children'   => $has_children,
 		'child_active'   => $child_active,
 		'is_nav_group'   => $is_nav_group,
-		'top_nav_flyout' => $top_nav_flyout,
 		'is_expanded'    => $is_expanded,
 		'link_class'     => $link_class,
 		'link_title'     => $link_title,
@@ -292,7 +250,6 @@ function mankai_admin_portal_render_sidebar_nav_item_html( $item, $active_route,
 		'has_children'   => $has_children,
 		'child_active'   => $child_active,
 		'is_nav_group'   => $is_nav_group,
-		'top_nav_flyout' => $top_nav_flyout,
 		'is_expanded'    => $is_expanded,
 		'link_class'     => $link_class,
 		'link_title'     => $link_title,
@@ -314,19 +271,7 @@ function mankai_admin_portal_render_sidebar_nav_item_html( $item, $active_route,
 	$html        .= '<div class="cp-admin-portal-nav-row">';
 	$aria_current = ( $is_route_match && $no_ext && ! $is_nav_group ) ? ' aria-current="page"' : '';
 	$html        .= '<a href="' . esc_url( $item['url'] ) . '"' . $ext_attrs . ' class="' . esc_attr( $link_class ) . ( ! empty( $item['external'] ) ? ' cp-admin-portal-nav-link--help-docs' : '' ) . '"' . $aria_current . ' title="' . esc_attr( $link_title ) . '"' . ( function_exists( 'mankai_admin_portal_nav_key_attr' ) ? mankai_admin_portal_nav_key_attr( $item_route, (string) $item['url'] ) : '' ) . '>';
-	// Top-level bar items go icon-free in the flat top nav; the icon
-	// budget is spent one level down, on each dropdown's sub items.
-	if ( ! $top_nav_flyout ) {
-		$item_icon = isset( $item['icon'] ) ? (string) $item['icon'] : 'dashicons-admin-generic';
-		if ( function_exists( 'mankai_admin_portal_nav_item_icon_html' ) ) {
-			$html .= mankai_admin_portal_nav_item_icon_html( $item_icon, 18 );
-		} elseif ( strpos( $item_icon, 'svg:' ) === 0 ) {
-			$svg_paths = substr( $item_icon, 4 );
-			$html     .= '<span class="cp-ap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' . $svg_paths . '</svg></span>';
-		} else {
-			$html .= '<span class="dashicons ' . esc_attr( $item_icon ) . '" aria-hidden="true"></span>';
-		}
-	}
+	// Top-level bar items go icon-free; the icon budget is spent one level down, on each dropdown's sub items.
 	$html .= '<span' . ( ! empty( $item['external'] ) ? ' class="cp-admin-portal-nav-link--help-docs__txt"' : '' ) . '>' . ( ! empty( $item['raw_label'] ) ? wp_kses_post( $item['label'] ) : esc_html( $item['label'] ) ) . '</span>';
 	$html .= mankai_admin_portal_nav_badge_html_for( $item );
 	if ( ! empty( $item['external'] ) ) {
@@ -337,27 +282,23 @@ function mankai_admin_portal_render_sidebar_nav_item_html( $item, $active_route,
 	if ( $has_children ) {
 		/* translators: %s: navigation item label. */
 		$toggle_label = sprintf( __( 'Toggle %s submenu', 'mankai-crm' ), $link_title );
-		// Force-expand when a nested/peer child is active so sessionStorage cannot
-		// collapse it. Never in the top bar: `data-ap-forced` opts the item out of
-		// the hover-flyout wiring, which would pin the dropdown open on that page.
-		$forced_attr = ( $child_active && ! $top_nav_flyout ) ? ' data-ap-forced="1"' : '';
-		$html       .= '<button type="button" class="cp-admin-portal-nav-toggle" data-ap-subnav-toggle="' . esc_attr( $item_route ) . '"' . $forced_attr . ' aria-expanded="' . ( $is_expanded ? 'true' : 'false' ) . '" aria-label="' . esc_attr( $toggle_label ) . '">';
-		$html       .= '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
-		$html       .= '</button>';
+		// No `data-ap-forced` in the top bar: it opts the item out of the hover-flyout wiring, which would pin
+		// the dropdown open on that page.
+		$html .= '<button type="button" class="cp-admin-portal-nav-toggle" data-ap-subnav-toggle="' . esc_attr( $item_route ) . '" aria-expanded="' . ( $is_expanded ? 'true' : 'false' ) . '" aria-label="' . esc_attr( $toggle_label ) . '">';
+		$html .= '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
+		$html .= '</button>';
 	}
 	$html .= '</div>';
 
 	if ( $has_children ) {
-		// The mega panel is a top-bar treatment only: in the left rail the
-		// same children render as one column with the headings inline.
 		$html .= mankai_admin_portal_render_nav_subnav_html(
 			(array) $item['children'],
 			$active_route,
 			$item_route,
 			(bool) $is_expanded,
-			(bool) $top_nav_flyout,
+			true,
 			1,
-			! empty( $item['nav_mega'] ) && $top_nav_flyout
+			! empty( $item['nav_mega'] )
 		);
 	}
 
@@ -463,6 +404,14 @@ function mankai_admin_portal_render_sidebar_top_bar_dock_html( $footer_items, $a
 		$html .= '<span class="cp-admin-portal-sidebar__account-item-label">' . esc_html__( 'Account settings', 'mankai-crm' ) . '</span>';
 		$html .= '</a>';
 	}
+	// On a phone that opened the full page, the way back to the phone app.
+	if ( function_exists( 'mankai_admin_portal_request_is_mobile_ua' ) && mankai_admin_portal_request_is_mobile_ua()
+		&& function_exists( 'mankai_admin_portal_mobile_surface_available' ) && mankai_admin_portal_mobile_surface_available() && function_exists( 'mankai_admin_portal_url' ) ) {
+		$html .= '<a class="cp-admin-portal-sidebar__account-item" href="' . esc_url( mankai_admin_portal_url( '', array( 'cp_surface' => 'mobile' ) ) ) . '">';
+		$html .= '<span class="cp-ap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>';
+		$html .= '<span class="cp-admin-portal-sidebar__account-item-label">' . esc_html__( 'Back to the phone app', 'mankai-crm' ) . '</span>';
+		$html .= '</a>';
+	}
 	// Log out, last and set apart: a plain link (never a form or a script), so the page's logout handler drops this
 	// browser's push subscription and saved pages before it goes (mankai_admin_portal_staff_logout_url()).
 	$logout_url = function_exists( 'mankai_admin_portal_staff_logout_url' ) ? mankai_admin_portal_staff_logout_url() : wp_logout_url();
@@ -474,60 +423,6 @@ function mankai_admin_portal_render_sidebar_top_bar_dock_html( $footer_items, $a
 	$html      .= '</div>';
 	$html      .= '</div>';
 
-	$html .= '</div>';
-
-	return $html;
-}
-
-/**
- * The left rail's footer: search and the footer group's links, then Help & Docs.
- *
- * @param array  $footer_items The footer group's items.
- * @param string $active_route Active route.
- * @param string $docs_url     Help and documentation URL.
- * @return string
- */
-function mankai_admin_portal_render_sidebar_rail_footer_html( $footer_items, $active_route, $docs_url ) {
-	$html = '';
-	if ( ! empty( $footer_items ) ) {
-		$html .= '<div class="cp-admin-portal-sidebar__footer-nav" role="navigation" aria-label="' . esc_attr__( 'Configuration', 'mankai-crm' ) . '">';
-		$html .= '<ul class="cp-admin-portal-nav-list">';
-		$html .= '<li class="cp-admin-portal-nav-item cp-admin-portal-sidebar__dock-item--search">';
-		$html .= mankai_admin_portal_render_search_trigger_html( 'cp-admin-portal-search-trigger--dock' );
-		$html .= '</li>';
-		foreach ( $footer_items as $item ) {
-			if ( empty( $item['url'] ) ) {
-				continue;
-			}
-			$item_route  = isset( $item['route'] ) ? (string) $item['route'] : '';
-			$peer_routes = ( ! empty( $item['peer_routes'] ) && is_array( $item['peer_routes'] ) ) ? $item['peer_routes'] : array();
-			$is_match    = ( $active_route === $item_route );
-			$is_active   = $is_match || ( $peer_routes && in_array( $active_route, $peer_routes, true ) );
-			$link_class  = 'cp-admin-portal-nav-link' . ( $is_active ? ' cp-admin-portal-nav-link--active' : '' );
-			$item_label  = (string) ( $item['label'] ?? '' );
-			$item_icon   = isset( $item['icon'] ) ? (string) $item['icon'] : 'dashicons-admin-generic';
-
-			$html .= '<li class="cp-admin-portal-nav-item">';
-			$html .= '<a href="' . esc_url( $item['url'] ) . '" class="' . esc_attr( $link_class ) . '"' . ( $is_match ? ' aria-current="page"' : '' ) . ' title="' . esc_attr( $item_label ) . '">';
-			if ( strpos( $item_icon, 'svg:' ) === 0 ) {
-				$html .= '<span class="cp-ap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' . substr( $item_icon, 4 ) . '</svg></span>';
-			} else {
-				$html .= '<span class="dashicons ' . esc_attr( $item_icon ) . '" aria-hidden="true"></span>';
-			}
-			$html .= '<span>' . esc_html( $item_label ) . '</span>';
-			$html .= '</a>';
-			$html .= '</li>';
-		}
-		$html .= '</ul>';
-		$html .= '</div>';
-	}
-
-	$html .= '<div class="cp-admin-portal-sidebar__footer cp-admin-portal-sidebar__footer--help" role="navigation" aria-label="' . esc_attr__( 'Help and documentation', 'mankai-crm' ) . '">';
-	$html .= '<a href="' . esc_url( $docs_url ) . '" target="_blank" rel="noopener noreferrer" class="cp-admin-portal-nav-link cp-admin-portal-nav-link--help-docs cp-admin-portal-sidebar__help-link" title="' . esc_attr__( 'Help and documentation (opens in a new tab)', 'mankai-crm' ) . '">';
-	$html .= '<span class="cp-ap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>';
-	$html .= '<span class="cp-admin-portal-nav-link--help-docs__txt">' . esc_html__( 'Help & Docs', 'mankai-crm' ) . '</span>';
-	$html .= '<svg class="cp-admin-portal-nav-link--help-docs__ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
-	$html .= '</a>';
 	$html .= '</div>';
 
 	return $html;

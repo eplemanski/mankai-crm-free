@@ -21,7 +21,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return array{client_name:string,studio_name:string,messages:array<int,array{name:string,text:string}>}
  */
 function mankai_portal_ec_conversation_sample() {
-	$client = 'Jordan Lee';
+	/* translators: A typical full name in your language, shown as the client in the sample conversation of an email test. */
+	$client = __( 'Jordan Lee', 'mankai-crm' );
 	$studio = 'Mankai Studio';
 	return array(
 		'client_name' => $client,
@@ -30,11 +31,11 @@ function mankai_portal_ec_conversation_sample() {
 		'messages'    => array(
 			array(
 				'name' => $client,
-				'text' => 'Can we move Saturday to 10:00 AM?',
+				'text' => __( 'Can we move Saturday to 10:00 AM?', 'mankai-crm' ),
 			),
 			array(
 				'name' => $studio,
-				'text' => 'Yes, Saturday at 10:00 AM works.',
+				'text' => __( 'Yes, Saturday at 10:00 AM works.', 'mankai-crm' ),
 			),
 		),
 	);
@@ -101,10 +102,10 @@ function mankai_portal_ec_conversation_test_fragment( $event_key ) {
 
 	return mankai_conv_notify_render_html(
 		array(
-			'sender'      => 'Mankai Studio',
+			'sender'      => (string) ( $sample['studio_name'] ?? '' ),
 			'count'       => 2,
 			'preview'     => $latest,
-			'timestamp'   => 'March 14, 2026',
+			'timestamp'   => mankai_portal_email_events_sample_day( '2026-03-14', 'long_fixed' ),
 			'include_cta' => false,
 		)
 	) . mankai_portal_ec_conversation_thread_html( $earlier );
@@ -158,7 +159,7 @@ function mankai_portal_ec_send_test( $event_key ) {
 		}
 		return array(
 			'ok'      => false,
-			'message' => 'Send failed.',
+			'message' => __( 'Send failed.', 'mankai-crm' ),
 		);
 	}
 
@@ -168,7 +169,7 @@ function mankai_portal_ec_send_test( $event_key ) {
 	if ( ! function_exists( 'is_email' ) || ! is_email( $to ) ) {
 		return array(
 			'ok'      => false,
-			'message' => 'Admin Test Email is missing or invalid.',
+			'message' => __( 'Admin Test Email is missing or invalid.', 'mankai-crm' ),
 		);
 	}
 
@@ -198,6 +199,6 @@ function mankai_portal_ec_send_test( $event_key ) {
 		'ok'        => (bool) $sent,
 		'event_key' => $key,
 		'recipient' => $to,
-		'message'   => $sent ? 'Email sent successfully.' : 'wp_mail returned false.',
+		'message'   => $sent ? __( 'Email sent successfully.', 'mankai-crm' ) : __( 'wp_mail returned false.', 'mankai-crm' ),
 	);
 }

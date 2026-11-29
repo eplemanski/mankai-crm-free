@@ -138,15 +138,14 @@ function mankai_portal_session_details_when( $session_id ) {
 	if ( ! $start ) {
 		return '';
 	}
-	$time_fmt = (string) get_option( 'time_format', '' );
-	$time_fmt = '' !== $time_fmt ? $time_fmt : 'g:i a';
 	$start_ts = $start->getTimestamp();
-	$times    = wp_date( $time_fmt, $start_ts );
+	$times    = mankai_portal_client_date( 'time', $start_ts );
 	$minutes  = absint( get_post_meta( $session_id, 'mankai_session_duration', true ) );
 	if ( $minutes > 0 ) {
-		$times .= ' - ' . wp_date( $time_fmt, $start_ts + $minutes * MINUTE_IN_SECONDS );
+		$times .= ' - ' . mankai_portal_client_date( 'time', $start_ts + $minutes * MINUTE_IN_SECONDS );
 	}
-	return wp_date( wp_date( 'Y', $start_ts ) === wp_date( 'Y' ) ? 'l, F j' : 'l, F j, Y', $start_ts ) . ' · ' . $times;
+	$day_kind = wp_date( 'Y', $start_ts ) === wp_date( 'Y' ) ? 'weekday_month_day' : 'long_weekday';
+	return mankai_portal_client_date( $day_kind, $start_ts ) . ' · ' . $times;
 }
 
 /**
@@ -174,7 +173,7 @@ function mankai_portal_session_details_delivery( $session_id, $days ) {
 		$out['label'] = sprintf(
 			/* translators: %s: date the gallery was delivered. */
 			__( 'Delivered %s', 'mankai-crm' ),
-			date_i18n( 'l, F j, Y', $sent_ts )
+			mankai_portal_client_date_wall( 'long_weekday', $sent_ts )
 		);
 		$out['short']     = __( 'Photos delivered', 'mankai-crm' );
 		$out['delivered'] = true;
@@ -218,7 +217,7 @@ function mankai_portal_session_details_delivery( $session_id, $days ) {
 	$out['label'] = sprintf(
 		/* translators: %s: date the photos are due. */
 		$out['late'] ? __( 'Was due %s', 'mankai-crm' ) : __( 'Due %s', 'mankai-crm' ),
-		wp_date( 'l, F j, Y', $due_ts )
+		mankai_portal_client_date( 'long_weekday', $due_ts )
 	);
 	$out['short'] = sprintf(
 		/* translators: %s: date the photos are due, e.g. "Sep 28". */

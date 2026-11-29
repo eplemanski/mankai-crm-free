@@ -1,8 +1,8 @@
 (function() {
-  if (window.mkWebsiteCardMediaReady) {
+  if (window.mankaiWebsiteCardMediaReady) {
     return;
   }
-  window.mkWebsiteCardMediaReady = true;
+  window.mankaiWebsiteCardMediaReady = true;
   function useTile(img) {
     const media = img.closest(".mk-theme-cpt-card__media");
     const link = img.parentElement;

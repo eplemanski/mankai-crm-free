@@ -29,6 +29,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once __DIR__ . '/stock-text.php';
+
 /**
  * The stock text the emails replaced: settings option => event => saved field => old text (detail
  * rows as their rows).
@@ -38,7 +40,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 function mankai_portal_email_events_replaced_stock_text() {
 	return array(
 		'mankai_portal_email_events_config'    => array(
-			'booking_confirmed'         => array(
+			'booking_confirmed'       => array(
 				'body_text'    => 'Thank you! Your <strong>{{session_type}}</strong> session booking has been confirmed.',
 				'closing_text' => 'If you have questions, reply to this email.',
 				'data_rows'    => array(
@@ -60,36 +62,31 @@ function mankai_portal_email_events_replaced_stock_text() {
 					),
 				),
 			),
-			'booking_canceled'          => array(
+			'booking_canceled'        => array(
 				'subject'   => 'Your {{session_type}} session has been canceled',
 				'body_text' => 'Your <strong>{{session_type}}</strong> session has been canceled.',
 			),
-			'booking_rescheduled'       => array(
+			'booking_rescheduled'     => array(
 				'subject'   => 'Your {{session_type}} session has a new date',
 				'body_text' => 'Your <strong>{{session_type}}</strong> session has been moved to a new date and time.',
 			),
-			// The real rating email always links to the rating page; the saved empty link only left the
-			// preview and test sends without a button.
-			'conversation_csat_request' => array(
-				'cta_url' => '',
-			),
 			// Stock subjects lost their em dashes.
-			'document_signed'           => array(
+			'document_signed'         => array(
 				'subject' => 'Thank you for signing — {{document_name}}',
 			),
 			// 2026-11: the delivered email's button opens the gallery itself, not the Deliverables page.
-			'gallery_delivered'         => array(
+			'gallery_delivered'       => array(
 				'subject'   => 'Your photos are ready — {{gallery_title}}',
 				'cta_label' => 'View deliverables',
 			),
 			// 2026-11: the quote goes out without its PDF when the server can't make one.
-			'quote_sent'                => array(
+			'quote_sent'              => array(
 				'next_steps' => 'Please review the attached quote. To approve or request changes, log in to your account and visit the link below.',
 			),
-			'document_sign_reminder'    => array(
+			'document_sign_reminder'  => array(
 				'body_text' => 'We sent you a document to review and sign a few days ago. Just a friendly reminder to take a look when you get a chance.',
 			),
-			'gift_card_purchased'       => array(
+			'gift_card_purchased'     => array(
 				'data_rows' => array(
 					array(
 						'label' => 'Gift card code',
@@ -103,7 +100,7 @@ function mankai_portal_email_events_replaced_stock_text() {
 			),
 			// 2026-11: the studio's New booking email names the retainer a booking could not charge because no payment
 			// processor is connected (a Payment row, left out for every other booking).
-			'booking_studio_received'   => array(
+			'booking_studio_received' => array(
 				'data_rows' => array(
 					array(
 						'label' => 'Client',
@@ -127,7 +124,7 @@ function mankai_portal_email_events_replaced_stock_text() {
 					),
 				),
 			),
-		),
+		) + mankai_portal_email_events_conversation_replaced_stock_text(),
 		'mankai_portal_wp_email_events_config' => mankai_portal_wp_email_events_replaced_stock_text(),
 	);
 }
@@ -148,6 +145,29 @@ function mankai_portal_wp_email_events_replaced_stock_text() {
 }
 
 /**
+ * The conversation emails' replaced stock text: the rating request's first, shorter sentence, and the chat's confirm email from
+ * when it carried a link. The chat's code is typed into the chat now, so the email has no button.
+ *
+ * @return array<string, array<string, string>> Event => saved field => old text.
+ */
+function mankai_portal_email_events_conversation_replaced_stock_text() {
+	return array(
+		'conversation_identify_verify' => array(
+			'body_text'  => 'Thanks for reaching out to <strong>{{site_name}}</strong>. Confirm this email address and we will bring your conversation with you, so you can pick it up any time.',
+			'next_steps' => 'If you did not start this conversation, you can ignore this email and nothing will happen.',
+			'cta_label'  => 'Confirm and open conversation',
+			'cta_url'    => '{{conversation_verify_url}}',
+		),
+		// The real rating email always links to the rating page; the saved empty link only left the
+		// preview and test sends without a button.
+		'conversation_csat_request'    => array(
+			'body_text' => 'Thanks for talking with us. How did we do?',
+			'cta_url'   => '',
+		),
+	);
+}
+
+/**
  * Give saved text that is still the replaced stock text the current stock text, once.
  *
  * @return void
@@ -156,7 +176,7 @@ function mankai_portal_email_events_upgrade_saved_stock_text() {
 	// Raise the version when the table above gains text: the whole table runs again, and text already
 	// brought up to date no longer matches its old stock text.
 	$done    = 'mankai_portal_email_stock_text_version';
-	$version = 8;
+	$version = 9;
 	if ( (int) get_option( $done, 0 ) >= $version ) {
 		return;
 	}
@@ -174,7 +194,11 @@ function mankai_portal_email_events_upgrade_saved_stock_text() {
 		if ( ! is_array( $saved ) || ! is_array( $saved['events'] ?? null ) ) {
 			continue;
 		}
-		$defs    = 'mankai_portal_wp_email_events_config' === $opt ? mankai_portal_wp_email_events_get_event_definitions() : mankai_portal_email_events_get_event_definitions();
+		// The stored text is the source's English: a language other than English reads it back as its own stock text (stock-text.php).
+		$build   = static function () use ( $opt ) {
+			return 'mankai_portal_wp_email_events_config' === $opt ? mankai_portal_wp_email_events_get_event_definitions() : mankai_portal_email_events_get_event_definitions();
+		};
+		$defs    = function_exists( 'mankai_i18n_in_english' ) ? mankai_i18n_in_english( $build ) : $build();
 		$changed = false;
 		foreach ( $events as $key => $fields ) {
 			if ( ! isset( $defs[ $key ] ) ) {

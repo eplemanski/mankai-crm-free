@@ -5,10 +5,11 @@
   function realDialogBound() {
     return document.body.getAttribute("data-cp-dialog-bound") === "1";
   }
+  const L = window.mankaiDialogFallbackLabels || {};
   window.mankaiPortalDialog = {
     confirm(o) {
       const opts = o || {};
-      const m = (opts.title ? opts.title + "\n\n" : "") + (opts.message || "Continue?");
+      const m = (opts.title ? opts.title + "\n\n" : "") + (opts.message || L.continueQuestion || "Continue?");
       return Promise.resolve(window.confirm(m));
     },
     alert(o) {
@@ -20,7 +21,7 @@
       return Promise.resolve();
     },
     showCopyLinkModal(u) {
-      window.prompt("Copy this link:", u || "");
+      window.prompt(L.copyThisLink || "Copy this link:", u || "");
       return Promise.resolve();
     }
   };

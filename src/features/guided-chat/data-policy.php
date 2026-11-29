@@ -95,7 +95,7 @@ function mankai_gchat_type_has_questionnaire( array $st ) {
 /**
  * What the studio says about changing or cancelling a session of this type.
  *
- * The type's own cancellation text. A paid module that lets clients move or cancel online adds its own summary
+ * The type's own cancellation text. An add-on that lets clients move or cancel online adds its own summary
  * through the filter.
  *
  * @param array<string,mixed> $st Session type row.

@@ -15,6 +15,10 @@
  * - notice: text, tone, id, hidden.
  * - el:     tag, attrs, kids (nodes, or strings for text): an element a page prints itself.
  *
+ * Any node may also carry `live` => true: it changes by itself while the page is open (a key shown once, how long ago
+ * something happened), so the browser-drawn page leaves it out of the page's version, as it leaves out notices
+ * (src/app/resources/settings.php).
+ *
  * Attribute maps follow mankai_settings_attrs(): true prints the bare attribute, false and null leave it out.
  *
  * @package Mankai_CRM

@@ -96,7 +96,7 @@ function mankai_portal_render_admin_session_update_native_form( $selected_sessio
 		</div>
 		<?php
 		if ( function_exists( 'mankai_portal_render_journey_waive_fieldset' ) ) {
-			echo mankai_portal_render_journey_waive_fieldset( $selected_session_id, 'session' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo mankai_portal_render_journey_waive_fieldset( $selected_session_id, 'session' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- mankai_portal_render_journey_waive_fieldset() escapes every value it puts in.
 		}
 		?>
 		<div class="cp-pu-form-actions cp-ep-panel-footer">
@@ -199,7 +199,7 @@ function mankai_portal_handle_admin_add_session_update_native() {
 	$data = array(
 		'date'     => sanitize_text_field( (string) wp_unslash( $_POST['update_date'] ?? '' ) ),
 		'title'    => sanitize_text_field( (string) wp_unslash( $_POST['update_title'] ?? '' ) ),
-		'message'  => (string) wp_unslash( $_POST['update_message'] ?? '' ), // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- rich text: mankai_portal_append_project_update_row() stores it through wp_kses_post().
+		'message'  => wp_kses_post( wp_unslash( $_POST['update_message'] ?? '' ) ), // Rich text, stored through wp_kses_post() by mankai_portal_append_project_update_row().
 		'progress' => sanitize_text_field( (string) wp_unslash( $_POST['update_progress'] ?? '' ) ),
 	);
 
@@ -280,6 +280,6 @@ function mankai_portal_redirect_after_session_update( $session_id, $notice_key )
 		exit;
 	}
 
-	wp_safe_redirect( add_query_arg( array_merge( array( 'page' => 'cp-ledger-portal-sessions' ), $query_extra ), admin_url( 'admin.php' ) ) );
+	wp_safe_redirect( add_query_arg( array_merge( array( 'page' => 'mankai-crm-menu-sessions' ), $query_extra ), admin_url( 'admin.php' ) ) );
 	exit;
 }

@@ -167,7 +167,7 @@ function mankai_portal_money_review_pdf_steps( $n, array $f ) {
 		sprintf( __( '%1$s in, %2$s out', 'mankai-crm' ), mankai_portal_money_review_money( (float) $f['in']['total'], $cur ), mankai_portal_money_review_money( (float) $f['out']['total'], $cur ) ),
 		'',
 		mankai_portal_report_pdf_table(
-			array( $name[1], __( 'Money in', 'mankai-crm' ), __( 'Money out', 'mankai-crm' ), __( 'Kept', 'mankai-crm' ) ),
+			array( $name[1], __( 'Money in', 'mankai-crm' ), __( 'Money out', 'mankai-crm' ), _x( 'Kept', 'money kept after expenses', 'mankai-crm' ) ),
 			$rows,
 			array( '', 'num', 'num', 'num' ),
 			array( __( 'Total', 'mankai-crm' ), mankai_portal_money_review_exact( (float) $f['in']['total'], $cur ), mankai_portal_money_review_exact( (float) $f['out']['total'], $cur ), mankai_portal_money_review_exact( (float) $f['kept'], $cur ) ),

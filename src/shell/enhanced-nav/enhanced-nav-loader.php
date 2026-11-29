@@ -20,16 +20,23 @@ if ( ! defined( 'ABSPATH' ) ) {
  * as the single source of truth rather than copying the settings read a third
  * time.
  *
+ * Both callers run while the plugin loads, on every request. So only this one flag is read from the stored option,
+ * with the default (defaults.php, features.enhanced_navigation) and the rule
+ * (mankai_portal_portal_foundation_sanitize_bool()) the full settings read applies. The full read builds the
+ * portal's default client wording and the currency names: about 3 ms a request, and translations asked for before
+ * WordPress allows it, which it reports as "translation loading triggered too early".
+ *
  * @return bool
  */
 function mankai_portal_enhanced_nav_enabled() {
-	$settings = function_exists( 'mankai_portal_get_portal_foundation_settings' )
-		? mankai_portal_get_portal_foundation_settings()
+	$stored   = get_option( defined( 'MANKAI_PORTAL_OPT_PORTAL_FOUNDATION' ) ? MANKAI_PORTAL_OPT_PORTAL_FOUNDATION : 'mankai_portal_portal_foundation_settings', array() );
+	$features = is_array( $stored ) && isset( $stored['features'] ) && is_array( $stored['features'] )
+		? $stored['features']
 		: array();
-	$features = isset( $settings['features'] ) && is_array( $settings['features'] )
-		? $settings['features']
-		: array();
-	return ! empty( $features['enhanced_navigation'] );
+	$value    = array_key_exists( 'enhanced_navigation', $features ) ? $features['enhanced_navigation'] : 1;
+	return function_exists( 'mankai_portal_portal_foundation_sanitize_bool' )
+		? 1 === mankai_portal_portal_foundation_sanitize_bool( $value )
+		: ! empty( $value );
 }
 
 if ( ! mankai_portal_enhanced_nav_enabled() ) {

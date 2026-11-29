@@ -1,9 +1,9 @@
 (function() {
-  if (window.cpQuotePortalBound) {
+  if (window.mankaiQuotePortalBound) {
     return;
   }
-  window.cpQuotePortalBound = true;
-  const data = window.cpQuotePortal || {};
+  window.mankaiQuotePortalBound = true;
+  const data = window.mankaiQuotePortal || {};
   const i18n = data.i18n || {};
   const page = document.querySelector(
     ".cp-quote-view-page[data-cp-quote-id]"
@@ -12,6 +12,7 @@
     return;
   }
   const quoteId = page.getAttribute("data-cp-quote-id");
+  const quoteVersion = page.getAttribute("data-cpq-version") || "";
   const byId = (id) => document.getElementById(id);
   function post(action, fields) {
     const body = new FormData();
@@ -82,7 +83,7 @@
         if (totals && reply.data && "string" === typeof reply.data.totals_html) {
           totals.innerHTML = reply.data.totals_html;
         }
-        const sheetPage = window.cpPortalSheetPage;
+        const sheetPage = window.mankaiPortalSheetPage;
         if (sheetPage && reply.data) {
           sheetPage.setSheet(reply.data.sheet_html);
           sheetPage.setBar(reply.data.total_text);
@@ -205,9 +206,10 @@
       event.currentTarget,
       "mankai_quote_portal_approve",
       options.length ? {
+        version: quoteVersion,
         choices_sent: "1",
         choices: options.filter((item) => item.checked).map((item) => item.value)
-      } : {},
+      } : { version: quoteVersion },
       {
         busy: i18n.accepting,
         done: i18n.accepted,

@@ -309,11 +309,12 @@ function mankai_dashboard_overview_todo_followups_kept( $now = 0 ) {
 	$now    = $now > 0 ? (int) $now : mankai_dashboard_overview_todo_clock();
 	$day    = wp_date( 'Y-m-d', $now );
 	$cached = get_transient( 'mankai_dash_todo_follow_v1' );
-	if ( is_array( $cached ) && ( $cached['day'] ?? '' ) === $day && isset( $cached['create'], $cached['deliver'], $cached['expiry'], $cached['quotes'], $cached['leads'] ) ) {
+	if ( is_array( $cached ) && ( $cached['day'] ?? '' ) === $day && isset( $cached['create'], $cached['deliver'], $cached['expiry'], $cached['quotes'], $cached['leads'] ) && mankai_dashboard_overview_todo_cache_lang_ok( $cached ) ) {
 		return $cached;
 	}
 	$galleries = mankai_dashboard_overview_todo_galleries_on();
 	$data      = array(
+		'lang'    => mankai_dashboard_overview_todo_cache_lang(),
 		'day'     => $day,
 		'create'  => $galleries && mankai_dashboard_overview_todo_sessions_on() ? mankai_dashboard_overview_todo_gallery_create_data( $now ) : array(),
 		'deliver' => $galleries ? mankai_dashboard_overview_todo_gallery_deliver_data( $now ) : array(),

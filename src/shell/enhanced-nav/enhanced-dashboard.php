@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once dirname( __DIR__, 2 ) . '/features/dashboard/modules.php';
 
 /**
- * Convert a stored HH:MM (24h, already local) time string to AM/PM display.
+ * Convert a stored HH:MM (24h, already local) time string to the clock the language in force writes.
  *
  * Stored appointment_time / session_time values are local (not UTC), so we must
  * NOT route them through strtotime()+date_i18n() which would apply a timezone shift.
@@ -20,8 +20,12 @@ function mankai_dashboard_format_local_time( $hhmm ) {
 	if ( ! preg_match( '/^(\d{1,2}):(\d{2})/', $hhmm, $m ) ) {
 		return '';
 	}
-	$h    = (int) $m[1];
-	$mi   = (int) $m[2];
+	$h  = (int) $m[1];
+	$mi = (int) $m[2];
+	// The language's own clock (14:30 in German), "1:00 PM" in English as before; the wall-clock helper adds no zone shift.
+	if ( function_exists( 'mankai_portal_client_date_wall' ) ) {
+		return mankai_portal_client_date_wall( 'time_fixed', $h * 3600 + $mi * 60 );
+	}
 	$ampm = $h >= 12 ? 'PM' : 'AM';
 	$h12  = $h % 12;
 	if ( 0 === $h12 ) {
@@ -47,7 +51,7 @@ function mankai_portal_enhanced_session_view_url( $session_id, $use_portal ) {
 	}
 	return add_query_arg(
 		array(
-			'page'          => 'cp-ledger-portal-sessions',
+			'page'          => 'mankai-crm-menu-sessions',
 			'cp_session_id' => $session_id,
 		),
 		admin_url( 'admin.php' )
@@ -88,6 +92,48 @@ function mankai_portal_enhanced_admin_dispatch() {
 }
 
 /**
+ * The sentence under the hub's heading, with the portal address in a code tag.
+ *
+ * @return string HTML.
+ */
+function mankai_portal_wpadmin_hub_hero_text() {
+	/* translators: %s: the portal address wrapped in a code tag */
+	return sprintf( __( 'Your CRM portal lives at %s. Use the links below to manage content and backend settings.', 'mankai-crm' ), '<code class="cp-hub-hero__code">admin.php?page=mankai</code>' );
+}
+
+/**
+ * How many records a hub card counts, as a phrase ("3 sessions").
+ *
+ * @param string $kind  sessions, galleries, payments, leads, quotes or forms.
+ * @param int    $count How many.
+ * @return string
+ */
+function mankai_portal_wpadmin_hub_count_text( $kind, $count ) {
+	$count = (int) $count;
+	switch ( $kind ) {
+		case 'sessions':
+			/* translators: %d: how many sessions there are */
+			return sprintf( _n( '%d session', '%d sessions', $count, 'mankai-crm' ), $count );
+		case 'galleries':
+			/* translators: %d: how many galleries there are */
+			return sprintf( _n( '%d gallery', '%d galleries', $count, 'mankai-crm' ), $count );
+		case 'payments':
+			/* translators: %d: how many payments there are */
+			return sprintf( _n( '%d payment', '%d payments', $count, 'mankai-crm' ), $count );
+		case 'leads':
+			/* translators: %d: how many leads there are */
+			return sprintf( _n( '%d lead', '%d leads', $count, 'mankai-crm' ), $count );
+		case 'quotes':
+			/* translators: %d: how many quotes there are */
+			return sprintf( _n( '%d quote', '%d quotes', $count, 'mankai-crm' ), $count );
+		case 'forms':
+			/* translators: %d: how many forms there are */
+			return sprintf( _n( '%d form', '%d forms', $count, 'mankai-crm' ), $count );
+	}
+	return (string) $count;
+}
+
+/**
  * Renders the WP admin hub with links into the CRM portal.
  *
  * @return void
@@ -111,30 +157,30 @@ function mankai_portal_wpadmin_hub_page() {
 
 		<div class="cp-hub-hero">
 			<div class="cp-hub-hero__text">
-				<h1 class="crm-page-head__title cp-hub-hero__title">Mankai CRM</h1>
-				<p class="crm-page-head__subtitle cp-hub-hero__subtitle">Your CRM portal lives at <code class="cp-hub-hero__code">admin.php?page=mankai</code>. Use the links below to manage content and backend settings.</p>
+				<h1 class="crm-page-head__title cp-hub-hero__title"><?php esc_html_e( 'Mankai CRM', 'mankai-crm' ); ?></h1>
+				<p class="crm-page-head__subtitle cp-hub-hero__subtitle"><?php echo wp_kses( mankai_portal_wpadmin_hub_hero_text(), array( 'code' => array( 'class' => array() ) ) ); ?></p>
 			</div>
 			<a href="<?php echo esc_url( $portal_url ); ?>" class="cp-hub-hero__btn" target="_blank">
 				<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-				Open CRM Portal
+				<?php esc_html_e( 'Open CRM Portal', 'mankai-crm' ); ?>
 			</a>
 		</div>
 
 		<?php // ── CRM Portal Pages ── ?>
 		<div class="cp-hub-section">
-			<h2 class="cp-hub-section__title">CRM Portal Pages</h2>
+			<h2 class="cp-hub-section__title"><?php esc_html_e( 'CRM Portal Pages', 'mankai-crm' ); ?></h2>
 			<div class="cp-hub-grid">
 				<?php
 				$portal_pages   = array();
 				$portal_pages[] = array(
-					'label' => 'Dashboard',
+					'label' => __( 'Dashboard', 'mankai-crm' ),
 					'icon'  => 'dashicons-dashboard',
 					'color' => 'blue',
 					'url'   => $portal_url,
 				);
 				if ( $mod_sessions ) {
 					$portal_pages[] = array(
-						'label' => 'Sessions',
+						'label' => __( 'Sessions', 'mankai-crm' ),
 						'icon'  => 'dashicons-camera',
 						'color' => 'blue',
 						'url'   => $portal_url . 'sessions/',
@@ -142,20 +188,20 @@ function mankai_portal_wpadmin_hub_page() {
 				}
 				if ( $mod_galleries ) {
 					$portal_pages[] = array(
-						'label' => 'Galleries',
+						'label' => __( 'Galleries', 'mankai-crm' ),
 						'icon'  => 'dashicons-format-gallery',
 						'color' => 'purple',
 						'url'   => $portal_url . 'galleries/',
 					);
 				}
 				$portal_pages[] = array(
-					'label' => 'Leads',
+					'label' => __( 'Leads', 'mankai-crm' ),
 					'icon'  => 'dashicons-groups',
 					'color' => 'purple',
 					'url'   => $portal_url . 'leads/',
 				);
 				$portal_pages[] = array(
-					'label' => 'Calendar',
+					'label' => __( 'Calendar', 'mankai-crm' ),
 					'icon'  => 'dashicons-calendar-alt',
 					'color' => 'teal',
 					'url'   => $portal_url . 'calendar/',
@@ -169,19 +215,19 @@ function mankai_portal_wpadmin_hub_page() {
 					);
 				}
 				$portal_pages[] = array(
-					'label' => 'Clients',
+					'label' => __( 'Clients', 'mankai-crm' ),
 					'icon'  => 'dashicons-admin-users',
 					'color' => 'teal',
 					'url'   => $portal_url . 'users/',
 				);
 				$portal_pages[] = array(
-					'label' => 'Quotes',
+					'label' => __( 'Quotes', 'mankai-crm' ),
 					'icon'  => 'dashicons-media-text',
 					'color' => 'green',
 					'url'   => $portal_url . 'quotes/',
 				);
 				$portal_pages[] = array(
-					'label' => 'Inbox',
+					'label' => __( 'Inbox', 'mankai-crm' ),
 					'icon'  => 'dashicons-email-alt',
 					'color' => 'red',
 					'url'   => $portal_url . 'communications/',
@@ -199,19 +245,19 @@ function mankai_portal_wpadmin_hub_page() {
 					'url'   => $portal_url . 'payment-records/',
 				);
 				$portal_pages[] = array(
-					'label' => 'Forms',
+					'label' => __( 'Forms', 'mankai-crm' ),
 					'icon'  => 'dashicons-feedback',
 					'color' => 'purple',
 					'url'   => $portal_url . 'forms/',
 				);
 				$portal_pages[] = array(
-					'label' => 'Workflows',
+					'label' => __( 'Workflows', 'mankai-crm' ),
 					'icon'  => 'dashicons-randomize',
 					'color' => 'teal',
 					'url'   => $portal_url . 'workflows/',
 				);
 				$portal_pages[] = array(
-					'label' => 'Email Customizer',
+					'label' => __( 'Email Customizer', 'mankai-crm' ),
 					'icon'  => 'dashicons-email',
 					'color' => 'blue',
 					'url'   => $portal_url . 'email-customizer/',
@@ -239,16 +285,16 @@ function mankai_portal_wpadmin_hub_page() {
 
 		<?php // ── Raw Records (CPT Data) ── ?>
 		<div class="cp-hub-section">
-			<h2 class="cp-hub-section__title">Content (Database)</h2>
+			<h2 class="cp-hub-section__title"><?php esc_html_e( 'Content (Database)', 'mankai-crm' ); ?></h2>
 			<div class="cp-hub-grid">
 				<?php
 				$records = array();
 				if ( $mod_sessions ) {
 					$sc        = (int) wp_count_posts( $session_cpt )->publish;
 					$records[] = array(
-						'label' => 'Sessions',
+						'label' => __( 'Sessions', 'mankai-crm' ),
 						'cpt'   => $session_cpt,
-						'count' => $sc,
+						'count' => mankai_portal_wpadmin_hub_count_text( 'sessions', $sc ),
 						'color' => 'blue',
 						'icon'  => 'dashicons-camera',
 					);
@@ -256,45 +302,45 @@ function mankai_portal_wpadmin_hub_page() {
 				if ( $mod_galleries ) {
 					$gc        = (int) wp_count_posts( $gallery_cpt )->publish;
 					$records[] = array(
-						'label' => 'Galleries',
+						'label' => __( 'Galleries', 'mankai-crm' ),
 						'cpt'   => $gallery_cpt,
-						'count' => $gc,
+						'count' => mankai_portal_wpadmin_hub_count_text( 'galleries', $gc ),
 						'color' => 'purple',
 						'icon'  => 'dashicons-format-gallery',
 					);
 				}
 				$pay_c     = (int) wp_count_posts( $payment_cpt )->publish;
 				$records[] = array(
-					'label' => 'Payments',
+					'label' => __( 'Payments', 'mankai-crm' ),
 					'cpt'   => $payment_cpt,
-					'count' => $pay_c,
+					'count' => mankai_portal_wpadmin_hub_count_text( 'payments', $pay_c ),
 					'color' => 'green',
 					'icon'  => 'dashicons-money-alt',
 				);
 
 				$lead_count = (int) wp_count_posts( 'mankai_crm_lead' )->publish;
 				$records[]  = array(
-					'label' => 'Leads',
+					'label' => __( 'Leads', 'mankai-crm' ),
 					'cpt'   => 'mankai_crm_lead',
-					'count' => $lead_count,
+					'count' => mankai_portal_wpadmin_hub_count_text( 'leads', $lead_count ),
 					'color' => 'amber',
 					'icon'  => 'dashicons-groups',
 				);
 
 				$quote_count = (int) wp_count_posts( 'mankai_crm_quote' )->publish;
 				$records[]   = array(
-					'label' => 'Quotes',
+					'label' => __( 'Quotes', 'mankai-crm' ),
 					'cpt'   => 'mankai_crm_quote',
-					'count' => $quote_count,
+					'count' => mankai_portal_wpadmin_hub_count_text( 'quotes', $quote_count ),
 					'color' => 'teal',
 					'icon'  => 'dashicons-media-text',
 				);
 
 				$form_count = (int) wp_count_posts( 'mankai_crm_form' )->publish;
 				$records[]  = array(
-					'label' => 'Forms',
+					'label' => __( 'Forms', 'mankai-crm' ),
 					'cpt'   => 'mankai_crm_form',
-					'count' => $form_count,
+					'count' => mankai_portal_wpadmin_hub_count_text( 'forms', $form_count ),
 					'color' => 'purple',
 					'icon'  => 'dashicons-feedback',
 				);
@@ -307,7 +353,7 @@ function mankai_portal_wpadmin_hub_page() {
 					</span>
 					<span class="cp-hub-card__text">
 						<span class="cp-hub-card__label"><?php echo esc_html( $rec['label'] ); ?></span>
-						<span class="cp-hub-card__count"><?php echo esc_html( $rec['count'] . ' ' . strtolower( $rec['label'] ) ); ?></span>
+						<span class="cp-hub-card__count"><?php echo esc_html( $rec['count'] ); ?></span>
 					</span>
 				</a>
 				<?php endforeach; ?>
@@ -316,24 +362,24 @@ function mankai_portal_wpadmin_hub_page() {
 
 		<?php // ── Backend Settings ── ?>
 		<div class="cp-hub-section">
-			<h2 class="cp-hub-section__title">Backend Settings</h2>
+			<h2 class="cp-hub-section__title"><?php esc_html_e( 'Backend Settings', 'mankai-crm' ); ?></h2>
 			<div class="cp-hub-grid">
-				<a href="<?php echo esc_url( admin_url( 'admin.php?page=cp-ledger-portal-setup' ) ); ?>" class="cp-hub-card">
+				<a href="<?php echo esc_url( admin_url( 'admin.php?page=mankai-crm-menu-setup' ) ); ?>" class="cp-hub-card">
 					<span class="cp-hub-card__icon cp-hub-card__icon--gray">
 						<span class="dashicons dashicons-admin-settings"></span>
 					</span>
 					<span class="cp-hub-card__text">
-						<span class="cp-hub-card__label">Setup Wizard</span>
-						<span class="cp-hub-card__count">Initial configuration</span>
+						<span class="cp-hub-card__label"><?php esc_html_e( 'Setup Wizard', 'mankai-crm' ); ?></span>
+						<span class="cp-hub-card__count"><?php esc_html_e( 'Initial configuration', 'mankai-crm' ); ?></span>
 					</span>
 				</a>
-				<a href="<?php echo esc_url( function_exists( 'mankai_portal_freemius_account_url' ) ? mankai_portal_freemius_account_url() : admin_url( 'admin.php?page=cp-ledger-portal-account' ) ); ?>" class="cp-hub-card">
+				<a href="<?php echo esc_url( function_exists( 'mankai_portal_freemius_account_url' ) ? mankai_portal_freemius_account_url() : admin_url( 'admin.php?page=mankai-crm-menu-account' ) ); ?>" class="cp-hub-card">
 					<span class="cp-hub-card__icon cp-hub-card__icon--green">
 						<span class="dashicons dashicons-admin-network"></span>
 					</span>
 					<span class="cp-hub-card__text">
 						<span class="cp-hub-card__label"><?php esc_html_e( 'Account', 'mankai-crm' ); ?></span>
-						<span class="cp-hub-card__count"><?php esc_html_e( 'License & updates', 'mankai-crm' ); ?></span>
+						<span class="cp-hub-card__count"><?php esc_html_e( 'Opt-in and account details', 'mankai-crm' ); ?></span>
 					</span>
 				</a>
 				<a href="<?php echo esc_url( function_exists( 'mankai_portal_get_docs_url' ) ? mankai_portal_get_docs_url() : ( defined( 'MANKAI_PORTAL_DOCS_URL' ) ? MANKAI_PORTAL_DOCS_URL : 'https://mankaicrm.com/docs/' ) ); ?>" class="cp-hub-card cp-hub-card--external" target="_blank">
@@ -341,8 +387,8 @@ function mankai_portal_wpadmin_hub_page() {
 						<span class="dashicons dashicons-book"></span>
 					</span>
 					<span class="cp-hub-card__text">
-						<span class="cp-hub-card__label">Help & Docs</span>
-						<span class="cp-hub-card__count">Documentation site</span>
+						<span class="cp-hub-card__label"><?php esc_html_e( 'Help & Docs', 'mankai-crm' ); ?></span>
+						<span class="cp-hub-card__count"><?php esc_html_e( 'Documentation site', 'mankai-crm' ); ?></span>
 					</span>
 				</a>
 			</div>
@@ -412,7 +458,7 @@ function mankai_dashboard_fetch_upcoming_session_rows( $primary_cpt, $posts_per_
 
 			$sdate     = get_post_meta( $pid, 'mankai_session_date', true );
 			$date_disp = $sdate
-				? date_i18n( get_option( 'date_format' ), strtotime( $sdate . ' 12:00:00' ) )
+				? mankai_portal_client_date_wall( 'long', (int) strtotime( $sdate . ' 12:00:00' ) )
 				: '-';
 
 			$status_raw = sanitize_key( (string) get_post_meta( $pid, 'mankai_session_status', true ) );
@@ -485,7 +531,7 @@ function mankai_dashboard_get_today_data( $ahead_days = 3 ) {
 			if ( $sdate === $today_ymd_ph ) {
 				$dl = __( 'Today', 'mankai-crm' );
 			} else {
-				$dl = $dt_ts ? wp_date( 'D, M j', $dt_ts ) : '';
+				$dl = $dt_ts ? mankai_portal_client_date( 'weekday_short', $dt_ts ) : '';
 			}
 			$start_iso = ( $sdate && $stime_raw ) ? $sdate . 'T' . $stime_raw : '';
 			$slot_type = sanitize_key( (string) get_post_meta( $sid, 'mankai_session_type', true ) );
@@ -510,9 +556,9 @@ function mankai_dashboard_get_today_data( $ahead_days = 3 ) {
 				'date_label'      => $dl,
 				'time_label'      => $ev_time,
 				'date_ymd'        => $sdate,
-				'dow'             => $dt_ts ? wp_date( 'D', $dt_ts ) : '',
+				'dow'             => $dt_ts ? mankai_portal_client_date( 'weekday_abbr', $dt_ts ) : '',
 				'day_num'         => $dt_ts ? wp_date( 'j', $dt_ts ) : '',
-				'day_label'       => $dt_ts ? wp_date( 'l', $dt_ts ) : '',
+				'day_label'       => $dt_ts ? mankai_portal_client_date( 'weekday_name', $dt_ts ) : '',
 				'meta'            => implode( ' · ', $meta_bits ),
 				'client'          => $r['client_name'] ?? '',
 				'url'             => $r['view_url'],
@@ -569,13 +615,13 @@ function mankai_portal_enhanced_dashboard_page() {
 function mankai_portal_enhanced_time_greeting() {
 	$hour = (int) current_time( 'G' );
 	if ( $hour >= 5 && $hour < 12 ) {
-		return __( 'Good morning', 'mankai-crm' );
+		return _x( 'Good morning', 'greeting shown to studio staff', 'mankai-crm' );
 	}
 	if ( $hour >= 12 && $hour < 17 ) {
-		return __( 'Good afternoon', 'mankai-crm' );
+		return _x( 'Good afternoon', 'greeting shown to studio staff', 'mankai-crm' );
 	}
 	if ( $hour >= 17 && $hour < 22 ) {
-		return __( 'Good evening', 'mankai-crm' );
+		return _x( 'Good evening', 'greeting shown to studio staff', 'mankai-crm' );
 	}
 	return __( 'Hello', 'mankai-crm' );
 }

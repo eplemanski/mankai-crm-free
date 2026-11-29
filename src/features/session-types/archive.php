@@ -137,9 +137,7 @@ function mankai_session_type_archive_date_text( $when ) {
 	if ( (int) $when < 1 ) {
 		return '-';
 	}
-	$format = (string) get_option( 'date_format' );
-	$format = '' === $format ? 'Y-m-d' : $format;
-	return function_exists( 'wp_date' ) ? (string) wp_date( $format, (int) $when ) : (string) date_i18n( $format, (int) $when );
+	return mankai_portal_client_date( 'long', (int) $when );
 }
 
 /**

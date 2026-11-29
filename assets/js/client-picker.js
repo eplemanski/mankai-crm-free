@@ -1,8 +1,8 @@
 (function() {
-  if (window.CpClientPicker) {
+  if (window.MankaiClientPicker) {
     return;
   }
-  const API = window.CpClientPicker = {};
+  const API = window.MankaiClientPicker = {};
   const CAP = 50;
   const INLINE_CAP = 5;
   const ROOT = "[data-cp-client-picker]";

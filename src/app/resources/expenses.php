@@ -48,7 +48,7 @@ function mankai_app_expenses_op_list( array $args ) {
 		}
 	}
 	$list = mankai_portal_expenses_get_list_wp_query_from_get( $get );
-	$base = function_exists( 'mankai_portal_get_admin_expenses_page_url' ) ? mankai_portal_get_admin_expenses_page_url() : admin_url( 'admin.php?page=cp-ledger-portal-expenses' );
+	$base = function_exists( 'mankai_portal_get_admin_expenses_page_url' ) ? mankai_portal_get_admin_expenses_page_url() : admin_url( 'admin.php?page=mankai-crm-menu-expenses' );
 	$fa   = array(
 		'search_use_portal' => defined( 'MANKAI_ADMIN_PORTAL_ACTIVE' ) && MANKAI_ADMIN_PORTAL_ACTIVE && function_exists( 'mankai_admin_portal_url' ),
 		'search'            => $list['search'],
@@ -94,7 +94,7 @@ function mankai_app_shape_expenses_row( $eid, array $labels ) {
 		'id'       => (int) $eid,
 		/* translators: %d: expense post ID */
 		'label'    => sprintf( __( 'View expense #%d', 'mankai-crm' ), $eid ),
-		'date'     => $edate ? (string) date_i18n( get_option( 'date_format' ), strtotime( $edate . ' 12:00:00' ) ) : '-',
+		'date'     => $edate ? mankai_portal_client_date_wall( 'long', strtotime( $edate . ' 12:00:00' ) ) : '-',
 		'amount'   => mankai_app_finance_money( $amt, (string) $cur ),
 		'account'  => array(
 			'title' => mankai_app_finance_text( $acc ? (string) get_the_title( $acc ) : '-' ),

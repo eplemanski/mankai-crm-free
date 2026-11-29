@@ -35,20 +35,17 @@ function mankai_mobile_calendar_month_view( $today_dt, $tz, $use_portal ) {
 	$cal_base_args  = array( 'cp_surface' => 'mobile' );
 	$month_prev_url = $use_portal
 		? mankai_admin_portal_url( 'calendar', array_merge( $cal_base_args, array( 'cp_cal_month' => $prev_month_dt->format( 'Y-m' ) ) ) )
-		: add_query_arg( array_merge( array( 'page' => 'cp-ledger-portal-calendar' ), $cal_base_args, array( 'cp_cal_month' => $prev_month_dt->format( 'Y-m' ) ) ), admin_url( 'admin.php' ) );
+		: add_query_arg( array_merge( array( 'page' => 'mankai-crm-menu-calendar' ), $cal_base_args, array( 'cp_cal_month' => $prev_month_dt->format( 'Y-m' ) ) ), admin_url( 'admin.php' ) );
 	$month_next_url = $use_portal
 		? mankai_admin_portal_url( 'calendar', array_merge( $cal_base_args, array( 'cp_cal_month' => $next_month_dt->format( 'Y-m' ) ) ) )
-		: add_query_arg( array_merge( array( 'page' => 'cp-ledger-portal-calendar' ), $cal_base_args, array( 'cp_cal_month' => $next_month_dt->format( 'Y-m' ) ) ), admin_url( 'admin.php' ) );
+		: add_query_arg( array_merge( array( 'page' => 'mankai-crm-menu-calendar' ), $cal_base_args, array( 'cp_cal_month' => $next_month_dt->format( 'Y-m' ) ) ), admin_url( 'admin.php' ) );
 
-	$month_label = wp_date( 'F Y', $month_start_dt->getTimestamp() );
+	$month_label = mankai_portal_client_date( 'month_year', $month_start_dt->getTimestamp() );
 
 	$dow_labels = array();
-	$week_start = $month_start_dt->modify( 'last Sunday' );
-	if ( (int) $month_start_dt->format( 'w' ) === 0 ) {
-		$week_start = $month_start_dt;
-	}
+	$week_start = $month_start_dt->modify( '-' . mankai_mobile_calendar_lead_days( $month_start_dt ) . ' days' );
 	for ( $i = 0; $i < 7; $i++ ) {
-		$dow_labels[] = wp_date( 'D', $week_start->modify( '+' . $i . ' days' )->getTimestamp() );
+		$dow_labels[] = mankai_portal_client_date( 'weekday_abbr', $week_start->modify( '+' . $i . ' days' )->getTimestamp() );
 	}
 
 	$grid_start = isset( $month_grid[0]['ymd'] ) ? (string) $month_grid[0]['ymd'] : $month_start_dt->format( 'Y-m-d' );
@@ -116,6 +113,17 @@ function mankai_mobile_calendar_month_window( $today_dt, $tz ) {
 }
 
 /**
+ * How many days of the month before the grid shows ahead of a month's first day: the first day's place in a week that
+ * starts on the calendar's week start (Sunday in the site's language, the staff language's day otherwise).
+ *
+ * @param DateTimeImmutable $month_start_dt First day of the month.
+ * @return int 0 to 6.
+ */
+function mankai_mobile_calendar_lead_days( $month_start_dt ) {
+	return ( (int) $month_start_dt->format( 'w' ) - mankai_cal_week_start() + 7 ) % 7;
+}
+
+/**
  * Builds the month grid: the days of the weeks the month touches, padded with the neighbouring months' days.
  *
  * @param DateTimeImmutable $month_start_dt First day of the month.
@@ -124,7 +132,7 @@ function mankai_mobile_calendar_month_window( $today_dt, $tz ) {
  */
 function mankai_mobile_calendar_month_grid( $month_start_dt, $month_end_dt ) {
 	$month_grid    = array();
-	$dow_start     = (int) $month_start_dt->format( 'w' );
+	$dow_start     = mankai_mobile_calendar_lead_days( $month_start_dt );
 	$days_in_month = (int) $month_end_dt->format( 'd' );
 
 	// Previous month padding.

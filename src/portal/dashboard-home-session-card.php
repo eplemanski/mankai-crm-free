@@ -130,8 +130,8 @@ function mankai_portal_home_session_card_when( $raw_date, $raw_time, $dur_min ) 
 		$kind = __( 'Session', 'mankai-crm' );
 	}
 
-	$date_long    = $date_ts ? wp_date( 'l, F j, Y', $date_ts ) : '';
-	$date_short   = $date_ts ? wp_date( get_option( 'date_format' ), $date_ts ) : '';
+	$date_long    = $date_ts ? mankai_portal_client_date( 'long_weekday', $date_ts ) : '';
+	$date_short   = $date_ts ? mankai_portal_client_date( 'long', $date_ts ) : '';
 	$time_display = function_exists( 'mankai_portal_format_session_time_range' )
 		? mankai_portal_home_plain_copy( (string) mankai_portal_format_session_time_range( $raw_time, $dur_min ) )
 		: '';

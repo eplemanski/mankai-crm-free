@@ -1,6 +1,10 @@
 (function() {
   "use strict";
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function word(key, fallback) {
+    const words = window.mankaiWebsiteNavWords || {};
+    return words[key] || fallback;
+  }
   function qs(sel, ctx) {
     return (ctx || document).querySelector(sel);
   }
@@ -89,8 +93,8 @@
     layer.setAttribute("hidden", "");
     layer.setAttribute("role", "dialog");
     layer.setAttribute("aria-modal", "true");
-    layer.setAttribute("aria-label", "Photograph");
-    layer.innerHTML = '<button type="button" class="mk-lightbox__close" data-mk-lightbox-close><span class="mk-lightbox__sr">Close</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></button><button type="button" class="mk-lightbox__nav mk-lightbox__nav--prev" data-mk-lightbox-prev hidden><span class="mk-lightbox__sr">Previous</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M15 5L8 12l7 7" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></button><button type="button" class="mk-lightbox__nav mk-lightbox__nav--next" data-mk-lightbox-next hidden><span class="mk-lightbox__sr">Next</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></button><figure class="mk-lightbox__frame"><img class="mk-lightbox__img" alt="" /><figcaption class="mk-lightbox__caption" hidden></figcaption></figure><p class="mk-lightbox__count" hidden></p>';
+    layer.setAttribute("aria-label", word("photograph", "Photograph"));
+    layer.innerHTML = '<button type="button" class="mk-lightbox__close" data-mk-lightbox-close><span class="mk-lightbox__sr">' + word("close", "Close") + '</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></button><button type="button" class="mk-lightbox__nav mk-lightbox__nav--prev" data-mk-lightbox-prev hidden><span class="mk-lightbox__sr">' + word("previous", "Previous") + '</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M15 5L8 12l7 7" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></button><button type="button" class="mk-lightbox__nav mk-lightbox__nav--next" data-mk-lightbox-next hidden><span class="mk-lightbox__sr">' + word("next", "Next") + '</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></button><figure class="mk-lightbox__frame"><img class="mk-lightbox__img" alt="" /><figcaption class="mk-lightbox__caption" hidden></figcaption></figure><p class="mk-lightbox__count" hidden></p>';
     document.body.appendChild(layer);
     const img = qs(".mk-lightbox__img", layer);
     const captionEl = qs(".mk-lightbox__caption", layer);
@@ -305,7 +309,10 @@
         }
       }
       layer.classList.toggle("is-single", !multi);
-      layer.setAttribute("aria-label", caption || "Photograph");
+      layer.setAttribute(
+        "aria-label",
+        caption || word("photograph", "Photograph")
+      );
     }
     function closeLb() {
       layer.setAttribute("hidden", "");
@@ -452,6 +459,16 @@
       }
     });
   }
+  function migrateAnnounceCookie(name, el) {
+    const legacy = "mk_announce_dismissed";
+    if ("mankai_announce_dismissed" !== name || !cookieHas(legacy)) {
+      return;
+    }
+    if (!cookieHas(name)) {
+      setCookie(name, el.getAttribute("data-mk-announce-days"));
+    }
+    document.cookie = legacy + "=; Path=/; Max-Age=0; SameSite=Lax";
+  }
   function initAnnounce() {
     const boxes = qsa(".mk-announce");
     if (!boxes.length) {
@@ -461,7 +478,10 @@
       "elementor-editor-active"
     );
     boxes.forEach(function(el) {
-      const name = el.getAttribute("data-mk-announce-cookie") || "mk_announce_dismissed";
+      const name = el.getAttribute("data-mk-announce-cookie") || "mankai_announce_dismissed";
+      if (!editing) {
+        migrateAnnounceCookie(name, el);
+      }
       if (!editing && cookieHas(name)) {
         return;
       }
@@ -540,7 +560,7 @@
       pauseBtn.className = "mk-slider__pause";
       pauseBtn.setAttribute("data-mk-slider-pause", "");
       pauseBtn.setAttribute("aria-pressed", "false");
-      pauseBtn.textContent = "Pause";
+      pauseBtn.textContent = word("pause", "Pause");
       root.appendChild(pauseBtn);
     }
     function slideWidth() {
@@ -620,7 +640,7 @@
           "aria-pressed",
           paused ? "true" : "false"
         );
-        pauseBtn.textContent = paused ? "Play" : "Pause";
+        pauseBtn.textContent = paused ? word("play", "Play") : word("pause", "Pause");
         if (paused && timer) {
           clearInterval(timer);
           timer = 0;
@@ -719,13 +739,13 @@
       btn.addEventListener("click", function() {
         const url = btn.getAttribute("data-url") || "";
         const label = btn.querySelector("span");
-        const original = label ? label.textContent : "Copy link";
+        const original = label ? label.textContent : word("copyLink", "Copy link");
         if (!url) {
           return;
         }
         copyShareUrl(url, function() {
           if (label) {
-            label.textContent = "Copied!";
+            label.textContent = word("copied", "Copied!");
             window.setTimeout(function() {
               label.textContent = original;
             }, 2e3);

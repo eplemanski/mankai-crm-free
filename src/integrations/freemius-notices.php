@@ -2,13 +2,13 @@
 /**
  * Which Freemius notices may print where.
  *
- * The Freemius SDK is the plugin's licensing and updates authority, and out of the box it can print three kinds
+ * The Freemius SDK connects a site to the plugin's Account screen, and out of the box it can print three kinds
  * of notice on every WordPress admin screen: the opt-in prompt (a "You are just one step away" bar until the
  * site opts in or skips, and a "We made a few tweaks" note), a free-trial promotion and an affiliate promotion.
  * WordPress.org's plugin guidelines (11) ask a plugin not to nag across the admin, so:
  *
  * - the opt-in prompts print only on the Plugins screen (where the plugin was just activated) and on the
- *   plugin's own License and Account screens, never on Posts, Pages, Settings or the Dashboard;
+ *   plugin's own Account screens, never on Posts, Pages, Settings or the Dashboard;
  * - the trial and affiliate promotions never print (this plugin offers neither);
  * - everything else Freemius says, such as the result of something the administrator just did on the Account
  *   screen, is left alone.
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Whether the current admin request is a screen where an opt-in prompt belongs: the Plugins list, or the
- * plugin's own License / Account screen.
+ * plugin's own Account screen.
  *
  * @return bool
  */
@@ -34,7 +34,7 @@ function mankai_portal_freemius_is_prompt_screen() {
 		return true;
 	}
 	$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- which screen this is; nothing is saved.
-	return in_array( $page, array( 'mankai-license', 'cp-ledger-portal-account' ), true );
+	return in_array( $page, array( 'mankai-account', 'mankai-crm-menu-account' ), true );
 }
 
 /**
